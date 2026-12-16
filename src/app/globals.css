@@ -13,6 +13,9 @@
 
   --duration: 150ms; /* every UI transition stays under 200ms */
 
+  /* ASCII components read this; they fall back to system monospace elsewhere. */
+  --ascii-font: var(--font-jetbrains-mono), ui-monospace, Menlo, Consolas, monospace;
+
   color-scheme: dark;
 }
 
@@ -76,6 +79,14 @@
   ::selection {
     background: var(--text);
     color: var(--bg);
+  }
+
+  /* Coding ligatures (=> as one glyph) would misrepresent code and art. */
+  code,
+  kbd,
+  pre,
+  samp {
+    font-variant-ligatures: none;
   }
 
   :focus-visible {
