@@ -16,11 +16,12 @@ type ComponentCardProps = {
  */
 export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2" }: ComponentCardProps) {
   return (
-    <article className="group relative flex h-full min-w-0 flex-col border border-border bg-surface transition-colors duration-150 hover:border-muted has-[a:active]:bg-bg">
+    <article className="@container group relative flex h-full min-w-0 flex-col border border-border bg-surface transition-colors duration-150 hover:border-muted has-[a:active]:bg-bg">
       {/* Inert: the card is one link, so previews of buttons must not take clicks or focus. */}
       <ArtPreview slug={meta.slug} className="aspect-[4/3] border-b border-border bg-bg p-2" inert />
-      <div className="flex flex-1 items-center justify-between gap-2 p-2">
-        <div className="min-w-0">
+      {/* Narrow cards (under 320px, as in the two- and three-column grids) put the button under the name. */}
+      <div className="flex flex-1 flex-col items-start justify-between gap-2 p-2 @[320px]:flex-row @[320px]:items-center">
+        <div className="w-full min-w-0 @[320px]:w-auto">
           <Heading className="text-body leading-snug font-medium text-balance">
             <Link
               href={`/components/${meta.slug}/`}

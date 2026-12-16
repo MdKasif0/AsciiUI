@@ -153,7 +153,7 @@ const ENTRIES: AsciiMeta[] = [
     cols: 19,
     rows: 1,
     animated: true,
-    usage: `<Typewriter text={["Build it in ASCII.", "Ship it tonight."]} cursorColor="#FFB000" />`,
+    usage: `<Typewriter text={["Build it in ASCII.", "Ship it tonight."]} />`,
   },
   {
     slug: "boxed-button",

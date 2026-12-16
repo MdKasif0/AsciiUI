@@ -56,7 +56,7 @@ export default function NotFound({ title = "Page not found", message = "This pag
         <span aria-hidden="true">{lines}</span>
       </pre>
       <div>
-        <p style={{ ...text, fontWeight: 600 }}>{title}</p>
+        <h1 style={{ ...text, fontSize: "inherit", fontWeight: 600 }}>{title}</h1>
         <p style={{ ...text, opacity: 0.6 }}>{message}</p>
       </div>
       {href && (

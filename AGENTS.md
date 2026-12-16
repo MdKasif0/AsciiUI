@@ -8,7 +8,8 @@ their AI coding tool, and gets that exact component in their own website.
 
 - Next.js 16 (latest patch), App Router, TypeScript strict, `src/` directory
 - Tailwind CSS v4, ESLint, pnpm
-- Fully static: `output: "export"` in `next.config.ts`; `pnpm build` writes `/out`.
+- Fully static: `output: "export"` in `next.config.ts`; `pnpm build` writes `/out`,
+  `pnpm preview` serves it (`next start` does not work with a static export).
 - No database, no auth, no server code (route handlers, server actions,
   middleware/proxy, ISR), no UI kit.
 - Font: JetBrains Mono variable, self-hosted from the official JetBrains release
@@ -60,6 +61,8 @@ their AI coding tool, and gets that exact component in their own website.
   file byte for byte; run it after touching a component or the template.
 - `src/app/components/` — library (search and category in `?q=&c=`) and
   `[slug]` detail pages (playground, Prompt / Code / Usage tabs).
+- `README.md` — what AsciiUI is, running it, adding a component; keep it in step with
+  these rules. Code is MIT (`LICENSE`); the font keeps its OFL licence.
 - `src/components/CopyButton.tsx` — clipboard write inside the click handler,
   falling back to a dialog with the text selected.
 

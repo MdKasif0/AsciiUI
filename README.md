@@ -1,36 +1,89 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AsciiUI
 
-## Getting Started
+A free library of ASCII art UI components: loaders, backgrounds, text effects,
+buttons, cards, dividers and empty states. **[asciiui.site](https://asciiui.site)**
 
-First, run the development server:
+Browse the components, watch each one run live, then click **Copy prompt**.
+Paste that prompt into your AI coding tool (Claude Code, Cursor, Copilot and
+so on) and it adds that exact component to your project.
+
+- Every component is one self-contained React file. No packages, no CSS
+  framework, no runtime beyond React.
+- The prompt carries the component's full source, byte for byte, plus where to
+  put it and how to use it. The live preview and the prompt come from the same
+  file, so what you see is what you get.
+- Animations run at 12–15 fps, pause off screen and stay still for visitors
+  who prefer reduced motion. Art that carries meaning has an accessible name;
+  decorative backgrounds are hidden from screen readers.
+- All art is original.
+
+## Run it locally
+
+You need Node.js 24 and pnpm 11 (`corepack enable` sets up pnpm).
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm install
+pnpm dev            # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The site is a fully static export:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm build          # writes out/ (and out/og.png, the social image)
+pnpm preview        # serves out/ on http://localhost:3000, like a static host
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Deploy `out/` to any static host. Checks:
 
-## Learn More
+```bash
+pnpm lint
+pnpm exec tsc --noEmit
+pnpm check:prompts  # every copy prompt contains its component file byte for byte
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Add a component
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Write `src/ascii/<slug>.tsx`.** One file, default export, React as the only
+   import. Copy the patterns of a similar component:
+   - Inline styles only. Draw in a `<pre>` (or `<button>`) with
+     `lineHeight: 1`, `letterSpacing: 0`, `fontVariantLigatures: "none"` and
+     `fontFamily: "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)"`.
+   - Use printable ASCII and box-drawing and block characters (U+2500–259F).
+     Shade with opacity, but keep stacked block glyphs fully opaque: see-through
+     ones stripe where rows meet.
+   - Be deterministic: no `Math.random()` or `Date.now()` in render, so the
+     server and the browser draw the same first frame. Use a small hash or the
+     polynomial `sin` the other components use.
+   - If it animates: start the file with `"use client"`, accept `speed` and
+     `paused`, tick on `requestAnimationFrame` at 12–15 fps, stop when off
+     screen, and hold a still frame under `prefers-reduced-motion`. Draw
+     changing art with the `paint()` helper (one text layer per opacity level),
+     so frames never shift the layout.
+   - Give it an accessible name (`role="img"` and `aria-label`, or a real
+     `<button>` with a label) and hide the drawn glyphs with `aria-hidden`.
+     A purely decorative background is hidden as a whole instead.
+   - Accept `color` and `className`.
+2. **Describe it in `src/ascii/meta.ts`.** Add an entry: `slug` (the file
+   name), `name`, `category`, `description`, `tags`, `cols` and `rows` (size
+   of the default render in characters), `animated`, and `usage` (the JSX
+   example that goes into the prompt).
+3. **Register it in `src/ascii/registry.ts`.** Import the component and add it
+   to `COMPONENTS` under its slug.
+4. **Check it.** Run `pnpm check:prompts`, `pnpm lint` and `pnpm build`. Open
+   `/components/<slug>/` in `pnpm dev` and check it at 375px wide: box lines
+   must join with no gaps, and the art must not overflow.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The library page, detail page, command search, sitemap and copy prompt pick
+the new entry up on their own. Project rules and the design system are in
+[`AGENTS.md`](AGENTS.md).
 
-## Deploy on Vercel
+## Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Next.js 16 (App Router, static export), React 19, TypeScript, Tailwind CSS v4.
+Type: JetBrains Mono, self-hosted from the official release
+(SIL Open Font License, see `src/fonts/jetbrains-mono/OFL.txt`).
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Licence
+
+Code and components: [MIT](LICENSE). Use the components in any project,
+commercial or not. The JetBrains Mono font files keep their own licence (OFL 1.1).
