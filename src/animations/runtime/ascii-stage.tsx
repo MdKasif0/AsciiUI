@@ -4,11 +4,13 @@
  * AsciiStage: draws an ASCII field to a <canvas> on a grid of cells. React only.
  *
  * A piece is a `field(ctx)` function called once per frame. It fills one value
- * per cell: lum (0-1, picks the glyph and the palette colour), r/g/b (0-255,
- * multiplied with the palette), alpha (0-1) and layer (which character style).
- * The stage turns that into glyphs: each character is drawn once into an atlas,
- * every frame copies atlas cells as white masks, then one "source-in" pass with
- * a one-pixel-per-cell colour map tints them all at once.
+ * per cell: lum (0-1), r/g/b (0-255), alpha (0-1), layer (which style draws the
+ * cell) and, if it likes, depth (0 near to 1 far, which some palettes follow).
+ *
+ * Every style draws from one atlas: glyphs are rendered into it once, and so are
+ * the shapes of the pixel styles (braille dots, halftone circles, dither squares,
+ * tiles, bricks). Each frame copies atlas cells as white masks, then one
+ * "source-in" pass with a one-pixel-per-cell colour map tints them all at once.
  */
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 
@@ -17,39 +19,70 @@ export type Sdf = (x: number, y: number, z: number) => number;
 export type Pointer = { x: number; y: number; down: boolean; inside: boolean };
 
 export type FieldContext = {
+  /** The grid the field fills. Braille samples it at 2 × the columns and 4 × the rows of the stage. */
   cols: number; rows: number;
-  /** Cell width divided by cell height. */
+  /** Sample width divided by sample height. */
   aspect: number;
   /** Seconds of animated time (scaled by speed), seconds since last frame, frame number. */
   t: number; dt: number; frame: number;
   seed: number;
-  /** In cell units; inside is false when the pointer is off the stage. */
+  /** In field cells; inside is false when the pointer is off the stage. */
   pointer: Pointer;
   /** 0 when the stage's top enters the bottom of the viewport, 1 when its bottom leaves the top. */
   scrollProgress: number;
   lum: Float32Array; r: Uint8ClampedArray; g: Uint8ClampedArray; b: Uint8ClampedArray;
   alpha: Float32Array; layer: Uint8Array;
+  /** 0 near to 1 far. Palettes set to follow depth use it; cells left at -1 fall back to lum. */
+  depth: Float32Array;
+  /** Set true when there is nothing to show yet (media still loading): a stopped stage tries again soon. */
+  pending: boolean;
   /** Seeded random numbers (mulberry32), reseeded every frame from seed and frame. */
   rand: () => number;
 } & typeof helpers & ReturnType<typeof makeNoise>;
 
 export type StageStats = { fps: number; ms: number; cols: number; rows: number; level: number };
 
+/** A labelled leader line pinned to a point of the piece. Anchor is in field cells; "\n" starts the dimmer second line. */
+export type Callout = { anchor: (ctx: FieldContext) => { x: number; y: number } | null; label: (ctx: FieldContext) => string };
+
+export type StyleName = "classic" | "detailed" | "blocks" | "braille" | "dots" | "dither" | "tiles" | "bricks" | "phosphor" | "sparse";
+/** A style by name, a ramp of characters (empty to full), or a style with its own characters or dither shape. */
+export type StyleSpec = StyleName | string | { style: StyleName; chars?: string; shape?: "square" | "block" };
+export type PaletteName = keyof typeof PALETTES;
+/** A palette by name, colour stops across lum, or stops across depth. */
+export type PaletteSpec = PaletteName | string[] | { stops: string[]; by: "lum" | "depth" };
+
 export type AsciiStageProps = {
   field: (ctx: FieldContext) => void;
-  /** A preset name, any ramp of characters from empty to full, or a list of them picked by ctx.layer. */
-  style?: StyleName | string | (StyleName | string)[];
-  /** Hex colour stops mapped across lum. Leave out for white. */
-  palette?: string[];
+  /** One style, or a list picked by ctx.layer (layer 0 uses the first). */
+  style?: StyleSpec | StyleSpec[];
+  /** Default "source": the field's own colours. */
+  palette?: PaletteSpec;
+  /** One brand colour for every cell; overrides the palette. */
+  colour?: string;
+  /** Painted behind the glyphs (a CSS colour). Leave out for transparent. */
+  background?: string;
   cols?: "auto" | number;
   /** Used when cols is "auto": cell width = fontSize × 0.6 + letterSpacing. */
   fontSize?: number;
+  /** Glyph font family. Defaults to the page's --ascii-font. */
+  font?: string;
+  /** Cell width ÷ height. Defaults to 0.55 for glyphs, 0.5 for braille, 1 for the other pixel styles. */
   cellAspect?: number; letterSpacing?: number;
   /** fps is a cap (default 30, at most 60); speed scales time. */
   fps?: number; speed?: number; paused?: boolean; seed?: number;
   /** The time drawn as a still frame for reduced motion. */
   posterT?: number;
   glow?: number; scanlines?: number; grain?: number; vignette?: number; chroma?: number;
+  /** Barrel curve, like an old monitor's glass. */
+  curve?: number;
+  /** Glyph styles: draw | / - \ along strong edges. 0 is off, 1 catches the faintest edges. */
+  outlines?: number;
+  callouts?: Callout[];
+  /** Show the callouts. Off by default. */
+  annotate?: boolean;
+  /** A running clock in the lower left, with an optional caption under it. */
+  timer?: boolean; caption?: string;
   /** Show the stage's own Pause / Play button. Turn off only if the page gives its own. */
   controls?: boolean;
   className?: string;
@@ -58,15 +91,51 @@ export type AsciiStageProps = {
   onStats?: (stats: StageStats) => void;
 };
 
-export const STYLES = {
-  classic: " .:-=+*#%@",
-  dense: " .'`^\",:;Il!i><~+_-?][}{1)(|/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$",
-  blocks: " ░▒▓█",
-  dots: " ·:•●",
-  binary: " 01",
-  slashes: " .-/|\\X",
+/* ── Styles and palettes ─────────────────────────────────────────────────── */
+
+const K = { ramp: 0, sparse: 1, braille: 2, dots: 3, dither: 4, tiles: 5, bricks: 6 };
+const CLASSIC = " .:-=+*#%@";
+// 70 characters in mixed case. The atlas measures each one's ink and sorts them, so the order here does not matter.
+const DETAILED = " .'-,_:~!i|l1I/\\rt+=?*fjcvxznuoeaskhdbpqgyLJTCYFZUXOQ0mwAEPHVRB8NM#W%&@";
+
+export const STYLES: Record<StyleName, { label: string; kind: keyof typeof K; chars?: string; aspect?: number; defaults?: Partial<AsciiStageProps> }> = {
+  classic: { label: "Classic", kind: "ramp", chars: CLASSIC },
+  detailed: { label: "Detailed", kind: "ramp", chars: DETAILED },
+  blocks: { label: "Blocks", kind: "ramp", chars: " ░▒▓█" },
+  braille: { label: "Braille", kind: "braille", aspect: 0.5 },
+  dots: { label: "Round dots", kind: "dots", aspect: 1 },
+  dither: { label: "Dither", kind: "dither", aspect: 1 },
+  tiles: { label: "Tiles", kind: "tiles", aspect: 1 },
+  bricks: { label: "Bricks", kind: "bricks", aspect: 1 },
+  phosphor: { label: "Phosphor", kind: "ramp", chars: CLASSIC, defaults: { palette: "phosphor", scanlines: 0.5, glow: 0.6, curve: 0.35 } },
+  sparse: { label: "Sparse", kind: "sparse", chars: CLASSIC },
 };
-export type StyleName = keyof typeof STYLES;
+
+/** Stops run from lum 0 to lum 1. "source" keeps the field's own colours. */
+export const PALETTES = {
+  source: [] as string[],
+  mono: ["#6f6c66", "#F4F1EA"],
+  amber: ["#FFB547"],
+  phosphor: ["#33FF66"],
+  ice: ["#3B6CFF", "#9EE7FF"],
+  bloom: ["#7A5CFF", "#FF7AC8"],
+};
+// Bricks snap every colour to these 16.
+const BRICK = ["#161616", "#f2efe6", "#9d9b96", "#55575b", "#c9372c", "#e8832a", "#f2c53d", "#4f9a4c", "#226b45", "#1f5fa8", "#7aa7d6", "#8f5530", "#e2b98d", "#8b3d7f", "#ee9ab8", "#2d2a4a"];
+
+const SPARSE_CUT = 0.32;
+// Braille: which of a cell's 2 × 4 samples lights at which level, and where each Unicode dot bit sits.
+const BRAILLE_ORDER = [0, 2, 4, 6, 3, 1, 7, 5];
+const BRAILLE_DOTS = [[0, 0], [0, 1], [0, 2], [1, 0], [1, 1], [1, 2], [0, 3], [1, 3]];
+const BAYER = (() => {
+  let m = [0];
+  for (let s = 1; s < 8; s *= 2) {
+    const n: number[] = [];
+    for (let y = 0; y < 2 * s; y++) for (let x = 0; x < 2 * s; x++) n.push(4 * m[(y % s) * s + (x % s)] + [0, 2, 3, 1][(y >= s ? 2 : 0) + (x >= s ? 1 : 0)]);
+    m = n;
+  }
+  return Float32Array.from(m, (v) => (v + 0.5) / 64);
+})();
 
 /* ── Maths helpers (allocation free where it matters) ───────────────────── */
 
@@ -180,34 +249,361 @@ function makeNoise(seed: number) {
 
 type Surface = OffscreenCanvas | HTMLCanvasElement;
 type Ctx2D = OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D;
-const surface = (w: number, h: number): [Surface, Ctx2D] => {
+const surface = (w: number, h: number, read = false): [Surface, Ctx2D] => {
   const c: Surface = typeof OffscreenCanvas === "undefined" ? Object.assign(document.createElement("canvas"), { width: w, height: h }) : new OffscreenCanvas(w, h);
-  return [c, c.getContext("2d") as Ctx2D];
+  return [c, c.getContext("2d", { willReadFrequently: read }) as Ctx2D];
 };
 const hexToRgb = (hex: string): Vec3 => {
   const h = hex.replace("#", ""), f = h.length === 3 ? [...h].map((c) => c + c).join("") : h;
   return [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16) || 0) as Vec3;
 };
-
-/** 256 colours across the palette stops: index = lum × 255. */
-function buildLut(palette?: string[]) {
-  const lut = new Uint8Array(768).fill(255), stops = (palette ?? []).map(hexToRgb);
-  if (!stops.length) return lut;
+/** 256 colours across the stops: index = lum (or depth) × 255. */
+function buildLut(stops: string[]) {
+  const lut = new Uint8Array(768), rgb = stops.map(hexToRgb);
   for (let i = 0; i < 256; i++) {
-    const p = (i / 255) * (stops.length - 1), a = stops[Math.floor(p)], b = stops[Math.min(stops.length - 1, Math.floor(p) + 1)];
+    const p = (i / 255) * (rgb.length - 1), a = rgb[Math.floor(p)], b = rgb[Math.min(rgb.length - 1, Math.floor(p) + 1)];
     for (let c = 0; c < 3; c++) lut[i * 3 + c] = mix(a[c], b[c], p - Math.floor(p));
   }
   return lut;
 }
+const toSpecs = (style: AsciiStageProps["style"]) =>
+  (Array.isArray(style) ? style : [style ?? "classic"]).map((s) =>
+    typeof s === "object" ? s : s in STYLES ? { style: s as StyleName } : { style: "classic" as StyleName, chars: s || " " });
+
+export type Geometry = { cols: number; rows: number; px: number; py: number; ox: number; oy: number; sx: number; sy: number };
+
+/**
+ * The drawing core, without React or a loop: size it, then call draw(t) for each frame.
+ * The stage uses one; anything else that wants still frames (a row of thumbnails) can make its own.
+ */
+export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProps: () => AsciiStageProps, onFont?: () => void) {
+  const main = canvas.getContext("2d")!;
+  let dpr = 1, W = 0, H = 0, cssW = 0, cols = 0, rows = 0, px = 1, py = 1, sw = 1, sh = 1, ox = 0, oy = 0, sx = 1, sy = 1, level = 0, frame = 0;
+  let xs = new Int32Array(0), ys = new Int32Array(0), layoutKey = "", atlasKey = "", lutKey = "\u0000", seedKey = NaN, fontsAsked = "";
+  let atlas: Surface | null = null, ax = new Int32Array(0), ay = new Int32Array(0), bevel: Surface | null = null;
+  let layers: { kind: number; map: Int16Array; base: number; top: number }[] = [], edgeSlots = new Int16Array(4).fill(-1);
+  let lut = new Uint8Array(768), flat: Vec3 | null = null, byDepth = false, source = true;
+  // The stage's cells. The same arrays as the field's, except under braille, which samples the field finer.
+  let cell: Pick<FieldContext, "lum" | "r" | "g" | "b" | "alpha" | "layer" | "depth"> = { lum: new Float32Array(0), r: new Uint8ClampedArray(0), g: new Uint8ClampedArray(0), b: new Uint8ClampedArray(0), alpha: new Float32Array(0), layer: new Uint8Array(0), depth: new Float32Array(0) };
+  let bits = new Uint8Array(0), bricks = new Int32Array(0);
+  const colour = surface(1, 1), glowMap = surface(1, 1), glow = surface(1, 1);
+  let colourImg = new ImageData(1, 1), glowImg = new ImageData(1, 1);
+  // Full-size layers are made only when their effect is on: at 2880 × 2945 each one is 34 MB.
+  let scratch: [Surface, Ctx2D] | null = null, vignette: Surface | null = null;
+  let scanPattern: CanvasPattern | null = null, grainPattern: CanvasPattern | null = null;
+  const pointer: Pointer = { x: -1, y: -1, down: false, inside: false };
+  const ctx = { pointer, ...helpers } as FieldContext; // the rest is filled in by layout() and draw()
+  let raw: AsciiStageProps | null = null, merged = getProps();
+
+  /** The props, with the first style's defaults (Phosphor's green and scanlines) under anything left unset. */
+  function props() {
+    const p = getProps();
+    if (p !== raw) {
+      raw = p;
+      const defaults = STYLES[toSpecs(p.style)[0].style].defaults ?? {};
+      merged = { ...defaults, ...Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined)) } as AsciiStageProps;
+    }
+    return merged;
+  }
+
+  /** Fit the grid to the canvas. Pixel styles get whole-pixel cells, centred, so every square and dot stays sharp. */
+  function layout() {
+    const p = props(), ls = p.letterSpacing ?? 0, specs = toSpecs(p.style), defs = specs.map((s) => STYLES[s.style]);
+    const kinds = defs.map((d) => K[d.kind]), aspect = p.cellAspect ?? defs[0].aspect ?? 0.55;
+    const snap = kinds.some((k) => k > K.sparse);
+    [sx, sy] = kinds.includes(K.braille) ? [2, 4] : [1, 1];
+    const base = p.cols === undefined || p.cols === "auto" ? Math.floor(cssW / ((p.fontSize ?? 14) * 0.6 + ls)) : p.cols;
+    cols = Math.max(4, Math.round(base * 0.85 ** Math.max(0, level - 1)));
+    if (snap) {
+      px = Math.max(1, Math.floor(W / cols)); py = Math.max(1, Math.round(px / aspect)); rows = Math.max(1, Math.floor(H / py));
+      ox = (W - cols * px) >> 1; oy = (H - rows * py) >> 1;
+    } else {
+      px = W / cols; rows = Math.max(1, Math.round(H / (px / aspect))); py = H / rows; ox = oy = 0;
+    }
+    sw = Math.ceil(px); sh = Math.ceil(py);
+    xs = Int32Array.from({ length: cols }, (_, x) => ox + Math.round(x * px));
+    ys = Int32Array.from({ length: rows }, (_, y) => oy + Math.round(y * py));
+    const n = cols * rows, fn = n * sx * sy;
+    const arrays = (m: number) => ({ lum: new Float32Array(m), r: new Uint8ClampedArray(m), g: new Uint8ClampedArray(m), b: new Uint8ClampedArray(m), alpha: new Float32Array(m), layer: new Uint8Array(m), depth: new Float32Array(m) });
+    if (ctx.lum?.length !== fn) Object.assign(ctx, arrays(fn));
+    cell = sx === 1 ? ctx : cell.lum.length === n ? cell : arrays(n);
+    bits = new Uint8Array(sx === 1 ? 0 : n); bricks = new Int32Array(kinds.includes(K.bricks) ? n : 0);
+    Object.assign(ctx, { cols: cols * sx, rows: rows * sy, aspect: (px / sx) / (py / sy) });
+    [colour[0].width, colour[0].height] = [glowMap[0].width, glowMap[0].height] = [cols, rows];
+    colourImg = new ImageData(cols, rows); glowImg = new ImageData(cols, rows);
+    [glow[0].width, glow[0].height] = [Math.ceil(W / 4), Math.ceil(H / 4)];
+    scratch = vignette = null; scanPattern = grainPattern = null;
+
+    // The atlas: every glyph and shape the active styles use, once each, white on transparent.
+    const family = p.font || getComputedStyle(host).getPropertyValue("--ascii-font").trim() || "ui-monospace, Menlo, Consolas, monospace";
+    if (family !== fontsAsked) { fontsAsked = family; document.fonts.load(`16px ${family}`).catch(() => undefined).then(() => { layoutKey = atlasKey = ""; onFont?.(); }); }
+    const fontPx = Math.max(4, (px - ls * dpr) / 0.6), unit = Math.max(1, Math.round(dpr));
+    const glyphLayers = kinds.some((k) => k <= K.sparse);
+    const chars = [...new Set(specs.map((s, i) => (kinds[i] <= K.sparse ? s.chars ?? defs[i].chars ?? "" : "")).join("") + (p.outlines && glyphLayers ? "|/-\\" : ""))].filter((c) => c !== " ");
+    const key = `${sw}x${sh}|${fontPx}|${family}|${chars.join("")}|${kinds.join()}|${specs.map((s) => s.shape).join()}|${unit}`;
+    const slot = new Map<string, number>(), draws: ((x: Ctx2D) => void)[] = [];
+    const add = (k: string, d: (x: Ctx2D) => void) => { if (!slot.has(k)) { slot.set(k, draws.length); draws.push(d); } return slot.get(k)!; };
+    const font = `${fontPx}px ${family}`, cx = sw / 2, cy = sh / 2;
+    chars.forEach((c) => add(c, (x) => { x.font = font; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(c, cx, cy + fontPx * 0.04); }));
+    const circle = (x: Ctx2D, ccx: number, ccy: number, r: number) => { x.beginPath(); x.arc(ccx, ccy, r, 0, Math.PI * 2); x.fill(); };
+    // Braille dots: whole-pixel squares while small (every pixel fully on or off), circles once they are big enough to read as round.
+    const gap = unit, d = Math.max(1, Math.round(Math.min(sw / 2, sh / 4) * 0.62));
+    layers = specs.map((s, i) => {
+      const kind = kinds[i];
+      if (kind <= K.sparse) {
+        const ramp = s.chars ?? defs[i].chars ?? CLASSIC;
+        return { kind, map: Int16Array.from([...ramp], (c) => (c === " " ? -1 : add(c, () => undefined))), base: 0, top: [...ramp].length - 1 };
+      }
+      let base = 0;
+      if (kind === K.braille) for (let b = 1; b < 256; b++) {
+        const at = add(`b${b}`, (x) => { for (let k = 0; k < 8; k++) if (b & (1 << k)) { const [c, r] = BRAILLE_DOTS[k]; const qx = Math.round(((c + 0.5) * sw) / 2 - d / 2), qy = Math.round(((r + 0.5) * sh) / 4 - d / 2); if (d < 7) x.fillRect(qx, qy, d, d); else circle(x, qx + d / 2, qy + d / 2, d / 2); } });
+        if (b === 1) base = at - 1;
+      }
+      if (kind === K.dots) for (let k = 1; k <= 16; k++) { const at = add(`d${k}`, (x) => circle(x, cx, cy, Math.sqrt(k / 16) * 0.5 * Math.min(sw, sh))); if (k === 1) base = at - 1; }
+      if (kind === K.dither) base = s.shape === "block" ? add("block", (x) => x.fillRect(0, 0, sw, sh)) : add("square", (x) => { const q = Math.max(1, Math.round(Math.min(sw, sh) * 0.7)); x.fillRect((sw - q) >> 1, (sh - q) >> 1, q, q); });
+      if (kind === K.tiles || kind === K.bricks) base = add("tile", (x) => x.fillRect(0, 0, Math.max(1, sw - gap), Math.max(1, sh - gap)));
+      return { kind, map: new Int16Array(0), base, top: 0 };
+    });
+    edgeSlots = Int16Array.from(["-", "\\", "|", "/"], (c) => slot.get(c) ?? -1);
+    if (key !== atlasKey) {
+      atlasKey = key;
+      const perRow = Math.max(1, Math.floor(4096 / sw)), count = Math.max(1, draws.length);
+      const [a, x] = surface(Math.min(count, perRow) * sw, Math.ceil(count / perRow) * sh);
+      ax = Int32Array.from(draws, (_, i) => (i % perRow) * sw); ay = Int32Array.from(draws, (_, i) => Math.floor(i / perRow) * sh);
+      x.fillStyle = "#fff";
+      // Each shape clipped to its own slot, so overhangs never bleed into a neighbour.
+      draws.forEach((dr, i) => { x.save(); x.beginPath(); x.rect(ax[i], ay[i], sw, sh); x.clip(); x.translate(ax[i], ay[i]); dr(x); x.restore(); });
+      atlas = a;
+      if (kinds.includes(K.bricks)) bevel = brickBevel(unit);
+    }
+    // Detailed: sort its characters by the ink each one actually puts down in this font.
+    specs.forEach((s, i) => { if (s.style === "detailed" && !s.chars) sortByInk(layers[i]); });
+  }
+
+  function sortByInk(L: (typeof layers)[number]) {
+    const [, x] = surface(sw, sh, true), ink = new Map<number, number>();
+    for (const s of L.map) if (s >= 0 && atlas) {
+      x.clearRect(0, 0, sw, sh); x.drawImage(atlas, ax[s], ay[s], sw, sh, 0, 0, sw, sh);
+      const data = x.getImageData(0, 0, sw, sh).data; let sum = 0;
+      for (let k = 3; k < data.length; k += 4) sum += data[k];
+      ink.set(s, sum);
+    }
+    L.map = Int16Array.from([-1, ...[...L.map].filter((s) => s >= 0).sort((a, b) => ink.get(a)! - ink.get(b)!)]);
+  }
+
+  function brickBevel(unit: number) {
+    const [b, x] = surface(sw, sh), w = Math.max(1, sw - unit), h = Math.max(1, sh - unit), r = Math.min(w, h) * 0.3;
+    x.fillStyle = "rgba(255,255,255,0.42)"; x.fillRect(0, 0, w, unit); x.fillRect(0, 0, unit, h);
+    x.fillStyle = "rgba(0,0,0,0.38)"; x.fillRect(0, h - unit, w, unit); x.fillRect(w - unit, 0, unit, h);
+    x.lineWidth = unit;
+    for (const [col, from] of [["rgba(255,255,255,0.5)", Math.PI * 0.75], ["rgba(0,0,0,0.45)", Math.PI * 1.75]] as const) {
+      x.strokeStyle = col; x.beginPath(); x.arc(w / 2, h / 2, r, from, from + Math.PI); x.stroke();
+    }
+    return b;
+  }
+
+  function palette(p: AsciiStageProps) {
+    const spec = p.palette ?? "source", key = `${JSON.stringify(spec)}|${p.colour}`;
+    if (key === lutKey) return;
+    lutKey = key;
+    const stops = typeof spec === "string" ? PALETTES[spec] ?? [] : Array.isArray(spec) ? spec : spec.stops;
+    flat = p.colour ? hexToRgb(p.colour) : null;
+    byDepth = typeof spec === "object" && !Array.isArray(spec) && spec.by === "depth";
+    source = !flat && !stops.length;
+    if (stops.length) lut = buildLut(stops);
+  }
+
+  /** Braille samples the field at 2 × 4 per cell: average it down, and light each cell's dots by ordered threshold. */
+  function resolve() {
+    const f = ctx, fc = cols * sx;
+    for (let y = 0, i = 0; y < rows; y++) for (let x = 0; x < cols; x++, i++) {
+      let l = 0, a = 0, r = 0, g = 0, b = 0, dep = 2, dots = 0;
+      for (let k = 0; k < 8; k++) {
+        const [c, rr] = BRAILLE_DOTS[k], j = (y * 4 + rr) * fc + x * 2 + c, v = clamp(f.lum[j]) * f.alpha[j];
+        l += f.lum[j]; a += f.alpha[j]; r += f.r[j]; g += f.g[j]; b += f.b[j];
+        if (f.depth[j] >= 0 && f.depth[j] < dep) dep = f.depth[j];
+        if (v > (BRAILLE_ORDER[rr * 2 + c] + 0.5) / 8) dots |= 1 << k;
+      }
+      cell.lum[i] = l / 8; cell.alpha[i] = a / 8; cell.r[i] = r / 8; cell.g[i] = g / 8; cell.b[i] = b / 8;
+      cell.depth[i] = dep > 1 ? -1 : dep; cell.layer[i] = f.layer[(y * 4) * fc + x * 2]; bits[i] = dots;
+    }
+  }
+
+  function finishing(p: AsciiStageProps) {
+    const unit = Math.max(1, Math.round(dpr));
+    if (p.chroma) {
+      const [s, x] = (scratch ??= surface(W, H));
+      for (const [tint, dx] of [["#f00", -unit], ["#00f", unit]] as const) {
+        x.globalCompositeOperation = "source-over"; x.fillStyle = tint; x.fillRect(0, 0, W, H);
+        x.globalCompositeOperation = "multiply"; x.drawImage(canvas, 0, 0);
+        x.globalCompositeOperation = "destination-in"; x.drawImage(canvas, 0, 0);
+        main.globalCompositeOperation = "lighter"; main.globalAlpha = clamp(p.chroma); main.drawImage(s, dx, 0);
+      }
+    }
+    if (p.glow && level < 1) {
+      // Blur the per-cell light (colour × lum), not the drawn frame: reading the
+      // frame back would stall the GPU, and this source is only cols × rows pixels.
+      const [gc, gx] = glow;
+      glowMap[1].putImageData(glowImg, 0, 0);
+      gx.clearRect(0, 0, gc.width, gc.height);
+      gx.filter = `blur(${Math.max(1, px / 5)}px)`;
+      gx.drawImage(glowMap[0], (ox / W) * gc.width, (oy / H) * gc.height, ((cols * px) / W) * gc.width, ((rows * py) / H) * gc.height);
+      gx.filter = "none";
+      main.globalCompositeOperation = "lighter";
+      for (let k = p.glow; k > 0; k -= 1) { main.globalAlpha = Math.min(1, k); main.drawImage(gc, 0, 0, W, H); }
+    }
+    main.globalAlpha = 1;
+    if (p.scanlines) {
+      if (!scanPattern) { const [s, x] = surface(1, 2 * unit); x.fillStyle = "#000"; x.fillRect(0, unit, 1, unit); scanPattern = main.createPattern(s, "repeat"); }
+      main.globalCompositeOperation = "source-atop"; main.globalAlpha = clamp(p.scanlines); main.fillStyle = scanPattern!; main.fillRect(0, 0, W, H);
+    }
+    if (p.grain) {
+      if (!grainPattern) {
+        const [s, x] = surface(128, 128), img = x.createImageData(128, 128), rnd = mulberry32(7);
+        for (let i = 0; i < img.data.length; i += 4) { img.data.fill(rnd() ** 3 * 255, i, i + 3); img.data[i + 3] = 255; }
+        x.putImageData(img, 0, 0); grainPattern = main.createPattern(s, "repeat");
+      }
+      main.globalCompositeOperation = "lighter"; main.globalAlpha = clamp(p.grain) * 0.5;
+      const gx = (hash(frame, 1) * 128) | 0, gy = (hash(frame, 2) * 128) | 0;
+      main.translate(-gx, -gy); main.fillStyle = grainPattern!; main.fillRect(gx, gy, W, H); main.setTransform(1, 0, 0, 1, 0, 0);
+    }
+    main.globalAlpha = 1;
+    if (p.curve) {
+      // Barrel: rows narrow towards the top and bottom, then columns towards the sides. Whole-pixel strips, so no seams.
+      const [s, x] = (scratch ??= surface(W, H)), k = clamp(p.curve) * 0.14, N = 48;
+      for (const pass of [0, 1]) {
+        x.globalCompositeOperation = "copy"; x.drawImage(canvas, 0, 0);
+        main.globalCompositeOperation = "source-over"; main.clearRect(0, 0, W, H);
+        const len = pass ? W : H;
+        for (let i = 0; i < N; i++) {
+          const a = Math.floor((i * len) / N), b = Math.floor(((i + 1) * len) / N), v = (a + b) / len - 1, sc = 1 / (1 + k * v * v);
+          if (pass) main.drawImage(s, a, 0, b - a, H, a, (H - H * sc) / 2, b - a, H * sc);
+          else main.drawImage(s, 0, a, W, b - a, (W - W * sc) / 2, a, W * sc, b - a);
+        }
+      }
+    }
+    if (p.vignette) {
+      if (!vignette) {
+        const [v, x] = surface(W, H), g = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.hypot(W, H) / 2);
+        g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "#000"); x.fillStyle = g; x.fillRect(0, 0, W, H); vignette = v;
+      }
+      main.globalCompositeOperation = "destination-out"; main.globalAlpha = clamp(p.vignette); main.drawImage(vignette, 0, 0);
+    }
+    main.globalCompositeOperation = "source-over"; main.globalAlpha = 1;
+  }
+
+  /** Run the field at time t and draw it. Returns the milliseconds it took. */
+  function draw(t: number, dt = 0, scrollProgress = 0) {
+    const p = props(), start = performance.now();
+    const key = `${JSON.stringify(p.style)}|${p.cols}|${p.fontSize}|${p.font}|${p.cellAspect}|${p.letterSpacing}|${p.outlines ? 1 : 0}|${level}|${W}x${H}`;
+    if (key !== layoutKey) { layoutKey = key; layout(); }
+    if (!atlas || !rows) return 0;
+    palette(p);
+    const seed = p.seed ?? 1;
+    if (seed !== seedKey) { seedKey = seed; Object.assign(ctx, makeNoise(seed)); }
+    Object.assign(ctx, { t, dt, frame, seed, rand: mulberry32((seed * 7919) ^ (frame * 104729)), scrollProgress, pending: false });
+    const f = ctx;
+    f.lum.fill(0); f.alpha.fill(1); f.r.fill(255); f.g.fill(255); f.b.fill(255); f.layer.fill(0); f.depth.fill(-1);
+    p.field(ctx);
+    frame++;
+    if (sx !== 1) resolve();
+
+    main.globalCompositeOperation = "source-over";
+    main.clearRect(0, 0, W, H);
+    const { lum, r, g, b, alpha, layer, depth } = cell, c = colourImg.data, gl = glowImg.data;
+    const thr = mix(0.6, 0.1, clamp(p.outlines ?? 0)), outline = !!p.outlines && edgeSlots[0] >= 0, epoch = Math.floor(t * 0.5) + seed;
+    let nb = 0;
+    for (let y = 0, i = 0; y < rows; y++) {
+      for (let x = 0; x < cols; x++, i++) {
+        const o = i * 4, L = layers[layer[i]] ?? layers[0];
+        let a = alpha[i], l = clamp(lum[i]), s = -1;
+        if (a > 0.004) switch (L.kind) {
+          case K.ramp:
+          case K.sparse:
+            if (outline && x > 0 && y > 0 && x < cols - 1 && y < rows - 1 && l > 0.05) {
+              // Sobel on lum; the edge runs across the gradient: (-gy, gx), y pointing down.
+              const u = i - cols, d = i + cols;
+              const gx = lum[u + 1] + 2 * lum[i + 1] + lum[d + 1] - lum[u - 1] - 2 * lum[i - 1] - lum[d - 1];
+              const gy = lum[d - 1] + 2 * lum[d] + lum[d + 1] - lum[u - 1] - 2 * lum[u] - lum[u + 1];
+              if (gx * gx + gy * gy > thr * thr * 16) { const deg = ((Math.atan2(gx, -gy) * 180) / Math.PI + 180) % 180; s = edgeSlots[Math.floor(((deg + 22.5) % 180) / 45)]; }
+            }
+            if (s >= 0) break;
+            if (L.kind === K.ramp) s = L.map[(l * L.top + 0.5) | 0];
+            else if (l >= SPARSE_CUT) s = L.map[1 + (((l - SPARSE_CUT) / (1 - SPARSE_CUT)) * (L.top - 1) + 0.5) | 0];
+            else if (hash(x, y, epoch) < 0.02) { s = L.map[1 + ((hash(y, x, epoch) * 3) | 0)]; a *= 0.28; l = SPARSE_CUT; } // dust
+            break;
+          case K.braille: s = bits[i] ? L.base + bits[i] : -1; break;
+          case K.dots: { const k = Math.round(l * 16); s = k ? L.base + k : -1; break; }
+          case K.dither: s = l > BAYER[(y & 7) * 8 + (x & 7)] ? L.base : -1; break;
+          case K.tiles: s = l > 0.03 ? L.base : -1; break;
+          case K.bricks: s = l > 0.03 ? L.base : -1; if (s >= 0) bricks[nb++] = i; break;
+        }
+        if (s < 0) { c[o + 3] = gl[o + 3] = 0; continue; }
+        main.drawImage(atlas, ax[s], ay[s], sw, sh, xs[x], ys[y], sw, sh);
+        let cr: number, cg: number, cb: number;
+        if (flat) [cr, cg, cb] = flat;
+        else if (source) { cr = r[i]; cg = g[i]; cb = b[i]; }
+        else if (byDepth && depth[i] >= 0) {
+          // Hue from depth; brightness still from lum, so far, dim cells don't shine as brightly as near ones.
+          const k = ((depth[i] * 255) | 0) * 3, v = 0.35 + 0.65 * l;
+          cr = lut[k] * v; cg = lut[k + 1] * v; cb = lut[k + 2] * v;
+        } else { const k = ((l * 255) | 0) * 3; cr = lut[k]; cg = lut[k + 1]; cb = lut[k + 2]; }
+        if (L.kind === K.bricks) {
+          let best = 0, bd = Infinity;
+          for (let q = 0; q < 16; q++) { const [qr, qg, qb] = brickRgb[q], dd = (qr - cr) ** 2 + (qg - cg) ** 2 + (qb - cb) ** 2; if (dd < bd) { bd = dd; best = q; } }
+          [cr, cg, cb] = brickRgb[best];
+        }
+        c[o] = gl[o] = cr; c[o + 1] = gl[o + 1] = cg; c[o + 2] = gl[o + 2] = cb;
+        c[o + 3] = a * 255; gl[o + 3] = a * l * 255;
+      }
+    }
+    // Tint every shape at once: the colour map, one pixel per cell, stretched over the grid.
+    colour[1].putImageData(colourImg, 0, 0);
+    main.globalCompositeOperation = "source-in";
+    main.imageSmoothingEnabled = false;
+    main.drawImage(colour[0], 0, 0, cols, rows, ox, oy, cols * px, rows * py);
+    main.imageSmoothingEnabled = true;
+    if (nb && bevel) {
+      main.globalCompositeOperation = "source-atop";
+      for (let k = 0; k < nb; k++) main.drawImage(bevel, xs[bricks[k] % cols], ys[(bricks[k] / cols) | 0]);
+    }
+    finishing(p);
+    return performance.now() - start;
+  }
+
+  return {
+    ctx, pointer, draw,
+    /** Device-pixel size of the canvas, its CSS width and the pixel ratio. */
+    resize(w: number, h: number, ratio: number, cssWidth: number) {
+      [W, H, dpr, cssW] = [w, h, ratio, cssWidth];
+      [canvas.width, canvas.height] = [Math.max(1, W), Math.max(1, H)];
+      layoutKey = "";
+    },
+    /** 0 full quality, 1 glow off, 2 and 3 also 15% fewer columns each. */
+    set level(v: number) { level = v; },
+    get level() { return level; },
+    geometry: (): Geometry => ({ cols, rows, px, py, ox, oy, sx, sy }),
+    dispose() { atlas = scratch = vignette = bevel = null; },
+  };
+}
+const brickRgb = BRICK.map(hexToRgb);
+
+/* ── The component ──────────────────────────────────────────────────────── */
 
 const QUALITY_MS = 14;
 const MOTION = "(prefers-reduced-motion: reduce)";
 const onMotionChange = (cb: () => void) => { const m = matchMedia(MOTION); m.addEventListener("change", cb); return () => m.removeEventListener("change", cb); };
-const btn: CSSProperties = { position: "absolute", right: 8, bottom: 8, padding: "4px 10px", font: "inherit", fontSize: 12, lineHeight: 1.4, color: "#E8E5DE", background: "rgba(0,0,0,0.72)", border: "1px solid #26262A", borderRadius: 0, cursor: "pointer" };
+const UI_FONT = "var(--font-ui, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif)";
+const btn: CSSProperties = { position: "absolute", right: 8, bottom: 8, padding: "4px 10px", fontFamily: UI_FONT, fontSize: 12, lineHeight: 1.4, color: "#E8E5DE", background: "rgba(0,0,0,0.72)", border: "1px solid #26262A", borderRadius: 0, cursor: "pointer" };
+const labelCss: CSSProperties = { position: "absolute", left: 0, top: 0, whiteSpace: "nowrap", fontFamily: UI_FONT, fontSize: 11, lineHeight: 1.35, pointerEvents: "auto", userSelect: "text", fontVariantNumeric: "tabular-nums" };
+/** Labels in dark ink when the stage's background is light. */
+const isLight = (css?: string) => !!css && /^#[0-9a-f]{3,6}$/i.test(css) && ((c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2])(hexToRgb(css)) > 140;
+const clock = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, "0")}`;
 
 export function AsciiStage(props: AsciiStageProps) {
   const wrap = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const overlay = useRef<HTMLDivElement>(null);
   const latest = useRef(props);
   const api = useRef<{ sync: (running: boolean) => void } | null>(null);
   const reduced = useSyncExternalStore(onMotionChange, () => matchMedia(MOTION).matches, () => false);
@@ -218,160 +614,59 @@ export function AsciiStage(props: AsciiStageProps) {
   useEffect(() => {
     const el = wrap.current, canvas = canvasRef.current;
     if (!el || !canvas) return;
-    const main = canvas.getContext("2d")!;
     const motion = matchMedia(MOTION);
-    let alive = true, raf = 0, last = 0, t = 0, frame = 0, inView = true, wantRun = false, fontReady = false;
-    let dpr = 1, W = 0, H = 0, cssW = 0, cols = 0, rows = 0, px = 1, py = 1, sw = 1, sh = 1, level = 0;
-    let xs = new Int32Array(0), ys = new Int32Array(0), layoutKey = "", atlasKey = "", lutKey = "\u0000", seedKey = NaN;
-    let atlas: Surface | null = null, maps: Int16Array[] = [], lut = buildLut();
-    const colour = surface(1, 1), glowMap = surface(1, 1), glow = surface(1, 1);
-    let colourImg = new ImageData(1, 1), glowImg = new ImageData(1, 1);
-    // Full-size layers are made only when their effect is on: at 2880 × 2945 each one is 34 MB.
-    let scratch: [Surface, Ctx2D] | null = null, vignette: Surface | null = null;
-    let scanPattern: CanvasPattern | null = null, grainPattern: CanvasPattern | null = null;
+    let alive = true, raf = 0, last = 0, t = 0, inView = true, wantRun = false, fontReady = false, drawn = 0, labelsAt = -1e9, retry = 0;
+    let dpr = 1, W = 0, H = 0;
     const times: number[] = [];
     let statsAt = 0, statsFrames = 0;
-    const pointer: Pointer = { x: -1, y: -1, down: false, inside: false };
-    const ctx = { pointer, ...helpers } as FieldContext; // the rest is filled in by layout() and draw()
+    const R = createRenderer(canvas, el, () => latest.current, () => { if (alive && !raf && fontReady) frame(0); });
 
-    /** Fit the grid to the canvas: whole cells that fill it exactly, glyphs on whole device pixels. */
-    function layout() {
-      const p = latest.current, ls = p.letterSpacing ?? 0, aspect = p.cellAspect ?? 0.55;
-      const styles = (Array.isArray(p.style) ? p.style : [p.style ?? "classic"]).map((s) => (s in STYLES ? STYLES[s as StyleName] : s) || " ");
-      const base = p.cols === undefined || p.cols === "auto" ? Math.floor(cssW / ((p.fontSize ?? 14) * 0.6 + ls)) : p.cols;
-      cols = Math.max(4, Math.round(base * 0.85 ** Math.max(0, level - 1)));
-      px = W / cols;
-      rows = Math.max(1, Math.round(H / (px / aspect)));
-      py = H / rows;
-      sw = Math.ceil(px); sh = Math.ceil(py);
-      xs = Int32Array.from({ length: cols }, (_, x) => Math.round(x * px));
-      ys = Int32Array.from({ length: rows }, (_, y) => Math.round(y * py));
-      const n = cols * rows;
-      if (ctx.lum?.length !== n) Object.assign(ctx, { lum: new Float32Array(n), r: new Uint8ClampedArray(n), g: new Uint8ClampedArray(n), b: new Uint8ClampedArray(n), alpha: new Float32Array(n), layer: new Uint8Array(n) });
-      Object.assign(ctx, { cols, rows, aspect: px / py });
-      [colour[0].width, colour[0].height] = [glowMap[0].width, glowMap[0].height] = [cols, rows];
-      colourImg = new ImageData(cols, rows);
-      glowImg = new ImageData(cols, rows);
-      [glow[0].width, glow[0].height] = [Math.ceil(W / 4), Math.ceil(H / 4)];
-      scratch = vignette = null;
-      // Atlas: every character of the active styles once, white on transparent.
-      const chars = [...new Set(styles.join(""))].filter((c) => c !== " ");
-      const family = getComputedStyle(el!).getPropertyValue("--ascii-font").trim() || "ui-monospace, Menlo, Consolas, monospace";
-      const fontPx = Math.max(4, (px - ls * dpr) / 0.6);
-      const key = `${sw}x${sh}|${fontPx}|${family}|${chars.join("")}`;
-      if (key !== atlasKey && fontReady) {
-        atlasKey = key;
-        const [a, actx] = surface(Math.max(1, chars.length) * sw, sh);
-        actx.font = `${fontPx}px ${family}`;
-        actx.textAlign = "center"; actx.textBaseline = "middle"; actx.fillStyle = "#fff";
-        chars.forEach((c, i) => { actx.save(); actx.beginPath(); actx.rect(i * sw, 0, sw, sh); actx.clip(); actx.fillText(c, i * sw + sw / 2, sh / 2 + fontPx * 0.04); actx.restore(); });
-        atlas = a; // each glyph clipped to its own slot, so overhangs never bleed into a neighbour
-      }
-      maps = styles.map((s) => Int16Array.from([...s], (c) => (c === " " ? -1 : chars.indexOf(c))));
-      scanPattern = grainPattern = null;
-    }
-
-    function finishing(p: AsciiStageProps) {
-      const unit = Math.max(1, Math.round(dpr));
-      if (p.chroma) {
-        const [s, x] = (scratch ??= surface(W, H));
-        for (const [tint, dx] of [["#f00", -unit], ["#00f", unit]] as const) {
-          x.globalCompositeOperation = "source-over"; x.fillStyle = tint; x.fillRect(0, 0, W, H);
-          x.globalCompositeOperation = "multiply"; x.drawImage(canvas!, 0, 0);
-          x.globalCompositeOperation = "destination-in"; x.drawImage(canvas!, 0, 0);
-          main.globalCompositeOperation = "lighter"; main.globalAlpha = clamp(p.chroma); main.drawImage(s, dx, 0);
-        }
-      }
-      if (p.glow && level < 1) {
-        // Blur the per-cell light (colour × lum), not the drawn frame: reading the
-        // frame back would stall the GPU, and this source is only cols × rows pixels.
-        const [gc, gx] = glow;
-        glowMap[1].putImageData(glowImg, 0, 0);
-        gx.clearRect(0, 0, gc.width, gc.height);
-        gx.filter = `blur(${Math.max(1, px / 5)}px)`;
-        gx.drawImage(glowMap[0], 0, 0, gc.width, gc.height);
-        gx.filter = "none";
-        main.globalCompositeOperation = "lighter";
-        for (let k = p.glow; k > 0; k -= 1) { main.globalAlpha = Math.min(1, k); main.drawImage(gc, 0, 0, W, H); }
-      }
-      main.globalAlpha = 1;
-      if (p.scanlines) {
-        if (!scanPattern) { const [s, x] = surface(1, 2 * unit); x.fillStyle = "#000"; x.fillRect(0, unit, 1, unit); scanPattern = main.createPattern(s, "repeat"); }
-        main.globalCompositeOperation = "source-atop"; main.globalAlpha = clamp(p.scanlines); main.fillStyle = scanPattern!; main.fillRect(0, 0, W, H);
-      }
-      if (p.grain) {
-        if (!grainPattern) {
-          const [s, x] = surface(128, 128), img = x.createImageData(128, 128), rnd = mulberry32(7);
-          for (let i = 0; i < img.data.length; i += 4) { img.data.fill(rnd() ** 3 * 255, i, i + 3); img.data[i + 3] = 255; }
-          x.putImageData(img, 0, 0); grainPattern = main.createPattern(s, "repeat");
-        }
-        main.globalCompositeOperation = "lighter"; main.globalAlpha = clamp(p.grain) * 0.5;
-        const ox = (hash(frame, 1) * 128) | 0, oy = (hash(frame, 2) * 128) | 0;
-        main.translate(-ox, -oy); main.fillStyle = grainPattern!; main.fillRect(ox, oy, W, H); main.setTransform(1, 0, 0, 1, 0, 0);
-      }
-      if (p.vignette) {
-        if (!vignette) {
-          const [v, x] = surface(W, H), g = x.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.3, W / 2, H / 2, Math.hypot(W, H) / 2);
-          g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, "#000"); x.fillStyle = g; x.fillRect(0, 0, W, H); vignette = v;
-        }
-        main.globalCompositeOperation = "destination-out"; main.globalAlpha = clamp(p.vignette); main.drawImage(vignette, 0, 0);
-      }
-      main.globalCompositeOperation = "source-over"; main.globalAlpha = 1;
-    }
-
-    /** Run the field for the current time and draw it. */
-    function draw(dt: number) {
-      const p = latest.current, start = performance.now();
-      const key = `${String(p.style)}|${p.cols}|${p.fontSize}|${p.cellAspect}|${p.letterSpacing}|${level}`;
-      if (key !== layoutKey) { layoutKey = key; layout(); }
-      if (!atlas || !rows) return;
-      const pal = (p.palette ?? []).join();
-      if (pal !== lutKey) { lutKey = pal; lut = buildLut(p.palette); }
-      const seed = p.seed ?? 1;
-      if (seed !== seedKey) { seedKey = seed; Object.assign(ctx, makeNoise(seed)); }
+    /** Draw one frame, refresh the labels at 10 Hz, keep the stats. */
+    function frame(dt: number) {
       const rect = el!.getBoundingClientRect(), vh = innerHeight || 1;
-      Object.assign(ctx, { t, dt, frame, seed, rand: mulberry32((seed * 7919) ^ (frame * 104729)), scrollProgress: clamp((vh - rect.top) / (vh + rect.height)) });
-      const { lum, r, g, b, alpha, layer } = ctx;
-      lum.fill(0); alpha.fill(1); r.fill(255); g.fill(255); b.fill(255); layer.fill(0);
-      p.field(ctx);
+      const ms = R.draw(t, dt, clamp((vh - rect.top) / (vh + rect.height)));
+      drawn++;
+      if (!raf || performance.now() - labelsAt >= 100) { labelsAt = performance.now(); labels(); }
+      if (!raf && R.ctx.pending && !retry) retry = window.setTimeout(() => { retry = 0; if (alive && !raf) frame(0); }, 150);
+      report(ms);
+    }
 
-      main.globalCompositeOperation = "source-over";
-      main.clearRect(0, 0, W, H);
-      const c = colourImg.data, gl = glowImg.data;
-      for (let y = 0, i = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++, i++) {
-          const o = i * 4, a = alpha[i], l = clamp(lum[i]), map = maps[layer[i]] ?? maps[0];
-          const gi = a > 0.004 ? map[(l * (map.length - 1) + 0.5) | 0] : -1;
-          if (gi < 0) { c[o + 3] = gl[o + 3] = 0; continue; }
-          main.drawImage(atlas, gi * sw, 0, sw, sh, xs[x], ys[y], sw, sh);
-          const li = ((l * 255) | 0) * 3;
-          c[o] = gl[o] = (lut[li] * r[i]) / 255; c[o + 1] = gl[o + 1] = (lut[li + 1] * g[i]) / 255; c[o + 2] = gl[o + 2] = (lut[li + 2] * b[i]) / 255;
-          c[o + 3] = a * 255; gl[o + 3] = a * l * 255;
-        }
-      }
-      // Tint every glyph at once: the colour map, one pixel per cell, stretched over the grid.
-      colour[1].putImageData(colourImg, 0, 0);
-      main.globalCompositeOperation = "source-in";
-      main.imageSmoothingEnabled = false;
-      main.drawImage(colour[0], 0, 0, cols, rows, 0, 0, W, H);
-      main.imageSmoothingEnabled = true;
-      finishing(p);
-      report(performance.now() - start);
+    /** Callout leaders (30° then flat) and the clock, as text over the canvas so they stay sharp and selectable. */
+    function labels() {
+      const box = overlay.current, p = latest.current;
+      if (!box) return;
+      const { cols, rows, px, py, ox, oy, sx, sy } = R.geometry(), lines = box.querySelectorAll("polyline");
+      box.querySelectorAll<HTMLElement>("[data-callout]").forEach((node, i) => {
+        const c = p.callouts?.[i], at = c?.anchor(R.ctx), line = lines[i];
+        const ax = at ? (ox + (at.x / (cols * sx)) * cols * px) / dpr : -1, ay = at ? (oy + (at.y / (rows * sy)) * rows * py) / dpr : -1;
+        const show = !!c && ax >= 0 && ay >= 0 && ax <= W / dpr && ay <= H / dpr;
+        node.style.visibility = line.style.visibility = show ? "visible" : "hidden";
+        if (!show) return;
+        const dir = ax > (W / dpr) * 0.62 ? -1 : 1, up = ay > 64 ? -1 : 1, bx = ax + dir * 22.5, by = ay + up * 13, cx = bx + dir * 28;
+        line.setAttribute("points", `${ax},${ay} ${bx},${by} ${cx},${by}`);
+        node.style.transform = `translate(${cx + dir * 6}px, ${by}px) translate(${dir < 0 ? "-100%" : "0"}, -50%)`;
+        node.style.textAlign = dir < 0 ? "right" : "left";
+        const [first, second = ""] = c.label(R.ctx).split("\n");
+        const [a, b] = node.children as unknown as HTMLElement[];
+        if (a.textContent !== first) a.textContent = first;
+        if (b.textContent !== second) b.textContent = second;
+      });
+      const time = box.querySelector("[data-clock]");
+      if (time) time.textContent = clock(t);
     }
 
     /** Stats, and adaptive quality: a slow median drops glow, then 15% of the columns, twice at most. */
     function report(ms: number) {
-      const p = latest.current;
       times.push(ms);
       statsFrames++;
       if (times.length >= 30) {
         const median = [...times].sort((a, b) => a - b)[15];
         times.length = 0;
-        if (median > QUALITY_MS && level < 3 && wantRun) level++;
+        if (median > QUALITY_MS && R.level < 3 && wantRun) R.level++;
       }
-      const now = performance.now();
+      const now = performance.now(), { cols, rows } = R.geometry();
       if (now - statsAt >= 500) {
-        p.onStats?.({ fps: statsAt ? Math.round((statsFrames * 1000) / (now - statsAt)) : 0, ms: Math.round(ms * 100) / 100, cols, rows, level });
+        latest.current.onStats?.({ fps: statsAt ? Math.round((statsFrames * 1000) / (now - statsAt)) : 0, ms: Math.round(ms * 100) / 100, cols, rows, level: R.level });
         statsAt = now; statsFrames = 0;
       }
     }
@@ -381,8 +676,8 @@ export function AsciiStage(props: AsciiStageProps) {
       const p = latest.current, interval = 1000 / clamp(p.fps ?? 30, 1, 60);
       if (last && now - last < interval - 1.5) return;
       const dt = ((last ? Math.min(now - last, 100) : 0) / 1000) * (p.speed ?? 1); // capped, so a hidden tab never jumps
-      last = now; t += dt; frame++;
-      draw(dt);
+      last = now; t += dt;
+      frame(dt);
     }
 
     /** Start or stop the loop; a stopped stage still shows a frame (the poster under reduced motion). */
@@ -392,51 +687,54 @@ export function AsciiStage(props: AsciiStageProps) {
       if (go && !raf) { last = 0; raf = requestAnimationFrame(tick); }
       if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
       if (!go && fontReady) {
-        if (motion.matches && frame === 0) t = latest.current.posterT ?? 0;
-        draw(0);
+        if (motion.matches && drawn === 0) t = latest.current.posterT ?? 0;
+        frame(0);
       }
     }
 
     function resize(entry?: ResizeObserverEntry) {
       dpr = Math.min(2, devicePixelRatio || 1);
-      cssW = el!.clientWidth;
+      const cssW = el!.clientWidth;
       // Exact device pixels when the observer has them and they agree with CSS size × DPR.
       const box = entry?.devicePixelContentBoxSize?.[0], w0 = Math.round(cssW * dpr), h0 = Math.round(el!.clientHeight * dpr);
       const exact = box && Math.abs(box.inlineSize - w0) <= 1 && Math.abs(box.blockSize - h0) <= 1;
       const [w, h] = exact ? [box.inlineSize, box.blockSize] : [w0, h0];
       if (w === W && h === H) return;
       [W, H] = [w, h];
-      [canvas!.width, canvas!.height] = [Math.max(1, W), Math.max(1, H)];
-      layoutKey = "";
-      if (fontReady) draw(0); // redraw at once: resizing clears the canvas, so waiting would flicker
+      R.resize(W, H, dpr, cssW);
+      if (fontReady) frame(0); // redraw at once: resizing clears the canvas, so waiting would flicker
     }
 
     const ro = new ResizeObserver(([e]) => resize(e));
     const io = new IntersectionObserver(([e]) => { inView = e.isIntersecting; sync(); });
     const listeners = new AbortController(), on = { signal: listeners.signal, passive: true }; // one abort() removes them all
     const watchDpr = () => matchMedia(`(resolution: ${devicePixelRatio}dppx)`).addEventListener("change", () => { W = 0; resize(); watchDpr(); }, { ...on, once: true });
-    const toCells = (e: PointerEvent) => { const b = el.getBoundingClientRect(); pointer.x = ((e.clientX - b.left) * dpr) / px; pointer.y = ((e.clientY - b.top) * dpr) / py; };
+    const toCells = (e: PointerEvent) => {
+      const b = el.getBoundingClientRect(), g = R.geometry();
+      R.pointer.x = (((e.clientX - b.left) * dpr - g.ox) / g.px) * g.sx; R.pointer.y = (((e.clientY - b.top) * dpr - g.oy) / g.py) * g.sy;
+    };
     document.addEventListener("visibilitychange", () => sync(), on);
-    el.addEventListener("pointermove", (e) => { toCells(e); pointer.inside = true; }, on);
-    el.addEventListener("pointerdown", (e) => { toCells(e); pointer.down = true; }, on);
-    el.addEventListener("pointerleave", () => { pointer.inside = false; }, on);
-    addEventListener("pointerup", () => { pointer.down = false; }, on);
+    el.addEventListener("pointermove", (e) => { toCells(e); R.pointer.inside = true; }, on);
+    el.addEventListener("pointerdown", (e) => { toCells(e); R.pointer.down = true; }, on);
+    el.addEventListener("pointerleave", () => { R.pointer.inside = false; }, on);
+    addEventListener("pointerup", () => { R.pointer.down = false; }, on);
     watchDpr();
     ro.observe(el);
     io.observe(el);
     resize();
     api.current = { sync };
     const family = getComputedStyle(el).getPropertyValue("--ascii-font").trim() || "monospace";
-    document.fonts.load(`16px ${family}`).catch(() => undefined).then(() => { if (!alive) return; fontReady = true; layoutKey = ""; sync(); });
+    document.fonts.load(`16px ${family}`).catch(() => undefined).then(() => { if (!alive) return; fontReady = true; R.resize(W, H, dpr, el.clientWidth); sync(); });
 
     return () => {
       alive = false;
       cancelAnimationFrame(raf);
+      clearTimeout(retry);
       ro.disconnect();
       io.disconnect();
       listeners.abort();
       api.current = null;
-      atlas = scratch = vignette = null;
+      R.dispose();
     };
   }, []);
 
@@ -450,9 +748,32 @@ export function AsciiStage(props: AsciiStageProps) {
   const label = running ? "Pause" : "Play";
   const showButton = props.controls !== false && !props.paused;
   const onButton = () => (running ? setUserPaused(true) : (setUserPaused(false), setPlayed(true)));
+  const callouts = props.annotate ? props.callouts ?? [] : [];
+  const [ink, ink2] = isLight(props.background) ? ["#1B1A17", "#5F5B53"] : ["#E8E5DE", "#8C8982"];
   return (
-    <div ref={wrap} className={props.className} style={{ position: "relative", width: "100%", height: "100%", touchAction: "pan-y" }}>
+    <div ref={wrap} className={props.className} style={{ position: "relative", width: "100%", height: "100%", touchAction: "pan-y", background: props.background }}>
       <canvas ref={canvasRef} role={props.ariaLabel ? "img" : undefined} aria-label={props.ariaLabel} aria-hidden={props.ariaLabel ? undefined : true} style={{ display: "block", width: "100%", height: "100%" }} />
+      {(callouts.length > 0 || props.timer) && (
+        <div ref={overlay} aria-hidden={props.ariaLabel ? undefined : true} style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden", color: ink }}>
+          <svg width="100%" height="100%" style={{ position: "absolute", inset: 0 }} aria-hidden>
+            {callouts.map((_, i) => (
+              <polyline key={i} fill="none" stroke={ink} strokeOpacity={0.6} strokeWidth={1} />
+            ))}
+          </svg>
+          {callouts.map((_, i) => (
+            <div key={i} data-callout style={labelCss}>
+              <span style={{ display: "block" }} />
+              <span style={{ display: "block", color: ink2 }} />
+            </div>
+          ))}
+          {props.timer && (
+            <div style={{ ...labelCss, top: "auto", bottom: 16, left: 16 }}>
+              <div data-clock style={{ fontSize: 20, lineHeight: 1.2, letterSpacing: "0.01em" }}>0:00.00</div>
+              {props.caption && <div style={{ color: ink2, marginTop: 4 }}>{props.caption}</div>}
+            </div>
+          )}
+        </div>
+      )}
       {showButton && (
         <button type="button" onClick={onButton} aria-label={`${label} animation`} style={btn}>
           {label}

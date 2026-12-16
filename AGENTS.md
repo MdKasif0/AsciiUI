@@ -74,11 +74,19 @@ rules when it is next changed, and never add new work in the old style.
 - `src/lib/animation-budget.ts` — at most 7 ASCII animations run at once (8 with the
   header cursor); route new animated previews through `useAnimationSlot`
 - `src/animations/runtime/ascii-stage.tsx` — the canvas engine for `/animations`
-  pieces. One self-contained file (React only, under ~450 lines) that is copied into
-  users' projects next to every piece, so keep it small and readable.
+  pieces. One self-contained file (React only, about 800 lines) that is copied into
+  users' projects next to every piece, so keep it readable. It holds the 10 styles
+  (Classic, Detailed, Blocks, Braille, Round dots, Dither, Tiles, Bricks, Phosphor,
+  Sparse), the palettes, callouts and `createRenderer`, the core without React for
+  still frames. Pixel styles snap cells to whole device pixels: keep them sharp.
+- `src/animations/runtime/presets.ts` — the 10 looks (style, palette and finishing
+  in one object, spread onto a stage); `media-field.ts` — `mediaField(src)`, a field
+  from the user's own image or video, read in the browser and never uploaded.
 - `src/app/lab/` — engine test bench (not linked, `noindex`, not in the sitemap):
-  a raymarched test field, a live fps/ms/cols/rows readout, a control for every
-  prop, a tinting benchmark and a remount loop for leak checks.
+  a raymarched test field with callouts, a live fps/ms/cols/rows readout, a control
+  panel for every prop (style grid, font, detail, colour, finishing), a presets row
+  that renders one thumbnail per animation frame, a drop zone for `mediaField`, a
+  tinting benchmark and a remount loop for leak checks.
 - `src/components/CommandMenu.tsx` — Cmd+K / Ctrl+K search across components
 - `src/ascii/<slug>.tsx` — one self-contained component per file (React only).
   `src/ascii/meta.ts` holds the library metadata with no React imports;
