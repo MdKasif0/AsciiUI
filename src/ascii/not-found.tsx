@@ -51,7 +51,7 @@ export default function NotFound({ title = "Page not found", message = "This pag
   const pre: CSSProperties = { margin: 0, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontFamily: font, fontVariantLigatures: "none" };
   const text: CSSProperties = { margin: 0, fontFamily: font, lineHeight: 1.5 };
   return (
-    <div className={className} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: 16, color, textAlign: "center" }}>
+    <div className={className} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: "1em", color, textAlign: "center" }}>
       <pre style={pre} role="img" aria-label="404">
         {lines}
       </pre>

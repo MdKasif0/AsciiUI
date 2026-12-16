@@ -1,0 +1,147 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "@/ascii/meta";
+import EmptyInbox from "@/ascii/empty-inbox";
+import { ComponentCard } from "@/components/library/ComponentCard";
+import { cn } from "@/lib/cn";
+
+type Category = AsciiCategory | "all";
+type LibraryProps = { prompts: Record<string, string> };
+
+const isCategory = (c: string | null): c is AsciiCategory => !!c && c in CATEGORIES;
+
+/** Reads ?q= and ?c= once; after that the view owns them and writes them back. */
+export function Library({ prompts }: LibraryProps) {
+  const params = useSearchParams();
+  const c = params.get("c");
+  return <LibraryView prompts={prompts} initialQuery={params.get("q") ?? ""} initialCategory={isCategory(c) ? c : "all"} />;
+}
+
+/** Every word must appear in the name, description, category or tags. */
+function matches(meta: AsciiMeta, words: string[]) {
+  const hay = [meta.name, meta.description, CATEGORIES[meta.category], ...meta.tags].join(" ").toLowerCase();
+  return words.every((w) => hay.includes(w));
+}
+
+export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryProps & { initialQuery: string; initialCategory: Category }) {
+  const [query, setQuery] = useState(initialQuery);
+  const [category, setCategory] = useState<Category>(initialCategory);
+  const search = useRef<HTMLInputElement>(null);
+
+  // Keep both in the URL without a navigation (no history entry per keystroke).
+  const sync = (q: string, c: Category) => {
+    const url = new URL(window.location.href);
+    if (q.trim()) url.searchParams.set("q", q);
+    else url.searchParams.delete("q");
+    if (c !== "all") url.searchParams.set("c", c);
+    else url.searchParams.delete("c");
+    window.history.replaceState(null, "", url.pathname + url.search);
+  };
+  const changeQuery = (q: string) => (setQuery(q), sync(q, category));
+  const changeCategory = (c: Category) => (setCategory(c), sync(query, c));
+
+  // "/" focuses search unless the visitor is already typing somewhere.
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target;
+      if (t instanceof Element && t.closest("input, textarea, select, [contenteditable='true']")) return;
+      e.preventDefault();
+      search.current?.focus();
+      search.current?.select();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const words = useMemo(() => query.toLowerCase().split(/\s+/).filter(Boolean), [query]);
+  const found = useMemo(() => META.filter((m) => matches(m, words)), [words]);
+  const shown = category === "all" ? found : found.filter((m) => m.category === category);
+  const counts = useMemo(() => {
+    const n: Record<string, number> = { all: found.length };
+    for (const m of found) n[m.category] = (n[m.category] ?? 0) + 1;
+    return n;
+  }, [found]);
+
+  const filters: [Category, string][] = [["all", "All"], ...(Object.entries(CATEGORIES) as [AsciiCategory, string][])];
+
+  return (
+    <div className="mt-5 grid gap-3 md:grid-cols-[192px_minmax(0,1fr)] md:gap-4">
+      <nav aria-label="Categories" className="min-w-0 md:sticky md:top-2 md:self-start">
+        <p className="label mb-1 hidden text-muted md:block">Categories</p>
+        <ul className="-mx-2 flex gap-1 overflow-x-auto px-2 pb-1 md:mx-0 md:flex-col md:gap-0 md:overflow-visible md:px-0 md:pb-0">
+          {filters.map(([id, label]) => {
+            const on = category === id;
+            return (
+              <li key={id} className="shrink-0">
+                <button
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => changeCategory(id)}
+                  className={cn(
+                    "flex h-4 w-full items-center justify-between gap-2 whitespace-nowrap border px-1 text-left text-[13px] transition-colors duration-150",
+                    "md:h-auto md:border-0 md:border-l md:py-[6px] md:pl-2",
+                    on ? "border-accent text-accent" : "border-border text-muted hover:border-text hover:text-text",
+                  )}
+                >
+                  <span>{label}</span>
+                  <span className={cn("tabular-nums", on ? "text-accent" : "text-muted")}>{counts[id] ?? 0}</span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </nav>
+
+      <div className="min-w-0">
+        <div className="flex h-5 items-center border border-border bg-surface focus-within:border-text">
+          <label htmlFor="library-search" className="label pl-2 pr-1 text-muted">
+            Search
+          </label>
+          <input
+            ref={search}
+            id="library-search"
+            type="search"
+            value={query}
+            onChange={(e) => changeQuery(e.target.value)}
+            onKeyDown={(e) => e.key === "Escape" && query && (e.preventDefault(), changeQuery(""))}
+            placeholder="name, tag, effect…"
+            autoComplete="off"
+            spellCheck={false}
+            aria-describedby="library-count"
+            className="h-full min-w-0 flex-1 bg-transparent px-1 text-text outline-none placeholder:text-muted/60 focus-visible:outline-none"
+          />
+          <kbd aria-hidden="true" className="mr-1 hidden h-3 items-center border border-border px-[6px] text-[12px] text-muted sm:inline-flex">
+            /
+          </kbd>
+        </div>
+        <p id="library-count" role="status" aria-live="polite" className="label mt-1 mb-2 text-muted">
+          {shown.length} {shown.length === 1 ? "component" : "components"}
+          {category !== "all" && ` in ${CATEGORIES[category]}`}
+          {words.length > 0 && ` matching “${query.trim()}”`}
+        </p>
+
+        {shown.length > 0 ? (
+          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {shown.map((m) => (
+              <li key={m.slug} className="min-w-0">
+                <ComponentCard meta={m} prompt={prompts[m.slug]} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <div className="flex justify-center border border-border bg-surface px-2 py-6">
+            <EmptyInbox
+              title="No components found"
+              message={words.length ? `Nothing matches “${query.trim()}”.` : "Nothing in this category yet."}
+              actionLabel="Clear filters"
+              onAction={() => (setQuery(""), setCategory("all"), sync("", "all"), search.current?.focus())}
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

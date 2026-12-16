@@ -28,8 +28,8 @@ function paint(rows: Cell[][]): ReactNode[] {
   });
 }
 
-/** Frame counter on rAF at FPS while `running`; stays still with reduced motion. */
-function useTick(running: boolean) {
+/** Frame counter on rAF at FPS while `running`, scaled by speed; stays still with reduced motion. */
+function useTick(running: boolean, speed: number) {
   const [tick, setTick] = useState(0);
   useEffect(() => {
     if (!running || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -39,11 +39,11 @@ function useTick(running: boolean) {
       raf = requestAnimationFrame(loop);
       if (t - last < 1000 / FPS) return;
       last = t;
-      setTick((n) => n + 1);
+      setTick((n) => n + speed);
     };
     raf = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(raf);
-  }, [running]);
+  }, [running, speed]);
   return tick;
 }
 
@@ -59,15 +59,19 @@ export type LoadingButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "
   duration?: number;
   color?: string;
   className?: string;
+  /** Animation speed while loading: 1 is normal. */
+  speed?: number;
+  /** Freeze the spinner and bar. */
+  paused?: boolean;
 };
 
 /** A real <button> in a rounded frame that turns into a spinner and block progress bar, then confirms. */
-export default function LoadingButton({ label = "Deploy", loadingLabel = "Deploying", doneLabel = "Deployed", loading, progress, duration = 2400, color = "currentColor", className, type = "button", style: styleProp, onClick, ...rest }: LoadingButtonProps) {
+export default function LoadingButton({ label = "Deploy", loadingLabel = "Deploying", doneLabel = "Deployed", loading, progress, duration = 2400, color = "currentColor", className, speed = 1, paused = false, type = "button", style: styleProp, onClick, ...rest }: LoadingButtonProps) {
   const [phase, setPhase] = useState<Phase>("idle");
   const [start, setStart] = useState(0);
   const timers = useRef<number[]>([]);
   const state: Phase = loading === undefined ? phase : loading ? "loading" : "idle";
-  const tick = useTick(state === "loading");
+  const tick = useTick(state === "loading" && !paused, speed);
   useEffect(() => {
     const pending = timers.current;
     return () => pending.forEach(clearTimeout);
