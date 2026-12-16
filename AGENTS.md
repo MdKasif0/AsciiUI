@@ -25,34 +25,40 @@ their AI coding tool, and gets that exact component in their own website.
 
 ## Design rules
 
-- Mood: a calm terminal on an editorial grid. Not a neon hacker theme. The site
-  reads like a type specimen: huge light display type against small tracked
-  labels, numbered sections, hairline rules and crop marks.
+These rules cover the whole site, including the coming `/animations` section.
+The pages built before them (amber accent, mono everywhere, uppercase labels,
+"→" after links) still use the previous system; move each page over to these
+rules when it is next changed, and never add new work in the old style.
+
+- Mood: calm and editorial. The pieces are the show; the page around them is
+  quiet. Not a neon hacker theme.
 - Colours (CSS variables in `src/app/globals.css`):
-  `--bg #08080A`, `--surface #0E0E11`, `--border #222228`, `--text #EDEDE8`,
-  `--muted #8A8A93`, `--accent #FFB000`; quiet greys `--raise #141418`
-  (pressed), `--line #141418` (background column lines) and
-  `--border-strong #3A3A42` (crop marks, dot leaders).
-  Amber accent is only for active states, copy success and the cursor.
-- Square corners, 1px borders, no shadows, no gradients.
-- JetBrains Mono everywhere, using its weights: display type is ExtraLight
-  (200) with a Medium (500) accent phrase. Scale: `text-mega` (closing
-  statement), `text-display` (page titles, 40–96px), `text-title` (section
-  statements), `text-lede` 18px, body 15px, `text-small` 13px, labels 12px
-  uppercase with wide tracking. Use `nums` (tabular figures) for counts.
+  `--stage #000000` (true black behind animations, so glyph glow reads),
+  `--panel #141416`, `--line #26262A`, `--ink #E8E5DE`, `--ink-2 #8C8982`.
+  No accent colour: each piece's palette is the colour. A button that is on or
+  selected inverts to `--ink` on `--stage`.
+- Square corners, 1px borders, no shadows, no gradients in page chrome.
+- Type: JetBrains Mono only for ASCII art and code. All other text
+  (navigation, labels, body, buttons) is Instrument Sans, self-hosted as a
+  variable woff2 via `next/font/local` with its OFL licence kept beside it.
+  Sentence case everywhere. No all-caps labels, no labels above headings, no
+  "→" after link text.
+- Motion: pieces may move; page chrome barely does. Chrome responds to user
+  actions and does not decorate. UI transitions under 200ms. Respect
+  `prefers-reduced-motion`.
 - 8px spacing scale (`--spacing: 8px`, so `p-1` = 8px, `p-2` = 16px);
   content max width 1280px (`max-w-content`).
-- Editorial parts live in `src/components/editorial/`: `SectionRail` (numbered
-  section heading with a dot leader), `GridLines` (background columns),
-  `CropMarks` (corners of a framed panel, pure CSS), `Masthead` (the ASCIIUI
-  block banner). Card lists use `hairlineGrid()` from `ComponentCard.tsx`:
-  shared 1px rules, no gaps. Decorative low-contrast text goes in an `inert`,
-  `aria-hidden` container, or axe flags its contrast.
-- UI transitions under 200ms. Respect `prefers-reduced-motion`.
-- ASCII art renders at `line-height: 1` in a `<pre>` with ligatures off so
-  box lines join with no gaps or drift. Glyphs overhang a line-height-1 box
-  by a few px: give the `<pre>` vertical padding (`py-1`) and its scroll
-  wrapper `overflow-y-hidden`. Check it at 375px wide.
+- Text-based ASCII components (`src/ascii/`) render at `line-height: 1` in a
+  `<pre>` with ligatures off so box lines join with no gaps or drift. Glyphs
+  overhang a line-height-1 box by a few px: give the `<pre>` vertical padding
+  (`py-1`) and its scroll wrapper `overflow-y-hidden`. Check it at 375px wide.
+- Canvas animations (`src/animations/`) draw through `AsciiStage`, never
+  their own render loop: it handles the glyph atlas, off-screen and hidden-tab
+  pauses, reduced motion (a poster frame plus a Play button), the pause control
+  required by WCAG 2.2.2 and adaptive quality. Pieces are deterministic: use
+  `ctx.rand`, `ctx.hash` and `ctx.t`, never `Math.random()` or `Date.now()`.
+- Decorative low-contrast text goes in an `inert`, `aria-hidden` container, or
+  axe flags its contrast.
 
 ## Layout of the code
 
@@ -67,6 +73,12 @@ their AI coding tool, and gets that exact component in their own website.
   `src/lib/site.ts` points every page at.
 - `src/lib/animation-budget.ts` — at most 7 ASCII animations run at once (8 with the
   header cursor); route new animated previews through `useAnimationSlot`
+- `src/animations/runtime/ascii-stage.tsx` — the canvas engine for `/animations`
+  pieces. One self-contained file (React only, under ~450 lines) that is copied into
+  users' projects next to every piece, so keep it small and readable.
+- `src/app/lab/` — engine test bench (not linked, `noindex`, not in the sitemap):
+  a raymarched test field, a live fps/ms/cols/rows readout, a control for every
+  prop, a tinting benchmark and a remount loop for leak checks.
 - `src/components/CommandMenu.tsx` — Cmd+K / Ctrl+K search across components
 - `src/ascii/<slug>.tsx` — one self-contained component per file (React only).
   `src/ascii/meta.ts` holds the library metadata with no React imports;
