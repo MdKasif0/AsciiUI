@@ -81,7 +81,7 @@ export default function BlockBanner({ text = "ASCII", depth = 1, backdrop = true
   const style: CSSProperties = { margin: 0, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontFamily: "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)", fontVariantLigatures: "none", color };
   return (
     <pre className={className} style={style} role="img" aria-label={text}>
-      {lines}
+      <span aria-hidden="true">{lines}</span>
     </pre>
   );
 }

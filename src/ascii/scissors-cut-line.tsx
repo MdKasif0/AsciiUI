@@ -1,8 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 const FPS = 12;
+type Cell = [glyph: string, opacity: number];
+
+/**
+ * One full-size text layer per opacity level, stacked in a single grid cell.
+ * A frame only changes the text inside the layers, so nothing moves: no
+ * layout shift, and a handful of DOM nodes instead of a span per run.
+ */
+function paint(rows: Cell[][]): ReactNode {
+  const glyphs = rows.flat().filter(([ch]) => ch !== " ");
+  const levels = glyphs.length ? [...new Set(glyphs.map(([, o]) => o))].sort((a, b) => b - a) : [1];
+  return (
+    <span aria-hidden="true" style={{ display: "grid" }}>
+      {levels.map((o) => (
+        <span key={o} data-layer="" style={{ gridArea: "1 / 1", opacity: o }}>
+          {rows.map((row) => row.map(([ch, op]) => (op === o ? ch : " ")).join("")).join("\n")}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 
 /** Deterministic 0..1 hash, so server and client render the same frame. */
 function hash(a: number, b: number) {
@@ -64,28 +85,22 @@ export default function ScissorsCutLine({ cols = 64, label = "cut here", color =
     const tag = ` ${label} `.slice(0, cols), at = Math.floor((cols - tag.length) / 2);
     dashed = dashed.slice(0, at) + tag + dashed.slice(at + tag.length);
   }
-  const top: string[] = [], mid: string[] = [], low: string[] = [];
+  // Behind the blades: the two parted edges (with loose fibres). Ahead: the dashed line.
+  const top: Cell[] = [], mid: Cell[] = [], low: Cell[] = [];
   for (let x = 0; x < cols; x++) {
     const cut = x < pos - 1;
-    const fibre = cut && hash(x, 4) < 0.18;
-    top.push(cut ? (fibre ? "'" : "_") : " ");
-    mid.push(cut ? " " : x === pos - 1 || x === pos ? " " : dashed[x]);
-    low.push(cut ? (hash(x, 9) < 0.12 ? "." : "▔") : " ");
+    top.push(cut ? [hash(x, 4) < 0.18 ? "'" : "_", 0.5] : [" ", 0.5]);
+    mid.push(cut ? [" ", 0.2] : [dashed[x], 0.55]);
+    low.push(cut ? [hash(x, 9) < 0.12 ? "." : "▔", 0.5] : [" ", 0.5]);
   }
-  if (pos - 1 >= 0 && pos - 1 < cols) mid[pos - 1] = "8";
-  if (pos >= 0 && pos < cols) mid[pos] = open ? "<" : "-";
+  if (pos - 1 >= 0 && pos - 1 < cols) mid[pos - 1] = ["8", 1];
+  if (pos >= 0 && pos < cols) mid[pos] = [open ? "<" : "-", 1];
 
   const style: CSSProperties = { margin: 0, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontFamily: "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)", fontVariantLigatures: "none", color };
   return (
     <div role="separator" aria-label={label || undefined}>
       <pre ref={ref} className={className} style={style} aria-hidden="true">
-        <span style={{ opacity: 0.5 }}>{top.join("")}</span>
-        {"\n"}
-        <span style={{ opacity: 0.2 }}>{mid.slice(0, Math.max(0, pos - 1)).join("")}</span>
-        {mid.slice(Math.max(0, pos - 1), Math.max(0, pos + 1)).join("")}
-        <span style={{ opacity: 0.55 }}>{mid.slice(Math.max(0, pos + 1)).join("")}</span>
-        {"\n"}
-        <span style={{ opacity: 0.5 }}>{low.join("")}</span>
+        {paint([top, mid, low])}
       </pre>
     </div>
   );

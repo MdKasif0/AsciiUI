@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from "react";
 
 const FPS = 15;
 const SPIN = ["|", "/", "-", "\\"];
@@ -8,24 +8,23 @@ const EIGHTHS = " ▏▎▍▌▋▊▉";
 type Cell = [glyph: string, opacity: number];
 type Phase = "idle" | "loading" | "done";
 
-/** One <span> per run of equal opacity keeps the DOM small. */
-function paint(rows: Cell[][]): ReactNode[] {
-  return rows.map((row, y) => {
-    const out: ReactNode[] = [];
-    let run = "";
-    let op = -1;
-    const flush = () => {
-      if (run) out.push(<span key={out.length} style={{ opacity: op }}>{run}</span>);
-      run = "";
-    };
-    for (const [ch, o] of row) {
-      if (o !== op) flush();
-      op = o;
-      run += ch;
-    }
-    flush();
-    return <Fragment key={y}>{out}{y < rows.length - 1 ? "\n" : null}</Fragment>;
-  });
+/**
+ * One full-size text layer per opacity level, stacked in a single grid cell.
+ * A frame only changes the text inside the layers, so nothing moves: no
+ * layout shift, and a handful of DOM nodes instead of a span per run.
+ */
+function paint(rows: Cell[][]): ReactNode {
+  const glyphs = rows.flat().filter(([ch]) => ch !== " ");
+  const levels = glyphs.length ? [...new Set(glyphs.map(([, o]) => o))].sort((a, b) => b - a) : [1];
+  return (
+    <span aria-hidden="true" style={{ display: "grid" }}>
+      {levels.map((o) => (
+        <span key={o} data-layer="" style={{ gridArea: "1 / 1", opacity: o }}>
+          {rows.map((row) => row.map(([ch, op]) => (op === o ? ch : " ")).join("")).join("\n")}
+        </span>
+      ))}
+    </span>
+  );
 }
 
 /** Frame counter on rAF at FPS while `running`, scaled by speed; stays still with reduced motion. */

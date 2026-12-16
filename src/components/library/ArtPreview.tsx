@@ -2,6 +2,7 @@
 
 import type { Ref } from "react";
 import { getEntry } from "@/ascii/registry";
+import { useAnimationSlot } from "@/lib/animation-budget";
 import { cn } from "@/lib/cn";
 
 type ArtPreviewProps = {
@@ -22,16 +23,18 @@ type ArtPreviewProps = {
  * Renders a component live, scaled to fit its box. The box is a size container,
  * so the font size comes from the art's cols and rows (cells are 0.6em wide):
  * min(max, 100cqw / (cols * 0.6), 100cqh / rows). The box needs a height.
+ * Animated previews share a site-wide budget of running animations.
  */
-export function ArtPreview({ slug, maxFont = 14, speed, paused, color, className, inert, artRef }: ArtPreviewProps) {
+export function ArtPreview({ slug, maxFont = 14, speed, paused = false, color, className, inert, artRef }: ArtPreviewProps) {
   const entry = getEntry(slug);
+  const [slotRef, running] = useAnimationSlot<HTMLDivElement>(!!entry?.animated);
   if (!entry) return null;
   const { Component, cols, rows, animated } = entry;
   const fontSize = `min(${maxFont}px, calc(100cqw / ${+(cols * 0.6).toFixed(2)}), calc(100cqh / ${rows}))`;
   return (
-    <div className={cn("overflow-hidden", className)} style={{ containerType: "size" }} inert={inert}>
+    <div ref={slotRef} className={cn("overflow-hidden", className)} style={{ containerType: "size" }} inert={inert}>
       <div ref={artRef} className="flex h-full w-full items-center justify-center text-text" style={{ fontSize }}>
-        <Component color={color} {...(animated ? { speed, paused } : {})} />
+        <Component color={color} {...(animated ? { speed, paused: paused || !running } : {})} />
       </div>
     </div>
   );

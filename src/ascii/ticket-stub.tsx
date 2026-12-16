@@ -31,18 +31,18 @@ export default function TicketStub({ title = "ASCII Nights", subtitle = "A live 
   const col = (a: string, b: string, c: string) => fit(a, 12) + fit(b, 9) + c;
 
   const main: Cell[][] = [
-    [[" ADMIT ONE", 0.5], [fit("", M - 20), 1], ["SERIES 01 ", 0.5]],
+    [[" ADMIT ONE", 0.6], [fit("", M - 20), 1], ["SERIES 01 ", 0.6]],
     [[fit("", M), 1]],
     [[" ▓▒░ ", 0.6], [fit(title.toUpperCase(), M - 5), 1]],
     [["     ", 1], [fit(subtitle, M - 5), 0.6]],
     [[fit("", M), 1]],
-    [[fit(" " + col("DATE", "TIME", "SEAT"), M), 0.45]],
+    [[fit(" " + col("DATE", "TIME", "SEAT"), M), 0.6]],
     [[fit(" " + col(date, time, seat), M), 1]],
     [[fit("", M), 1]],
     [["  ", 1], [barcode, 0.85], ["  ", 1]],
   ];
   const stub: Cell[][] = [
-    [[fit(" No.", S), 0.5]],
+    [[fit(" No.", S), 0.6]],
     [[fit(" " + number, S), 1]],
     [[fit("", S), 1]],
     [[fit(" " + seat, S), 1]],
@@ -50,7 +50,7 @@ export default function TicketStub({ title = "ASCII Nights", subtitle = "A live 
     [[fit("", S), 1]],
     [[" ░▒▓█▓▒░   ".slice(0, S).padEnd(S), 0.5]],
     [[fit("", S), 1]],
-    [[fit(" KEEP THIS", S), 0.45]],
+    [[fit(" KEEP THIS", S), 0.6]],
   ];
 
   const rows: Cell[][] = [
@@ -71,7 +71,7 @@ export default function TicketStub({ title = "ASCII Nights", subtitle = "A live 
   const style: CSSProperties = { margin: 0, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontFamily: "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)", fontVariantLigatures: "none", color };
   return (
     <pre className={className} style={style} role="img" aria-label={`Ticket for ${title}, ${subtitle}. ${date} at ${time}, seat ${seat}, number ${number}.`}>
-      {art}
+      <span aria-hidden="true">{art}</span>
     </pre>
   );
 }

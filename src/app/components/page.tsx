@@ -1,13 +1,14 @@
-import type { Metadata } from "next";
 import { Suspense } from "react";
 import { META } from "@/ascii/meta";
 import { buildPrompt } from "@/lib/build-prompt";
+import { pageMeta } from "@/lib/site";
 import { Library, LibraryView } from "./Library";
 
-export const metadata: Metadata = {
+export const metadata = pageMeta({
   title: "Components",
-  description: "Browse every AsciiUI component, see it live, and copy a prompt that adds it to your project.",
-};
+  description: `All ${META.length} AsciiUI components, live: loaders, backgrounds, text effects, buttons, cards, dividers and empty states. Copy a prompt for any of them.`,
+  path: "/components/",
+});
 
 export default function ComponentsPage() {
   // Built at build time from each src/ascii/<slug>.tsx: the same files the previews render.

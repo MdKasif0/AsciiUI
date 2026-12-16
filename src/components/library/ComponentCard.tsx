@@ -16,7 +16,7 @@ type ComponentCardProps = {
  */
 export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2" }: ComponentCardProps) {
   return (
-    <article className="group relative flex h-full min-w-0 flex-col border border-border bg-surface transition-colors duration-150 hover:border-muted">
+    <article className="group relative flex h-full min-w-0 flex-col border border-border bg-surface transition-colors duration-150 hover:border-muted has-[a:active]:bg-bg">
       {/* Inert: the card is one link, so previews of buttons must not take clicks or focus. */}
       <ArtPreview slug={meta.slug} className="aspect-[4/3] border-b border-border bg-bg p-2" inert />
       <div className="flex flex-1 items-center justify-between gap-2 p-2">

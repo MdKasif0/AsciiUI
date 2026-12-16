@@ -83,7 +83,7 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
                   className={cn(
                     "flex h-4 w-full items-center justify-between gap-2 whitespace-nowrap border px-1 text-left text-[13px] transition-colors duration-150",
                     "md:h-auto md:border-0 md:border-l md:py-[6px] md:pl-2",
-                    on ? "border-accent text-accent" : "border-border text-muted hover:border-text hover:text-text",
+                    on ? "border-accent text-accent" : "border-border text-muted hover:border-text hover:text-text active:bg-surface",
                   )}
                 >
                   <span>{label}</span>
@@ -111,7 +111,7 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
             autoComplete="off"
             spellCheck={false}
             aria-describedby="library-count"
-            className="h-full min-w-0 flex-1 bg-transparent px-1 text-text outline-none placeholder:text-muted/60 focus-visible:outline-none"
+            className="h-full min-w-0 flex-1 bg-transparent px-1 text-text outline-none placeholder:text-muted focus-visible:outline-none"
           />
           <kbd aria-hidden="true" className="mr-1 hidden h-3 items-center border border-border px-[6px] text-[12px] text-muted sm:inline-flex">
             /

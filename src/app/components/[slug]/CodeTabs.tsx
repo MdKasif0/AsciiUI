@@ -41,7 +41,7 @@ export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string;
               onClick={() => setActive(i)}
               className={cn(
                 "label -mb-px h-5 border-b px-2 transition-colors duration-150 focus-visible:outline-offset-[-2px]",
-                i === active ? "border-accent text-accent" : "border-transparent text-muted hover:text-text",
+                i === active ? "border-accent text-accent" : "border-transparent text-muted hover:text-text active:bg-bg",
               )}
             >
               {t.label}

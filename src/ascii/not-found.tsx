@@ -53,7 +53,7 @@ export default function NotFound({ title = "Page not found", message = "This pag
   return (
     <div className={className} style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", gap: "1em", color, textAlign: "center" }}>
       <pre style={pre} role="img" aria-label="404">
-        {lines}
+        <span aria-hidden="true">{lines}</span>
       </pre>
       <div>
         <p style={{ ...text, fontWeight: 600 }}>{title}</p>

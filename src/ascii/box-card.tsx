@@ -72,7 +72,7 @@ export default function BoxCard({ title = "Field notes", body = "Every pixel her
   const rows: Cell[][] = [
     [["┌" + "─".repeat(W - 2) + "┐", 1]],
     ...(image ? [...scene(W - 2, 9).map((r): Cell[] => [["│", 1], ...r, ["│", 1]]), [["├" + "─".repeat(W - 2) + "┤", 1]] as Cell[]] : []),
-    row([[pad(title.toUpperCase(), inner - meta.length - 1), 1], [" " + meta, 0.45]]),
+    row([[pad(title.toUpperCase(), inner - meta.length - 1), 1], [" " + meta, 0.6]]),
     ...wrap(body, inner).map((l) => row([[pad(l, inner), 0.7]])),
     row([[" ".repeat(inner), 1]]),
     row([[pad(cta, inner - 6), 1], ["░▒▓███".slice(0, Math.min(6, inner)), 0.5]]),
@@ -91,7 +91,7 @@ export default function BoxCard({ title = "Field notes", body = "Every pixel her
   const style: CSSProperties = { margin: 0, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontFamily: "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)", fontVariantLigatures: "none", color };
   return (
     <pre className={className} style={style} role="img" aria-label={`${title}. ${body}`}>
-      {art}
+      <span aria-hidden="true">{art}</span>
     </pre>
   );
 }

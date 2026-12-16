@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Fully static site: `next build` writes plain HTML/CSS/JS to /out.
   output: "export",
-  // Emit /styleguide/index.html so any static host serves clean URLs.
+  // Emit /components/index.html so any static host serves clean URLs.
   trailingSlash: true,
   turbopack: {
     rules: {

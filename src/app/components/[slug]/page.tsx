@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CATEGORIES, META, type AsciiMeta } from "@/ascii/meta";
 import { buildPrompt, readSource } from "@/lib/build-prompt";
+import { pageMeta } from "@/lib/site";
 import { Chip } from "@/components/ui/Chip";
 import { ComponentCard } from "@/components/library/ComponentCard";
 import { Playground } from "./Playground";
@@ -17,7 +18,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/components/[slug]">): Promise<Metadata> {
   const { slug } = await params;
   const meta = META.find((m) => m.slug === slug);
-  return meta ? { title: meta.name, description: meta.description } : {};
+  return meta
+    ? pageMeta({ title: `${meta.name} · ASCII ${CATEGORIES[meta.category].toLowerCase()}`, description: `${meta.description} Live preview, source and a copy-ready prompt.`, path: `/components/${meta.slug}/` })
+    : {};
 }
 
 /** Same category first, then shared tags; ties keep library order. */
@@ -46,11 +49,11 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
   return (
     <article className="mx-auto max-w-content px-2 py-6 sm:px-3 sm:py-8">
       <nav aria-label="Breadcrumb" className="label text-muted">
-        <Link href="/components/" className="hover:text-text">
+        <Link href="/components/" className="transition-colors duration-150 hover:text-text">
           Components
         </Link>
         <span aria-hidden="true"> / </span>
-        <Link href={`/components/?c=${meta.category}`} className="hover:text-text">
+        <Link href={`/components/?c=${meta.category}`} className="transition-colors duration-150 hover:text-text">
           {CATEGORIES[meta.category]}
         </Link>
       </nav>
@@ -79,11 +82,11 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
       />
 
       <nav aria-label="Previous and next" className="mt-6 grid grid-cols-2 gap-2">
-        <Link href={`/components/${prev.slug}/`} className="flex flex-col gap-[4px] border border-border p-2 transition-colors duration-150 hover:border-text">
+        <Link href={`/components/${prev.slug}/`} className="flex flex-col gap-[4px] border border-border p-2 transition-colors duration-150 hover:border-text active:bg-surface">
           <span className="label text-muted">← Previous</span>
           <span className="truncate">{prev.name}</span>
         </Link>
-        <Link href={`/components/${next.slug}/`} className="flex flex-col items-end gap-[4px] border border-border p-2 text-right transition-colors duration-150 hover:border-text">
+        <Link href={`/components/${next.slug}/`} className="flex flex-col items-end gap-[4px] border border-border p-2 text-right transition-colors duration-150 hover:border-text active:bg-surface">
           <span className="label text-muted">Next →</span>
           <span className="max-w-full truncate">{next.name}</span>
         </Link>

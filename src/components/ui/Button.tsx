@@ -13,7 +13,7 @@ export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const base =
   "inline-flex items-center justify-center gap-1 border font-mono label whitespace-nowrap select-none " +
-  "transition-colors duration-150 disabled:pointer-events-none disabled:opacity-40";
+  "transition-colors duration-150 disabled:pointer-events-none disabled:opacity-40 aria-busy:cursor-progress aria-busy:opacity-70";
 
 const sizes: Record<Size, string> = {
   sm: "h-4 px-2",
@@ -21,9 +21,9 @@ const sizes: Record<Size, string> = {
 };
 
 const variants: Record<Variant, string> = {
-  primary: "border-text bg-text text-bg hover:bg-bg hover:text-text",
-  secondary: "border-border bg-surface text-text hover:border-text",
-  ghost: "border-transparent bg-transparent text-muted hover:text-text",
+  primary: "border-text bg-text text-bg hover:bg-bg hover:text-text active:bg-surface active:text-text",
+  secondary: "border-border bg-surface text-text hover:border-text active:bg-bg",
+  ghost: "border-transparent bg-transparent text-muted hover:text-text active:text-text active:bg-surface",
 };
 
 const activeStyles = "border-accent bg-transparent text-accent hover:bg-transparent hover:text-accent";

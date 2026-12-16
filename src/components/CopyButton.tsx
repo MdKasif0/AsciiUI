@@ -22,6 +22,7 @@ type CopyButtonProps = Omit<ButtonProps, "onClick" | "children" | "active"> & {
  */
 export function CopyButton({ text, getText, label = "Copy", announce = "Copied to clipboard", dialogTitle = "Copy this text", ...props }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [fallback, setFallback] = useState<string | null>(null);
 
   useEffect(() => {
@@ -35,7 +36,11 @@ export function CopyButton({ text, getText, label = "Copy", announce = "Copied t
     const fail = () => setFallback(value);
     try {
       if (!navigator.clipboard?.writeText) return fail();
-      navigator.clipboard.writeText(value).then(() => setCopied(true), fail);
+      setBusy(true);
+      navigator.clipboard
+        .writeText(value)
+        .then(() => setCopied(true), fail)
+        .finally(() => setBusy(false));
     } catch {
       fail();
     }
@@ -43,7 +48,7 @@ export function CopyButton({ text, getText, label = "Copy", announce = "Copied t
 
   return (
     <>
-      <Button {...props} active={copied} onClick={copy}>
+      <Button {...props} active={copied} aria-busy={busy || undefined} onClick={copy}>
         {copied ? "Copied ✓" : label}
       </Button>
       <span role="status" aria-live="polite" className="sr-only">

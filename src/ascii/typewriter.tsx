@@ -86,14 +86,19 @@ export default function Typewriter({ text = ["Build it in ASCII.", "Copy the pro
   if (t >= typed + HOLD) shown = Math.max(0, line.length - Math.floor((t - typed - HOLD) / DELETE));
   const cursorOn = busy || still || Math.floor(tick / 7) % 2 === 0;
 
-  const rest = line.slice(shown).padEnd(width - shown);
+  // Three stacked layers of the same width (typed text, cursor, ghost), so the
+  // cursor moves by changing text, not by pushing spans: no layout shift.
+  const typedText = line.slice(0, shown).padEnd(width);
+  const cursor = " ".repeat(shown) + "█";
+  const ghostText = (" ".repeat(shown + 1) + line.slice(shown + 1)).padEnd(width);
+  const layer: CSSProperties = { gridArea: "1 / 1" };
   const style: CSSProperties = { margin: 0, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontFamily: "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)", fontVariantLigatures: "none", color };
   return (
     <pre ref={ref} className={className} style={style} role="img" aria-label={lines.join(" ")}>
-      <span aria-hidden="true">
-        {line.slice(0, shown)}
-        <span style={{ color: cursorColor, opacity: cursorOn ? 1 : 0 }}>█</span>
-        <span style={{ opacity: ghost ? 0.14 : 0 }}>{rest.slice(1)}</span>
+      <span aria-hidden="true" style={{ display: "grid" }}>
+        <span data-layer="" style={{ ...layer, opacity: ghost ? 0.14 : 0 }}>{ghostText}</span>
+        <span data-layer="" style={layer}>{typedText}</span>
+        <span data-layer="" style={{ ...layer, color: cursorColor, opacity: cursorOn ? 1 : 0 }}>{cursor}</span>
       </span>
     </pre>
   );

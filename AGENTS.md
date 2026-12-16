@@ -44,7 +44,14 @@ their AI coding tool, and gets that exact component in their own website.
 
 - `src/app/layout.tsx` — root layout: header (wordmark, Components, GitHub) and footer
 - `src/components/ui/` — reusable `Button`, `Chip`, `Panel`
-- `src/app/styleguide/` — temporary styleguide (colours, type, controls, alignment test)
+- `src/app/page.tsx` — home page; `src/components/home/` holds its backdrop and diagrams
+- `src/app/not-found.tsx`, `sitemap.ts`, `robots.ts`, `icon.svg` — 404, SEO files and
+  favicon, all built statically. The social image is `src/app/og/opengraph-image.tsx`;
+  `scripts/postbuild.ts` (run by `pnpm build`) copies it to `out/og.png`, which
+  `src/lib/site.ts` points every page at.
+- `src/lib/animation-budget.ts` — at most 7 ASCII animations run at once (8 with the
+  header cursor); route new animated previews through `useAnimationSlot`
+- `src/components/CommandMenu.tsx` — Cmd+K / Ctrl+K search across components
 - `src/ascii/<slug>.tsx` — one self-contained component per file (React only).
   `src/ascii/meta.ts` holds the library metadata with no React imports;
   `src/ascii/registry.ts` joins it with the components.

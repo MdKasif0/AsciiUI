@@ -4,7 +4,7 @@ import localFont from "next/font/local";
 // (see src/fonts/jetbrains-mono/README.md). Not the Google Fonts build:
 // its subsets can drop box-drawing characters and break alignment.
 export const jetbrainsMono = localFont({
-  src: "../fonts/jetbrains-mono/JetBrainsMono[wght].woff2",
+  src: "../fonts/jetbrains-mono/JetBrainsMono-Variable.woff2",
   weight: "100 800",
   style: "normal",
   display: "swap",

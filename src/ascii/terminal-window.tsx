@@ -38,7 +38,7 @@ export default function TerminalWindow({ title = "~/asciiui", lines = DEFAULT_LI
 
   const rows: Cell[][] = [
     [["╔" + "═".repeat(W - 2) + "╗", 1], [" ", 0]],
-    [["║ ", 1], ["░ ▒ ▓", 0.6], ["  " + fit(title, inner - 12), 1], ["80x24 ", 0.45], ["║", 1], sh],
+    [["║ ", 1], ["░ ▒ ▓", 0.6], ["  " + fit(title, inner - 12), 1], ["80x24 ", 0.6], ["║", 1], sh],
     [["╟" + "─".repeat(W - 2) + "╢", 1], sh],
     ...body.map((line, i): Cell[] => {
       const last = i === body.length - 1;
@@ -67,7 +67,7 @@ export default function TerminalWindow({ title = "~/asciiui", lines = DEFAULT_LI
   const style: CSSProperties = { margin: 0, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontFamily: "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)", fontVariantLigatures: "none", color };
   return (
     <pre className={className} style={style} role="img" aria-label={`Terminal window, ${title}: ${lines.filter(Boolean).join(". ")}`}>
-      {art}
+      <span aria-hidden="true">{art}</span>
     </pre>
   );
 }

@@ -32,7 +32,7 @@ export function Chip(props: ChipProps) {
         aria-pressed={selected}
         className={cn(
           base,
-          selected ? selectedStyles : cn(idle, "hover:border-text hover:text-text"),
+          selected ? selectedStyles : cn(idle, "hover:border-text hover:text-text active:bg-surface"),
           className,
         )}
         {...rest}

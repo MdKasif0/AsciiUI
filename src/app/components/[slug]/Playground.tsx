@@ -14,13 +14,30 @@ const SWATCHES = [
   { name: "Steel", value: "#8FA8C8" },
 ] as const;
 
-/** The art nodes on screen: <pre> blocks and drawn buttons, minus overlay layers (e.g. glitch ghosts). */
+/** Stacked text layers (one per opacity level) merged back into one grid of characters. Hidden layers are skipped. */
+function mergeLayers(layers: Element[]) {
+  const grids = layers.filter((l) => getComputedStyle(l).opacity !== "0").map((l) => (l.textContent ?? "").split("\n"));
+  const rows = Math.max(0, ...grids.map((g) => g.length));
+  return Array.from({ length: rows }, (_, y) => {
+    const width = Math.max(0, ...grids.map((g) => g[y]?.length ?? 0));
+    let line = "";
+    for (let x = 0; x < width; x++) line += grids.map((g) => g[y]?.[x]).findLast((c) => c && c !== " ") ?? " ";
+    return line.trimEnd();
+  }).join("\n");
+}
+
+/** The art on screen: <pre> blocks and drawn buttons, minus overlay copies (e.g. glitch ghosts). */
 function frameText(root: HTMLElement | null) {
   if (!root) return "";
   const nodes = [...root.querySelectorAll<HTMLElement>("pre, button")].filter(
     (el) => getComputedStyle(el).position !== "absolute" && !el.parentElement?.closest("pre, button"),
   );
-  return nodes.map((el) => el.textContent ?? "").join("\n\n");
+  return nodes
+    .map((el) => {
+      const grid = el.querySelector("[data-layer]")?.parentElement;
+      return grid ? mergeLayers([...grid.children]) : (el.textContent ?? "");
+    })
+    .join("\n\n");
 }
 
 type PlaygroundProps = { slug: string; name: string; animated: boolean; className?: string };
@@ -67,7 +84,7 @@ export function Playground({ slug, name, animated, className }: PlaygroundProps)
               aria-label={s.name}
               aria-pressed={color === s.value}
               onClick={() => setColor(s.value)}
-              className={cn("grid size-4 place-items-center border transition-colors duration-150", color === s.value ? "border-accent" : "border-border hover:border-text")}
+              className={cn("grid size-4 place-items-center border transition-colors duration-150", color === s.value ? "border-accent" : "border-border hover:border-text active:bg-surface")}
             >
               <span className="block size-2" style={{ background: s.value }} />
             </button>
