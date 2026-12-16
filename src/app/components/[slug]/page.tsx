@@ -5,7 +5,8 @@ import { CATEGORIES, META, type AsciiMeta } from "@/ascii/meta";
 import { buildPrompt, readSource } from "@/lib/build-prompt";
 import { pageMeta } from "@/lib/site";
 import { Chip } from "@/components/ui/Chip";
-import { ComponentCard } from "@/components/library/ComponentCard";
+import { ComponentCard, hairlineGrid } from "@/components/library/ComponentCard";
+import { SectionRail, catalogueNo } from "@/components/editorial/Editorial";
 import { Playground } from "./Playground";
 import { CodeTabs } from "./CodeTabs";
 
@@ -46,31 +47,55 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
   const source = readSource(slug);
   const prompt = buildPrompt(meta, source);
 
-  return (
-    <article className="mx-auto max-w-content px-2 py-6 sm:px-3 sm:py-8">
-      <nav aria-label="Breadcrumb" className="label text-muted">
-        <Link href="/components/" className="transition-colors duration-150 hover:text-text">
-          Components
-        </Link>
-        <span aria-hidden="true"> / </span>
-        <Link href={`/components/?c=${meta.category}`} className="transition-colors duration-150 hover:text-text">
-          {CATEGORIES[meta.category]}
-        </Link>
-      </nav>
+  const facts: [string, string][] = [
+    ["Category", CATEGORIES[meta.category]],
+    ["Grid", `${meta.cols} × ${meta.rows} characters`],
+    ["Motion", meta.animated ? "Animated, pauses for reduced motion" : "Static"],
+    ["Dependencies", "React only"],
+    ["File", `${slug}.tsx`],
+    ["Size", `${(Buffer.byteLength(source) / 1024).toFixed(1)} KB · ${source.split("\n").length} lines`],
+  ];
 
-      <header className="mt-2 flex flex-col gap-2">
-        <h1 className="text-hero-sm font-medium tracking-tight">{meta.name}</h1>
-        <p className="max-w-[64ch] text-muted">{meta.description}</p>
-        <ul className="flex flex-wrap gap-1" aria-label="Tags">
-          {meta.tags.map((t) => (
-            <li key={t}>
-              <Chip>{t}</Chip>
-            </li>
+  return (
+    <article className="mx-auto max-w-content px-2 pt-6 pb-10 sm:px-3 sm:pt-8 sm:pb-14">
+      <div className="label flex items-center justify-between gap-2 border-b border-border pb-2 text-muted">
+        <nav aria-label="Breadcrumb">
+          <Link href="/components/" className="transition-colors duration-150 hover:text-text">
+            Components
+          </Link>
+          <span aria-hidden="true"> / </span>
+          <Link href={`/components/?c=${meta.category}`} className="transition-colors duration-150 hover:text-text">
+            {CATEGORIES[meta.category]}
+          </Link>
+        </nav>
+        <span className="nums">
+          No. {catalogueNo(index)} / {META.length}
+        </span>
+      </div>
+
+      <header className="mt-4 grid gap-5 sm:mt-6 lg:grid-cols-12 lg:gap-3">
+        <div className="lg:col-span-7">
+          <h1 className="text-display font-extralight text-balance">{meta.name}</h1>
+          <p className="mt-3 max-w-[52ch] text-lede text-muted">{meta.description}</p>
+          <ul className="mt-3 flex flex-wrap gap-1" aria-label="Tags">
+            {meta.tags.map((t) => (
+              <li key={t}>
+                <Chip>{t}</Chip>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <dl className="self-end border-t border-border lg:col-span-4 lg:col-start-9">
+          {facts.map(([k, v]) => (
+            <div key={k} className="flex items-baseline justify-between gap-2 border-b border-border py-[10px]">
+              <dt className="label shrink-0 text-muted">{k}</dt>
+              <dd className="min-w-0 text-right text-small">{v}</dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </header>
 
-      <Playground slug={slug} name={meta.name} animated={meta.animated} className="mt-4" />
+      <Playground slug={slug} name={meta.name} animated={meta.animated} interactive={/<button|<a\s|href=/.test(source)} cols={meta.cols} rows={meta.rows} className="mt-6 sm:mt-8" />
       <CodeTabs
         className="mt-3"
         name={meta.name}
@@ -81,22 +106,20 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
         ]}
       />
 
-      <nav aria-label="Previous and next" className="mt-6 grid grid-cols-2 gap-2">
-        <Link href={`/components/${prev.slug}/`} className="flex flex-col gap-[4px] border border-border p-2 transition-colors duration-150 hover:border-text active:bg-surface">
-          <span className="label text-muted">← Previous</span>
-          <span className="truncate">{prev.name}</span>
+      <nav aria-label="Previous and next" className="mt-10 grid grid-cols-2 border-y border-border sm:mt-14">
+        <Link href={`/components/${prev.slug}/`} className="group flex min-w-0 flex-col gap-1 py-3 pr-2 transition-colors duration-150 active:bg-surface">
+          <span className="label nums text-muted">← No. {catalogueNo((index - 1 + META.length) % META.length)}</span>
+          <span className="truncate text-[clamp(18px,2.6vw,32px)] leading-tight font-light tracking-tight transition-transform duration-150 group-hover:-translate-x-[4px]">{prev.name}</span>
         </Link>
-        <Link href={`/components/${next.slug}/`} className="flex flex-col items-end gap-[4px] border border-border p-2 text-right transition-colors duration-150 hover:border-text active:bg-surface">
-          <span className="label text-muted">Next →</span>
-          <span className="max-w-full truncate">{next.name}</span>
+        <Link href={`/components/${next.slug}/`} className="group flex min-w-0 flex-col items-end gap-1 border-l border-border py-3 pl-2 text-right transition-colors duration-150 active:bg-surface">
+          <span className="label nums text-muted">No. {catalogueNo((index + 1) % META.length)} →</span>
+          <span className="max-w-full truncate text-[clamp(18px,2.6vw,32px)] leading-tight font-light tracking-tight transition-transform duration-150 group-hover:translate-x-[4px]">{next.name}</span>
         </Link>
       </nav>
 
-      <section aria-labelledby="related-title" className="mt-6">
-        <h2 id="related-title" className="label mb-2 text-muted">
-          Related components
-        </h2>
-        <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+      <section aria-labelledby="related-title" className="mt-10 sm:mt-14">
+        <SectionRail index="→" id="related-title" title="Related components" meta={`${more.length} picks`} />
+        <ul className={hairlineGrid("mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3")}>
           {more.map((m) => (
             <li key={m.slug} className="min-w-0">
               <ComponentCard meta={m} prompt={buildPrompt(m)} headingLevel="h3" />

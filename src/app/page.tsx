@@ -1,14 +1,18 @@
 import Link from "next/link";
-import BlockBanner from "@/ascii/block-banner";
 import { CATEGORIES, META, type AsciiCategory } from "@/ascii/meta";
-import { buildPrompt } from "@/lib/build-prompt";
+import { buildPrompt, readSource } from "@/lib/build-prompt";
 import { pageMeta } from "@/lib/site";
+import { cn } from "@/lib/cn";
 import { buttonClasses } from "@/components/ui/Button";
 import { CopyButton } from "@/components/CopyButton";
 import { ArtPreview } from "@/components/library/ArtPreview";
-import { ComponentCard } from "@/components/library/ComponentCard";
+import { ComponentCard, hairlineGrid } from "@/components/library/ComponentCard";
 import { HeroBackdrop } from "@/components/home/HeroBackdrop";
+import { HeroSpecimen } from "@/components/home/HeroSpecimen";
+import { PromptLines } from "@/components/home/PromptLines";
 import { BROWSE, COPY, PASTE } from "@/components/home/diagrams";
+import { CropMarks, GridLines, SectionRail } from "@/components/editorial/Editorial";
+import { Masthead } from "@/components/editorial/Masthead";
 
 export const metadata = pageMeta({
   title: "AsciiUI — ASCII art components for your website",
@@ -19,8 +23,9 @@ export const metadata = pageMeta({
 
 const SAMPLE = "line-spinner";
 const SHOWCASE = "wave-bars";
-const FEATURED = ["orbiting-box", "starfield", "scramble-reveal", "ticket-stub", "loading-button", "drifting-dunes"];
-const BANNER_COLS = 84; // "ASCIIUI": 7 letters × 10 cells + 6 gaps × 2 + depth 1 + 1
+/** Bento order: one tall feature, then five. */
+const FEATURED = ["orbiting-box", "scramble-reveal", "ticket-stub", "starfield", "loading-button", "drifting-dunes"];
+const BENTO = ["lg:col-span-7 lg:row-span-2", "lg:col-span-5", "lg:col-span-5", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
 
 const STEPS = [
   { n: "01", title: "Browse", text: "Every component runs live in the library. Filter by category, search by name or tag.", art: BROWSE },
@@ -29,159 +34,236 @@ const STEPS = [
 ];
 
 const meta = (slug: string) => META.find((m) => m.slug === slug)!;
+const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
+
+/** One row of the category index: number, name, dot leader, count. */
+function IndexRow({ href, no, label, count, note }: { href: string; no: string; label: string; count: string; note: string }) {
+  return (
+    <li className="min-w-0 border-b border-border">
+      <Link href={href} className="group flex flex-col gap-[4px] py-2 transition-colors duration-150 active:bg-surface">
+        <span className="flex items-baseline gap-2">
+          <span className="label nums w-3 shrink-0 text-muted">{no}</span>
+          <span className="text-[22px] leading-tight font-light tracking-tight transition-transform duration-150 group-hover:translate-x-[4px]">{label}</span>
+          <span aria-hidden="true" className="h-px min-w-2 flex-1 border-b border-dotted border-border-strong" />
+          <span className="nums text-[22px] leading-tight font-extralight">{count}</span>
+          <span aria-hidden="true" className="text-muted transition-colors duration-150 group-hover:text-text">
+            →
+          </span>
+        </span>
+        <span className="truncate pl-5 text-small text-muted">{note}</span>
+      </Link>
+    </li>
+  );
+}
 
 export default function Home() {
   const samplePrompt = buildPrompt(meta(SAMPLE));
   const showcase = meta(SHOWCASE);
-  const showcasePrompt = buildPrompt(showcase);
-  const counts = Object.fromEntries(Object.keys(CATEGORIES).map((c) => [c, META.filter((m) => m.category === c).length]));
+  const showcaseSource = readSource(SHOWCASE);
+  const showcasePrompt = buildPrompt(showcase, showcaseSource);
+  const byCategory = (Object.keys(CATEGORIES) as AsciiCategory[]).map((id) => ({ id, label: CATEGORIES[id], items: META.filter((m) => m.category === id) }));
 
   return (
     <>
-      {/* 1. Hero */}
+      {/* ── Hero: masthead, statement, live specimen ─────────────────────── */}
       <section className="relative overflow-hidden border-b border-border">
+        <GridLines />
         <HeroBackdrop />
-        <div className="relative mx-auto max-w-content px-2 py-6 sm:px-3 sm:py-10">
-          {/* The banner scales with its column so all 84 cells fit, down to 375px screens.
-              It is the logotype; the h1 below carries the words, so it is hidden from assistive tech. */}
-          <div style={{ containerType: "inline-size" }} className="max-w-[860px]" aria-hidden="true" inert>
-            <div style={{ fontSize: `min(16px, calc(100cqw / ${BANNER_COLS * 0.6}))` }} className="text-text">
-              <BlockBanner text="ASCIIUI" className="py-1" />
+        <div className="relative mx-auto max-w-content px-2 sm:px-3">
+          <div className="label flex items-center justify-between gap-2 border-b border-border py-2 text-muted">
+            <span className="nums">Index 01—{META.length}</span>
+            <span className="hidden md:inline">React only · No dependencies · MIT licence</span>
+            <span>Free, no sign-up</span>
+          </div>
+
+          <Masthead className="pt-4 text-text sm:pt-6" />
+
+          <div className="grid gap-6 pt-4 pb-8 sm:pt-6 lg:grid-cols-12 lg:gap-3 lg:pb-10">
+            <div className="flex flex-col lg:col-span-7 lg:pr-4">
+              <h1 className="text-display font-extralight text-balance">
+                ASCII art components <span className="font-medium">for your website.</span>
+              </h1>
+              <p className="mt-3 max-w-[44ch] text-lede text-muted">
+                Copy a prompt. Paste it into your AI tool. Ship it. Every component is one React file, drawn in characters.
+              </p>
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <Link href="/components/" className={buttonClasses({ variant: "primary", size: "lg" })}>
+                  Browse components <span aria-hidden="true">→</span>
+                </Link>
+                <CopyButton size="lg" text={samplePrompt} label="Copy a sample prompt" announce="Sample prompt for Line spinner copied" dialogTitle="Sample prompt: Line spinner" />
+              </div>
+              <p className="mt-2 text-small text-muted">The sample is the real prompt for the Line spinner.</p>
+
+              <dl className="mt-auto hidden grid-cols-3 gap-3 border-t border-border pt-3 lg:grid">
+                {[
+                  [String(META.length), "Components"],
+                  [String(Object.keys(CATEGORIES).length), "Categories"],
+                  ["0", "Dependencies"],
+                ].map(([n, l]) => (
+                  <div key={l} className="flex flex-col-reverse gap-[6px]">
+                    <dt className="label text-muted">{l}</dt>
+                    <dd className="nums text-[44px] leading-none font-extralight tracking-tight">{n}</dd>
+                  </div>
+                ))}
+              </dl>
             </div>
+            <HeroSpecimen className="lg:col-span-5" />
           </div>
-          <h1 className="mt-3 max-w-[20ch] text-hero-sm font-medium tracking-tight text-balance sm:text-hero">ASCII art components for your website.</h1>
-          <p className="mt-2 max-w-[52ch] text-[17px] text-muted">Copy a prompt. Paste it into your AI tool. Ship it.</p>
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <Link href="/components/" className={buttonClasses({ variant: "primary" })}>
-              Browse components
-            </Link>
-            <CopyButton text={samplePrompt} label="Copy a sample prompt" announce="Sample prompt for Line spinner copied" dialogTitle="Sample prompt: Line spinner" />
-          </div>
-          <p className="mt-2 text-[13px] text-muted">The sample is the real prompt for the Line spinner.</p>
         </div>
       </section>
 
       <div className="mx-auto max-w-content px-2 sm:px-3">
-        {/* 2. How it works */}
-        <section aria-labelledby="how-title" className="py-8">
-          <h2 id="how-title" className="label text-muted">
-            How it works
-          </h2>
-          <ol className="mt-3 grid gap-2 md:grid-cols-3">
-            {STEPS.map((s) => (
-              <li key={s.n} className="flex flex-col border border-border bg-surface">
-                <div className="flex justify-center overflow-hidden border-b border-border bg-bg px-2 py-3">
+        {/* ── 01 How it works ──────────────────────────────────────────── */}
+        <section aria-labelledby="how-title" className="pt-10 sm:pt-14">
+          <SectionRail index="01" id="how-title" title="How it works" meta="3 steps" />
+          <p className="mt-4 max-w-[24ch] text-title font-light text-balance">
+            From the library to your codebase, <span className="text-muted">without redrawing a character.</span>
+          </p>
+          <ol className="mt-6 grid border-t border-border md:grid-cols-3">
+            {STEPS.map((s, i) => (
+              <li key={s.n} className={cn("flex flex-col gap-3 border-b border-border py-4 md:border-b-0 md:py-5", i > 0 && "md:border-l md:pl-3", i < 2 && "md:pr-3")}>
+                <div className="flex items-start justify-between gap-2">
+                  <span aria-hidden="true" className="nums text-[72px] leading-[0.8] font-thin tracking-tighter text-muted sm:text-[96px]">
+                    {s.n}
+                  </span>
+                  <span className="label pt-[6px] text-muted">Step {i + 1} of 3</span>
+                </div>
+                <div className="flex justify-center overflow-hidden border border-border bg-surface px-2 py-3">
                   <pre aria-hidden="true" className="ascii py-1 text-[13px] text-text">
                     {s.art}
                   </pre>
                 </div>
-                <div className="p-2">
-                  <h3 className="font-medium">
-                    <span className="label mr-1 text-muted">{s.n}</span>
-                    {s.title}
-                  </h3>
-                  <p className="mt-1 text-muted">{s.text}</p>
+                <div>
+                  <h3 className="text-[22px] leading-tight font-light tracking-tight">{s.title}</h3>
+                  <p className="mt-1 max-w-[38ch] text-muted">{s.text}</p>
                 </div>
               </li>
             ))}
           </ol>
         </section>
 
-        {/* 3. Before / after */}
-        <section aria-labelledby="ba-title" className="pb-8">
-          <h2 id="ba-title" className="label text-muted">
-            Before and after
-          </h2>
-          <p className="mt-1 max-w-[64ch] text-muted">
-            The exact prompt “Copy prompt” gives you for {showcase.name}, next to the component built from the same source file.
-          </p>
-          <div className="mt-3 grid gap-2 lg:grid-cols-2">
-            <div className="flex min-w-0 flex-col border border-border bg-surface">
-              <div className="flex h-5 items-center justify-between gap-2 border-b border-border pr-1 pl-2">
-                <h3 className="label text-muted">The prompt you copy</h3>
-                <CopyButton size="sm" text={showcasePrompt} label="Copy prompt" announce={`Prompt for ${showcase.name} copied`} dialogTitle={`Prompt for ${showcase.name}`} />
+        {/* ── 02 The prompt ────────────────────────────────────────────── */}
+        <section aria-labelledby="proof-title" className="pt-10 sm:pt-14">
+          <SectionRail index="02" id="proof-title" title="The prompt" meta={`${SHOWCASE}.tsx`} />
+          <div className="mt-4 flex flex-col justify-between gap-2 lg:flex-row lg:items-end">
+            <p className="max-w-[22ch] text-title font-light text-balance">
+              What you copy <span className="text-muted">is what ships.</span>
+            </p>
+            <p className="max-w-[46ch] text-muted">
+              The exact prompt “Copy prompt” gives you for {showcase.name}, next to the component built from the same source file.
+            </p>
+          </div>
+
+          <div className="relative mt-6 border border-border bg-surface">
+            <CropMarks />
+            <div className="grid lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)]">
+              <div className="flex min-w-0 flex-col">
+                <div className="flex h-5 items-center justify-between gap-2 border-b border-border pr-1 pl-2">
+                  <h3 className="label text-muted">You copy</h3>
+                  <CopyButton size="sm" text={showcasePrompt} label="Copy prompt" announce={`Prompt for ${showcase.name} copied`} dialogTitle={`Prompt for ${showcase.name}`} />
+                </div>
+                <PromptLines text={showcasePrompt} label={`Prompt for ${showcase.name}`} className="h-[360px] bg-bg sm:h-[440px]" />
               </div>
-              <pre tabIndex={0} aria-label={`Prompt for ${showcase.name}`} className="h-[340px] overflow-auto p-2 text-[12px] leading-[1.55] text-text focus-visible:outline-offset-[-2px]">
-                {showcasePrompt}
-              </pre>
-            </div>
-            <div className="flex min-w-0 flex-col border border-border bg-surface">
-              <div className="flex h-5 items-center justify-between gap-2 border-b border-border px-2">
-                <h3 className="label text-muted">What you get</h3>
-                <Link href={`/components/${SHOWCASE}/`} className="label text-muted transition-colors duration-150 hover:text-text">
-                  Open {showcase.name} →
-                </Link>
+
+              <div aria-hidden="true" className="hidden flex-col items-center justify-center gap-1 border-x border-border lg:flex">
+                <span className="label text-muted [writing-mode:vertical-rl]">builds</span>
+                <span className="text-[20px] text-text">→</span>
               </div>
-              <ArtPreview slug={SHOWCASE} maxFont={24} className="h-[340px] bg-bg p-3" />
+
+              <div className="flex min-w-0 flex-col border-t border-border lg:border-t-0">
+                <div className="flex h-5 items-center justify-between gap-2 border-b border-border px-2">
+                  <h3 className="label text-muted">You get</h3>
+                  <Link href={`/components/${SHOWCASE}/`} className="label text-muted transition-colors duration-150 hover:text-text">
+                    Open {showcase.name} →
+                  </Link>
+                </div>
+                <ArtPreview slug={SHOWCASE} maxFont={26} className="h-[300px] bg-bg p-3 sm:h-[440px]" />
+              </div>
             </div>
+            <dl className="grid grid-cols-2 border-t border-border sm:grid-cols-4">
+              {[
+                ["File", `${SHOWCASE}.tsx`],
+                ["Size", kb(Buffer.byteLength(showcaseSource))],
+                ["Dependencies", "React only"],
+                ["Prompt to file", "Byte for byte"],
+              ].map(([k, v], i) => (
+                <div key={k} className={cn("px-2 py-2", i % 2 === 1 && "border-l border-border", i >= 2 && "border-t border-border sm:border-t-0", i === 2 && "sm:border-l")}>
+                  <dt className="label text-muted">{k}</dt>
+                  <dd className="mt-[4px] truncate text-small">{v}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </section>
 
-        {/* 4. Featured */}
-        <section aria-labelledby="featured-title" className="pb-8">
-          <div className="flex items-end justify-between gap-2">
-            <h2 id="featured-title" className="label text-muted">
-              Featured components
-            </h2>
-            <Link href="/components/" className="label text-muted transition-colors duration-150 hover:text-text">
-              All {META.length} →
-            </Link>
-          </div>
-          <ul className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {FEATURED.map((slug) => (
-              <li key={slug} className="min-w-0">
-                <ComponentCard meta={meta(slug)} prompt={buildPrompt(meta(slug))} headingLevel="h3" />
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* 5. Categories */}
-        <section aria-labelledby="cat-title" className="pb-8">
-          <h2 id="cat-title" className="label text-muted">
-            Categories
-          </h2>
-          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-            {(Object.entries(CATEGORIES) as [AsciiCategory, string][]).map(([id, label]) => (
-              <li key={id}>
-                <Link
-                  href={`/components/?c=${id}`}
-                  className="flex h-full flex-col justify-between gap-2 border border-border bg-surface p-2 transition-colors duration-150 hover:border-text active:bg-bg"
-                >
-                  <span className="font-medium">{label}</span>
-                  <span className="label text-muted">
-                    {counts[id]} {counts[id] === 1 ? "component" : "components"}
-                  </span>
-                </Link>
-              </li>
-            ))}
-            <li>
-              <Link
-                href="/components/"
-                className="flex h-full flex-col justify-between gap-2 border border-border p-2 transition-colors duration-150 hover:border-text active:bg-surface"
-              >
-                <span className="font-medium">Everything</span>
-                <span className="label text-muted">{META.length} components</span>
+        {/* ── 03 Selected ──────────────────────────────────────────────── */}
+        <section aria-labelledby="featured-title" className="pt-10 sm:pt-14">
+          <SectionRail
+            index="03"
+            id="featured-title"
+            title="Selected components"
+            meta={
+              <Link href="/components/" className="transition-colors duration-150 hover:text-text">
+                All {META.length} →
               </Link>
-            </li>
+            }
+          />
+          <ul className={hairlineGrid("mt-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-12")}>
+            {FEATURED.map((slug, i) => (
+              <li key={slug} className={cn("min-w-0", BENTO[i], i === 0 && "sm:col-span-2")}>
+                <ComponentCard meta={meta(slug)} prompt={buildPrompt(meta(slug))} headingLevel="h3" size={i === 0 ? "feature" : "default"} />
+              </li>
+            ))}
           </ul>
         </section>
 
-        {/* Final call to action */}
-        <section aria-labelledby="cta-title" className="mb-8 border border-border bg-surface px-2 py-6 text-center sm:px-4">
-          <h2 id="cta-title" className="text-hero-sm font-medium tracking-tight">
-            Pick one. Copy. Paste.
-          </h2>
-          <p className="mx-auto mt-2 max-w-[52ch] text-muted">
-            {META.length} components. Free, no sign-up. Each prompt carries the full source, so your AI tool adds the component without redrawing it.
-          </p>
-          <div className="mt-4 flex justify-center">
-            <Link href="/components/" className={buttonClasses({ variant: "primary" })}>
-              Browse components
-            </Link>
-          </div>
+        {/* ── 04 Index ─────────────────────────────────────────────────── */}
+        <section aria-labelledby="index-title" className="pt-10 sm:pt-14">
+          <SectionRail index="04" id="index-title" title="Index" meta={`${byCategory.length} categories`} />
+          <ul className="mt-4 grid gap-x-6 md:grid-cols-2">
+            {byCategory.map(({ id, label, items }, i) => (
+              <IndexRow
+                key={id}
+                href={`/components/?c=${id}`}
+                no={String(i + 1).padStart(2, "0")}
+                label={label}
+                count={String(items.length).padStart(2, "0")}
+                note={items.map((m) => m.name).join(" · ")}
+              />
+            ))}
+            <IndexRow href="/components/" no="∗" label="Everything" count={String(META.length)} note="The whole library, live." />
+          </ul>
         </section>
       </div>
+
+      {/* ── 05 Closing statement ──────────────────────────────────────── */}
+      <section aria-labelledby="cta-title" className="relative mt-10 overflow-hidden border-t border-border sm:mt-14">
+        <GridLines />
+        <div className="relative mx-auto max-w-content px-2 py-10 sm:px-3 sm:py-14">
+          <p className="label text-muted">
+            <span className="nums">05</span>
+            <span className="ml-2 text-text">Start here</span>
+          </p>
+          <h2 id="cta-title" className="mt-4 text-mega font-extralight">
+            Pick one.
+            <br />
+            Copy.
+            <br />
+            <span className="font-medium">Paste.</span>
+            <span aria-hidden="true" className="ml-[0.06em] inline-block h-[0.74em] w-[0.5em] translate-y-[0.04em] bg-accent" />
+          </h2>
+          <div className="mt-6 flex flex-col gap-3 border-t border-border pt-3 lg:flex-row lg:items-end lg:justify-between">
+            <p className="max-w-[52ch] text-lede text-muted">
+              {META.length} components. Free, no sign-up. Each prompt carries the full source, so your AI tool adds the component without redrawing it.
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Link href="/components/" className={buttonClasses({ variant: "primary", size: "lg" })}>
+                Browse components <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }

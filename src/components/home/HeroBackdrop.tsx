@@ -14,7 +14,7 @@ const ROWS = 30;
 export function HeroBackdrop() {
   const [slotRef, running] = useAnimationSlot<HTMLDivElement>(true);
   return (
-    <div ref={slotRef} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.1]" style={{ containerType: "size" }}>
+    <div ref={slotRef} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.06]" style={{ containerType: "size" }}>
       <div
         className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-text"
         style={{ fontSize: `max(calc(100cqw / ${COLS * 0.6}), calc(100cqh / ${ROWS}))` }}

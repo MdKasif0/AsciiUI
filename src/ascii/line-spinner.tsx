@@ -25,7 +25,7 @@ function paint(rows: Cell[][]): ReactNode {
     <span aria-hidden="true" style={{ display: "grid" }}>
       {levels.map((o) => (
         <span key={o} data-layer="" style={{ gridArea: "1 / 1", opacity: o }}>
-          {rows.map((row) => row.map(([ch, op]) => (op === o ? ch : " ")).join("")).join("\n")}
+          {rows.map((row) => row.map(([ch, op]) => (op === o ? ch : " ".repeat([...ch].length))).join("")).join("\n")}
         </span>
       ))}
     </span>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import NotFound from "@/ascii/not-found";
+import { CropMarks, GridLines } from "@/components/editorial/Editorial";
 
 export const metadata: Metadata = {
   title: "Page not found",
@@ -10,14 +11,27 @@ export const metadata: Metadata = {
 
 export default function NotFoundPage() {
   return (
-    <section className="mx-auto flex max-w-content flex-col items-center px-2 py-8 sm:px-3 sm:py-12">
-      {/* Font size keeps the 34-cell numerals inside a 375px screen. */}
-      <div className="text-[clamp(9px,3.6vw,18px)]">
-        <NotFound title="Page not found" message="This page drifted off the grid." href="/" linkLabel="Back home" />
+    <section className="relative overflow-hidden">
+      <GridLines />
+      <div className="relative mx-auto max-w-content px-2 pt-6 pb-10 sm:px-3 sm:pt-8 sm:pb-14">
+        <div className="label flex items-center justify-between gap-2 border-b border-border pb-2 text-muted">
+          <span>Error</span>
+          <span className="nums">404</span>
+        </div>
+        <div className="relative mt-6 flex justify-center border border-border bg-bg px-2 py-8 sm:mt-8 sm:py-12">
+          <CropMarks />
+          {/* Font size keeps the 34-cell numerals inside a 375px screen. */}
+          <div className="text-[clamp(9px,3.6vw,18px)]">
+            <NotFound title="Page not found" message="This page drifted off the grid." href="/" linkLabel="Back home" />
+          </div>
+        </div>
+        <div className="label mt-3 flex flex-wrap justify-between gap-2 text-muted">
+          <span>Nothing lives at this address.</span>
+          <Link href="/components/" className="transition-colors duration-150 hover:text-text">
+            Browse all components →
+          </Link>
+        </div>
       </div>
-      <Link href="/components/" className="label mt-4 text-muted transition-colors duration-150 hover:text-text">
-        Or browse all components →
-      </Link>
     </section>
   );
 }

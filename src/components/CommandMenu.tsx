@@ -108,9 +108,9 @@ function Palette({ onClose }: { onClose: () => void }) {
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       aria-label="Search components"
-      className="mx-auto mt-[12vh] w-[min(640px,calc(100vw-32px))] border border-border bg-surface p-0 text-text backdrop:bg-bg/80"
+      className="mx-auto mt-[14vh] w-[min(680px,calc(100vw-32px))] border border-border-strong bg-surface p-0 text-text backdrop:bg-bg/70 backdrop:backdrop-blur-sm"
     >
-      <div className="flex h-6 items-center gap-1 border-b border-border px-2">
+      <div className="flex h-7 items-center gap-1 border-b border-border px-2 text-[18px] font-light">
         <span aria-hidden="true" className="text-muted">
           &gt;
         </span>
@@ -130,7 +130,7 @@ function Palette({ onClose }: { onClose: () => void }) {
           autoComplete="off"
           className="h-full min-w-0 flex-1 bg-transparent text-text outline-none placeholder:text-muted"
         />
-        <kbd className="label text-muted">Esc</kbd>
+        <kbd className="label border border-border px-[6px] py-[2px] text-muted">Esc</kbd>
       </div>
       <ul ref={list} id={`${base}-list`} role="listbox" aria-label="Results" className="max-h-[min(420px,60vh)] overflow-y-auto py-1">
         {results.map((item, i) => (
@@ -142,15 +142,23 @@ function Palette({ onClose }: { onClose: () => void }) {
             aria-selected={i === active}
             onMouseMove={() => setActive(i)}
             onClick={() => go(item)}
-            className={cn("mx-1 flex cursor-pointer items-center justify-between gap-2 border-l px-1 py-[6px]", i === active ? "border-accent bg-bg text-text" : "border-transparent text-muted")}
+            className={cn("mx-1 flex cursor-pointer items-center justify-between gap-2 border-l px-1 py-1", i === active ? "border-accent bg-bg text-text" : "border-transparent text-muted")}
           >
-            <span className="truncate">{item.label}</span>
+            <span className="flex min-w-0 items-baseline gap-2">
+              <span aria-hidden="true" className="label nums w-3 shrink-0 text-muted">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <span className="truncate">{item.label}</span>
+            </span>
             <span className="label shrink-0 text-muted">{item.hint}</span>
           </li>
         ))}
         {results.length === 0 && <li className="px-2 py-2 text-muted">No results for “{query}”.</li>}
       </ul>
-      <p className="label border-t border-border px-2 py-1 text-muted">↑↓ move · Enter open · Esc close</p>
+      <p className="label flex justify-between gap-2 border-t border-border px-2 py-1 text-muted">
+        <span>↑↓ move · Enter open · Esc close</span>
+        <span className="nums hidden sm:inline">{results.length} results</span>
+      </p>
     </dialog>
   );
 }

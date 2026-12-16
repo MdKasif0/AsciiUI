@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "@/ascii/meta";
 import EmptyInbox from "@/ascii/empty-inbox";
-import { ComponentCard } from "@/components/library/ComponentCard";
+import { ComponentCard, hairlineGrid } from "@/components/library/ComponentCard";
 import { cn } from "@/lib/cn";
 
 type Category = AsciiCategory | "all";
@@ -68,11 +68,11 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
   const filters: [Category, string][] = [["all", "All"], ...(Object.entries(CATEGORIES) as [AsciiCategory, string][])];
 
   return (
-    <div className="mt-5 grid gap-3 md:grid-cols-[192px_minmax(0,1fr)] md:gap-4">
-      <nav aria-label="Categories" className="min-w-0 md:sticky md:top-2 md:self-start">
+    <div className="mt-6 grid gap-3 md:grid-cols-[200px_minmax(0,1fr)] md:gap-4 sm:mt-8">
+      <nav aria-label="Categories" className="min-w-0 md:sticky md:top-10 md:self-start">
         <p className="label mb-1 hidden text-muted md:block">Categories</p>
         <ul className="-mx-2 flex gap-1 overflow-x-auto px-2 pb-1 md:mx-0 md:flex-col md:gap-0 md:overflow-visible md:px-0 md:pb-0">
-          {filters.map(([id, label]) => {
+          {filters.map(([id, label], n) => {
             const on = category === id;
             return (
               <li key={id} className="shrink-0">
@@ -86,7 +86,12 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
                     on ? "border-accent text-accent" : "border-border text-muted hover:border-text hover:text-text active:bg-surface",
                   )}
                 >
-                  <span>{label}</span>
+                  <span className="flex items-baseline gap-1">
+                    <span aria-hidden="true" className="label nums hidden w-3 text-muted md:inline">
+                      {n === 0 ? "∗" : String(n).padStart(2, "0")}
+                    </span>
+                    {label}
+                  </span>
                   <span className={cn("tabular-nums", on ? "text-accent" : "text-muted")}>{counts[id] ?? 0}</span>
                 </button>
               </li>
@@ -96,7 +101,7 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
       </nav>
 
       <div className="min-w-0">
-        <div className="flex h-5 items-center border border-border bg-surface focus-within:border-text">
+        <div className="flex h-6 items-center border border-border bg-surface transition-colors duration-150 focus-within:border-text hover:border-border-strong">
           <label htmlFor="library-search" className="label pl-2 pr-1 text-muted">
             Search
           </label>
@@ -124,7 +129,7 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
         </p>
 
         {shown.length > 0 ? (
-          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className={hairlineGrid("grid-cols-1 sm:grid-cols-2 lg:grid-cols-3")}>
             {shown.map((m) => (
               <li key={m.slug} className="min-w-0">
                 <ComponentCard meta={m} prompt={prompts[m.slug]} />
@@ -132,7 +137,7 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
             ))}
           </ul>
         ) : (
-          <div className="flex justify-center border border-border bg-surface px-2 py-6">
+          <div className="flex justify-center border border-border bg-surface px-2 py-8">
             <EmptyInbox
               title="No components found"
               message={words.length ? `Nothing matches “${query.trim()}”.` : "Nothing in this category yet."}

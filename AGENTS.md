@@ -25,16 +25,29 @@ their AI coding tool, and gets that exact component in their own website.
 
 ## Design rules
 
-- Mood: a calm terminal on an editorial grid. Not a neon hacker theme.
+- Mood: a calm terminal on an editorial grid. Not a neon hacker theme. The site
+  reads like a type specimen: huge light display type against small tracked
+  labels, numbered sections, hairline rules and crop marks.
 - Colours (CSS variables in `src/app/globals.css`):
   `--bg #08080A`, `--surface #0E0E11`, `--border #222228`, `--text #EDEDE8`,
-  `--muted #8A8A93`, `--accent #FFB000`.
+  `--muted #8A8A93`, `--accent #FFB000`; quiet greys `--raise #141418`
+  (pressed), `--line #141418` (background column lines) and
+  `--border-strong #3A3A42` (crop marks, dot leaders).
   Amber accent is only for active states, copy success and the cursor.
 - Square corners, 1px borders, no shadows, no gradients.
-- JetBrains Mono everywhere. Hero 56px (32px on mobile), body 15px,
-  labels 12px uppercase with wide tracking.
+- JetBrains Mono everywhere, using its weights: display type is ExtraLight
+  (200) with a Medium (500) accent phrase. Scale: `text-mega` (closing
+  statement), `text-display` (page titles, 40–96px), `text-title` (section
+  statements), `text-lede` 18px, body 15px, `text-small` 13px, labels 12px
+  uppercase with wide tracking. Use `nums` (tabular figures) for counts.
 - 8px spacing scale (`--spacing: 8px`, so `p-1` = 8px, `p-2` = 16px);
-  content max width 1200px (`max-w-content`).
+  content max width 1280px (`max-w-content`).
+- Editorial parts live in `src/components/editorial/`: `SectionRail` (numbered
+  section heading with a dot leader), `GridLines` (background columns),
+  `CropMarks` (corners of a framed panel, pure CSS), `Masthead` (the ASCIIUI
+  block banner). Card lists use `hairlineGrid()` from `ComponentCard.tsx`:
+  shared 1px rules, no gaps. Decorative low-contrast text goes in an `inert`,
+  `aria-hidden` container, or axe flags its contrast.
 - UI transitions under 200ms. Respect `prefers-reduced-motion`.
 - ASCII art renders at `line-height: 1` in a `<pre>` with ligatures off so
   box lines join with no gaps or drift. Glyphs overhang a line-height-1 box
@@ -45,7 +58,9 @@ their AI coding tool, and gets that exact component in their own website.
 
 - `src/app/layout.tsx` — root layout: header (wordmark, Components, GitHub) and footer
 - `src/components/ui/` — reusable `Button`, `Chip`, `Panel`
-- `src/app/page.tsx` — home page; `src/components/home/` holds its backdrop and diagrams
+- `src/app/page.tsx` — home page; `src/components/home/` holds its backdrop, diagrams,
+  the rotating `HeroSpecimen` (pauses on hover, focus, button and reduced motion) and
+  `PromptLines` (a prompt with CSS line numbers, so copying never picks them up)
 - `src/app/not-found.tsx`, `sitemap.ts`, `robots.ts`, `icon.svg` — 404, SEO files and
   favicon, all built statically. The social image is `src/app/og/opengraph-image.tsx`;
   `scripts/postbuild.ts` (run by `pnpm build`) copies it to `out/og.png`, which

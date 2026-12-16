@@ -5,7 +5,10 @@
 :root {
   --bg: #08080a;
   --surface: #0e0e11;
+  --raise: #141418; /* hover surface */
+  --line: #141418; /* hairline grid lines, quieter than borders */
   --border: #222228;
+  --border-strong: #3a3a42;
   --text: #edede8;
   --muted: #8a8a93;
   /* Amber: only for active states, copy success and the cursor. */
@@ -24,7 +27,10 @@
   --color-*: initial;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
+  --color-raise: var(--raise);
+  --color-line: var(--line);
   --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
@@ -37,7 +43,22 @@
   /* 8px spacing scale: p-1 = 8px, p-2 = 16px, gap-3 = 24px … */
   --spacing: 8px;
 
-  --container-content: 1200px;
+  --container-content: 1280px;
+
+  /* Display scale: one variable mono face, contrast from size and weight. */
+  --text-mega: clamp(56px, 10.5vw, 168px);
+  --text-mega--line-height: 0.92;
+  --text-mega--letter-spacing: -0.055em;
+  --text-display: clamp(40px, 6.2vw, 96px);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
+  --text-title: clamp(26px, 3vw, 44px);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.03em;
+  --text-lede: 18px;
+  --text-lede--line-height: 1.55;
+  --text-small: 13px;
+  --text-small--line-height: 1.5;
 
   --text-hero: 56px;
   --text-hero--line-height: 1.1;
@@ -123,6 +144,11 @@
   tab-size: 4;
 }
 
+/* Numerals that line up in columns. */
+@utility nums {
+  font-variant-numeric: tabular-nums;
+}
+
 /* Blinking amber block cursor. */
 @utility cursor-blink {
   display: inline-block;
@@ -137,6 +163,68 @@
   50% {
     opacity: 0;
   }
+}
+
+/* ── Editorial details ─────────────────────────────────────────────────── */
+
+/* Printer's crop marks: four hairline crosses just outside a box's corners. */
+.crop-mark {
+  position: absolute;
+  width: 11px;
+  height: 11px;
+  pointer-events: none;
+  color: var(--border-strong);
+}
+.crop-mark::before,
+.crop-mark::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+}
+.crop-mark::before {
+  left: 5px;
+  top: 0;
+  width: 1px;
+  height: 11px;
+}
+.crop-mark::after {
+  top: 5px;
+  left: 0;
+  width: 11px;
+  height: 1px;
+}
+.crop-mark[data-at="tl"] { top: -6px; left: -6px; }
+.crop-mark[data-at="tr"] { top: -6px; right: -6px; }
+.crop-mark[data-at="bl"] { bottom: -6px; left: -6px; }
+.crop-mark[data-at="br"] { bottom: -6px; right: -6px; }
+
+/* Code with line numbers from a CSS counter, so copying never picks them up. */
+.code-lines {
+  counter-reset: line;
+}
+.code-lines > span {
+  display: block;
+  counter-increment: line;
+}
+.code-lines > span::before {
+  content: counter(line);
+  display: inline-block;
+  width: 4ch;
+  margin-right: 2ch;
+  text-align: right;
+  color: var(--muted);
+  opacity: 0.7;
+  user-select: none;
+}
+
+/* A one-off fade for swapped content (the hero specimen). */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@utility fade-in {
+  animation: fade-in 180ms ease-out;
 }
 
 /* ── Reduced motion ────────────────────────────────────────────────────── */

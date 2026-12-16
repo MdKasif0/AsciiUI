@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { CATEGORIES, type AsciiMeta } from "@/ascii/meta";
+import { CATEGORIES, META, type AsciiMeta } from "@/ascii/meta";
 import { CopyButton } from "@/components/CopyButton";
+import { catalogueNo } from "@/components/editorial/Editorial";
+import { cn } from "@/lib/cn";
 import { ArtPreview } from "./ArtPreview";
 
 type ComponentCardProps = {
@@ -8,34 +10,58 @@ type ComponentCardProps = {
   /** The finished prompt, built at build time from the component's source file. */
   prompt: string;
   headingLevel?: "h2" | "h3";
+  /** "feature" grows the stage to fill a tall bento cell. */
+  size?: "default" | "feature";
+  className?: string;
 };
 
 /**
- * Library card: a 4:3 live preview, name, category and "Copy prompt".
+ * A catalogue entry: number and category, a live preview, then the name and
+ * "Copy prompt". Made for hairline grids (`HairlineGrid`): no border of its own.
  * The name link stretches over the whole card; the copy button sits above it.
  */
-export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2" }: ComponentCardProps) {
+export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2", size = "default", className }: ComponentCardProps) {
+  const no = catalogueNo(META.findIndex((m) => m.slug === meta.slug));
+  const feature = size === "feature";
   return (
-    <article className="@container group relative flex h-full min-w-0 flex-col border border-border bg-surface transition-colors duration-150 hover:border-muted has-[a:active]:bg-bg">
+    <article className={cn("@container group relative flex h-full min-w-0 flex-col bg-bg transition-colors duration-150 hover:bg-surface has-[a:active]:bg-raise", className)}>
+      <div className="label flex items-center justify-between gap-1 px-2 pt-2 text-muted">
+        <span className="nums">No. {no}</span>
+        <span className="truncate">{CATEGORIES[meta.category]}</span>
+      </div>
       {/* Inert: the card is one link, so previews of buttons must not take clicks or focus. */}
-      <ArtPreview slug={meta.slug} className="aspect-[4/3] border-b border-border bg-bg p-2" inert />
-      {/* Narrow cards (under 320px, as in the two- and three-column grids) put the button under the name. */}
-      <div className="flex flex-1 flex-col items-start justify-between gap-2 p-2 @[320px]:flex-row @[320px]:items-center">
-        <div className="w-full min-w-0 @[320px]:w-auto">
-          <Heading className="text-body leading-snug font-medium text-balance">
-            <Link
-              href={`/components/${meta.slug}/`}
-              className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-1 focus-visible:after:outline-offset-2 focus-visible:after:outline-text"
-            >
-              {meta.name}
-            </Link>
-          </Heading>
-          <p className="label truncate text-muted">{CATEGORIES[meta.category]}</p>
-        </div>
+      <ArtPreview
+        slug={meta.slug}
+        maxFont={feature ? 22 : 16}
+        className={cn("p-3", feature ? "min-h-[300px] flex-1 lg:min-h-[440px]" : "aspect-[4/3]")}
+        inert
+      />
+      {/* Narrow cards (under 400px) put the button under the name. */}
+      <div className="flex flex-col items-start justify-between gap-2 px-2 pb-2 @[400px]:flex-row @[400px]:items-end">
+        <Heading className={cn("min-w-0 leading-tight font-light tracking-tight text-balance", feature ? "text-[clamp(22px,2.4vw,32px)]" : "text-[20px]")}>
+          <Link
+            href={`/components/${meta.slug}/`}
+            className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-1 focus-visible:after:outline-offset-[-1px] focus-visible:after:outline-text"
+          >
+            {meta.name}
+            <span aria-hidden="true" className="ml-1 inline-block text-muted opacity-0 transition-all duration-150 group-hover:translate-x-[4px] group-hover:opacity-100">
+              →
+            </span>
+          </Link>
+        </Heading>
         <div className="relative z-10 shrink-0">
           <CopyButton size="sm" text={prompt} label="Copy prompt" announce={`Prompt for ${meta.name} copied`} dialogTitle={`Prompt for ${meta.name}`} />
         </div>
       </div>
     </article>
   );
+}
+
+/**
+ * A list laid out on 1px hairlines, like a catalogue table. Each cell draws its
+ * right and bottom rule and the list draws the top and left, so a short last
+ * row simply ends instead of leaving filled gaps.
+ */
+export function hairlineGrid(className?: string) {
+  return cn("grid border-t border-l border-border [&>li]:border-r [&>li]:border-b [&>li]:border-border", className);
 }

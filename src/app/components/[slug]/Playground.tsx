@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { ArtPreview } from "@/components/library/ArtPreview";
 import { CopyButton } from "@/components/CopyButton";
 import { Button } from "@/components/ui/Button";
+import { CropMarks } from "@/components/editorial/Editorial";
 import { cn } from "@/lib/cn";
 
 const SPEEDS = [0.5, 1, 2] as const;
@@ -40,25 +41,37 @@ function frameText(root: HTMLElement | null) {
     .join("\n\n");
 }
 
-type PlaygroundProps = { slug: string; name: string; animated: boolean; className?: string };
+/** interactive: the component has its own controls (buttons, links), so its stage must stay clickable. */
+type PlaygroundProps = { slug: string; name: string; animated: boolean; interactive: boolean; cols: number; rows: number; className?: string };
 
 /** Large live preview with play/pause, speed, colour and "Copy as text". */
-export function Playground({ slug, name, animated, className }: PlaygroundProps) {
+export function Playground({ slug, name, animated, interactive, cols, rows, className }: PlaygroundProps) {
   const [paused, setPaused] = useState(false);
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
   const [color, setColor] = useState<string>(SWATCHES[0].value);
   const art = useRef<HTMLDivElement>(null);
 
   return (
-    <section aria-label={`${name} preview`} className={cn("border border-border bg-surface", className)}>
+    <section aria-label={`${name} preview`} className={cn("relative border border-border bg-surface", className)}>
+      <CropMarks />
+      <div className="label flex h-5 items-center justify-between gap-2 border-b border-border px-2 text-muted">
+        <span className="flex items-center gap-1">
+          <span aria-hidden="true" className={cn("inline-block size-[6px]", animated && !paused ? "bg-accent" : "bg-muted")} />
+          {animated ? (paused ? "Paused" : "Live") : "Static"}
+        </span>
+        <span className="nums">
+          {cols} × {rows}
+        </span>
+      </div>
       <ArtPreview
+        inert={!interactive}
         slug={slug}
         artRef={art}
-        maxFont={28}
+        maxFont={30}
         speed={speed}
         paused={paused}
         color={color}
-        className="h-[clamp(240px,52vh,480px)] border-b border-border bg-bg p-3"
+        className="h-[clamp(260px,56vh,560px)] border-b border-border bg-bg p-3 sm:p-5"
       />
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 p-2">
         {animated && (

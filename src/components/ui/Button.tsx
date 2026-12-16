@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 type Variant = "primary" | "secondary" | "ghost";
-type Size = "sm" | "md";
+type Size = "sm" | "md" | "lg";
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: Variant;
@@ -18,6 +18,7 @@ const base =
 const sizes: Record<Size, string> = {
   sm: "h-4 px-2",
   md: "h-5 px-3",
+  lg: "h-6 px-3 sm:px-4",
 };
 
 const variants: Record<Variant, string> = {
