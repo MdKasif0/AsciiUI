@@ -1,26 +1,141 @@
 @import "tailwindcss";
 
+/* ── Design tokens ─────────────────────────────────────────────────────── */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #08080a;
+  --surface: #0e0e11;
+  --border: #222228;
+  --text: #edede8;
+  --muted: #8a8a93;
+  /* Amber: only for active states, copy success and the cursor. */
+  --accent: #ffb000;
+
+  --duration: 150ms; /* every UI transition stays under 200ms */
+
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Replace Tailwind's palette with ours: bg-bg, text-muted, border-border… */
+  --color-*: initial;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-sans: var(--font-mono);
+
+  /* 8px spacing scale: p-1 = 8px, p-2 = 16px, gap-3 = 24px … */
+  --spacing: 8px;
+
+  --container-content: 1200px;
+
+  --text-hero: 56px;
+  --text-hero--line-height: 1.1;
+  --text-hero-sm: 32px;
+  --text-hero-sm--line-height: 1.15;
+  --text-body: 15px;
+  --text-body--line-height: 1.6;
+  --text-label: 12px;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.14em;
+
+  /* Square corners, no shadows. */
+  --radius-*: initial;
+  --shadow-*: initial;
+  --inset-shadow-*: initial;
+  --drop-shadow-*: initial;
+
+  --default-transition-duration: var(--duration);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ── Base ──────────────────────────────────────────────────────────────── */
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: var(--text-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  :focus-visible {
+    outline: 1px solid var(--text);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ── Utilities ─────────────────────────────────────────────────────────── */
+
+/* 12px uppercase label with wide tracking. */
+@utility label {
+  font-size: var(--text-label);
+  line-height: 1.4;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/*
+ * ASCII art block. line-height 1 plus no ligatures, no kerning and no
+ * synthetic styles so box-drawing characters join with no gaps or drift.
+ */
+@utility ascii {
+  font-family: var(--font-mono);
+  line-height: 1;
+  white-space: pre;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+  font-kerning: none;
+  font-synthesis: none;
+  letter-spacing: 0;
+  word-spacing: 0;
+  tab-size: 4;
+}
+
+/* Blinking amber block cursor. */
+@utility cursor-blink {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  vertical-align: -0.12em;
+  background: var(--accent);
+  animation: cursor-blink 1s steps(1, end) infinite;
+}
+
+@keyframes cursor-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ── Reduced motion ────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

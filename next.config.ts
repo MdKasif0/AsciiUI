@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Fully static site: `next build` writes plain HTML/CSS/JS to /out.
+  output: "export",
+  // Emit /styleguide/index.html so any static host serves clean URLs.
+  trailingSlash: true,
   turbopack: {
     rules: {
       "*.css": {

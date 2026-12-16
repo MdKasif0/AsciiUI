@@ -1,3 +1,51 @@
+# AsciiUI
+
+AsciiUI (asciiui.site) is a free library of ASCII art UI components. A visitor
+browses components, sees a live preview, clicks "Copy prompt", pastes it into
+their AI coding tool, and gets that exact component in their own website.
+
+## Stack
+
+- Next.js 16 (latest patch), App Router, TypeScript strict, `src/` directory
+- Tailwind CSS v4, ESLint, pnpm
+- Fully static: `output: "export"` in `next.config.ts`; `pnpm build` writes `/out`.
+- No database, no auth, no server code (route handlers, server actions,
+  middleware/proxy, ISR), no UI kit.
+- Font: JetBrains Mono variable, self-hosted from the official JetBrains release
+  via `next/font/local` (`src/fonts/jetbrains-mono/`, licence in `OFL.txt`).
+  Never switch to the Google Fonts version: its subsets can drop box-drawing
+  characters and break alignment.
+
+## Rules
+
+1. ASCII components have no dependencies except React.
+2. The live preview and the copied prompt always come from the same source file.
+3. All art is original, never copied from other sites.
+
+## Design rules
+
+- Mood: a calm terminal on an editorial grid. Not a neon hacker theme.
+- Colours (CSS variables in `src/app/globals.css`):
+  `--bg #08080A`, `--surface #0E0E11`, `--border #222228`, `--text #EDEDE8`,
+  `--muted #8A8A93`, `--accent #FFB000`.
+  Amber accent is only for active states, copy success and the cursor.
+- Square corners, 1px borders, no shadows, no gradients.
+- JetBrains Mono everywhere. Hero 56px (32px on mobile), body 15px,
+  labels 12px uppercase with wide tracking.
+- 8px spacing scale (`--spacing: 8px`, so `p-1` = 8px, `p-2` = 16px);
+  content max width 1200px (`max-w-content`).
+- UI transitions under 200ms. Respect `prefers-reduced-motion`.
+- ASCII art renders at `line-height: 1` in a `<pre>` with ligatures off so
+  box lines join with no gaps or drift. Glyphs overhang a line-height-1 box
+  by a few px: give the `<pre>` vertical padding (`py-1`) and its scroll
+  wrapper `overflow-y-hidden`. Check it at 375px wide.
+
+## Layout of the code
+
+- `src/app/layout.tsx` — root layout: header (wordmark, Components, GitHub) and footer
+- `src/components/ui/` — reusable `Button`, `Chip`, `Panel`
+- `src/app/styleguide/` — temporary styleguide (colours, type, controls, alignment test)
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
