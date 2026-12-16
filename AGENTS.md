@@ -45,6 +45,16 @@ their AI coding tool, and gets that exact component in their own website.
 - `src/app/layout.tsx` — root layout: header (wordmark, Components, GitHub) and footer
 - `src/components/ui/` — reusable `Button`, `Chip`, `Panel`
 - `src/app/styleguide/` — temporary styleguide (colours, type, controls, alignment test)
+- `src/ascii/<slug>.tsx` — one self-contained component per file (React only).
+  `src/ascii/meta.ts` holds the library metadata with no React imports;
+  `src/ascii/registry.ts` joins it with the components.
+- `src/lib/build-prompt.ts` — reads `src/ascii/<slug>.tsx` at build time (server only)
+  and fills the copy prompt. `pnpm check:prompts` checks every prompt contains its
+  file byte for byte; run it after touching a component or the template.
+- `src/app/components/` — library (search and category in `?q=&c=`) and
+  `[slug]` detail pages (playground, Prompt / Code / Usage tabs).
+- `src/components/CopyButton.tsx` — clipboard write inside the click handler,
+  falling back to a dialog with the text selected.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

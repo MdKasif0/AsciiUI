@@ -1,16 +1,30 @@
 import type { Metadata } from "next";
-import { Panel } from "@/components/ui/Panel";
+import { Suspense } from "react";
+import { META } from "@/ascii/meta";
+import { buildPrompt } from "@/lib/build-prompt";
+import { Library, LibraryView } from "./Library";
 
-export const metadata: Metadata = { title: "Components" };
+export const metadata: Metadata = {
+  title: "Components",
+  description: "Browse every AsciiUI component, see it live, and copy a prompt that adds it to your project.",
+};
 
 export default function ComponentsPage() {
+  // Built at build time from each src/ascii/<slug>.tsx: the same files the previews render.
+  const prompts = Object.fromEntries(META.map((m) => [m.slug, buildPrompt(m)]));
+
   return (
     <section className="mx-auto max-w-content px-2 py-6 sm:px-3 sm:py-8">
       <p className="label mb-2 text-muted">Library</p>
       <h1 className="text-hero-sm font-medium tracking-tight">Components</h1>
-      <Panel className="mt-4" title="Status">
-        <p className="text-muted">No components yet. The first ones land in the next step.</p>
-      </Panel>
+      <p className="mt-2 max-w-[60ch] text-muted">
+        {META.length} original ASCII components. Pick one, copy its prompt, paste it into your AI coding tool.
+      </p>
+      {/* Search and category live in the URL. useSearchParams needs a Suspense boundary for static export;
+          the fallback is the unfiltered library, so the exported HTML is never empty. */}
+      <Suspense fallback={<LibraryView prompts={prompts} initialQuery="" initialCategory="all" />}>
+        <Library prompts={prompts} />
+      </Suspense>
     </section>
   );
 }

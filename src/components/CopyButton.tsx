@@ -1,0 +1,99 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Button, type ButtonProps } from "@/components/ui/Button";
+
+type CopyButtonProps = Omit<ButtonProps, "onClick" | "children" | "active"> & {
+  /** The finished text, passed in ready-made so the clipboard write happens inside the click itself. */
+  text?: string;
+  /** Or read the text at click time (e.g. the frame on screen). Must be synchronous. */
+  getText?: () => string;
+  label?: string;
+  /** What screen readers hear after a copy, e.g. "Prompt copied". */
+  announce?: string;
+  /** Title of the fallback dialog. */
+  dialogTitle?: string;
+};
+
+/**
+ * Writes to the clipboard directly in the click handler (no fetch first: Safari
+ * drops clipboard writes that happen after an await). Shows "Copied ✓" for 2s.
+ * If the write fails, opens a dialog with the text selected for a manual copy.
+ */
+export function CopyButton({ text, getText, label = "Copy", announce = "Copied to clipboard", dialogTitle = "Copy this text", ...props }: CopyButtonProps) {
+  const [copied, setCopied] = useState(false);
+  const [fallback, setFallback] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!copied) return;
+    const t = setTimeout(() => setCopied(false), 2000);
+    return () => clearTimeout(t);
+  }, [copied]);
+
+  const copy = () => {
+    const value = getText ? getText() : (text ?? "");
+    const fail = () => setFallback(value);
+    try {
+      if (!navigator.clipboard?.writeText) return fail();
+      navigator.clipboard.writeText(value).then(() => setCopied(true), fail);
+    } catch {
+      fail();
+    }
+  };
+
+  return (
+    <>
+      <Button {...props} active={copied} onClick={copy}>
+        {copied ? "Copied ✓" : label}
+      </Button>
+      <span role="status" aria-live="polite" className="sr-only">
+        {copied ? announce : ""}
+      </span>
+      {fallback !== null && <CopyDialog title={dialogTitle} text={fallback} onClose={() => setFallback(null)} />}
+    </>
+  );
+}
+
+/** Modal with the text pre-selected, for browsers that refuse the clipboard. */
+function CopyDialog({ title, text, onClose }: { title: string; text: string; onClose: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  const area = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    d.showModal();
+    area.current?.focus();
+    area.current?.select();
+    return () => d.close();
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      onClose={onClose}
+      onClick={(e) => e.target === e.currentTarget && onClose()}
+      aria-labelledby="copy-dialog-title"
+      className="m-auto w-[min(720px,calc(100vw-32px))] border border-border bg-surface p-0 text-text backdrop:bg-bg/80"
+    >
+      <div className="flex items-center justify-between gap-2 border-b border-border px-2 py-1">
+        <h2 id="copy-dialog-title" className="label text-muted">
+          {title}
+        </h2>
+        <Button size="sm" variant="ghost" onClick={onClose}>
+          Close
+        </Button>
+      </div>
+      <div className="p-2">
+        <p className="mb-1 text-muted">Your browser blocked the clipboard. The text is selected: press Ctrl+C or ⌘C.</p>
+        <textarea
+          ref={area}
+          readOnly
+          value={text}
+          spellCheck={false}
+          className="h-[50vh] w-full resize-none border border-border bg-bg p-1 font-mono text-[13px] leading-normal text-text outline-none focus-visible:border-text"
+        />
+      </div>
+    </dialog>
+  );
+}

@@ -85,7 +85,8 @@
   code,
   kbd,
   pre,
-  samp {
+  samp,
+  textarea {
     font-variant-ligatures: none;
   }
 

@@ -1,0 +1,38 @@
+"use client";
+
+import type { Ref } from "react";
+import { getEntry } from "@/ascii/registry";
+import { cn } from "@/lib/cn";
+
+type ArtPreviewProps = {
+  slug: string;
+  /** Largest font size in px; the art shrinks below it to fit the box. */
+  maxFont?: number;
+  speed?: number;
+  paused?: boolean;
+  color?: string;
+  className?: string;
+  /** Take the preview out of focus order and clicks (e.g. inside a card link). */
+  inert?: boolean;
+  /** The element that holds the rendered art, e.g. for "Copy as text". */
+  artRef?: Ref<HTMLDivElement>;
+};
+
+/**
+ * Renders a component live, scaled to fit its box. The box is a size container,
+ * so the font size comes from the art's cols and rows (cells are 0.6em wide):
+ * min(max, 100cqw / (cols * 0.6), 100cqh / rows). The box needs a height.
+ */
+export function ArtPreview({ slug, maxFont = 14, speed, paused, color, className, inert, artRef }: ArtPreviewProps) {
+  const entry = getEntry(slug);
+  if (!entry) return null;
+  const { Component, cols, rows, animated } = entry;
+  const fontSize = `min(${maxFont}px, calc(100cqw / ${+(cols * 0.6).toFixed(2)}), calc(100cqh / ${rows}))`;
+  return (
+    <div className={cn("overflow-hidden", className)} style={{ containerType: "size" }} inert={inert}>
+      <div ref={artRef} className="flex h-full w-full items-center justify-center text-text" style={{ fontSize }}>
+        <Component color={color} {...(animated ? { speed, paused } : {})} />
+      </div>
+    </div>
+  );
+}
