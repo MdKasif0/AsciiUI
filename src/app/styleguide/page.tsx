@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { Panel } from "@/components/ui/Panel";
+import { CATEGORIES, registry } from "@/ascii/registry";
 import { InteractiveDemo } from "./InteractiveDemo";
 
 // Temporary page: remove once the component library has real pages.
@@ -118,6 +119,36 @@ export default function StyleguidePage() {
           <Panel>
             <p className="text-muted">A panel without a header bar.</p>
           </Panel>
+        </div>
+      </Section>
+
+      <Section label={`ASCII components · ${registry.length}`}>
+        <div className="grid gap-2 lg:grid-cols-2">
+          {registry.map(({ slug, name, category, description, animated, cols, rows, usage, Component }) => (
+            <Panel
+              key={slug}
+              className="min-w-0"
+              title={name}
+              actions={
+                <>
+                  <Chip>{CATEGORIES[category]}</Chip>
+                  {animated && <Chip>Animated</Chip>}
+                </>
+              }
+              flush
+            >
+              <div className="flex min-h-20 items-center overflow-x-auto overflow-y-hidden border-b border-border px-2 py-3 sm:px-3">
+                <Component className="py-1" />
+              </div>
+              <div className="flex flex-col gap-1 p-2 sm:px-3">
+                <p className="text-[13px] text-muted">{description}</p>
+                <p className="label text-muted">
+                  src/ascii/{slug}.tsx · {cols}×{rows}
+                </p>
+                <code className="block overflow-x-auto whitespace-pre text-[12px] text-muted">{usage}</code>
+              </div>
+            </Panel>
+          ))}
         </div>
       </Section>
 
