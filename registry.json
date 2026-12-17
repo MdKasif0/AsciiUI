@@ -2017,6 +2017,170 @@
         "page": "https://asciiui.site/animations/desert-highway/",
         "poster": "https://asciiui.site/posters/desert-highway.webp"
       }
+    },
+    {
+      "name": "campfire",
+      "type": "registry:component",
+      "title": "Campfire",
+      "description": "A campfire at night: flames rise from a heat field that cools as it climbs, embers drift up and wink out, sparks pop now and then, and the firelight breathes across the logs and the ground. Move your pointer near it to fan the flames. For community pages, \"join us\" sections and a friendly 404.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/campfire.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/campfire.tsx"
+        }
+      ],
+      "docs": "Import Campfire from your components folder (ascii/pieces/campfire) and place <Campfire />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "campfire",
+        "job": "Interaction and states",
+        "use": "A crackling fire under the stars",
+        "tags": [
+          "fire",
+          "night",
+          "warm",
+          "community",
+          "404",
+          "embers",
+          "cosy"
+        ],
+        "aspect": "16 / 9",
+        "component": "Campfire",
+        "page": "https://asciiui.site/animations/campfire/",
+        "poster": "https://asciiui.site/posters/campfire.webp"
+      }
+    },
+    {
+      "name": "rain-glass",
+      "type": "registry:component",
+      "title": "Rain on glass",
+      "description": "Rain on a window at night: drops swell, merge and slide down in fits and starts, leaving thin trails, and each one holds a small upside-down picture of the out-of-focus city behind. A rare flash of lightning is optional. For blogs, newsletters and music.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/rain-glass.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/rain-glass.tsx"
+        }
+      ],
+      "docs": "Import RainGlass from your components folder (ascii/pieces/rain-glass) and place <RainGlass />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "rain-glass",
+        "job": "Hero backgrounds",
+        "use": "Rain sliding down a window at night",
+        "tags": [
+          "rain",
+          "window",
+          "night",
+          "bokeh",
+          "moody",
+          "city",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "RainGlass",
+        "page": "https://asciiui.site/animations/rain-glass/",
+        "poster": "https://asciiui.site/posters/rain-glass.webp"
+      }
+    },
+    {
+      "name": "cloudscape",
+      "type": "registry:component",
+      "title": "Cloudscape",
+      "description": "A sea of clouds lit from the sun's side, with bright edges where they face it and shaded undersides, and rays of light breaking through the gaps. Three rows of cloud drift at their own pace and keep the upper middle calm for your headline. Time of day runs from dawn through noon to dusk. For SaaS and anything about the cloud.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/cloudscape.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/cloudscape.tsx"
+        }
+      ],
+      "docs": "Import Cloudscape from your components folder (ascii/pieces/cloudscape) and place <Cloudscape />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "cloudscape",
+        "job": "Hero backgrounds",
+        "use": "A sea of clouds with the sun behind",
+        "tags": [
+          "clouds",
+          "sky",
+          "sun",
+          "calm",
+          "saas",
+          "light",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "Cloudscape",
+        "page": "https://asciiui.site/animations/cloudscape/",
+        "poster": "https://asciiui.site/posters/cloudscape.webp"
+      }
+    },
+    {
+      "name": "growing-tree",
+      "type": "registry:component",
+      "title": "Growing tree",
+      "description": "A tree grows from a seed to a full canopy: its branches reach for the light, thicken as they carry more, and leaf out in the last stretch. Spring brings blossom; autumn turns the leaves and lets some fall on the wind. Growth follows the page's scroll or runs on its own, and every seed grows a different tree. For about pages, sustainability and how-we-grew stories.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/growing-tree.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/growing-tree.tsx"
+        }
+      ],
+      "docs": "Import GrowingTree from your components folder (ascii/pieces/growing-tree) and place <GrowingTree />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "growing-tree",
+        "job": "Interaction and states",
+        "use": "A tree that grows from a seed as you scroll",
+        "tags": [
+          "tree",
+          "growth",
+          "nature",
+          "scroll",
+          "story",
+          "seasons",
+          "generative"
+        ],
+        "aspect": "4 / 5",
+        "component": "GrowingTree",
+        "page": "https://asciiui.site/animations/growing-tree/",
+        "poster": "https://asciiui.site/posters/growing-tree.webp"
+      }
     }
   ]
 }

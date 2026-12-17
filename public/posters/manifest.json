@@ -68,6 +68,40 @@
         "aurora-ribbon-light.webp"
       ]
     },
+    "campfire": {
+      "source": "da6229875c7a5e30",
+      "files": [
+        "campfire.webp",
+        "campfire-classic.webp",
+        "campfire-detailed.webp",
+        "campfire-blocks.webp",
+        "campfire-braille.webp",
+        "campfire-dots.webp",
+        "campfire-dither.webp",
+        "campfire-tiles.webp",
+        "campfire-bricks.webp",
+        "campfire-phosphor.webp",
+        "campfire-sparse.webp",
+        "campfire-light.webp"
+      ]
+    },
+    "cloudscape": {
+      "source": "4e7b83c07600dcc3",
+      "files": [
+        "cloudscape.webp",
+        "cloudscape-classic.webp",
+        "cloudscape-detailed.webp",
+        "cloudscape-blocks.webp",
+        "cloudscape-braille.webp",
+        "cloudscape-dots.webp",
+        "cloudscape-dither.webp",
+        "cloudscape-tiles.webp",
+        "cloudscape-bricks.webp",
+        "cloudscape-phosphor.webp",
+        "cloudscape-sparse.webp",
+        "cloudscape-light.webp"
+      ]
+    },
     "desert-highway": {
       "source": "c6b8613a4a04bad8",
       "files": [
@@ -168,6 +202,23 @@
         "globe-phosphor.webp",
         "globe-sparse.webp",
         "globe-light.webp"
+      ]
+    },
+    "growing-tree": {
+      "source": "a80af34855d4fda2",
+      "files": [
+        "growing-tree.webp",
+        "growing-tree-classic.webp",
+        "growing-tree-detailed.webp",
+        "growing-tree-blocks.webp",
+        "growing-tree-braille.webp",
+        "growing-tree-dots.webp",
+        "growing-tree-dither.webp",
+        "growing-tree-tiles.webp",
+        "growing-tree-bricks.webp",
+        "growing-tree-phosphor.webp",
+        "growing-tree-sparse.webp",
+        "growing-tree-light.webp"
       ]
     },
     "horizon-grid": {
@@ -355,6 +406,23 @@
         "pulse-wave-phosphor.webp",
         "pulse-wave-sparse.webp",
         "pulse-wave-light.webp"
+      ]
+    },
+    "rain-glass": {
+      "source": "803f2f64b70253c8",
+      "files": [
+        "rain-glass.webp",
+        "rain-glass-classic.webp",
+        "rain-glass-detailed.webp",
+        "rain-glass-blocks.webp",
+        "rain-glass-braille.webp",
+        "rain-glass-dots.webp",
+        "rain-glass-dither.webp",
+        "rain-glass-tiles.webp",
+        "rain-glass-bricks.webp",
+        "rain-glass-phosphor.webp",
+        "rain-glass-sparse.webp",
+        "rain-glass-light.webp"
       ]
     },
     "ripple-field": {
