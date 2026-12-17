@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Empty inbox · https://asciiui.site/components/empty-inbox
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 

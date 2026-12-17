@@ -6,6 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { DOM_PIECES, posterSrc, type Piece } from "@/animations/catalog";
 import type { StyleName } from "@/animations/runtime/ascii-stage";
 import { useLive } from "./live";
+import { isPopular } from "@/lib/popularity";
 
 
 /**
@@ -61,7 +62,8 @@ export function PieceCard({ piece, style, priority }: { piece: Piece; style: str
         <h3 className="text-[15px] leading-snug text-ink">
           <Link href={href} className="outline-offset-4 hover:underline focus-visible:underline">{meta.name}</Link>
         </h3>
-        {live && (ready || dom) && <span className="shrink-0 border border-line px-[6px] text-[11px] leading-[18px] text-ink-2">Live</span>}
+        {live && (ready || dom) ? <span className="shrink-0 border border-line px-[6px] text-[11px] leading-[18px] text-ink-2">Live</span>
+          : isPopular("animation", meta.slug) && <span className="shrink-0 border border-line px-[6px] text-[11px] leading-[18px] text-ink-2">Popular</span>}
       </div>
       <p className="font-ui text-[13px] leading-snug text-ink-2">{meta.use}</p>
     </article>

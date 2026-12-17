@@ -1,4 +1,6 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
+// AsciiUI · Box card · https://asciiui.site/components/box-card
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 const TAU = 6.283185307179586;
 const RAMP = " .:-=+*#%@";

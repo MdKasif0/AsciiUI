@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Loading button · https://asciiui.site/components/loading-button
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from "react";
 

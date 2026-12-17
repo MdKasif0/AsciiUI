@@ -3,6 +3,21 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Licence, Cloudflare, screenshot tests, privacy-friendly analytics
+
+- **Licence on every piece.** Every file you copy or install carries a two-line MIT
+  header, and every detail page says the same under its title, linking to a new
+  plain-English `/license` page with the third-party licences. Runtime v1.1.1
+  (`asciiui-core`, `asciiui-stage`, `asciiui-media`): the header is the only change.
+- **Hosting moves to Cloudflare** (Workers Static Assets), with long caching for hashed
+  files, short caching for HTML, registry JSON and llms.txt, and CORS for `/r`, `/v1`
+  and llms files. Poster URLs now carry a content hash.
+- **Screenshot tests.** Playwright checks every detail page, the copy prompt, the
+  registry, the script tag and the reduced-motion poster on every pull request.
+- **Analytics without cookies.** Umami counts page views and copies, nothing about
+  you (`/privacy`). A "Most copied" order and "Popular" tags appear once there are
+  enough copies.
+
 ## 2026-12-17 — Four install channels
 
 - **shadcn registry.** Every component and piece installs with

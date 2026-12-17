@@ -59,7 +59,7 @@ export default function McpPage() {
             <SectionRail index={String(i + 1).padStart(2, "0")} id={s.id} title={s.name} />
             <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-12">
               <p className="text-body lg:col-span-5">{s.where}</p>
-              <Snippet className="lg:col-span-7" title={`${s.name} setup`} text={s.text} />
+              <Snippet className="lg:col-span-7" title={`${s.name} setup`} text={s.text} event={{ name: "install_mcp", slug: s.id }} />
             </div>
           </div>
         ))}

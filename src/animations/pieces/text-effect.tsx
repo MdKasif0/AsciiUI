@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Text effects · https://asciiui.site/animations/text-effect
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useMemo, useRef, type CSSProperties, type ElementType } from "react";
 

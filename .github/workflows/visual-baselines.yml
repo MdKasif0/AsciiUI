@@ -1,0 +1,37 @@
+# Refreshes the Linux screenshot baselines on a branch, after you've approved a visual change. Run it from the Actions
+# tab ("Run workflow", pick the branch). It commits tests/__screenshots__/linux to that branch; review the images in the
+# pull request before merging. It never runs on main.
+name: Visual baselines
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  baselines:
+    if: github.ref != 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:visual --update
+      - name: Commit the new baselines
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add tests/__screenshots__/linux
+          git diff --cached --quiet && echo "Baselines unchanged." && exit 0
+          git commit -m "Refresh the Linux screenshot baselines"
+          git push

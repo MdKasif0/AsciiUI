@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Fluid hero · https://asciiui.site/animations/fluid-hero
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { AsciiStage, pieceStage, type FieldContext, type PieceProps } from "../runtime/ascii-stage";

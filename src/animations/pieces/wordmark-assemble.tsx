@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Wordmark assemble · https://asciiui.site/animations/wordmark-assemble
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AsciiStage, ease, pieceStage, type FieldContext, type PieceProps } from "../runtime/ascii-stage";

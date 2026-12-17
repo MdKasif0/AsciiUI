@@ -85,7 +85,7 @@ export default function Home() {
                 <Link href="/components/" className={buttonClasses({ variant: "primary", size: "lg" })}>
                   Browse components
                 </Link>
-                <CopyButton size="lg" text={samplePrompt} label="Copy a sample prompt" announce="Sample prompt for Line spinner copied" dialogTitle="Sample prompt: Line spinner" />
+                <CopyButton size="lg" text={samplePrompt} label="Copy a sample prompt" announce="Sample prompt for Line spinner copied" dialogTitle="Sample prompt: Line spinner" event={{ name: "copy_prompt", slug: SAMPLE }} />
               </div>
               <p className="mt-2 text-small text-ink-2">The sample is the real prompt for the Line spinner.</p>
 
@@ -165,7 +165,7 @@ export default function Home() {
               <div className="flex min-w-0 flex-col">
                 <div className="flex h-5 items-center justify-between gap-2 border-b border-line pr-1 pl-2">
                   <h3 className="label text-ink-2">You copy</h3>
-                  <CopyButton size="sm" text={showcasePrompt} label="Copy prompt" announce={`Prompt for ${showcase.name} copied`} dialogTitle={`Prompt for ${showcase.name}`} />
+                  <CopyButton size="sm" text={showcasePrompt} label="Copy prompt" announce={`Prompt for ${showcase.name} copied`} dialogTitle={`Prompt for ${showcase.name}`} event={{ name: "copy_prompt", slug: showcase.slug }} />
                 </div>
                 <PromptLines text={showcasePrompt} label={`Prompt for ${showcase.name}`} className="h-[360px] bg-stage sm:h-[440px]" />
               </div>

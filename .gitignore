@@ -52,3 +52,10 @@ next-env.d.ts
 # The MCP package's build output (npm publish builds it)
 /packages/*/dist/
 /packages/*/node_modules/
+
+# wrangler dev state
+/.wrangler/
+
+# Playwright reports and run output (baselines in tests/__screenshots__ are committed)
+/playwright-report/
+/test-results/

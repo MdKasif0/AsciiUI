@@ -5,6 +5,8 @@
 import dynamic from "next/dynamic";
 import { createElement as h, type ComponentType } from "react";
 import type { PieceProps, PresetName, StyleName } from "./runtime/ascii-stage";
+import POSTER_VERSIONS_JSON from "./poster-versions.json";
+const POSTER_VERSIONS: Record<string, string> = POSTER_VERSIONS_JSON;
 
 /** The four jobs, in filter order. */
 export const JOBS = ["Hero backgrounds", "Brand and content", "Transitions and loaders", "Interaction and states"] as const;
@@ -81,4 +83,6 @@ export const lazyPiece = ({ meta, defaults }: { meta: PieceMeta; defaults: Recor
 
 /** Pieces drawn in the DOM (no glyph style, no canvas). */
 export const DOM_PIECES = new Set(["text-effect"]);
-export const posterSrc = (slug: string, style = "") => `/posters/${slug}${style && !DOM_PIECES.has(slug) ? `-${style}` : ""}.webp`;
+/** A poster's URL, with a hash of the piece's poster images (pnpm posters writes it): the host caches /posters for a year. */
+export const posterSrc = (slug: string, style = "") =>
+  `/posters/${slug}${style && !DOM_PIECES.has(slug) ? `-${style}` : ""}.webp${POSTER_VERSIONS[slug] ? `?v=${POSTER_VERSIONS[slug]}` : ""}`;

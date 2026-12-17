@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · ASCII video · https://asciiui.site/animations/ascii-video
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AsciiStage, pieceStage, type Callout, type FieldContext, type PieceProps } from "../runtime/ascii-stage";

@@ -1,5 +1,7 @@
 import type { FieldContext } from "./core";
-// asciiui-media v1.1.0
+// asciiui-media v1.1.1
+// AsciiUI · AsciiUI media field · https://asciiui.site/animations
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 /**
  * mediaField: turns the user's own image or video into a field for AsciiStage.

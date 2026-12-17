@@ -1,44 +1,46 @@
-# AsciiUI: static site headers, read by Netlify and Cloudflare Pages (other hosts: set the same headers there).
-# https://asciiui.site
-# Syntax: a path on its own line, then indented "Name: value" lines. Comments start with #.
+# AsciiUI: response headers, read by Cloudflare Workers Static Assets (and Netlify, which uses the same syntax).
+# A path on its own line, then indented "Name: value" lines; * matches the rest of a path. Every matching block applies.
+# Cache-Control is set by exactly one block per path, so values never get joined.
 
-# Cache HTML files
-/*.html
-  Cache-Control: public, max-age=0, must-revalidate
-
-# Cache web feeds (XML, RSS, sitemap)
-/sitemap*.xml
-  Cache-Control: public, max-age=86400
-
-# Prevent framing
-/
+# Everything: no framing, no MIME sniffing, a sane referrer.
+/*
   X-Frame-Options: DENY
-
-# Prevent MIME-type sniffing
-/*.js
   X-Content-Type-Options: nosniff
-/*.css
-  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
 
-# Referrer policy
-/
-  Referrer-Policy: strict-origin-when-downgrade
-
-# The <ascii-piece> script tag runs on other people's sites: its modules and font load cross-origin, and pieces read
-# the pixels of AsciiUI's demo media, so these paths allow any origin. Nothing here is private.
-/v1/asciiui.js
-  Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=3600
-/v1/pieces/*
-  Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=3600
+# Long cache. Next's build files have a hash in their names; posters carry ?v=<hash of the images> in every URL the
+# site writes (src/animations/poster-versions.json); /v1/chunks have a hash in their names.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+/posters/*
+  Cache-Control: public, max-age=31536000, immutable
 /v1/chunks/*
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=31536000, immutable
+
+# The script tag's entry points keep their names across releases (never a breaking change under /v1/), so they get a
+# day, not a year: a fix reaches every site that embeds them within a day.
+/v1/asciiui.js
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+/v1/pieces/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 /v1/fonts/*
   Access-Control-Allow-Origin: *
-  Cache-Control: public, max-age=86400
-/media/*
-  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable
+
+# Short cache: what tools read and must see fresh soon after a deploy.
 /r/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300, must-revalidate
+/llms.txt
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300, must-revalidate
+/llms-full.txt
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=300, must-revalidate
+
+# The script tag's pieces read the pixels of AsciiUI's demo media from other sites.
+/media/*
   Access-Control-Allow-Origin: *

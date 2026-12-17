@@ -1,0 +1,23 @@
+// Cloudflare Workers Static Assets: serves the static export in ./out, with no Worker script (DEPLOY.md).
+// `pnpm deploy` builds and uploads; the GitHub Action does the same on every push to main.
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "asciiui",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./out",
+    // next.config.ts sets trailingSlash: /components/ is components/index.html, /components redirects there.
+    "html_handling": "auto-trailing-slash",
+    // Missing paths get out/404.html with a 404 status.
+    "not_found_handling": "404-page"
+  },
+  // A *.workers.dev address and preview URLs for each uploaded version, also once the domain is attached.
+  "workers_dev": true,
+  "preview_urls": true
+
+  // Once asciiui.site is active on Cloudflare (DEPLOY.md, step 4), attach it here or in the dashboard:
+  // "routes": [
+  //   { "pattern": "asciiui.site", "custom_domain": true },
+  //   { "pattern": "www.asciiui.site", "custom_domain": true }
+  // ]
+}

@@ -1,4 +1,6 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
+// AsciiUI · Ticket stub · https://asciiui.site/components/ticket-stub
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 type Cell = [text: string, opacity: number];
 const BARS = "█▌▐▍▎ "; // bar widths for the barcode
