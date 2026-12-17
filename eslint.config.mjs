@@ -9,6 +9,9 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    // wrangler dev's scratch output, and other sessions' worktrees.
+    ".wrangler/**",
+    ".claude/**",
     "out/**",
     "build/**",
     "next-env.d.ts",

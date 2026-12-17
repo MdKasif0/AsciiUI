@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Wave bars · https://asciiui.site/components/wave-bars
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 

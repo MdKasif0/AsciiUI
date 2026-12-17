@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Terrain wave · https://asciiui.site/animations/terrain-wave
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { AsciiStage, pieceStage, type FieldContext, type PieceProps } from "../runtime/ascii-stage";

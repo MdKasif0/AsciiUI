@@ -10,6 +10,7 @@ import { buildAnimationPrompt, parseUsage, usage } from "../src/lib/animation-pr
 import { MOVED } from "../src/lib/moved.ts";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
+import { headerFiles, headerProblems } from "./license-headers.ts";
 
 const NOT_COMPONENTS = new Set(["registry.ts", "meta.ts"]);
 const failures: string[] = [];
@@ -82,6 +83,37 @@ for (const [slug, to] of Object.entries(MOVED)) {
   if (!hostRedirects.split("\n").some((l) => l.split(/\s+/).slice(0, 2).join(" ") === `/components/${slug} ${to}`)) failures.push(`${slug}: no line for it in public/_redirects`);
 }
 
+// The licence header: in every source file users receive, and so in every copied prompt, every registry item and every
+// script-tag file. The built channels (public/r, public/v1) are checked when they exist: prebuild runs this check last.
+const headerOf = new Map(headerFiles().map((f) => [f.path, f.header]));
+failures.push(...headerProblems());
+for (const meta of META) if (!buildPrompt(meta).includes(headerOf.get(`src/ascii/${meta.slug}.tsx`)!)) failures.push(`${meta.slug}: prompt has no licence header`);
+for (const slug of pieces) {
+  const prompt = buildAnimationPrompt({ slug, name: slug, job: "Test", component: "X", files: pieceFiles(slug).files, settings: {}, defaults: {} });
+  for (const f of pieceFiles(slug).files) {
+    const header = headerOf.get(f.path.replace(/^ascii\/pieces\//, "src/animations/pieces/").replace(/^ascii\/runtime\//, "src/animations/runtime/"));
+    if (!header || !prompt.includes(header)) failures.push(`${slug}: prompt's ${f.path} has no licence header`);
+  }
+}
+const built: string[] = [];
+const registry = JSON.parse(readFileSync(join(process.cwd(), "registry.json"), "utf8")) as { items: { name: string; files: { path: string }[] }[] };
+if (existsSync(join(process.cwd(), "public", "r"))) {
+  for (const item of registry.items) {
+    const json = JSON.parse(readFileSync(join(process.cwd(), "public", "r", `${item.name}.json`), "utf8")) as { files: { path: string; content: string }[] };
+    for (const f of json.files) if (!f.content.includes(headerOf.get(f.path) ?? "\0")) failures.push(`public/r/${item.name}.json: ${f.path} has no licence header`);
+  }
+  built.push(`${registry.items.length} registry items`);
+}
+const v1 = join(process.cwd(), "public", "v1");
+if (existsSync(v1)) {
+  for (const slug of pieces) {
+    const js = readFileSync(join(v1, "pieces", `${slug}.js`), "utf8");
+    if (!js.startsWith(headerOf.get(`src/animations/pieces/${slug}.tsx`)!)) failures.push(`public/v1/pieces/${slug}.js: does not start with its licence header`);
+  }
+  for (const f of ["asciiui.js", ...readdirSync(join(v1, "chunks")).map((c) => `chunks/${c}`)]) if (!readFileSync(join(v1, f), "utf8").split("\n")[1]?.startsWith("// MIT licence.")) failures.push(`public/v1/${f}: no licence header`);
+  built.push(`${pieces.length} script-tag pieces`);
+}
+
 // registry.json is generated from the same sources: it must be current (and valid against shadcn's schema).
 try { execFileSync(process.execPath, [join(process.cwd(), "scripts", "registry.ts"), "--check"], { stdio: "pipe" }); }
 catch (e) { failures.push(String((e as { stderr?: Buffer }).stderr ?? e).trim()); }
@@ -92,3 +124,4 @@ if (failures.length) {
 }
 console.log(`\nAll ${META.length} component prompts contain their source file byte for byte.`);
 console.log(`All ${pieces.length} animation prompts carry their files byte for byte, and their usage matches the settings. The grid's style labels match the runtime. ${Object.keys(MOVED).length} moved pages redirect.`);
+console.log(`Licence header in all ${headerFiles().length} source files and their prompts${built.length ? `, ${built.join(" and ")}` : " (build to check the registry and script-tag files too)"}.`);

@@ -1,5 +1,7 @@
-export const ASCIIUI_CORE = "1.1.0";
-// asciiui-core v1.1.0
+export const ASCIIUI_CORE = "1.1.1";
+// asciiui-core v1.1.1
+// AsciiUI · AsciiUI engine · https://asciiui.site/animations
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 /**
  * The AsciiUI engine, with no framework: draws an ASCII field to a <canvas> on a grid of cells.

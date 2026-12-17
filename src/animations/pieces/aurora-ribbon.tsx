@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Aurora ribbon · https://asciiui.site/animations/aurora-ribbon
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { AsciiStage, pieceStage, type FieldContext, type PieceProps } from "../runtime/ascii-stage";

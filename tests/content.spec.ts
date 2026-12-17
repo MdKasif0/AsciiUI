@@ -1,0 +1,134 @@
+// What the channels hand out: the Copy prompt text, the registry JSON, the script tag, and the reduced-motion poster.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { expect, test, type Page } from "@playwright/test";
+import { registryItemSchema } from "shadcn/schema";
+import { META } from "../src/ascii/meta.ts";
+import { buildPrompt } from "../src/lib/build-prompt.ts";
+import { pieceFiles } from "../src/lib/animation-files.ts";
+import { installCommand, registryName } from "../src/lib/install.ts";
+import { headerFiles } from "../scripts/license-headers.ts";
+import { settle } from "./settle.ts";
+
+const root = process.cwd();
+const header = new Map(headerFiles().map((f) => [f.path, f.header]));
+
+/** Records analytics events instead of sending them (the tracker never loads in tests). */
+async function recordEvents(page: Page) {
+  await page.addInitScript(() => {
+    const w = window as unknown as { __events: unknown[]; umami: unknown };
+    w.__events = [];
+    w.umami = { track: (event: string, data: unknown) => w.__events.push([event, data]) };
+  });
+}
+const events = (page: Page) => page.evaluate(() => (window as unknown as { __events: unknown[] }).__events);
+const clipboard = (page: Page) => page.evaluate(() => navigator.clipboard.readText());
+
+test.describe("copy", () => {
+  test.use({ permissions: ["clipboard-read", "clipboard-write"] });
+
+  test("a component's Copy prompt is the built prompt, with the file and its licence header", async ({ page }) => {
+    const meta = META.find((m) => m.slug === "box-card")!;
+    await recordEvents(page);
+    await page.goto("/components/box-card/");
+    const panel = page.getByRole("region", { name: "Box card prompt and code" });
+    await panel.getByRole("tab", { name: "Prompt" }).click();
+    await panel.getByRole("button", { name: "Copy prompt" }).click();
+    await expect(panel.getByRole("button", { name: "✓ Copied" })).toBeVisible();
+    const text = await clipboard(page);
+    expect(text).toBe(buildPrompt(meta));
+    expect(text).toContain(readFileSync(join(root, "src/ascii/box-card.tsx"), "utf8"));
+    expect(text).toContain(header.get("src/ascii/box-card.tsx")!);
+    expect(await events(page)).toEqual([["copy_prompt", { slug: "box-card" }]]);
+  });
+
+  test("a component's Install tab copies the shadcn command", async ({ page }) => {
+    await recordEvents(page);
+    await page.goto("/components/line-spinner/");
+    await page.getByRole("region", { name: "Line spinner prompt and code" }).getByRole("button", { name: "Copy install" }).click();
+    expect(await clipboard(page)).toBe(installCommand("line-spinner", "npm"));
+    expect(await events(page)).toEqual([["copy_install", { slug: "line-spinner" }]]);
+  });
+
+  test("an animation's Copy prompt carries every file it needs, byte for byte", async ({ page }) => {
+    await recordEvents(page);
+    await page.goto("/animations/medusa/");
+    await page.getByRole("tab", { name: "Prompt" }).click();
+    await page.getByRole("button", { name: "Copy prompt" }).click();
+    const text = await clipboard(page);
+    for (const f of pieceFiles("medusa").files) {
+      expect(text).toContain(`<file path="${f.path}">\n${f.source}`);
+      expect(f.source).toContain(`// MIT licence. Free for personal and commercial use. No credit needed.`);
+    }
+    expect(await events(page)).toEqual([["copy_prompt", { slug: "medusa" }]]);
+  });
+});
+
+test("every registry item is valid, carries its source byte for byte with the header, and allows any origin", async ({ request }) => {
+  const registry = JSON.parse(readFileSync(join(root, "registry.json"), "utf8")) as { items: { name: string }[] };
+  expect(registry.items.length).toBeGreaterThan(40);
+  for (const { name } of registry.items) {
+    const res = await request.get(`/r/${name}.json`);
+    expect(res.ok(), name).toBe(true);
+    expect(res.headers()["access-control-allow-origin"], name).toBe("*");
+    const item = await res.json();
+    expect(registryItemSchema.safeParse(item).success, name).toBe(true);
+    for (const f of item.files as { path: string; content: string }[]) {
+      expect(f.content, `${name}: ${f.path}`).toBe(readFileSync(join(root, f.path), "utf8"));
+      expect(f.content, `${name}: ${f.path}`).toContain(header.get(f.path)!);
+    }
+  }
+  const medusa = await (await request.get(`/r/${registryName("animation", "medusa")}.json`)).json();
+  expect(medusa.registryDependencies).toContain("https://asciiui.site/r/ascii-stage.json");
+});
+
+test("the script tag draws a piece on a plain HTML page", async ({ page }) => {
+  // A plain page on the same server: no Next, no React, only the script tag and the element.
+  await page.route("**/script-tag-test.html", (route) => route.fulfill({
+    contentType: "text/html",
+    body: `<!doctype html><html><body style="margin:0;background:#000">
+      <script type="module" src="/v1/asciiui.js"></script>
+      <ascii-piece name="medusa" preset="specimen" style="display:block;width:800px"></ascii-piece>
+    </body></html>`,
+  }));
+  await page.goto("/script-tag-test.html");
+  const piece = page.locator("ascii-piece");
+  await page.waitForFunction(() => {
+    const c = document.querySelector("ascii-piece")?.shadowRoot?.querySelector("canvas");
+    if (!c || !c.width) return false;
+    const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+    for (let i = 3; i < d.length; i += 64) if (d[i] && d[i - 1] + d[i - 2] + d[i - 3] > 30) return true;
+    return false;
+  });
+  await page.evaluate(() => document.fonts.ready);
+  await page.waitForTimeout(300);
+  await expect(piece).toHaveScreenshot("script-tag-medusa.png");
+  const js = await (await page.request.get("/v1/pieces/medusa.js")).text();
+  expect(js.startsWith(header.get("src/animations/pieces/medusa.tsx")!)).toBe(true);
+});
+
+test.describe("reduced motion", () => {
+  test("the stage shows the poster frame and a Play button, and Play starts it", async ({ page }) => {
+    await page.goto("/animations/medusa/");
+    await settle(page);
+    const play = page.getByRole("button", { name: "Play animation" }).first();
+    await expect(play).toBeVisible();
+    const stage = page.locator("main canvas").first();
+    const frame = () => stage.evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+    const still = await frame();
+    await page.waitForTimeout(500);
+    expect(await frame()).toBe(still);
+    await expect(stage).toHaveScreenshot("reduced-motion-poster.png");
+    await play.click();
+    await expect(page.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
+    await expect.poll(frame, { timeout: 5_000 }).not.toBe(still);
+  });
+
+  test("without reduced motion the stage runs and offers Pause", async ({ browser }) => {
+    const context = await browser.newContext({ reducedMotion: "no-preference", viewport: { width: 1200, height: 900 } });
+    const page = await context.newPage();
+    await page.goto("/animations/medusa/");
+    await expect(page.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
+    await context.close();
+  });
+});

@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Pagoda dusk · https://asciiui.site/animations/pagoda-dusk
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useMemo, useRef } from "react";
 import { AsciiStage, pieceStage, type FieldContext, type PieceProps } from "../runtime/ascii-stage";

@@ -1,4 +1,6 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
+// AsciiUI · Block-letter banner · https://asciiui.site/components/block-banner
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 // Original 5x5 bitmap font. Rows are separated by spaces; "#" is filled.
 const FONT: Record<string, string> = {

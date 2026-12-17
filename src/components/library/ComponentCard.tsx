@@ -4,6 +4,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { catalogueNo } from "@/components/editorial/Editorial";
 import { cn } from "@/lib/cn";
 import { ArtPreview } from "./ArtPreview";
+import { isPopular } from "@/lib/popularity";
 
 type ComponentCardProps = {
   meta: AsciiMeta;
@@ -27,7 +28,10 @@ export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2", size
     <article className={cn("@container group relative flex h-full min-w-0 flex-col bg-stage transition-colors duration-150 hover:bg-panel has-[a:active]:bg-panel", className)}>
       <div className="label flex items-center justify-between gap-1 px-2 pt-2 text-ink-2">
         <span className="nums">No. {no}</span>
-        <span className="truncate">{CATEGORIES[meta.category]}</span>
+        <span className="flex min-w-0 items-center gap-1">
+          {isPopular("component", meta.slug) && <span className="shrink-0 border border-line px-[6px] text-[11px] leading-[18px]">Popular</span>}
+          <span className="truncate">{CATEGORIES[meta.category]}</span>
+        </span>
       </div>
       {/* Inert: the card is one link, so previews of buttons must not take clicks or focus. */}
       <ArtPreview
@@ -47,7 +51,7 @@ export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2", size
           </Link>
         </Heading>
         <div className="relative z-10 shrink-0">
-          <CopyButton size="sm" text={prompt} label="Copy prompt" announce={`Prompt for ${meta.name} copied`} dialogTitle={`Prompt for ${meta.name}`} />
+          <CopyButton size="sm" text={prompt} label="Copy prompt" announce={`Prompt for ${meta.name} copied`} dialogTitle={`Prompt for ${meta.name}`} event={{ name: "copy_prompt", slug: meta.slug }} />
         </div>
       </div>
     </article>

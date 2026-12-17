@@ -1,5 +1,7 @@
 "use client";
-// asciiui-stage v1.1.0
+// asciiui-stage v1.1.1
+// AsciiUI · AsciiStage runtime · https://asciiui.site/animations
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 /**
  * AsciiStage: the React wrapper around the engine in core.ts (createStage). React only.

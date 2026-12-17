@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Bracket button · https://asciiui.site/components/bracket-button
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useRef, useState, type ButtonHTMLAttributes, type CSSProperties } from "react";
 

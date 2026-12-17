@@ -13,7 +13,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, type Page } from "playwright";
-import { manifestPath, pieceSlugs, postersDir, posterFiles, readManifest, root, sourceHash } from "./poster-files.ts";
+import { manifestPath, pieceSlugs, postersDir, posterFiles, readManifest, root, sourceHash, versionsPath, versionsText } from "./poster-files.ts";
 
 const flags = process.argv.slice(2).filter((a) => a.startsWith("--")), only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const ogOnly = flags.includes("--og");
@@ -80,6 +80,7 @@ if (!ogOnly) {
     writeFileSync(manifestPath, JSON.stringify({ pieces: Object.fromEntries(Object.entries(manifest.pieces).sort(([a], [b]) => a.localeCompare(b))) }, null, 2) + "\n");
   }
   console.log(`\n${(total / 1024 / 1024).toFixed(2)} MB written to public/posters`);
+  writeFileSync(versionsPath, versionsText());
 }
 
 // Social cards: the posterT frame full bleed, with the piece's name.

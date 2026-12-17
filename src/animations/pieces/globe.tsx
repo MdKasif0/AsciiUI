@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Network globe · https://asciiui.site/animations/globe
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useMemo, useRef } from "react";
 import { AsciiStage, pieceStage, type Callout, type FieldContext, type PieceProps } from "../runtime/ascii-stage";
