@@ -554,6 +554,37 @@
       }
     },
     {
+      "name": "terminal-demo",
+      "type": "registry:component",
+      "title": "Terminal install demo",
+      "description": "Types your commands at a human pace, prints their output, blinks a block cursor and copies only the commands.",
+      "categories": [
+        "component",
+        "cards-and-frames"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/terminal-demo.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/terminal-demo.tsx"
+        }
+      ],
+      "docs": "Use it like this: <TerminalDemo title=\"~/my-app\" lines={[{ type: \"cmd\", text: \"npx shadcn@latest add https://asciiui.site/r/sparkline.json\" }, { type: \"ok\", text: \"Checking registry.\" }, { type: \"ok\", text: \"Created 1 file:\" }, { type: \"out\", text: \"  - components/ascii/sparkline.tsx\" }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "terminal-demo",
+        "category": "Cards and frames",
+        "tags": [
+          "terminal",
+          "install",
+          "cli",
+          "copy"
+        ],
+        "usage": "<TerminalDemo title=\"~/my-app\" lines={[{ type: \"cmd\", text: \"npx shadcn@latest add https://asciiui.site/r/sparkline.json\" }, { type: \"ok\", text: \"Checking registry.\" }, { type: \"ok\", text: \"Created 1 file:\" }, { type: \"out\", text: \"  - components/ascii/sparkline.tsx\" }]} />",
+        "page": "https://asciiui.site/components/terminal-demo/"
+      }
+    },
+    {
       "name": "wave-divider",
       "type": "registry:component",
       "title": "Wave divider",
@@ -675,6 +706,130 @@
         ],
         "usage": "<EmptyInbox title=\"Inbox zero\" actionLabel=\"Refresh\" onAction={refresh} />",
         "page": "https://asciiui.site/components/empty-inbox/"
+      }
+    },
+    {
+      "name": "sparkline",
+      "type": "registry:component",
+      "title": "Sparkline",
+      "description": "A one-line chart of your numbers in ▁▂▃▄▅▆▇█, with the last value and the range. A hidden table reads the values out.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/sparkline.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/sparkline.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Sparkline values={[12, 18, 15, 22, 30, 27, 35]} title=\"Signups per day\" range />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "sparkline",
+        "category": "Data",
+        "tags": [
+          "chart",
+          "data",
+          "trend",
+          "inline"
+        ],
+        "usage": "<Sparkline values={[12, 18, 15, 22, 30, 27, 35]} title=\"Signups per day\" range />",
+        "page": "https://asciiui.site/components/sparkline/"
+      }
+    },
+    {
+      "name": "bar-chart",
+      "type": "registry:component",
+      "title": "Bar chart",
+      "description": "Horizontal bars of █ that end in eighth-blocks for precision, with aligned labels and a value column.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/bar-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/bar-chart.tsx"
+        }
+      ],
+      "docs": "Use it like this: <BarChart title=\"Visits by browser\" unit=\"%\" data={[{ label: \"Chrome\", value: 61.4 }, { label: \"Safari\", value: 24.1 }, { label: \"Firefox\", value: 5.3 }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "bar-chart",
+        "category": "Data",
+        "tags": [
+          "chart",
+          "data",
+          "bars",
+          "compare"
+        ],
+        "usage": "<BarChart title=\"Visits by browser\" unit=\"%\" data={[{ label: \"Chrome\", value: 61.4 }, { label: \"Safari\", value: 24.1 }, { label: \"Firefox\", value: 5.3 }]} />",
+        "page": "https://asciiui.site/components/bar-chart/"
+      }
+    },
+    {
+      "name": "contribution-graph",
+      "type": "registry:component",
+      "title": "Contribution graph",
+      "description": "A year of activity as a seven-row week grid in · ░ ▒ ▓ █, with month labels and a total worked out from your days.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/contribution-graph.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/contribution-graph.tsx"
+        }
+      ],
+      "docs": "Use it like this: <ContributionGraph noun=\"commit\" days={[{ date: \"2026-12-16\", count: 3 }, { date: \"2026-12-17\", count: 5 }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "contribution-graph",
+        "category": "Data",
+        "tags": [
+          "chart",
+          "data",
+          "calendar",
+          "activity"
+        ],
+        "usage": "<ContributionGraph noun=\"commit\" days={[{ date: \"2026-12-16\", count: 3 }, { date: \"2026-12-17\", count: 5 }]} />",
+        "page": "https://asciiui.site/components/contribution-graph/"
+      }
+    },
+    {
+      "name": "uptime-bars",
+      "type": "registry:component",
+      "title": "Uptime bars",
+      "description": "One █ per day in three colours for up, degraded and down, with a key and the uptime worked out from the days.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/uptime-bars.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/uptime-bars.tsx"
+        }
+      ],
+      "docs": "Use it like this: <UptimeBars name=\"API\" days={[{ date: \"2026-12-16\", status: \"up\" }, { date: \"2026-12-17\", status: \"degraded\" }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "uptime-bars",
+        "category": "Data",
+        "tags": [
+          "status",
+          "data",
+          "uptime",
+          "monitoring"
+        ],
+        "usage": "<UptimeBars name=\"API\" days={[{ date: \"2026-12-16\", status: \"up\" }, { date: \"2026-12-17\", status: \"degraded\" }]} />",
+        "page": "https://asciiui.site/components/uptime-bars/"
       }
     },
     {

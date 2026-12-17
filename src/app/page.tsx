@@ -115,6 +115,12 @@ export default function Home() {
           <p className="max-w-[56ch] text-[15px] text-ink-2">Animated pieces for real pages: hero backgrounds, logos, loaders and 404s. Change the look, then copy a prompt with your settings.</p>
           <Link href="/animations/" className={buttonClasses({ variant: "quiet" })}>Browse animations</Link>
         </div>
+        <div className="border-t border-line">
+          <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-2 px-2 py-3 font-ui sm:px-3">
+            <p className="max-w-[56ch] text-[15px] text-ink-2">Have a picture or a short clip? Turn it into ASCII art in your browser, in ten glyph styles. Your file never leaves your device.</p>
+            <Link href="/convert/" className={buttonClasses({ variant: "quiet" })}>Convert an image to ASCII</Link>
+          </div>
+        </div>
       </section>
 
       <div className="mx-auto max-w-content px-2 sm:px-3">

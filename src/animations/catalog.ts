@@ -38,7 +38,8 @@ export const PREVIEWS: Record<string, Record<string, unknown>> = {
       h("a", { href: "#", style: { display: "inline-block", padding: "10px 18px", background: "#F4F1EA", color: "#0B0B0C", textDecoration: "none", fontSize: 15 } }, "Get started")),
   },
   "text-effect": {
-    style: { margin: 0, padding: "clamp(24px, 6vw, 80px)", color: "#F4F1EA", fontFamily: ui, fontSize: "clamp(32px, 6vw, 72px)", lineHeight: 1.05, letterSpacing: "-0.02em", fontWeight: 600 },
+    // No colour of its own: the text takes the stage's (light on black, dark ink on a white stage).
+    style: { margin: 0, padding: "clamp(24px, 6vw, 80px)", fontFamily: ui, fontSize: "clamp(32px, 6vw, 72px)", lineHeight: 1.05, letterSpacing: "-0.02em", fontWeight: 600 },
   },
   "scramble-reveal": { loop: true },
   "signal-lost": {
@@ -83,6 +84,9 @@ export const lazyPiece = ({ meta, defaults }: { meta: PieceMeta; defaults: Recor
 
 /** Pieces drawn in the DOM (no glyph style, no canvas). */
 export const DOM_PIECES = new Set(["text-effect"]);
-/** A poster's URL, with a hash of the piece's poster images (pnpm posters writes it): the host caches /posters for a year. */
-export const posterSrc = (slug: string, style = "") =>
-  `/posters/${slug}${style && !DOM_PIECES.has(slug) ? `-${style}` : ""}.webp${POSTER_VERSIONS[slug] ? `?v=${POSTER_VERSIONS[slug]}` : ""}`;
+/**
+ * A piece's poster: its default look, a glyph style's, or (light) its default look drawn transparent on white. The URL
+ * carries a hash of the piece's poster images (pnpm posters writes it): the host caches /posters for a year.
+ */
+export const posterSrc = (slug: string, style = "", light = false) =>
+  `/posters/${slug}${light ? "-light" : style && !DOM_PIECES.has(slug) ? `-${style}` : ""}.webp${POSTER_VERSIONS[slug] ? `?v=${POSTER_VERSIONS[slug]}` : ""}`;

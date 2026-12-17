@@ -30,7 +30,8 @@ export const isDomPiece = (slug: string) => !source(slug).includes("../runtime/a
 /** The aspect from the piece's meta: posters are 1200 wide at it, or 960 × 1200 for a 4 / 5 piece. */
 export const pieceAspect = (slug: string) => /aspect: "([\d. ]+\/[\d. ]+)"/.exec(source(slug))?.[1] ?? "16 / 9";
 
-export const posterFiles = (slug: string) => (isDomPiece(slug) ? [""] : ["", ...styleNames()]).map((s) => `${slug}${s ? `-${s}` : ""}.webp`);
+/** The default look, one per glyph style (canvas pieces), and the light poster: transparent on white. */
+export const posterFiles = (slug: string) => [...(isDomPiece(slug) ? [""] : ["", ...styleNames()]), "light"].map((s) => `${slug}${s ? `-${s}` : ""}.webp`);
 
 export function readManifest(): Manifest {
   try { return JSON.parse(readFileSync(manifestPath, "utf8")) as Manifest; } catch { return { pieces: {} }; }

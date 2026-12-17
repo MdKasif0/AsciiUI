@@ -10,7 +10,8 @@ import { SectionRail, catalogueNo } from "@/components/editorial/Editorial";
 import { Playground } from "./Playground";
 import { CodeTabs } from "./CodeTabs";
 import { LicenseLine } from "@/components/LicenseLine";
-import { PACKAGE_MANAGERS, installCommand, registryName } from "@/lib/install";
+import { PACKAGE_MANAGERS, componentScriptName, installCommand, registryName, scriptTag, usageProps } from "@/lib/install";
+import { pieceSlugs } from "@/lib/animation-meta";
 
 export const dynamicParams = false;
 
@@ -108,6 +109,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
             hint: "Adds this file to your components folder with the shadcn CLI (run shadcn init first if the project has no components.json).",
             variants: PACKAGE_MANAGERS.map((p) => ({ id: p.id, text: installCommand(registryName("component", slug), p.id) })),
           },
+          { id: "html", label: "HTML", text: scriptTag(componentScriptName(slug, pieceSlugs()), usageProps(meta.usage)), hint: "For any website, with no build step: paste it into an embed or custom HTML block. Props go in props='…' as JSON. Guides: asciiui.site/install" },
           { id: "prompt", label: "Prompt", event: { name: "copy_prompt", slug }, text: prompt, hint: "Paste into your AI coding tool. It adds this exact file to your project." },
           { id: "code", label: "Code", text: source, hint: `src/ascii/${slug}.tsx · React only, no other dependencies` },
           { id: "usage", label: "Usage", text: meta.usage, hint: "Props shown with their example values" },

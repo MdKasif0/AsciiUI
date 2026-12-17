@@ -108,7 +108,8 @@ export default function SignalLost(props: SignalLostProps) {
       <AsciiStage {...stage} field={field} posterT={meta.posterT} ariaLabel={p.ariaLabel ?? `${p.text}. ${p.message}`} />
       {/* The message and your link are real text, sharp at any size and readable by everyone. */}
       <div style={{ position: "absolute", left: 0, right: 0, top: "62%", display: "flex", flexDirection: "column", alignItems: "center", gap: "clamp(6px, 2.4cqw, 16px)", padding: "0 16px", textAlign: "center" }}>
-        {p.message && <p style={{ margin: 0, color: p.ink, fontFamily: p.font, fontSize: "clamp(11px, 2.4cqw, 20px)", textShadow: "0 0 8px #000, 0 0 2px #000" }}>{p.message}</p>}
+        {/* Drawn without a background, the message takes the page's text colour (unless ink is changed) and drops its dark halo. */}
+        {p.message && <p style={{ margin: 0, color: p.transparent && p.ink === defaults.ink ? "currentColor" : p.ink, fontFamily: p.font, fontSize: "clamp(11px, 2.4cqw, 20px)", textShadow: p.transparent ? undefined : "0 0 8px #000, 0 0 2px #000" }}>{p.message}</p>}
         {p.children}
       </div>
     </div>

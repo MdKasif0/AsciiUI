@@ -96,6 +96,14 @@ interface text, no uppercase labels).
   `ctx.rand`, `ctx.hash` and `ctx.t`, never `Math.random()` or `Date.now()`.
 - Decorative low-contrast text goes in an `inert`, `aria-hidden` container, or
   axe flags its contrast.
+- Light pages: components use `currentColor`. Pieces take `transparent`; the engine
+  reads the backdrop (the stage's background, or the page's behind it) and on a light
+  one flips glyph colours to the same contrast on white and drops glow, scanlines and
+  grain. A piece's DOM text (labels, readouts) follows the page's colour when
+  transparent. Detail pages have a Black / White / Checkerboard stage switch.
+- Data components (`category: "data"`) draw only the numbers they are given: an empty
+  state for no data, a visually hidden table for screen readers, and nothing invented.
+  The site's demo data is in `src/lib/component-examples.ts`, not in the components.
 
 ## Layout of the code
 
@@ -120,8 +128,8 @@ interface text, no uppercase labels).
   to every piece, so keep them readable. The wrapper re-exports the core by name (no
   `export *` in a "use client" file), so pieces import only `../runtime/ascii-stage`.
   Each file's version line comes second, after its first statement (the shadcn CLI
-  strips comments above a file's first statement): `// asciiui-core v1.1.1`,
-  `// asciiui-stage v1.1.1`, `// asciiui-media v1.1.1`. It lets a prompt say to skip a
+  strips comments above a file's first statement): `// asciiui-core v1.2.0`,
+  `// asciiui-stage v1.1.1`, `// asciiui-media v1.2.0`. It lets a prompt say to skip a
   file the user already has: bump it whenever the file changes. The core holds the 10 styles
   (Classic, Detailed, Blocks, Braille, Round dots, Dither, Tiles, Bricks, Phosphor,
   Sparse), the palettes, the 10 presets (`PRESETS`), callouts, `createRenderer` (the
@@ -179,8 +187,14 @@ interface text, no uppercase labels).
   last git tag.
 - `scripts/new.ts` — `pnpm new:piece` and `pnpm new:component`: a file from `templates/` with its licence header,
   registered in every list above. Keep it working when those lists change shape. `CONTRIBUTING.md` is the guide.
+- `src/app/convert/` — the image to ASCII converter: the animation Studio in convert mode
+  (`DropZone.tsx`: drop, paste, samples, the 60 s / 1080p limits) on the ASCII video
+  piece. Files stay in the browser. Samples in `public/convert/` are drawn by
+  `scripts/convert-samples.ts`. `src/components/StageBackground.tsx` is the stage
+  background switch both detail pages share.
 - `public/posters/` — one WebP per piece and style (1200 wide at the piece's aspect,
-  960 × 1200 for 4 / 5, quality 80), drawn paused at posterT, plus `manifest.json`
+  960 × 1200 for 4 / 5, quality 80), drawn paused at posterT, a `-light` one drawn
+  transparent on white (its ink contrast is checked), plus `manifest.json`
   with a hash of each piece's source. Made on your machine only, never in CI or the
   hosted build: `pnpm posters [slug…]` (`scripts/posters.ts`) starts the dev server
   and drives the installed Chrome with Playwright (a dev dependency; it downloads no
@@ -225,7 +239,7 @@ so they cannot drift. `src/lib/install.ts` holds their names, URLs and commands
 - Script tag: `scripts/embed.ts` (prebuild) builds `public/v1/` with Vite library mode:
   `asciiui.js` (`src/embed/asciiui.ts`, the `<ascii-piece>` element and loader, no
   engine), `pieces/<slug>.js` (the piece's own file, unchanged, through
-  `src/embed/mount.ts`) and shared `chunks/`. React is aliased to preact/compat there,
+  `src/embed/mount.ts`; components too, under their own slug) and shared `chunks/`. React is aliased to preact/compat there,
   so no piece is rewritten for it. Never a breaking change under `/v1/`. CORS and
   cache rules for it are in `public/_headers`: a year for hashed files (`/_next/static`,
   `/v1/chunks`, `/posters`, whose URLs carry `?v=` from `src/animations/
