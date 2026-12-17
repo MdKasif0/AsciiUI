@@ -41,6 +41,9 @@ import DeepWhale, { defaults as deepWhaleDefaults, meta as deepWhaleMeta } from 
 import RingedPlanet, { defaults as ringedPlanetDefaults, meta as ringedPlanetMeta } from "./pieces/ringed-planet";
 import AccretionDisk, { defaults as accretionDiskDefaults, meta as accretionDiskMeta } from "./pieces/accretion-disk";
 import ReactionDiffusion, { defaults as reactionDiffusionDefaults, meta as reactionDiffusionMeta } from "./pieces/reaction-diffusion";
+import IgniteTitle, { defaults as igniteTitleDefaults, meta as igniteTitleMeta } from "./pieces/ignite-title";
+import ImageDissolve, { defaults as imageDissolveDefaults, meta as imageDissolveMeta } from "./pieces/image-dissolve";
+import ScrollMorph, { defaults as scrollMorphDefaults, meta as scrollMorphMeta } from "./pieces/scroll-morph";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
@@ -96,6 +99,9 @@ export const PIECES: Piece[] = [
   piece(ringedPlanetMeta, RingedPlanet, ringedPlanetDefaults),
   piece(accretionDiskMeta, AccretionDisk, accretionDiskDefaults),
   piece(reactionDiffusionMeta, ReactionDiffusion, reactionDiffusionDefaults),
+  piece(igniteTitleMeta, IgniteTitle, igniteTitleDefaults),
+  piece(imageDissolveMeta, ImageDissolve, imageDissolveDefaults),
+  piece(scrollMorphMeta, ScrollMorph, scrollMorphDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);

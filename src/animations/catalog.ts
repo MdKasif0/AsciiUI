@@ -35,6 +35,8 @@ export const STYLE_NAMES = Object.keys(STYLE_LABELS) as StyleName[];
 const ui = "var(--font-ui, ui-sans-serif, system-ui, sans-serif)";
 /** Extra props the site shows a piece with: a headline inside the hero, a link under the 404. */
 export const PREVIEWS: Record<string, Record<string, unknown>> = {
+  // On the site the stage plays through on its own; in a page it follows the scroll.
+  "scroll-morph": { progressSource: "time" },
   "fluid-hero": {
     children: h("div", { style: { fontFamily: ui, color: "#F4F1EA" } },
       h("h2", { style: { fontSize: "clamp(32px, 5vw, 64px)", lineHeight: 1.02, letterSpacing: "-0.02em", fontWeight: 600, margin: 0 } }, "Ship the thing people remember."),
@@ -93,6 +95,9 @@ export const LOADERS: Record<string, PieceComponent> = {
   "ringed-planet": lazy(() => import("./pieces/ringed-planet")),
   "accretion-disk": lazy(() => import("./pieces/accretion-disk")),
   "reaction-diffusion": lazy(() => import("./pieces/reaction-diffusion")),
+  "ignite-title": lazy(() => import("./pieces/ignite-title")),
+  "image-dissolve": lazy(() => import("./pieces/image-dissolve")),
+  "scroll-morph": lazy(() => import("./pieces/scroll-morph")),
 };
 
 /** A piece from the meta and defaults the server read from its file, with its loader. */

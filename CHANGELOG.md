@@ -3,6 +3,24 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Brand, transitions and scroll
+
+- **Ignite title.** Your headline, cut from your site's own font, catches fire from the
+  base of its letters, burns for about two seconds, then settles to embers glowing along
+  its outlines. Replays on hover or focus, loops, or burns once. The real text stays in
+  the page. `text`, `replay`, `font`, `weight`.
+- **Image dissolve.** A gallery of your own images, each changing to the next through an
+  ordered-dither sweep that runs left, up or out from the pointer. Captions fade with the
+  change, arrow keys and swipes move between images, and an image that can't be read
+  says why. `images`, `holdSeconds`, `direction`, `crop`.
+- **Scroll morph.** Two to four stages, words or images, in a tall section the stage sticks
+  in. Between stages the glyphs scramble, then resolve from the centre out, tied to the
+  scroll, so scrolling back runs it in reverse. Captions, a progress row and
+  `onStageChange`. `stages`, `progressSource`, `scrollLength`, `ink`.
+- **Fluid hero** gains `fade` (how fast the trail cools), `viscosity`, `autopilot` (a pen
+  that draws slow loops while no one is touching it) and `safeArea` (ink fades faster
+  there). Its defaults look as before, plus the pen.
+
 ## 2026-12-17 — Cosmos and motion lab
 
 - **Ringed planet.** A banded giant hangs right of centre against still stars. Its cloud
