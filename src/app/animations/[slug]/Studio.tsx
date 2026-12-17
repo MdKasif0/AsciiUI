@@ -2,20 +2,29 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { CONTROLS, type Control } from "@/animations/controls";
-import { pieceBySlug } from "@/animations/registry";
-import { PALETTES, PRESETS, STYLES, type PaletteName, type PresetName, type StyleName } from "@/animations/runtime/ascii-stage";
+import { lazyPiece, posterSrc, STYLE_LABELS, STYLE_NAMES, type PieceMeta } from "@/animations/catalog";
+import { PALETTES, PRESETS, type PaletteName, type PresetName, type StyleName } from "@/animations/runtime/ascii-stage";
 import { CopyButton } from "@/components/CopyButton";
 import { buttonClasses } from "@/components/ui/Button";
 import { buildAnimationPrompt, usage, type PromptFile } from "@/lib/animation-prompt";
 import { cn } from "@/lib/cn";
 
 const PRESET_NAMES = Object.keys(PRESETS) as PresetName[];
-const STYLE_NAMES = Object.keys(STYLES) as StyleName[];
 const PALETTE_NAMES = (Object.keys(PALETTES) as PaletteName[]).filter((p) => p !== "source");
 const FONTS: [string, string][] = [["", "JetBrains Mono"], ["ui-monospace, monospace", "System mono"], ["Menlo, monospace", "Menlo"], ["'Courier New', monospace", "Courier New"]];
 /** What a piece that wraps your content gets between its tags in the usage. */
 const CHILDREN: Record<string, string> = { "fluid-hero": "{/* your headline, text and buttons */}", "signal-lost": '<a href="/">Back to home</a>' };
 const SCRUB_MAX = 30;
+type VideoFormat = { type: string; ext: string; label: string };
+/** WebM where the browser records it (Chrome, Firefox), else MP4 (Safari), else none. */
+function videoFormat(): VideoFormat | null {
+  if (typeof MediaRecorder === "undefined" || typeof HTMLCanvasElement.prototype.captureStream !== "function") return null;
+  const ok = (t: string) => MediaRecorder.isTypeSupported?.(t) ?? false;
+  if (ok("video/webm;codecs=vp9")) return { type: "video/webm;codecs=vp9", ext: "webm", label: "WebM" };
+  if (ok("video/webm")) return { type: "video/webm", ext: "webm", label: "WebM" };
+  if (ok("video/mp4")) return { type: "video/mp4", ext: "mp4", label: "MP4" };
+  return null;
+}
 const clock = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
 const quiet = (on = false, extra?: string) => buttonClasses({ variant: "quiet", active: on, className: extra });
 const input = "h-[32px] w-full border border-line bg-stage px-1 text-[14px] text-ink outline-none focus-visible:border-ink";
@@ -29,8 +38,9 @@ function Row({ label, value, children }: { label: string; value?: string; childr
   );
 }
 
-export function Studio({ slug, component, files }: { slug: string; component: string; files: PromptFile[] }) {
-  const piece = pieceBySlug(slug)!;
+export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; defaults: Record<string, unknown> }; component: string; files: PromptFile[] }) {
+  // The piece's code loads with next/dynamic: the page ships without it, and the poster shows until it draws.
+  const piece = useMemo(() => lazyPiece(entry), [entry]), slug = entry.meta.slug;
   // A piece with no runtime file is drawn in the DOM: no glyph style, no canvas to export.
   const { meta } = piece, dom = files.length === 1;
   // Only what the visitor changed: the usage and the prompt carry exactly these.
@@ -38,7 +48,7 @@ export function Studio({ slug, component, files }: { slug: string; component: st
   const [media, setMedia] = useState<Record<string, File>>({});
   const [paused, setPaused] = useState(false), [seek, setSeek] = useState<number | undefined>(undefined), [compare, setCompare] = useState(false);
   const [tab, setTab] = useState<"prompt" | "code" | "usage">("prompt"), [file, setFile] = useState(files.length - 1);
-  const [reduced, setReduced] = useState(false), [sheet, setSheet] = useState(false), [full, setFull] = useState(false), [rec, setRec] = useState<"idle" | "rec" | "none">("idle");
+  const [reduced, setReduced] = useState(false), [sheet, setSheet] = useState(false), [full, setFull] = useState(false), [rec, setRec] = useState<"idle" | "rec" | "none">("idle"), [format, setFormat] = useState<VideoFormat | null>(null);
   const stage = useRef<HTMLDivElement>(null), clockEl = useRef<HTMLSpanElement>(null), scrub = useRef<HTMLInputElement>(null), dragging = useRef(false);
 
   // A style picked in the grid comes along in ?s=.
@@ -47,7 +57,9 @@ export function Studio({ slug, component, files }: { slug: string; component: st
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is only known in the browser
     if (s && STYLE_NAMES.includes(s as StyleName) && !dom) setSettings((o) => ({ ...o, asciiStyle: s }));
     setReduced(matchMedia("(prefers-reduced-motion: reduce)").matches);
-    if (typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported?.("video/webm")) setRec("none");
+    const f = videoFormat();
+    setFormat(f);
+    if (!f) setRec("none");
     const onFull = () => setFull(document.fullscreenElement === stage.current);
     document.addEventListener("fullscreenchange", onFull);
     return () => document.removeEventListener("fullscreenchange", onFull);
@@ -56,6 +68,8 @@ export function Studio({ slug, component, files }: { slug: string; component: st
   const defaults = useMemo(() => ({ ...piece.defaults, preset: meta.defaultPreset, speed: 1 }), [piece, meta.defaultPreset]);
   const preset = (settings.preset as PresetName | undefined) ?? meta.defaultPreset;
   const look = PRESETS[preset].props as Record<string, unknown>;
+  // The piece's own colours (its colour props) show only when the palette keeps the field's colours.
+  const own = (settings.palette ?? look.palette) === "source" && settings.color === undefined;
   const value = (k: string): unknown => (k in settings ? settings[k] : k in piece.preview ? piece.preview[k] : k in piece.defaults ? piece.defaults[k] : look[k]);
   const set = (k: string, v: unknown) => setSettings((o) => { const n = { ...o }; if (v === undefined || JSON.stringify(v) === JSON.stringify((defaults as Record<string, unknown>)[k])) delete n[k]; else n[k] = v; return n; });
 
@@ -77,13 +91,12 @@ export function Studio({ slug, component, files }: { slug: string; component: st
   const canvas = () => [...(stage.current?.querySelectorAll("canvas") ?? [])].pop();
   const save = (blob: Blob, name: string) => { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
   const png = () => canvas()?.toBlob((b) => b && save(b, `${slug}.png`), "image/png");
-  const webm = () => {
+  const record = () => {
     const c = canvas();
-    if (!c || rec !== "idle") return;
-    const type = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
-    const r = new MediaRecorder(c.captureStream(60), { mimeType: type, videoBitsPerSecond: 8e6 }), parts: Blob[] = [];
+    if (!c || rec !== "idle" || !format) return;
+    const r = new MediaRecorder(c.captureStream(60), { mimeType: format.type, videoBitsPerSecond: 8e6 }), parts: Blob[] = [];
     r.ondataavailable = (e) => e.data.size && parts.push(e.data);
-    r.onstop = () => { setRec("idle"); save(new Blob(parts, { type: "video/webm" }), `${slug}.webm`); };
+    r.onstop = () => { setRec("idle"); save(new Blob(parts, { type: format.type.split(";")[0] }), `${slug}.${format.ext}`); };
     // The stage only draws while it is on screen, so bring it into view first.
     stage.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
     setPaused(false); setSeek(undefined); setRec("rec"); r.start(); setTimeout(() => r.stop(), 6000);
@@ -102,7 +115,11 @@ export function Studio({ slug, component, files }: { slug: string; component: st
     }
     if (c.kind === "toggle") return <label key={c.key} className="flex items-center justify-between gap-1 text-[13px]"><span className="text-ink-2">{c.label}</span><input data-control={c.key} type="checkbox" checked={!!v} onChange={(e) => set(c.key, e.target.checked)} /></label>;
     if (c.kind === "select") return <Row key={c.key} label={c.label}><select data-control={c.key} aria-label={c.label} className={input} value={String(v)} onChange={(e) => set(c.key, e.target.value)}>{c.options.map((o) => <option key={o}>{o}</option>)}</select></Row>;
-    if (c.kind === "colour") return <Row key={c.key} label={c.label} value={String(v ?? "")}><input data-control={c.key} aria-label={c.label} type="color" className="h-[32px] w-full border border-line bg-stage" value={String(v ?? "#ffffff")} onChange={(e) => set(c.key, e.target.value.toUpperCase())} /></Row>;
+    if (c.kind === "colour") return (
+      <Row key={c.key} label={c.label} value={String(v ?? "")}>
+        <input data-control={c.key} aria-label={c.label} aria-describedby={own ? undefined : "colour-note"} type="color" className="h-[32px] w-full border border-line bg-stage" value={String(v ?? "#ffffff")} onChange={(e) => set(c.key, e.target.value.toUpperCase())} />
+      </Row>
+    );
     if (c.kind === "text") return <Row key={c.key} label={c.label}><input data-control={c.key} aria-label={c.label} className={input} value={String(v ?? "")} onChange={(e) => set(c.key, e.target.value)} /></Row>;
     if (c.kind === "media") {
       const take = (f?: File) => { if (!f) return; setMedia((m) => ({ ...m, [c.key]: f })); set(c.key, `/media/${f.name}`); };
@@ -128,7 +145,7 @@ export function Studio({ slug, component, files }: { slug: string; component: st
             <div role="group" aria-label="Style" className="grid grid-cols-3 gap-[6px]">
               {STYLE_NAMES.map((s) => {
                 const on = (settings.asciiStyle ?? (typeof look.style === "string" ? look.style : (look.style as { style?: string } | undefined)?.style)) === s;
-                return <button key={s} type="button" aria-pressed={on} onClick={() => set("asciiStyle", s)} className={quiet(on, "w-full px-[6px] text-[13px]")}>{STYLES[s].label}</button>;
+                return <button key={s} type="button" aria-pressed={on} onClick={() => set("asciiStyle", s)} className={quiet(on, "w-full px-[6px] text-[13px]")}>{STYLE_LABELS[s]}</button>;
               })}
             </div>
           </Row>
@@ -155,6 +172,9 @@ export function Studio({ slug, component, files }: { slug: string; component: st
       )}
       <Row label="Speed" value={`${Number(value("speed") ?? 1).toFixed(2)}×`}><input type="range" aria-label="Speed" min={0.25} max={2} step={0.05} value={Number(value("speed") ?? 1)} onChange={(e) => set("speed", Number(e.target.value))} /></Row>
       {(CONTROLS[slug] ?? []).length > 0 && <div className="border-t border-line pt-2 text-[15px] text-ink">{meta.name}</div>}
+      {!own && (CONTROLS[slug] ?? []).some((c) => c.kind === "colour") && (
+        <p id="colour-note" className="text-[13px] leading-snug text-ink-2">This palette sets the colours, so the colour settings below don&apos;t show. Pick a preset that keeps the piece&apos;s own colours, such as Signal or True colour.</p>
+      )}
       {(CONTROLS[slug] ?? []).map(control)}
       {Object.keys(settings).length > 0 && <button type="button" className={quiet(false, "self-start")} onClick={() => { setSettings({}); setMedia({}); }}>Reset to defaults</button>}
     </div>
@@ -162,7 +182,8 @@ export function Studio({ slug, component, files }: { slug: string; component: st
 
   const view = (extra: Record<string, unknown>, label?: string) => (
     <div className="relative mx-auto min-w-0 flex-1" style={{ aspectRatio: full ? undefined : aspect, height: full ? "100%" : undefined, maxWidth: full ? undefined : `calc(78svh * ${ratio})` }}>
-      <div className="absolute inset-0" style={dom ? { display: "grid", alignContent: "center" } : undefined}>
+      {/* The poster holds the place until the piece's code has loaded and drawn over it. */}
+      <div className="absolute inset-0 bg-cover bg-center" style={dom ? { display: "grid", alignContent: "center" } : { backgroundImage: `url(${posterSrc(slug, (settings.asciiStyle as string | undefined) ?? "")})` }}>
         <Piece {...props} {...extra} className={dom ? undefined : "h-full w-full"} />
       </div>
       {label && <span className="absolute top-1 left-1 border border-line bg-stage/80 px-[6px] text-[12px] text-ink-2">{label}</span>}
@@ -214,8 +235,8 @@ export function Studio({ slug, component, files }: { slug: string; component: st
         {!dom && (
           <div className="mt-2 flex flex-wrap items-center gap-1">
             <button type="button" className={quiet(false)} onClick={png}>Save frame (PNG)</button>
-            <button type="button" className={quiet(rec === "rec")} disabled={rec !== "idle"} onClick={webm}>{rec === "rec" ? "Recording 6 s…" : "Record 6 s video (WebM)"}</button>
-            <span className="text-[13px] text-ink-2">{rec === "none" ? "This browser can't record WebM." : "Both capture the stage only, not the labels."}</span>
+            {rec !== "none" && <button type="button" className={quiet(rec === "rec")} disabled={rec !== "idle"} onClick={record}>{rec === "rec" ? "Recording 6 s…" : `Record 6 s video (${format?.label ?? "WebM"})`}</button>}
+            <span className="text-[13px] text-ink-2">{rec === "none" ? "This browser can't record video from a canvas, so only the PNG is offered. Both capture the stage only, not the labels." : "Both capture the stage only, not the labels."}</span>
           </div>
         )}
       </div>

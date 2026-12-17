@@ -33,7 +33,7 @@ export function ArtPreview({ slug, maxFont = 14, speed, paused = false, color, c
   const fontSize = `min(${maxFont}px, calc(100cqw / ${+(cols * 0.6).toFixed(2)}), calc(100cqh / ${rows}))`;
   return (
     <div ref={slotRef} className={cn("overflow-hidden", className)} style={{ containerType: "size" }} inert={inert}>
-      <div ref={artRef} className="flex h-full w-full items-center justify-center text-text" style={{ fontSize }}>
+      <div ref={artRef} className="flex h-full w-full items-center justify-center text-ink" style={{ fontSize }}>
         <Component color={color} {...(animated ? { speed, paused: paused || !running } : {})} />
       </div>
     </div>

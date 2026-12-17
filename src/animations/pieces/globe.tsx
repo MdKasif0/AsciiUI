@@ -9,7 +9,7 @@ export const meta = {
   job: "Hero backgrounds",
   use: "Your places and the arcs between them",
   description: "A glass globe of latitude and longitude lines with your own places on it, joined by arcs that carry pulses. Drag to spin it. For pages about reach: offices, regions, customers, a network.",
-  tags: ["hero", "3d", "map", "network", "callouts", "drag"],
+  tags: ["hero", "3d", "map", "network", "labels", "drag"],
   aspect: "16 / 9",
   defaultPreset: "signal",
   posterT: 2.4,
@@ -180,7 +180,7 @@ export default function Globe(props: GlobeProps) {
   const stage = pieceStage(p, meta.defaultPreset);
   return (
     <div className={p.className} style={{ position: "relative", width: "100%", aspectRatio: p.className ? undefined : meta.aspect, background: stage.background ?? "#000", touchAction: "pan-y" }}>
-      <AsciiStage {...stage} annotate={p.labels} field={field} callouts={callouts} posterT={meta.posterT} ariaLabel={p.ariaLabel} />
+      <AsciiStage {...stage} readCallouts annotate={p.labels} field={field} callouts={callouts} posterT={meta.posterT} ariaLabel={p.ariaLabel} />
     </div>
   );
 }

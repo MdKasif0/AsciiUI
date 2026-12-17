@@ -17,7 +17,7 @@ export function PromptLines({ text, label, className }: { text: string; label: s
   return (
     <pre tabIndex={0} aria-label={label} className={cn("code-lines overflow-auto py-2 pr-2 text-[12px] leading-[1.65] focus-visible:outline-offset-[-2px]", className)}>
       {lines.map(({ line, dim, tag }, i) => (
-        <span key={i} className={tag ? "text-text" : dim ? "text-muted" : "text-text"}>
+        <span key={i} className={tag ? "text-ink" : dim ? "text-ink-2" : "text-ink"}>
           {line || " "}
         </span>
       ))}

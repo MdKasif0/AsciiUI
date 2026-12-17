@@ -2,19 +2,21 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
-import { JOBS, PIECES, type Job, type Piece } from "@/animations/registry";
-import { STYLES, type StyleName } from "@/animations/runtime/ascii-stage";
+import { JOBS, lazyPiece, STYLE_LABELS, STYLE_NAMES, type Job, type Piece, type PieceMeta } from "@/animations/catalog";
+import type { StyleName } from "@/animations/runtime/ascii-stage";
 import { PieceCard } from "@/components/animations/PieceCard";
 import { cn } from "@/lib/cn";
 
 /** Short ids for the URL: ?j=hero. */
 export const JOB_IDS: Record<Job, string> = { "Hero backgrounds": "hero", "Brand and content": "brand", "Transitions and loaders": "transitions", "Interaction and states": "interaction" };
 const jobFromId = (id: string | null) => (Object.keys(JOB_IDS) as Job[]).find((j) => JOB_IDS[j] === id);
-const STYLE_NAMES = Object.keys(STYLES) as StyleName[];
 
-export function Gallery() {
+/** What the server read from each piece's file: no piece code reaches the grid until a card plays. */
+export type CatalogEntry = { meta: PieceMeta; defaults: Record<string, unknown> };
+
+export function Gallery({ catalog }: { catalog: CatalogEntry[] }) {
   const params = useSearchParams(), s = params.get("s") ?? "";
-  return <GalleryView initialQuery={params.get("q") ?? ""} initialJob={jobFromId(params.get("j")) ?? "all"} initialStyle={STYLE_NAMES.includes(s as StyleName) ? s : ""} />;
+  return <GalleryView catalog={catalog} initialQuery={params.get("q") ?? ""} initialJob={jobFromId(params.get("j")) ?? "all"} initialStyle={STYLE_NAMES.includes(s as StyleName) ? s : ""} />;
 }
 
 function matches(p: Piece, words: string[]) {
@@ -34,7 +36,8 @@ function Chip({ on, onClick, children, count }: { on: boolean; onClick: () => vo
   );
 }
 
-export function GalleryView({ initialQuery, initialJob, initialStyle }: { initialQuery: string; initialJob: Job | "all"; initialStyle: string }) {
+export function GalleryView({ catalog, initialQuery, initialJob, initialStyle }: { catalog: CatalogEntry[]; initialQuery: string; initialJob: Job | "all"; initialStyle: string }) {
+  const pieces = useMemo(() => catalog.map(lazyPiece), [catalog]);
   const [query, setQuery] = useState(initialQuery), [job, setJob] = useState<Job | "all">(initialJob), [style, setStyle] = useState(initialStyle);
   const search = useRef<HTMLInputElement>(null);
 
@@ -62,7 +65,7 @@ export function GalleryView({ initialQuery, initialJob, initialStyle }: { initia
   }, []);
 
   const words = useMemo(() => query.toLowerCase().split(/\s+/).filter(Boolean), [query]);
-  const found = useMemo(() => PIECES.filter((p) => matches(p, words)), [words]);
+  const found = useMemo(() => pieces.filter((p) => matches(p, words)), [pieces, words]);
   const shown = job === "all" ? found : found.filter((p) => p.meta.job === job);
   const count = (j: Job) => found.filter((p) => p.meta.job === j).length;
 
@@ -84,7 +87,7 @@ export function GalleryView({ initialQuery, initialJob, initialStyle }: { initia
         </div>
         <div role="group" aria-label="Show every piece in a style" className="-mx-2 flex gap-1 overflow-x-auto px-2 sm:mx-0 sm:flex-wrap sm:px-0">
           <Chip on={!style} onClick={() => (setStyle(""), sync(query, job, ""))}>Each piece&apos;s own look</Chip>
-          {STYLE_NAMES.map((s) => <Chip key={s} on={style === s} onClick={() => (setStyle(s), sync(query, job, s))}>{STYLES[s].label}</Chip>)}
+          {STYLE_NAMES.map((s) => <Chip key={s} on={style === s} onClick={() => (setStyle(s), sync(query, job, s))}>{STYLE_LABELS[s]}</Chip>)}
         </div>
       </div>
       <p aria-live="polite" className="sr-only">{shown.length} {shown.length === 1 ? "animation" : "animations"}</p>

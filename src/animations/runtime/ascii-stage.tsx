@@ -1,4 +1,4 @@
-// asciiui-stage v1.0.0
+// asciiui-stage v1.0.1
 "use client";
 
 /**
@@ -91,6 +91,8 @@ export type AsciiStageProps = {
   className?: string;
   /** Describes the piece for screen readers. Leave out when it is decorative. */
   ariaLabel?: string;
+  /** Let screen readers read the callouts and caption: for labels that are your content (places, notes on your video), not decoration. */
+  readCallouts?: boolean;
   onStats?: (stats: StageStats) => void;
   /** Seconds to show while paused: a scrub bar sets it. */
   seek?: number;
@@ -317,6 +319,8 @@ const surface = (w: number, h: number, read = false): [Surface, Ctx2D] => {
   const c: Surface = typeof OffscreenCanvas === "undefined" ? Object.assign(document.createElement("canvas"), { width: w, height: h }) : new OffscreenCanvas(w, h);
   return [c, c.getContext("2d", { willReadFrequently: read }) as Ctx2D];
 };
+/** Whether a 2D context has ctx.filter (Safari before 18 has not). A function, so TypeScript keeps both branches. */
+const canFilter = (x: object): boolean => "filter" in x;
 const hexToRgb = (hex: string): Vec3 => {
   const h = hex.replace("#", ""), f = h.length === 3 ? [...h].map((c) => c + c).join("") : h;
   return [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16) || 0) as Vec3;
@@ -353,7 +357,7 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
   const colour = surface(1, 1), glowMap = surface(1, 1), glow = surface(1, 1);
   let colourImg = new ImageData(1, 1), glowImg = new ImageData(1, 1);
   // Full-size layers are made only when their effect is on: at 2880 × 2945 each one is 34 MB.
-  let scratch: [Surface, Ctx2D] | null = null, vignette: Surface | null = null;
+  let scratch: [Surface, Ctx2D] | null = null, vignette: Surface | null = null, glowSoft: [Surface, Ctx2D] | null = null;
   let scanPattern: CanvasPattern | null = null, grainPattern: CanvasPattern | null = null;
   const pointer: Pointer = { x: -1, y: -1, down: false, inside: false };
   const ctx = { pointer, ...helpers } as FieldContext; // the rest is filled in by layout() and draw()
@@ -510,9 +514,18 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
       const [gc, gx] = glow;
       glowMap[1].putImageData(glowImg, 0, 0);
       gx.clearRect(0, 0, gc.width, gc.height);
-      gx.filter = `blur(${Math.max(1, px / 5)}px)`;
-      gx.drawImage(glowMap[0], (ox / W) * gc.width, (oy / H) * gc.height, ((cols * px) / W) * gc.width, ((rows * py) / H) * gc.height);
-      gx.filter = "none";
+      if (canFilter(gx)) {
+        gx.filter = `blur(${Math.max(1, px / 5)}px)`;
+        gx.drawImage(glowMap[0], (ox / W) * gc.width, (oy / H) * gc.height, ((cols * px) / W) * gc.width, ((rows * py) / H) * gc.height);
+        gx.filter = "none";
+      } else {
+        // No canvas filter (Safari before 18): two smoothed scalings, down to a third and back up, stand in for the blur.
+        const [sc, sx] = (glowSoft ??= surface(1, 1)), w = Math.max(1, Math.ceil(gc.width / 3)), h = Math.max(1, Math.ceil(gc.height / 3));
+        if (sc.width !== w || sc.height !== h) [sc.width, sc.height] = [w, h];
+        sx.clearRect(0, 0, w, h);
+        sx.drawImage(glowMap[0], (ox / W) * w, (oy / H) * h, ((cols * px) / W) * w, ((rows * py) / H) * h);
+        gx.drawImage(sc, 0, 0, gc.width, gc.height);
+      }
       main.globalCompositeOperation = "lighter";
       for (let k = p.glow; k > 0; k -= 1) { main.globalAlpha = Math.min(1, k); main.drawImage(gc, 0, 0, W, H); }
     }
@@ -644,6 +657,8 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
       [canvas.width, canvas.height] = [Math.max(1, W), Math.max(1, H)];
       layoutKey = "";
     },
+    /** A font finished loading: rebuild the glyph atlas with it on the next frame. */
+    refont() { layoutKey = atlasKey = ""; },
     /** 0 full quality, 1 glow off, 2 and 3 also 15% fewer columns each. */
     set level(v: number) { level = v; },
     get level() { return level; },
@@ -680,7 +695,7 @@ export function AsciiStage(props: AsciiStageProps) {
     const el = wrap.current, canvas = canvasRef.current;
     if (!el || !canvas) return;
     const motion = matchMedia(MOTION);
-    let alive = true, raf = 0, last = 0, t = 0, inView = true, wantRun = false, fontReady = false, drawn = 0, labelsAt = -1e9, retry = 0;
+    let alive = true, raf = 0, last = 0, t = 0, inView = true, wantRun = false, fontReady = false, drawn = 0, labelsAt = -1e9, retry = 0, sought = false;
     let dpr = 1, W = 0, H = 0;
     const times: number[] = [];
     let statsAt = 0, statsFrames = 0;
@@ -758,7 +773,7 @@ export function AsciiStage(props: AsciiStageProps) {
       if (go && !raf) { last = 0; raf = requestAnimationFrame(tick); }
       if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
       if (!go && fontReady) {
-        if ((motion.matches || !run) && drawn === 0) t = latest.current.posterT ?? 0; // a stage that starts stopped shows its poster
+        if ((motion.matches || !run) && drawn === 0 && !sought) t = latest.current.posterT ?? 0; // a stage that starts stopped shows its poster, or the time it was sought to
         frame(0);
       }
     }
@@ -785,6 +800,8 @@ export function AsciiStage(props: AsciiStageProps) {
       R.pointer.x = (((e.clientX - b.left) * dpr - g.ox) / g.px) * g.sx; R.pointer.y = (((e.clientY - b.top) * dpr - g.oy) / g.py) * g.sy;
     };
     document.addEventListener("visibilitychange", () => sync(), on);
+    // A font that arrives late (font-display: swap, or a glyphFont the page loads after the stage) redraws the glyphs.
+    document.fonts.addEventListener("loadingdone", () => { R.refont(); if (alive && !raf && fontReady) frame(0); }, on);
     const live = () => latest.current.interactive !== false;
     el.addEventListener("pointermove", (e) => { if (live()) { toCells(e); R.pointer.inside = true; } }, on);
     el.addEventListener("pointerdown", (e) => { if (live()) { toCells(e); R.pointer.down = true; } }, on);
@@ -794,7 +811,8 @@ export function AsciiStage(props: AsciiStageProps) {
     ro.observe(el);
     io.observe(el);
     resize();
-    api.current = { sync, seek: (to: number) => { if (raf || !fontReady) return; t = Math.max(0, to); frame(0); } };
+    // A seek before the font has loaded is kept, and drawn with the first frame.
+    api.current = { sync, seek: (to: number) => { if (raf) return; t = Math.max(0, to); sought = true; if (fontReady) frame(0); } };
     const family = getComputedStyle(el).getPropertyValue("--ascii-font").trim() || "monospace";
     document.fonts.load(`16px ${family}`).catch(() => undefined).then(() => { if (!alive) return; fontReady = true; R.resize(W, H, dpr, el.clientWidth); sync(); });
 
@@ -829,7 +847,7 @@ export function AsciiStage(props: AsciiStageProps) {
     <div ref={wrap} className={props.className} style={{ position: "relative", width: "100%", height: "100%", touchAction: "pan-y", background: props.background }}>
       <canvas ref={canvasRef} role={props.ariaLabel ? "img" : undefined} aria-label={props.ariaLabel} aria-hidden={props.ariaLabel ? undefined : true} style={{ display: "block", width: "100%", height: "100%" }} />
       {(callouts.length > 0 || props.timer) && (
-        <div ref={overlay} aria-hidden={props.ariaLabel ? undefined : true} style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden", color: ink, textShadow: `0 0 1px ${halo}, 0 0 2px ${halo}, 0 0 3px ${halo}, 0 0 6px ${halo}, 0 0 12px ${halo}` }}>
+        <div ref={overlay} aria-hidden={props.readCallouts && props.ariaLabel ? undefined : true} style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden", color: ink, textShadow: `0 0 1px ${halo}, 0 0 2px ${halo}, 0 0 3px ${halo}, 0 0 6px ${halo}, 0 0 12px ${halo}` }}>
           <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, filter: `drop-shadow(0 0 1.5px ${halo})` }} aria-hidden>
             {callouts.map((_, i) => (
               <polyline key={i} fill="none" stroke={ink} strokeOpacity={0.6} strokeWidth={1} />

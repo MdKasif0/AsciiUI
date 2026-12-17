@@ -3,18 +3,33 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
-export type ServerPieceMeta = { slug: string; name: string; job: string; use: string; description: string; aspect: string; tags: string[] };
+import type { PieceMeta } from "@/animations/catalog";
+
+export type ServerPieceMeta = PieceMeta;
+/** Library order: the grid, previous and next. A piece missing here goes last. */
+export const ORDER = ["fluid-hero", "medusa", "globe", "starfield", "ripple-field", "drifting-dunes", "matrix-rain", "ascii-video", "ascii-image", "logo-3d", "wordmark-assemble", "scramble-reveal", "orbit-loader", "text-effect", "signal-lost", "flashlight"];
 
 const dir = () => join(process.cwd(), "src", "animations", "pieces");
 
-/** The meta of one piece, from its file. The literal holds only strings, numbers and arrays of them. */
-export function readPieceMeta(slug: string): ServerPieceMeta {
+const source = (slug: string) => {
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`Bad slug: ${slug}`);
-  const src = readFileSync(join(dir(), `${slug}.tsx`), "utf8");
-  const m = /export const meta = (\{[\s\S]*?\n\}) as const;/.exec(src);
-  if (!m) throw new Error(`${slug}: no meta literal`);
-  return new Function(`return (${m[1]});`)() as ServerPieceMeta;
-}
+  return readFileSync(join(dir(), `${slug}.tsx`), "utf8");
+};
+/** A literal from the piece's own file. These literals hold only strings, numbers, booleans, arrays and objects. */
+const literal = (slug: string, re: RegExp) => {
+  const m = re.exec(source(slug));
+  if (!m) throw new Error(`${slug}: no literal for ${re}`);
+  // Drop the type assertions inside (`] as Place[],`): what is left is plain JavaScript.
+  return new Function(`return (${m[1].replace(/(?<=[\]}])\s+as\s+[^\n]*?(?=,\s*\w+:|,\s*\n|\n)/g, "")});`)();
+};
 
-/** Every piece slug, from the files. */
-export const pieceSlugs = () => readdirSync(dir()).filter((f) => f.endsWith(".tsx")).map((f) => f.slice(0, -4));
+/** The meta of one piece, from its file. */
+export const readPieceMeta = (slug: string): ServerPieceMeta => literal(slug, /export const meta = (\{[\s\S]*?\n\}) as const;/);
+/** The defaults of one piece, from its file. */
+export const readPieceDefaults = (slug: string): Record<string, unknown> => literal(slug, /export const defaults = (\{[\s\S]*?\})(?: as const)?;\n/);
+
+/** Every piece slug, from the files, in library order. */
+export const pieceSlugs = () => readdirSync(dir()).filter((f) => f.endsWith(".tsx")).map((f) => f.slice(0, -4))
+  .sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
+/** Meta and defaults of every piece, for the client, which loads each piece's code only when it shows it. */
+export const readCatalog = () => pieceSlugs().map((slug) => ({ meta: readPieceMeta(slug), defaults: readPieceDefaults(slug) }));

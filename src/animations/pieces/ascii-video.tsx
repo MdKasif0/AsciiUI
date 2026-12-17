@@ -10,7 +10,7 @@ export const meta = {
   job: "Brand and content",
   use: "Your own video, drawn in glyphs",
   description: "Your own video or image, drawn live in glyphs in any preset, with optional labels and a timer. Your product clip becomes an ASCII hero. Read in the visitor's browser, never uploaded.",
-  tags: ["video", "image", "media", "hero", "callouts"],
+  tags: ["video", "image", "media", "hero", "labels"],
   aspect: "16 / 9",
   defaultPreset: "trueColour",
   posterT: 1.5,
@@ -70,7 +70,7 @@ export default function AsciiVideo(props: AsciiVideoProps) {
   const stage = pieceStage(p, meta.defaultPreset);
   return (
     <div className={p.className} style={{ position: "relative", width: "100%", aspectRatio: p.className ? undefined : meta.aspect, background: stage.background ?? "#000" }}>
-      <AsciiStage {...stage} field={field} callouts={callouts} annotate={callouts.length > 0} timer={p.timer} caption={p.caption} posterT={meta.posterT} ariaLabel={p.alt} />
+      <AsciiStage {...stage} readCallouts field={field} callouts={callouts} annotate={callouts.length > 0} timer={p.timer} caption={p.caption} posterT={meta.posterT} ariaLabel={p.alt} />
       {error && (
         <p role="alert" style={{ position: "absolute", left: 16, right: 16, top: 16, margin: 0, padding: "8px 12px", font: "13px/1.4 ui-sans-serif, system-ui, sans-serif", color: "#E8E5DE", background: "rgba(20,20,22,0.92)", border: "1px solid #26262A" }}>
           {error}

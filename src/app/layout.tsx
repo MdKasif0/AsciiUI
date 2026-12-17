@@ -15,14 +15,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08080A",
+  themeColor: "#000000",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${jetbrainsMono.variable} ${instrumentSans.variable} h-full`}>
-      <body className="flex min-h-full flex-col font-mono text-body">
+      <body className="flex min-h-full flex-col font-ui text-body">
         <SiteHeader />
         <main className="flex-1">{children}</main>
         <SiteFooter />

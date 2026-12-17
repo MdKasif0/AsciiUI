@@ -1,8 +1,8 @@
 # AsciiUI
 
-A free library of ASCII art UI components: loaders, backgrounds, text effects,
-buttons, cards, dividers and empty states, plus animated pieces for real pages:
-hero backgrounds, logos, image cards, loaders and 404s. **[asciiui.site](https://asciiui.site)**
+A free library of ASCII art UI components: loaders, text effects, buttons,
+cards, dividers and empty states, plus animated pieces for real pages: hero
+backgrounds, logos, image cards, loaders and 404s. **[asciiui.site](https://asciiui.site)**
 
 Browse the components, watch each one run live, then click **Copy prompt**.
 Paste that prompt into your AI coding tool (Claude Code, Cursor, Copilot and
@@ -13,9 +13,11 @@ so on) and it adds that exact component to your project.
 - The prompt carries the component's full source, byte for byte, plus where to
   put it and how to use it. The live preview and the prompt come from the same
   file, so what you see is what you get.
-- Animations run at 12–15 fps, pause off screen and stay still for visitors
-  who prefer reduced motion. Art that carries meaning has an accessible name;
-  decorative backgrounds are hidden from screen readers.
+- Components that move (spinners, typing dots, the typewriter) run at
+  12–15 fps; scenes and backgrounds are animated pieces on their own canvas
+  engine. Both pause off screen and stay still for visitors who prefer reduced
+  motion. Art that carries meaning has an accessible name; decorative art is
+  hidden from screen readers.
 - All art is original.
 
 ## Run it locally
@@ -40,16 +42,12 @@ Deploy `out/` to any static host. Checks:
 pnpm lint
 pnpm exec tsc --noEmit
 pnpm check:prompts  # every copy prompt contains its files byte for byte
+pnpm check:posters  # every animated piece has posters made from its current source
 ```
 
-The animation cards show posters from `public/posters/`. After changing how a
-piece looks, render them again from the production build (this uses the Chrome
-installed on your machine; set `CHROME` to its path if it is elsewhere) and commit them:
-
-```bash
-pnpm build && pnpm preview   # in one terminal
-pnpm posters http://localhost:3000
-```
+`pnpm build` runs `check:posters` first and stops if a poster is missing or out
+of date. Posters are never rendered during the hosted build: see step 4 of
+"Adding a piece".
 
 ## Add a component
 
@@ -86,6 +84,70 @@ pnpm posters http://localhost:3000
 The library page, detail page, command search, sitemap and copy prompt pick
 the new entry up on their own. Project rules and the design system are in
 [`AGENTS.md`](AGENTS.md).
+
+## How the animation runtime works
+
+The animated pieces (`/animations`) draw on a `<canvas>` through one engine,
+`src/animations/runtime/ascii-stage.tsx`. It is a single React-only file that is
+copied into the visitor's project with every piece, so it stays readable.
+
+- A piece is a `field(ctx)` function, called once a frame. For every cell it
+  writes brightness, colour, opacity, which style layer draws it and,
+  optionally, depth. `ctx` has the time, the grid size, the pointer and small
+  helpers (hash, noise, fbm, a raymarcher for signed distance fields).
+- The stage turns that into glyphs: each glyph is drawn once into an atlas,
+  and frames are stamped from it, then tinted by the palette and finished with
+  glow, scanlines, grain and so on. A preset is a named set of those choices.
+- It runs one `requestAnimationFrame` loop that stops when the stage is off
+  screen or the tab is hidden, keeps a still poster frame under
+  `prefers-reduced-motion`, shows a pause button (WCAG 2.2.2) and lowers its
+  own quality (glow first, then columns) if frames get slow.
+- `paused` with `seek={t}` draws the frame at time `t`, the same frame on
+  every machine: pieces use `ctx.t` and `ctx.hash`, never `Math.random()`.
+- The first line, `// asciiui-stage v1.0.1`, is its version: the copy prompt
+  tells the AI to keep an existing copy with the same line. Bump it whenever
+  the file changes. `media-field.ts` (images and video) has its own.
+- Where a browser lacks a feature it degrades quietly: no `ctx.filter`
+  (older Safari) means a softer glow from two smoothed scalings; no WebM
+  recording means MP4, or only the PNG export, and the export row says so.
+
+## Adding a piece
+
+1. **Write `src/animations/pieces/<slug>.tsx`.** Import only React and the
+   runtime. Export a default component, `meta` (slug, name, job, a one-line
+   `use`, description, tags, aspect, defaultPreset, posterT, layers) and
+   `defaults`, and take the shared `PieceProps`. Keep per-stage state in a
+   factory outside the component, and draw through `<AsciiStage>`.
+   Keep `meta` and `defaults` plain literals: the server reads them from the
+   file, so the grid never ships piece code.
+2. **List it** in `src/animations/catalog.ts` (`LOADERS`, and `PREVIEWS` if the
+   site shows it with extra props), in `src/animations/registry.ts` (the lab),
+   in `src/animations/controls.ts` (its own settings for the panel) and in
+   `ORDER` in `src/lib/animation-meta.ts`.
+3. **Check it**: `pnpm check:prompts`, then the piece in `/lab/pieces/?p=<slug>`
+   for its frame rate (at 4× CPU throttling too), with reduced motion on, and
+   off screen.
+4. **Make its posters on your machine** and commit them:
+
+   ```bash
+   pnpm posters <slug>   # or no slug for every piece
+   git add public/posters public/social
+   ```
+
+   It starts the dev server, opens the piece with Playwright in the Google
+   Chrome installed here (set `CHROME` to use another Chromium browser; no
+   browser is downloaded), paused at its `posterT`, and screenshots the stage:
+   1200 wide at the piece's aspect (960 × 1200 for a 4 / 5 piece), as WebP at
+   quality 80, in its default look and in every glyph style. It writes
+   `public/posters/<slug>.webp`, `<slug>-<style>.webp` and a hash of the piece's
+   source in `public/posters/manifest.json`, then the social card
+   (`public/social/animations/<slug>.jpg`). If a dev server is already running,
+   pass `--base=http://localhost:3000` to use it.
+
+   `pnpm build` (and `pnpm check:posters`) fails until this is done, and again
+   whenever the piece's file changes, with a message such as "Poster for medusa
+   is out of date. Run pnpm posters on your machine and commit public/posters."
+   Playwright is a dev dependency only and never runs in CI or on the host.
 
 ## Stack
 

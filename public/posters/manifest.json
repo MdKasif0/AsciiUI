@@ -1,0 +1,250 @@
+{
+  "pieces": {
+    "ascii-image": {
+      "source": "387888124e7a831a",
+      "files": [
+        "ascii-image.webp",
+        "ascii-image-classic.webp",
+        "ascii-image-detailed.webp",
+        "ascii-image-blocks.webp",
+        "ascii-image-braille.webp",
+        "ascii-image-dots.webp",
+        "ascii-image-dither.webp",
+        "ascii-image-tiles.webp",
+        "ascii-image-bricks.webp",
+        "ascii-image-phosphor.webp",
+        "ascii-image-sparse.webp"
+      ]
+    },
+    "ascii-video": {
+      "source": "6e356fb1a4992f74",
+      "files": [
+        "ascii-video.webp",
+        "ascii-video-classic.webp",
+        "ascii-video-detailed.webp",
+        "ascii-video-blocks.webp",
+        "ascii-video-braille.webp",
+        "ascii-video-dots.webp",
+        "ascii-video-dither.webp",
+        "ascii-video-tiles.webp",
+        "ascii-video-bricks.webp",
+        "ascii-video-phosphor.webp",
+        "ascii-video-sparse.webp"
+      ]
+    },
+    "drifting-dunes": {
+      "source": "cf39237304aa0024",
+      "files": [
+        "drifting-dunes.webp",
+        "drifting-dunes-classic.webp",
+        "drifting-dunes-detailed.webp",
+        "drifting-dunes-blocks.webp",
+        "drifting-dunes-braille.webp",
+        "drifting-dunes-dots.webp",
+        "drifting-dunes-dither.webp",
+        "drifting-dunes-tiles.webp",
+        "drifting-dunes-bricks.webp",
+        "drifting-dunes-phosphor.webp",
+        "drifting-dunes-sparse.webp"
+      ]
+    },
+    "flashlight": {
+      "source": "5b30fda7a9806d47",
+      "files": [
+        "flashlight.webp",
+        "flashlight-classic.webp",
+        "flashlight-detailed.webp",
+        "flashlight-blocks.webp",
+        "flashlight-braille.webp",
+        "flashlight-dots.webp",
+        "flashlight-dither.webp",
+        "flashlight-tiles.webp",
+        "flashlight-bricks.webp",
+        "flashlight-phosphor.webp",
+        "flashlight-sparse.webp"
+      ]
+    },
+    "fluid-hero": {
+      "source": "106509cfbf9ba6ce",
+      "files": [
+        "fluid-hero.webp",
+        "fluid-hero-classic.webp",
+        "fluid-hero-detailed.webp",
+        "fluid-hero-blocks.webp",
+        "fluid-hero-braille.webp",
+        "fluid-hero-dots.webp",
+        "fluid-hero-dither.webp",
+        "fluid-hero-tiles.webp",
+        "fluid-hero-bricks.webp",
+        "fluid-hero-phosphor.webp",
+        "fluid-hero-sparse.webp"
+      ]
+    },
+    "globe": {
+      "source": "c981a7a3a0b7e6eb",
+      "files": [
+        "globe.webp",
+        "globe-classic.webp",
+        "globe-detailed.webp",
+        "globe-blocks.webp",
+        "globe-braille.webp",
+        "globe-dots.webp",
+        "globe-dither.webp",
+        "globe-tiles.webp",
+        "globe-bricks.webp",
+        "globe-phosphor.webp",
+        "globe-sparse.webp"
+      ]
+    },
+    "logo-3d": {
+      "source": "8baccaa25b1d48da",
+      "files": [
+        "logo-3d.webp",
+        "logo-3d-classic.webp",
+        "logo-3d-detailed.webp",
+        "logo-3d-blocks.webp",
+        "logo-3d-braille.webp",
+        "logo-3d-dots.webp",
+        "logo-3d-dither.webp",
+        "logo-3d-tiles.webp",
+        "logo-3d-bricks.webp",
+        "logo-3d-phosphor.webp",
+        "logo-3d-sparse.webp"
+      ]
+    },
+    "matrix-rain": {
+      "source": "78ed2a1547ad606c",
+      "files": [
+        "matrix-rain.webp",
+        "matrix-rain-classic.webp",
+        "matrix-rain-detailed.webp",
+        "matrix-rain-blocks.webp",
+        "matrix-rain-braille.webp",
+        "matrix-rain-dots.webp",
+        "matrix-rain-dither.webp",
+        "matrix-rain-tiles.webp",
+        "matrix-rain-bricks.webp",
+        "matrix-rain-phosphor.webp",
+        "matrix-rain-sparse.webp"
+      ]
+    },
+    "medusa": {
+      "source": "251f75cd46e522f2",
+      "files": [
+        "medusa.webp",
+        "medusa-classic.webp",
+        "medusa-detailed.webp",
+        "medusa-blocks.webp",
+        "medusa-braille.webp",
+        "medusa-dots.webp",
+        "medusa-dither.webp",
+        "medusa-tiles.webp",
+        "medusa-bricks.webp",
+        "medusa-phosphor.webp",
+        "medusa-sparse.webp"
+      ]
+    },
+    "orbit-loader": {
+      "source": "26f8d37288393d24",
+      "files": [
+        "orbit-loader.webp",
+        "orbit-loader-classic.webp",
+        "orbit-loader-detailed.webp",
+        "orbit-loader-blocks.webp",
+        "orbit-loader-braille.webp",
+        "orbit-loader-dots.webp",
+        "orbit-loader-dither.webp",
+        "orbit-loader-tiles.webp",
+        "orbit-loader-bricks.webp",
+        "orbit-loader-phosphor.webp",
+        "orbit-loader-sparse.webp"
+      ]
+    },
+    "ripple-field": {
+      "source": "acd2a0999b658041",
+      "files": [
+        "ripple-field.webp",
+        "ripple-field-classic.webp",
+        "ripple-field-detailed.webp",
+        "ripple-field-blocks.webp",
+        "ripple-field-braille.webp",
+        "ripple-field-dots.webp",
+        "ripple-field-dither.webp",
+        "ripple-field-tiles.webp",
+        "ripple-field-bricks.webp",
+        "ripple-field-phosphor.webp",
+        "ripple-field-sparse.webp"
+      ]
+    },
+    "scramble-reveal": {
+      "source": "e453c0d3b50d5f72",
+      "files": [
+        "scramble-reveal.webp",
+        "scramble-reveal-classic.webp",
+        "scramble-reveal-detailed.webp",
+        "scramble-reveal-blocks.webp",
+        "scramble-reveal-braille.webp",
+        "scramble-reveal-dots.webp",
+        "scramble-reveal-dither.webp",
+        "scramble-reveal-tiles.webp",
+        "scramble-reveal-bricks.webp",
+        "scramble-reveal-phosphor.webp",
+        "scramble-reveal-sparse.webp"
+      ]
+    },
+    "signal-lost": {
+      "source": "2f3f63e85b1b8729",
+      "files": [
+        "signal-lost.webp",
+        "signal-lost-classic.webp",
+        "signal-lost-detailed.webp",
+        "signal-lost-blocks.webp",
+        "signal-lost-braille.webp",
+        "signal-lost-dots.webp",
+        "signal-lost-dither.webp",
+        "signal-lost-tiles.webp",
+        "signal-lost-bricks.webp",
+        "signal-lost-phosphor.webp",
+        "signal-lost-sparse.webp"
+      ]
+    },
+    "starfield": {
+      "source": "426fe4f84276a744",
+      "files": [
+        "starfield.webp",
+        "starfield-classic.webp",
+        "starfield-detailed.webp",
+        "starfield-blocks.webp",
+        "starfield-braille.webp",
+        "starfield-dots.webp",
+        "starfield-dither.webp",
+        "starfield-tiles.webp",
+        "starfield-bricks.webp",
+        "starfield-phosphor.webp",
+        "starfield-sparse.webp"
+      ]
+    },
+    "text-effect": {
+      "source": "f31151ac3fa51549",
+      "files": [
+        "text-effect.webp"
+      ]
+    },
+    "wordmark-assemble": {
+      "source": "a4f7874419e8dfab",
+      "files": [
+        "wordmark-assemble.webp",
+        "wordmark-assemble-classic.webp",
+        "wordmark-assemble-detailed.webp",
+        "wordmark-assemble-blocks.webp",
+        "wordmark-assemble-braille.webp",
+        "wordmark-assemble-dots.webp",
+        "wordmark-assemble-dither.webp",
+        "wordmark-assemble-tiles.webp",
+        "wordmark-assemble-bricks.webp",
+        "wordmark-assemble-phosphor.webp",
+        "wordmark-assemble-sparse.webp"
+      ]
+    }
+  }
+}

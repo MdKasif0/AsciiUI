@@ -6,7 +6,7 @@ import { Library, LibraryView } from "./Library";
 
 export const metadata = pageMeta({
   title: "Components",
-  description: `All ${META.length} AsciiUI components, live: loaders, backgrounds, text effects, buttons, cards, dividers and empty states. Copy a prompt for any of them.`,
+  description: `All ${META.length} AsciiUI components, live: loaders, text effects, buttons, cards, dividers and empty states. Copy a prompt for any of them.`,
   path: "/components/",
 });
 
@@ -16,14 +16,14 @@ export default function ComponentsPage() {
 
   return (
     <section className="mx-auto max-w-content px-2 pt-6 pb-10 sm:px-3 sm:pt-8 sm:pb-14">
-      <div className="label flex items-center justify-between gap-2 border-b border-border pb-2 text-muted">
+      <div className="label flex items-center justify-between gap-2 border-b border-line pb-2 text-ink-2">
         <span>Library</span>
         <span className="nums">Index 01—{META.length}</span>
       </div>
       <div className="mt-4 flex flex-col justify-between gap-3 sm:mt-6 lg:flex-row lg:items-end">
         <div>
-          <h1 className="text-display font-extralight">Components</h1>
-          <p className="mt-2 max-w-[54ch] text-lede text-muted">
+          <h1 className="text-display">Components</h1>
+          <p className="mt-2 max-w-[54ch] text-lede text-ink-2">
             {META.length} original ASCII components, every one running live. Pick one, copy its prompt, paste it into your AI coding tool.
           </p>
         </div>
@@ -33,8 +33,8 @@ export default function ComponentsPage() {
             [String(Object.keys(CATEGORIES).length), "Categories"],
           ].map(([n, l]) => (
             <div key={l} className="flex flex-col-reverse gap-[6px]">
-              <dt className="label text-muted">{l}</dt>
-              <dd className="nums text-[56px] leading-none font-thin tracking-tight sm:text-[80px]">{n}</dd>
+              <dt className="label text-ink-2">{l}</dt>
+              <dd className="nums text-[56px] leading-none tracking-tight sm:text-[80px]">{n}</dd>
             </div>
           ))}
         </dl>
