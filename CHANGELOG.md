@@ -18,6 +18,116 @@ line of the files the copy prompt carries.
   headline over them stays readable. All four loop seamlessly; piece meta now says how
   long (`loopSeconds`) and at what frame rate (`fps`). No runtime change.
 
+## 2026-12-17 — Interface
+
+- **A new Interface category**: five keyboard-first parts for docs, onboarding and app screens,
+  each a real control or list underneath for screen readers.
+  - **File tree**: a project's structure with `├──` `└──` branch lines and folders ending in `/`.
+    Folders open and close by click, Enter and the arrow keys (a `tree` with `aria-expanded`), and
+    a folder's rows draw in from the top over 150 ms. Notes sit in a dim column on the right, or
+    under their names when that column won't fit; `highlight` marks a path from the root down.
+  - **Diff view**: a line diff computed in the file (longest common subsequence, no packages), with
+    old and new line numbers, `−` and `+` lines, changed words inverted, long unchanged runs
+    folded, unified or split, and a Copy button for the new text. `play` replays the edit hunk by
+    hunk: removed lines go, added lines type in.
+  - **Keycaps**: shortcuts as three-row keycaps sized to their labels, with `Mod` drawn as ⌘ on a Mac
+    and Ctrl elsewhere. Press a listed shortcut and its keys press down and flash; the page's own
+    shortcuts still run.
+  - **Stepper**: `●━━━◉───○` steps with labels under each node, or down the side when they won't
+    fit across. A new current step fills the line with `━` over 400 ms before its node changes;
+    done steps get ✓ and the current one `aria-current`.
+  - **Toast stack**: `<ToastStack />` and `useToast()` with `toast({ title, body, tone, duration })`.
+    Each toast is a box with its title in the top border and a bar in the bottom one that drains as
+    time runs out. New toasts slide in a row at a time, older ones show only their top edge, hover
+    or focus stops every timer, Escape closes the newest, and each has a close button.
+- Detail pages keep the preview clickable for any component with a focusable part, not only
+  buttons and links.
+
+## 2026-12-17 — Lettering
+
+- **A new Lettering category**: five pieces of type that move, for headlines, launches
+  and announcements. The text always comes from props and is in the page for screen
+  readers and search; each pauses on hover and focus and keeps still under reduced motion.
+  - **Display title**: a headline in an original 5×7 pixel font (A–Z, 0–9 and
+    `. , ! ? - & : / '`) as dots, solid half-row blocks or a single box-line stroke. It
+    picks 3×, 2× or 1× pixels to fit, wraps words, and reveals once: decode, print, burn
+    (embers in --ascii-3 that cool) or rise.
+  - **Split-flap board**: messages on framed flaps with a hairline hinge; every cell steps
+    through its charset in order to the next letter, 30 ms apart per column. Long rows wrap
+    onto more rows on narrow screens.
+  - **Status ticker**: a seamless marquee of labelled items in their tone's colour, ◆
+    between them and an optional blinking ● LIVE. It eases to a stop on hover or focus,
+    brings a focused link into view, and is a wrapped static list under reduced motion.
+  - **Countdown**: days, hours, minutes and seconds in block digits that roll up as they
+    change, the end time in the reader's own zone, and the done text burning in at zero.
+    Dashes until the clock is read after mount.
+  - **Credits roll**: roles right-aligned against a centre gutter, names to the left, a
+    short rule between sections; it scrolls under a fade, loops without a seam, and the
+    arrow keys scroll it while it is paused.
+
+## 2026-12-17 — Explainers
+
+- **A new Explainers category**: five animated diagrams that explain how a system works.
+  Each takes `step` (controlled, for scroll stories) or plays on its own, holds on hover
+  and focus, shows its last frame under reduced motion, and carries a summary for screen
+  readers and a visually hidden table.
+  - **Flow map**: services laid out in columns, edges routed around boxes, packets at a
+    pace set by each edge's requests per second. Click or focus a service to light its
+    upstream and downstream path. A status change flashes that box twice.
+  - **Rollout gates**: the traffic split, a step ladder, a chart per gate against its
+    dashed limit, and checks that tick one by one. The first breach in the data rolls
+    the release back to 0%.
+  - **Cache path**: requests from regions to an edge cache. Hits come back from the edge
+    and misses go on to origin. A table shows each path's freshness, its TTL draining and
+    its hits, with a hit ratio computed from the run.
+  - **Job queue**: a seeded run of a queue, workers with progress bars, failures backing
+    off 2 s, 4 s and 8 s in a retry lane, a dead-letter box and live counters.
+  - **Git graph**: commit history in lanes, one colour per branch, merges curving in and
+    out, and tags in brackets. New commits drop in at the top. Above six lanes the rest
+    fold into the last one, and a footer says how many.
+
+## 2026-12-17 — Live data, part 2
+
+- **Five more live data components** in the Live data category, each with a main finding
+  for screen readers and a visually hidden table of the same numbers.
+  - **Bullet meter**: KPIs against targets, with poor, ok and good bands in ░ ▒ ▓ three
+    rows tall, the value as a bar that fills once on first view, and the target as a ┃
+    through all three rows.
+  - **Stat strip**: KPI tiles with the value three rows high, counting up once on first
+    view, its change as ▲ or ▼ in its sign's colour (`lowerIsBetter` turns that round)
+    and a sparkline. Tiles wrap to two columns, then one.
+  - **Funnel**: centred bars placed to the half character, the drop between each pair of
+    stages, and the biggest drop marked and named.
+  - **Bubble plot**: points sized by area and coloured by group, labels that step aside
+    for each other, log axes, and `frames` that move between named sets with the name
+    large behind the emptiest corner.
+  - **Dot map**: a world map in dots from Natural Earth 110m land (public domain;
+    `pnpm land:mask` writes the mask into the component), places sized by weight, a ping
+    from each in turn, and great-circle paths with a dot travelling along them.
+
+## 2026-12-17 — Live data, part 1
+
+- **Five live data components**, in a new Live data category. They draw only the data
+  you pass, update while they run, describe their main finding to screen readers and
+  render a visually hidden table of the same numbers.
+  - **Ranked bars**: a bar chart race. Bars ease to each period's values in
+    eighth-blocks, rows that change rank slide past each other one line at a time (the
+    one falling is shaded while it moves), and the period stands in large block digits.
+  - **Latency spread**: per service, p5–p95 whiskers, a p25–p75 box, the median and p99
+    against a dashed limit line; `push(name, value)` drops a dot that settles into the
+    spread.
+  - **Candles**: an OHLC chart with a price axis on round ticks, the last price as a
+    dashed line and tag, volume underneath, and a `tick` prop that moves only the last
+    candle.
+  - **Process monitor**: CPU, memory and swap meters in low, mid and high bands and a
+    process table sorted by the header you click, with a seeded `useDemoSystem` hook for
+    demo data.
+  - **Log stream**: a live tail with aligned times, coloured levels and the filter
+    inverted; new lines slide in, and hover or focus holds the view with a count of
+    what arrived and a button to jump to the latest.
+- Colour comes only from `--ascii-fg`, `--ascii-dim` and `--ascii-1` to `--ascii-4`
+  (the four that use colour also take a `palette` prop), so each one works on light and dark pages.
+
 ## 2026-12-17 — Search opens as a blueprint
 
 - **Cmd+K search draws itself.** On opening, a dotted construction frame with corner

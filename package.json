@@ -29,6 +29,7 @@
     "registry:build": "shadcn build",
     "llms": "node scripts/llms.ts",
     "embed": "node scripts/embed.ts",
+    "land:mask": "node scripts/land-mask.ts",
     "mcp:build": "pnpm --filter asciiui-mcp build"
   },
   "dependencies": {
