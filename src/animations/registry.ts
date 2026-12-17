@@ -1,6 +1,6 @@
 // Every piece loaded at once, for the lab and the poster page. The site's pages use catalog.ts, which loads
 // each piece only when it is needed.
-import type { ComponentType } from "react";
+import { createElement as h, type ComponentType } from "react";
 import { PREVIEWS, type Piece, type PieceMeta } from "./catalog";
 import FluidHero, { defaults as fluidDefaults, meta as fluidMeta } from "./pieces/fluid-hero";
 import AsciiImage, { defaults as imageDefaults, meta as imageMeta } from "./pieces/ascii-image";
@@ -27,8 +27,8 @@ import KoiPond, { defaults as koiDefaults, meta as koiMeta } from "./pieces/koi-
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
-const piece = <P,>(meta: PieceMeta, Component: ComponentType<P>, defaults: object): Piece =>
-  ({ meta, Component: Component as unknown as Piece["Component"], defaults: { ...defaults }, preview: { ...PREVIEWS[meta.slug] } });
+const piece = <P,>(meta: PieceMeta, Component: ComponentType<P>, defaults: object, preview: Record<string, unknown> = {}): Piece =>
+  ({ meta, Component: Component as unknown as Piece["Component"], defaults: { ...defaults }, preview: { ...PREVIEWS[meta.slug], ...preview } });
 
 /** Every animated piece, in library order. */
 export const PIECES: Piece[] = [

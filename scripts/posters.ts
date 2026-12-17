@@ -1,24 +1,26 @@
-// pnpm posters [base-url] — a still poster for every animated piece, in its default look and in each style.
-// Drives the Chrome on this machine over the DevTools protocol (no packages), with reduced motion on, so
-// each stage draws its posterT frame. Writes public/posters/<slug>.webp and <slug>-<style>.webp; commit them.
-// Run it with the dev server or `pnpm preview` up, after changing a piece's look.
-import { spawn } from "node:child_process";
-import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+// pnpm posters [slug…] [--og] [--base=http://localhost:3000] — run on your machine, never in CI or the hosted build.
+//
+// Starts the dev server (or uses --base), opens every animated piece with Playwright in the Chrome installed here, paused
+// at its posterT, and screenshots the stage: 1200 wide at the piece's aspect (960 × 1200 for a 4 / 5 piece), WebP at
+// quality 80, once in its default look and once per glyph style. Writes public/posters/<slug>.webp and
+// <slug>-<style>.webp, and records a hash of each piece's source in public/posters/manifest.json, which
+// `pnpm check:posters` (part of `pnpm build`) compares. Commit public/posters afterwards.
+//
+// Then a 1200 × 630 social card per piece (public/social/animations/<slug>.jpg) and, where motion is the point and ffmpeg
+// is installed, a 4 s muted clip for og:video (<slug>.mp4). --og makes only those.
+import { execFileSync, spawn, type ChildProcess } from "node:child_process";
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, type Page } from "playwright";
 import { manifestPath, pieceSlugs, postersDir, posterFiles, readManifest, root, sourceHash } from "./poster-files.ts";
 
-const base = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
-const only = process.argv[3];
-const chromeCandidates = [
-  process.env.CHROME,
-  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
-  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-  "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
-].filter((p): p is string => Boolean(p));
-const chromePath = chromeCandidates.find((p) => existsSync(p)) ?? chromeCandidates[0];
-const root = process.cwd(), out = join(root, "public", "posters");
+const flags = process.argv.slice(2).filter((a) => a.startsWith("--")), only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
+const ogOnly = flags.includes("--og");
+const slugs = pieceSlugs().filter((s) => !only.length || only.includes(s));
+if (only.length && slugs.length !== only.length) throw new Error(`No piece called ${only.filter((s) => !slugs.includes(s)).join(", ")}`);
+/** Pieces whose motion is the point get a clip for og:video. */
+const CLIPS = ["fluid-hero", "medusa", "globe"];
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 // The dev server, unless one was given.
