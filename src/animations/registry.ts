@@ -32,6 +32,10 @@ import AuroraRange, { defaults as auroraRangeDefaults, meta as auroraRangeMeta }
 import LighthouseCoast, { defaults as lighthouseCoastDefaults, meta as lighthouseCoastMeta } from "./pieces/lighthouse-coast";
 import NightCity, { defaults as nightCityDefaults, meta as nightCityMeta } from "./pieces/night-city";
 import DesertHighway, { defaults as desertHighwayDefaults, meta as desertHighwayMeta } from "./pieces/desert-highway";
+import Campfire, { defaults as campfireDefaults, meta as campfireMeta } from "./pieces/campfire";
+import RainGlass, { defaults as rainGlassDefaults, meta as rainGlassMeta } from "./pieces/rain-glass";
+import Cloudscape, { defaults as cloudscapeDefaults, meta as cloudscapeMeta } from "./pieces/cloudscape";
+import GrowingTree, { defaults as growingTreeDefaults, meta as growingTreeMeta } from "./pieces/growing-tree";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
@@ -78,6 +82,10 @@ export const PIECES: Piece[] = [
   piece(lighthouseCoastMeta, LighthouseCoast, lighthouseCoastDefaults),
   piece(nightCityMeta, NightCity, nightCityDefaults),
   piece(desertHighwayMeta, DesertHighway, desertHighwayDefaults),
+  piece(campfireMeta, Campfire, campfireDefaults),
+  piece(rainGlassMeta, RainGlass, rainGlassDefaults),
+  piece(cloudscapeMeta, Cloudscape, cloudscapeDefaults),
+  piece(growingTreeMeta, GrowingTree, growingTreeDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);

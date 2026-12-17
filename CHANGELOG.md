@@ -3,6 +3,23 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Weather and elements
+
+- **Campfire.** Flames rise from a heat field that cools as it climbs, embers drift up and
+  wink out, sparks pop now and then, and the firelight breathes across the logs and the
+  ground. Point near it to fan the flames. `intensity`, `embers`, `smoke`.
+- **Rain on glass.** Drops swell, merge and slide down in fits and starts, and each one
+  holds a small upside-down picture of the blurred city behind. `rainRate`, `scheme`
+  ("city", "neon" or "dusk"), `lightning`.
+- **Cloudscape.** Three rows of cloud drift at their own pace, lit from the sun's side,
+  with rays where the sun gets through; the upper middle stays calm for a headline.
+  `timeOfDay` runs from dawn through noon to dusk.
+- **Growing tree.** A tree grows from a seed by space colonisation, its branches as thick
+  as what they carry, and leafs out at the end: blossom in spring, turning and falling
+  leaves in autumn. It grows with the page's scroll or on a loop. `progressSource`,
+  `season`, `seed`.
+- Every piece here takes `safeArea`. No runtime change.
+
 ## 2026-12-17 — Four hero landscapes
 
 - **Aurora range.** Northern lights fold over four ridges of mountains, lit from

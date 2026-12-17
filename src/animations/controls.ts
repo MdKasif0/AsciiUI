@@ -237,4 +237,22 @@ export const CONTROLS: Record<string, Control[]> = {
     { key: "followScroll", kind: "toggle", label: "Time follows scroll" },
     { key: "tailLights", kind: "toggle", label: "Tail lights" },
   ],
+  "campfire": [
+    { key: "intensity", kind: "range", min: 0, max: 1, step: 0.05, label: "Intensity" },
+    { key: "embers", kind: "toggle", label: "Embers and sparks" },
+    { key: "smoke", kind: "toggle", label: "Smoke" },
+  ],
+  "rain-glass": [
+    { key: "rainRate", kind: "range", min: 0, max: 1, step: 0.05, label: "Rain" },
+    { key: "scheme", kind: "select", options: ["city", "neon", "dusk"], label: "Lights" },
+    { key: "lightning", kind: "toggle", label: "Lightning" },
+  ],
+  "cloudscape": [
+    { key: "timeOfDay", kind: "range", min: 0, max: 1, step: 0.05, label: "Time of day" },
+  ],
+  "growing-tree": [
+    { key: "progressSource", kind: "select", options: ["time", "scroll"], label: "Grows with" },
+    { key: "season", kind: "select", options: ["spring", "autumn"], label: "Season" },
+    { key: "seed", kind: "range", min: 1, max: 40, step: 1, label: "Seed" },
+  ],
 };
