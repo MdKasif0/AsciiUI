@@ -8,6 +8,7 @@ export const meta = {
   slug: "ascii-video",
   name: "ASCII video",
   job: "Brand and content",
+  use: "Your own video, drawn in glyphs",
   description: "Your own video or image, drawn live in glyphs in any preset, with optional labels and a timer. Your product clip becomes an ASCII hero. Read in the visitor's browser, never uploaded.",
   tags: ["video", "image", "media", "hero", "callouts"],
   aspect: "16 / 9",

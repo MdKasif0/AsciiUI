@@ -7,10 +7,11 @@ import { mediaField, type MediaField } from "../runtime/media-field";
 export const meta = {
   slug: "ascii-image",
   name: "ASCII image",
-  job: "Images and cards",
+  job: "Brand and content",
+  use: "Image cards that open to the photo",
   description: "Any image on your site drawn in coloured glyphs: portfolio thumbnails, team photos, product shots. Hover and the real photo opens out from the cursor through a ring of scrambling glyphs; or carry a lens that shows the photo under it.",
   tags: ["image", "card", "hover", "portfolio", "reveal"],
-  aspect: "4 / 3",
+  aspect: "4 / 5",
   defaultPreset: "trueColour",
   posterT: 0,
   layers: ["Glyphs", "Photo (real HTML underneath)"],

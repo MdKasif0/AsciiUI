@@ -4,6 +4,9 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { META } from "../src/ascii/meta.ts";
 import { buildPrompt, sourcePath } from "../src/lib/build-prompt.ts";
+import { CONTROLS } from "../src/animations/controls.ts";
+import { pieceFiles } from "../src/lib/animation-files.ts";
+import { buildAnimationPrompt, parseUsage, usage } from "../src/lib/animation-prompt.ts";
 
 const NOT_COMPONENTS = new Set(["registry.ts", "meta.ts"]);
 const failures: string[] = [];
@@ -30,8 +33,39 @@ const slugs = new Set(META.map((m) => m.slug));
 for (const f of files) if (!slugs.has(f.replace(/\.tsx?$/, ""))) failures.push(`${f}: not listed in src/ascii/meta.ts`);
 if (slugs.size !== META.length) failures.push("duplicate slugs in src/ascii/meta.ts");
 
+// Animated pieces: every file each prompt carries is in it byte for byte, right after its <file> tag,
+// and the usage carries the panel's settings: a value for every control, read back out, matches.
+const SHARED = { preset: "amber", palette: "ice", color: "#FF0000", speed: 1.5, asciiStyle: "braille", glyphFont: "Courier New", cols: 120, letterSpacing: 1, glow: 0.4, scanlines: 0.2, grain: 0.1 };
+const pieces = readdirSync(join(process.cwd(), "src", "animations", "pieces")).filter((f) => f.endsWith(".tsx")).map((f) => f.slice(0, -4));
+for (const slug of pieces) {
+  const { files, component } = pieceFiles(slug);
+  const settings: Record<string, unknown> = { ...SHARED };
+  for (const c of CONTROLS[slug] ?? []) {
+    if (c.kind === "range") settings[c.key] = c.max;
+    else if (c.kind === "text") settings[c.key] = `Say "hi" {x}`;
+    else if (c.kind === "toggle") settings[c.key] = false;
+    else if (c.kind === "select") settings[c.key] = c.options[c.options.length - 1];
+    else if (c.kind === "colour") settings[c.key] = "#123456";
+    else if (c.kind === "media") settings[c.key] = "/media/your-file.jpg";
+  }
+  if (!CONTROLS[slug]) failures.push(`${slug}: no controls in src/animations/controls.ts`);
+  const input = { slug, name: slug, job: "Test", component, files, settings, defaults: {} };
+  const prompt = Buffer.from(buildAnimationPrompt(input), "utf8");
+  for (const f of files) {
+    const open = Buffer.from(`<file path="${f.path}">\n`), at = prompt.indexOf(Buffer.concat([open, Buffer.from(f.source, "utf8")]));
+    if (at < 0) failures.push(`${slug}: prompt does not carry ${f.path} byte for byte`);
+  }
+  const snippet = usage(input), back = parseUsage(snippet);
+  if (!prompt.includes(Buffer.from(snippet))) failures.push(`${slug}: usage missing from the prompt`);
+  if (JSON.stringify(back, Object.keys(settings).sort()) !== JSON.stringify(settings, Object.keys(settings).sort()) || Object.keys(back).length !== Object.keys(settings).length) {
+    failures.push(`${slug}: usage does not match the settings\n      ${JSON.stringify(settings)}\n      ${JSON.stringify(back)}`);
+  }
+  console.log(`ok  ${slug.padEnd(20)} ${files.map((f) => f.path.split("/").pop()).join(" + ")}`);
+}
+
 if (failures.length) {
   console.error(`\n${failures.length} problem(s):\n${failures.map((f) => `  - ${f}`).join("\n")}`);
   process.exit(1);
 }
-console.log(`\nAll ${META.length} prompts contain their source file byte for byte.`);
+console.log(`\nAll ${META.length} component prompts contain their source file byte for byte.`);
+console.log(`All ${pieces.length} animation prompts carry their files byte for byte, and their usage matches the settings.`);

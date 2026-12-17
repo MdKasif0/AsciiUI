@@ -16,6 +16,10 @@ const types: Record<string, string> = {
   ".svg": "image/svg+xml",
   ".png": "image/png",
   ".woff2": "font/woff2",
+  ".webp": "image/webp",
+  ".jpg": "image/jpeg",
+  ".mp4": "video/mp4",
+  ".json": "application/json",
 };
 
 async function resolve(urlPath: string): Promise<string | null> {

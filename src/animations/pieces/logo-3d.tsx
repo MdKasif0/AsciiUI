@@ -6,7 +6,8 @@ import { AsciiStage, pieceStage, type FieldContext, type PieceProps } from "../r
 export const meta = {
   slug: "logo-3d",
   name: "3D logo",
-  job: "Hero and about pages",
+  job: "Brand and content",
+  use: "Your logo as a lit, turning solid",
   description: "Your logo (an SVG or PNG with transparency) or your brand name, extruded into a lit, bevelled solid and drawn in glyphs. It sways slowly and turns toward the cursor, with weight.",
   tags: ["logo", "brand", "3d", "hero", "interactive"],
   aspect: "16 / 9",

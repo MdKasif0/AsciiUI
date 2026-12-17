@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { jetbrainsMono } from "./fonts";
+import { instrumentSans, jetbrainsMono } from "./fonts";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { ogImage, site } from "@/lib/site";
@@ -21,7 +21,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${jetbrainsMono.variable} h-full`}>
+    <html lang="en" className={`${jetbrainsMono.variable} ${instrumentSans.variable} h-full`}>
       <body className="flex min-h-full flex-col font-mono text-body">
         <SiteHeader />
         <main className="flex-1">{children}</main>

@@ -13,6 +13,7 @@ import { PromptLines } from "@/components/home/PromptLines";
 import { BROWSE, COPY, PASTE } from "@/components/home/diagrams";
 import { CropMarks, GridLines, SectionRail } from "@/components/editorial/Editorial";
 import { Masthead } from "@/components/editorial/Masthead";
+import Medusa from "@/animations/pieces/medusa";
 
 export const metadata = pageMeta({
   title: "AsciiUI — ASCII art components for your website",
@@ -109,6 +110,16 @@ export default function Home() {
             </div>
             <HeroSpecimen className="lg:col-span-5" />
           </div>
+        </div>
+      </section>
+
+      {/* The animations, live: one piece full width, and the way in. */}
+      <section aria-labelledby="animations-title" className="border-b border-line bg-stage">
+        <h2 id="animations-title" className="sr-only">Animations</h2>
+        <Medusa className="h-[min(72svh,680px)] w-full" />
+        <div className="mx-auto flex max-w-content flex-wrap items-center justify-between gap-2 px-2 py-3 font-ui sm:px-3">
+          <p className="max-w-[56ch] text-[15px] text-ink-2">Animated pieces for real pages: hero backgrounds, logos, loaders and 404s. Change the look, then copy a prompt with your settings.</p>
+          <Link href="/animations/" className={buttonClasses({ variant: "quiet" })}>Browse animations</Link>
         </div>
       </section>
 

@@ -8,7 +8,8 @@
     "build": "next build && node scripts/postbuild.ts",
     "preview": "node scripts/preview.ts",
     "lint": "eslint",
-    "check:prompts": "node scripts/check-prompts.ts"
+    "check:prompts": "node scripts/check-prompts.ts",
+    "posters": "node scripts/posters.ts"
   },
   "dependencies": {
     "next": "16.5.2",

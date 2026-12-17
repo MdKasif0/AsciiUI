@@ -74,8 +74,10 @@ rules when it is next changed, and never add new work in the old style.
 - `src/lib/animation-budget.ts` — at most 7 ASCII animations run at once (8 with the
   header cursor); route new animated previews through `useAnimationSlot`
 - `src/animations/runtime/ascii-stage.tsx` — the canvas engine for `/animations`
-  pieces. One self-contained file (React only, about 850 lines) that is copied into
-  users' projects next to every piece, so keep it readable. It holds the 10 styles
+  pieces. One self-contained file (React only, about 860 lines) that is copied into
+  users' projects next to every piece, so keep it readable. Its first line,
+  `// asciiui-stage v1.0.0`, lets a prompt say to skip it when the user already has
+  it: bump it whenever the file changes (`media-field.ts` has `asciiui-media`). It holds the 10 styles
   (Classic, Detailed, Blocks, Braille, Round dots, Dither, Tiles, Bricks, Phosphor,
   Sparse), the palettes, the 10 presets (`PRESETS`), callouts, `createRenderer` (the
   core without React, for still frames) and the piece helpers `pieceStage` and
@@ -84,12 +86,18 @@ rules when it is next changed, and never add new work in the old style.
   read in the browser and never uploaded.
 - `src/animations/pieces/<slug>.tsx` — one animated piece per file, importing only
   React and the runtime, under about 250 lines. Each exports a default component,
-  `meta` (slug, name, job, description, tags, aspect, defaultPreset, posterT,
-  layers) and `defaults`, and takes the shared `PieceProps` (preset, palette, color,
-  speed, paused, interactive, className, cols) plus its own content props. Keep
+  `meta` (slug, name, job (one of the four `JOBS` in the registry), use (one line
+  for the card), description, tags, aspect (16 / 9 or 4 / 5), defaultPreset,
+  posterT, layers) and `defaults`, and takes the shared `PieceProps` (preset,
+  palette, color, speed, paused, interactive, className, cols, the look overrides
+  asciiStyle, glyphFont, letterSpacing, glow, scanlines and grain, and seek and
+  onTime for a play bar) plus its own content props. Text effects is the one piece
+  drawn in the DOM, with no runtime: it has no glyph style and no poster per style. Keep
   piece state in a factory outside the component (the React compiler rejects
   mutable state in a `useMemo` closure). `src/animations/registry.ts` lists them,
-  with optional `preview` props for cards and the lab.
+  with optional `preview` props for cards and the lab; `src/animations/controls.ts`
+  lists each piece's own props as controls for the lab and the detail page. A new
+  piece needs its entry in both, and in `ORDER` in `src/app/animations/[slug]/page.tsx`.
 - `public/media/` — demo media the pieces use by default, all rendered for AsciiUI
   (no third-party footage).
 - `src/app/lab/` — engine test bench (not linked, `noindex`, not in the sitemap):
@@ -98,7 +106,26 @@ rules when it is next changed, and never add new work in the old style.
   that renders one thumbnail per animation frame, a drop zone for `mediaField`, a
   tinting benchmark and a remount loop for leak checks. `src/app/lab/pieces/`
   (`/lab/pieces/?p=<slug>`) shows each piece with every prop as a control, a frame
-  width switch (full, 768, 375) and the fps readout.
+  width switch (full, 768, 375) and the fps readout. `src/app/lab/poster/` is the
+  full-bleed frame the poster script captures.
+- `src/app/animations/` — the grid (job filters with counts, a style row that shows
+  every card in one style, search on "/", all in `?j=&s=&q=`) and the static
+  `[slug]` pages (`Studio.tsx`: stage with a play bar, fullscreen and Compare, the
+  settings panel (a bottom sheet on phones), a presets row, Prompt / Code / Usage
+  tabs, PNG and WebM export). Cards (`src/components/animations/`) show a poster
+  and go live only while hovered, focused or, on touch, centred; `live.ts` keeps at
+  most 2 running. Server code reads piece meta with `src/lib/animation-meta.ts`
+  (a "use client" file's exports are client references on the server).
+- `public/posters/` — one WebP per piece and style, drawn at posterT by
+  `pnpm posters [base-url] [slug]` (scripts/posters.ts drives this Mac's Chrome
+  over the DevTools protocol through `/lab/poster`, no packages). Run it against
+  `pnpm build && pnpm preview` (the dev server's badge would show) after changing a
+  piece's look, and commit the files.
+- `src/lib/animation-prompt.ts` — the animation Copy prompt, built in the browser
+  from the panel's settings (only what differs from the defaults goes in the usage);
+  `src/lib/animation-files.ts` reads the files a piece needs. `pnpm check:prompts`
+  also checks every animation prompt carries its files byte for byte and that its
+  usage reads back to the settings.
 - `src/components/CommandMenu.tsx` — Cmd+K / Ctrl+K search across components
 - `src/ascii/<slug>.tsx` — one self-contained component per file (React only).
   `src/ascii/meta.ts` holds the library metadata with no React imports;

@@ -8,6 +8,7 @@ export const meta = {
   slug: "scramble-reveal",
   name: "Scramble reveal",
   job: "Transitions and loaders",
+  use: "A wipe for route changes and images",
   description: "A wipe of scrambling glyphs that resolves into your image or a solid colour. Drive it with progress, or give it a duration. For route changes and image loading.",
   tags: ["transition", "image", "loading", "wipe", "overlay"],
   aspect: "16 / 9",

@@ -6,7 +6,8 @@ import { AsciiStage, ease, pieceStage, type Callout, type FieldContext, type Pie
 export const meta = {
   slug: "medusa",
   name: "Medusa",
-  job: "Hero background",
+  job: "Hero backgrounds",
+  use: "A slow, glowing hero centrepiece",
   description: "A raymarched jellyfish that pulses, swims and trails its tentacles, labelled like a specimen plate. Follows the pointer slowly.",
   tags: ["hero", "3d", "organic", "physics", "callouts"],
   aspect: "16 / 9",
