@@ -2,8 +2,9 @@ import { Fragment, type CSSProperties } from "react";
 // AsciiUI · Contribution graph · https://asciiui.site/components/contribution-graph
 // MIT licence. Free for personal and commercial use. No credit needed.
 
-/** Nothing recorded, then four levels of activity. A day with no entry at all is left blank. */
-const LEVELS = ["·", "░", "▒", "▓", "█"];
+/** Nothing recorded is a dot; four levels of activity are ■ tiles at rising strength. A day with no entry is blank. */
+const TILE = "■";
+const STRENGTH = [0.35, 0.3, 0.52, 0.76, 1];
 const DAY = 86_400_000;
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
@@ -32,7 +33,7 @@ const hidden: CSSProperties = { position: "absolute", width: 1, height: 1, paddi
 const parse = (s: string) => (/^\d{4}-\d{2}-\d{2}/.test(s) ? Date.parse(s.slice(0, 10) + "T00:00:00Z") : NaN);
 const human = (t: number) => new Date(t).toLocaleDateString("en-US", { timeZone: "UTC", day: "numeric", month: "short", year: "numeric" });
 
-/** A year of activity as a 7-row week grid in · ░ ▒ ▓ █, with month labels, a summary and a key. */
+/** A year of activity as a 7-row week grid of ■ tiles at four strengths, with month labels, a summary and a key. */
 export default function ContributionGraph({ days = [], weeks, weekStart = 0, noun = "contribution", period, showMonths = true, showLegend = true, color = "currentColor", className }: ContributionGraphProps) {
   const style: CSSProperties = { margin: 0, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontFamily: "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)", fontVariantLigatures: "none", color };
   // Sum repeated dates; skip entries whose date or count isn't real.
@@ -77,21 +78,31 @@ export default function ContributionGraph({ days = [], weeks, weekStart = 0, nou
       <span style={{ opacity: 0.6 }}>{name.padEnd(4)}</span>
       {Array.from({ length: cols }, (_, w) => {
         const t = start + (w * 7 + d) * DAY, c = t >= first && t <= last ? counts.get(t) : undefined;
-        const ch = c === undefined ? " " : LEVELS[level(c)];
-        return <span key={w} style={ch === "·" ? { opacity: 0.45 } : undefined}>{ch + (w < cols - 1 ? " " : "")}</span>;
+        const sep = w < cols - 1 ? " " : "";
+        if (c === undefined) return <Fragment key={w}>{" " + sep}</Fragment>;
+        const l = level(c);
+        return <span key={w} style={{ opacity: STRENGTH[l] }}>{(l ? TILE : "·") + sep}</span>;
       })}
       {d < 6 ? "\n" : null}
     </Fragment>
   ));
-  const key = "Less · ░ ▒ ▓ █ More", width = 4 + cols * 2 - 1;
+  const keyText = "Less · ■ ■ ■ ■ More", width = 4 + cols * 2 - 1;
+  const key = <>{"Less "}{STRENGTH.map((o, l) => <span key={l} style={{ opacity: o }}>{(l ? TILE : "·") + " "}</span>)}{"More"}</>;
+  const fits = width >= summary.length + keyText.length + 6;
 
   return (
     <div className={className} style={{ position: "relative", color }}>
       <pre style={style} role="img" aria-label={`${summary}, ${human(first)} to ${human(last)}`}>
         <span aria-hidden="true">
-          {showMonths && <span style={{ opacity: 0.6 }}>{"    " + months.trimEnd() + "\n"}</span>}
+          {showMonths && <span style={{ opacity: 0.6 }}>{"    " + months.trimEnd() + "\n\n"}</span>}
           {rows}
-          {showLegend && <span style={{ opacity: 0.7 }}>{"\n\n" + (width >= summary.length + key.length + 6 ? "    " + summary.padEnd(width - 4 - key.length) + key : `    ${summary}\n    ${key}`)}</span>}
+          {showLegend && (
+            <>
+              {"\n\n    "}
+              <span style={{ opacity: 0.7 }}>{fits ? summary.padEnd(width - 4 - keyText.length) : summary + "\n    "}</span>
+              <span style={{ opacity: 0.7 }}>{key}</span>
+            </>
+          )}
         </span>
       </pre>
       <table style={hidden}>

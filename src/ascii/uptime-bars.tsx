@@ -8,7 +8,7 @@ export type UptimeDay = { date: string; status: UptimeStatus };
 export type UptimeBarsProps = {
   /** One entry per day, oldest first: an ISO date ("2026-12-17") and its status. */
   days?: UptimeDay[];
-  /** The service's name, for the summary: "API". */
+  /** The service's name, shown above the strip and in the summary: "API". */
   name?: string;
   /** Count degraded days as up when working out the percentage, as most status pages do. */
   degradedIsUp?: boolean;
@@ -29,7 +29,11 @@ const human = (s: string) => (/^\d{4}-\d{2}-\d{2}/.test(s) ? new Date(s.slice(0,
 /** The uptime as a percentage, cut (not rounded) to two places, so any downtime never shows as 100%. */
 const percent = (good: number, total: number) => `${(Math.floor((good / total) * 10000) / 100).toFixed(2).replace(/\.?0+$/, "")}%`;
 
-/** A row of █, one per day, in three colours, with the dates at the ends, a key and the uptime worked out from the days. */
+/**
+ * A status strip: the name and the uptime on one line, then one ▌ per day in three colours (the half block leaves
+ * a hairline between days, like a status page), the first and last dates under it, and a key with each count.
+ * Blank rows keep text clear of the strip: at line-height 1 a block touches the line next to it.
+ */
 export default function UptimeBars({ days = [], name = "Service", degradedIsUp = true, colors, showLegend = true, color = "currentColor", className }: UptimeBarsProps) {
   const style: CSSProperties = { margin: 0, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontFamily: "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)", fontVariantLigatures: "none", color };
   const palette = { ...COLORS, ...colors };
@@ -47,24 +51,33 @@ export default function UptimeBars({ days = [], name = "Service", degradedIsUp =
   const good = tally.up + (degradedIsUp ? tally.degraded : 0);
   const uptime = percent(good, known.length);
   const summary = `${name}: ${uptime} uptime over ${known.length} day${known.length === 1 ? "" : "s"}`;
-  const from = human(days[0].date), to = human(days[days.length - 1].date), W = days.length;
-  const ends = from.length + to.length + 1 <= W ? from + " ".repeat(W - from.length - to.length) + to : `${from} to ${to}`;
+  // Every row is padded to the strip's width (at least 32), so name and uptime, and the two dates, sit at its ends.
+  const W = Math.max(days.length, 32);
+  const spread = (l: string, r: string) => (l.length + r.length + 2 <= W ? l + " ".repeat(W - l.length - r.length) + r : `${l}  ${r}`);
+  const from = human(days[0].date), to = human(days[days.length - 1].date);
 
   return (
     <div className={className} style={{ position: "relative", color }}>
       <pre style={style} role="img" aria-label={`${summary}: ${STATUSES.map((s) => `${tally[s]} ${NAMES[s].toLowerCase()}`).join(", ")}`}>
         <span aria-hidden="true">
-          <span>{`${uptime} uptime\n`}</span>
+          <span>{name}</span>
+          <span>{" ".repeat(Math.max(2, W - name.length - uptime.length - 7))}</span>
+          <span>{uptime}</span>
+          <span style={{ opacity: 0.55 }}>{" uptime"}</span>
+          {"\n\n"}
           {/* A day with an unknown status is a dim dot: never drawn as up or down. */}
-          {days.map((d, i) => (STATUSES.includes(d.status) ? <span key={i} style={{ color: palette[d.status] }}>█</span> : <span key={i} style={{ opacity: 0.4 }}>·</span>))}
-          <span style={{ opacity: 0.6 }}>{"\n" + ends}</span>
+          {days.map((d, i) => (STATUSES.includes(d.status) ? <span key={i} style={{ color: palette[d.status] }}>▌</span> : <span key={i} style={{ opacity: 0.4 }}>·</span>))}
+          {"\n\n"}
+          <span style={{ opacity: 0.55 }}>{from === to ? from : spread(from, to)}</span>
           {showLegend && (
             <>
               {"\n\n"}
               {STATUSES.map((s, i) => (
                 <span key={s}>
-                  <span style={{ color: palette[s] }}>█</span>
-                  <span style={{ opacity: 0.7 }}>{` ${NAMES[s]} ${tally[s]}${i < 2 ? "   " : ""}`}</span>
+                  <span style={{ color: palette[s] }}>▌</span>
+                  <span style={{ opacity: 0.7 }}>{` ${NAMES[s]} `}</span>
+                  <span>{tally[s]}</span>
+                  {i < 2 && "   "}
                 </span>
               ))}
             </>

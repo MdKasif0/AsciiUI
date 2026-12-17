@@ -6,7 +6,8 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 
 const FPS = 12;
 const TAU = 6.283185307179586;
-const RAMP = " .:-=+*#%@";
+// A light ramp: the body is water under a crisp crest, not a solid block, so the divider stays quiet.
+const RAMP = " .·:-=+";
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 type Cell = [glyph: string, opacity: number];
 
@@ -92,7 +93,7 @@ export default function WaveDivider({ cols = 72, rows = 6, label = "", color = "
       const s = surface(x);
       const d = y + 0.5 - s; // rows below the water line
       if (d < -0.5) return [" ", 0.35];
-      if (d >= 0.5) return tone(0.78 - (d / rows) * 0.85, x, y);
+      if (d >= 0.5) return tone(0.62 - (d / rows) * 0.9, x, y);
       const slope = surface(x + 1) - surface(x - 1); // + means the line falls to the right
       return [slope > 0.7 ? "\\" : slope < -0.7 ? "/" : slope > 0.25 ? "." : slope < -0.25 ? "'" : "~", 1]; // crest
     }),

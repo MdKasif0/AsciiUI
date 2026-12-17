@@ -27,13 +27,6 @@ function paint(rows: Cell[][]): ReactNode {
 }
 
 
-/** Deterministic 0..1 hash, so server and client render the same frame. */
-function hash(a: number, b: number) {
-  let h = Math.imul(a, 374761393) + Math.imul(b, 668265263);
-  h = Math.imul(h ^ (h >>> 13), 1274126177);
-  return ((h ^ (h >>> 16)) >>> 0) / 4294967296;
-}
-
 /** Frame counter on rAF at FPS, scaled by speed. Stops off screen and with reduced motion. */
 function useTick<T extends HTMLElement>(speed: number, paused: boolean) {
   const ref = useRef<T>(null);
@@ -74,7 +67,7 @@ export type ScissorsCutLineProps = {
 
 /**
  * A dashed tear line. Scissors snip along it, leaving the two parted edges
- * of the cut (with a few loose fibres) behind them, then the sheet resets.
+ * of the cut behind them, then the sheet resets.
  */
 export default function ScissorsCutLine({ cols = 64, label = "cut here", color = "currentColor", className, speed = 1, paused = false }: ScissorsCutLineProps) {
   const [ref, tick] = useTick<HTMLPreElement>(speed, paused);
@@ -82,18 +75,18 @@ export default function ScissorsCutLine({ cols = 64, label = "cut here", color =
   const pos = Math.floor((tick * 0.55 + cols * 0.45) % travel); // frame 0: partway through a cut
   const open = Math.floor(tick / 2) % 2 === 0;
 
-  let dashed = Array.from({ length: cols }, (_, x) => (x % 3 === 2 ? " " : "-")).join("");
+  let dashed = "╌".repeat(cols);
   if (label) {
     const tag = ` ${label} `.slice(0, cols), at = Math.floor((cols - tag.length) / 2);
     dashed = dashed.slice(0, at) + tag + dashed.slice(at + tag.length);
   }
-  // Behind the blades: the two parted edges (with loose fibres). Ahead: the dashed line.
+  // Behind the blades: the two parted edges, an even slit. Ahead: the dashed line, the label a touch brighter.
   const top: Cell[] = [], mid: Cell[] = [], low: Cell[] = [];
   for (let x = 0; x < cols; x++) {
     const cut = x < pos - 1;
-    top.push(cut ? [hash(x, 4) < 0.18 ? "'" : "_", 0.5] : [" ", 0.5]);
-    mid.push(cut ? [" ", 0.2] : [dashed[x], 0.55]);
-    low.push(cut ? [hash(x, 9) < 0.12 ? "." : "▔", 0.5] : [" ", 0.5]);
+    top.push(cut ? ["_", 0.45] : [" ", 0.45]);
+    mid.push(cut ? [" ", 0.2] : [dashed[x], dashed[x] === "╌" ? 0.4 : 0.7]);
+    low.push(cut ? ["▔", 0.45] : [" ", 0.45]);
   }
   if (pos - 1 >= 0 && pos - 1 < cols) mid[pos - 1] = ["8", 1];
   if (pos >= 0 && pos < cols) mid[pos] = [open ? "<" : "-", 1];
