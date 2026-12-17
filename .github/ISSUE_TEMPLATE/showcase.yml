@@ -1,0 +1,38 @@
+name: Submit your site to the showcase
+description: Using AsciiUI on a live site? Send it in to be featured on asciiui.site/showcase.
+title: "Showcase: "
+labels: ["showcase"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for using AsciiUI. We take a screenshot of the page you name, add it to [asciiui.site/showcase](https://asciiui.site/showcase/) with a link, and close this issue when it's live. We only feature live sites that use AsciiUI pieces, and you can ask to be taken off at any time.
+  - type: input
+    id: url
+    attributes:
+      label: Page URL
+      description: The page where the AsciiUI piece shows. It must be live and public.
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Site name
+      description: As it should appear on the card.
+    validations:
+      required: true
+  - type: textarea
+    id: pieces
+    attributes:
+      label: Pieces used
+      description: The AsciiUI components or animations on the page, one per line (names or slugs, like medusa or box-card).
+    validations:
+      required: true
+  - type: checkboxes
+    id: permission
+    attributes:
+      label: Permission
+      options:
+        - label: I run this site (or have its owner's permission), and AsciiUI may show a screenshot of the page with a link to it.
+          required: true

@@ -17,6 +17,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/install/`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site.url}/license/`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${site.url}/privacy/`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${site.url}/changelog/`, changeFrequency: "weekly", priority: 0.5 },
+    { url: `${site.url}/showcase/`, changeFrequency: "weekly", priority: 0.5 },
+    { url: `${site.url}/custom/`, changeFrequency: "monthly", priority: 0.4 },
+    { url: `${site.url}/pro/`, changeFrequency: "monthly", priority: 0.3 },
     ...(CHANNELS.mcp ? [{ url: `${site.url}/mcp/`, changeFrequency: "monthly" as const, priority: 0.6 }] : []),
   ];
 }

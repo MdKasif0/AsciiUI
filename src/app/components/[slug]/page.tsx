@@ -78,7 +78,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
       <header className="mt-4 grid gap-5 sm:mt-6 lg:grid-cols-12 lg:gap-3">
         <div className="lg:col-span-7">
           <h1 className="text-display text-balance">{meta.name}</h1>
-          <LicenseLine className="mt-1" />
+          <LicenseLine kind="component" slug={slug} className="mt-1" />
           <p className="mt-3 max-w-[52ch] text-lede text-ink-2">{meta.description}</p>
           <ul className="mt-3 flex flex-wrap gap-1" aria-label="Tags">
             {meta.tags.map((t) => (

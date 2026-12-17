@@ -1,0 +1,26 @@
+import type { CSSProperties } from "react";
+
+// A starting point from pnpm new:component: a label in a box-drawn frame. Replace the art with your own, keep the
+// rules in CONTRIBUTING.md (React only, inline styles, line-height 1, no ligatures, deterministic, accessible).
+
+export type __PASCAL__Props = {
+  /** The text inside the frame. */
+  label?: string;
+  color?: string;
+  className?: string;
+};
+
+/** __NAME__: a label in a box-drawn frame. */
+export default function __PASCAL__({ label = "Hello", color = "currentColor", className }: __PASCAL__Props) {
+  const inner = ` ${label} `;
+  const art = [`┌${"─".repeat(inner.length)}┐`, `│${inner}│`, `└${"─".repeat(inner.length)}┘`].join("\n");
+  const pre: CSSProperties = {
+    margin: 0, color, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontVariantLigatures: "none",
+    fontFamily: "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)",
+  };
+  return (
+    <pre className={className} style={pre} role="img" aria-label={label}>
+      <span aria-hidden="true">{art}</span>
+    </pre>
+  );
+}
