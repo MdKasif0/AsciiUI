@@ -96,6 +96,12 @@ interface text, no uppercase labels).
   `ctx.rand`, `ctx.hash` and `ctx.t`, never `Math.random()` or `Date.now()`.
 - Decorative low-contrast text goes in an `inert`, `aria-hidden` container, or
   axe flags its contrast.
+- Search opens as a blueprint (`src/components/SearchBlueprint.tsx`, `.bp-*` in
+  `globals.css`): a dotted construction frame, corner handles, guides, a dot grid and
+  the measured size of the panel's parts, then the panel wipes in and the drawing
+  clears. About 0.6 s, no step over 180 ms, the input works from the first frame,
+  nothing under reduced motion. It is the one piece of chrome that draws: keep it
+  to opening search, not other dialogs.
 - Light pages: components use `currentColor`. Pieces take `transparent`; the engine
   reads the backdrop (the stage's background, or the page's behind it) and on a light
   one flips glyph colours to the same contrast on white and drops glow, scanlines and

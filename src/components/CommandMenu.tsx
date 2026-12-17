@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useId, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { CATEGORIES, META, type AsciiCategory } from "@/ascii/meta";
 import { PIECES } from "@/animations/registry";
 import { cn } from "@/lib/cn";
+import { BLUEPRINT_MS, SearchBlueprint, type Box } from "@/components/SearchBlueprint";
 
 export type Item = { id: string; label: string; hint: string; href: string; keywords: string };
 
@@ -12,9 +13,8 @@ const ITEMS: Item[] = [
   ...PIECES.map((p) => ({ id: `a-${p.meta.slug}`, label: p.meta.name, hint: `Animation · ${p.meta.job}`, href: `/animations/${p.meta.slug}/`, keywords: [p.meta.use, p.meta.description, ...p.meta.tags].join(" ") })),
   ...META.map((m) => ({ id: m.slug, label: m.name, hint: CATEGORIES[m.category], href: `/components/${m.slug}/`, keywords: [m.description, ...m.tags].join(" ") })),
   ...(Object.entries(CATEGORIES) as [AsciiCategory, string][]).map(([id, label]) => ({ id: `c-${id}`, label, hint: "Category", href: `/components/?c=${id}`, keywords: "" })),
-  { id: "p-animations", label: "All animations", hint: "Page", href: "/animations/", keywords: "animated pieces studio" },
   { id: "p-components", label: "All components", hint: "Page", href: "/components/", keywords: "library browse" },
-  { id: "p-animations", label: "All animations", hint: "Page", href: "/animations/", keywords: "pieces animated backgrounds" },
+  { id: "p-animations", label: "All animations", hint: "Page", href: "/animations/", keywords: "animated pieces studio backgrounds" },
   { id: "p-home", label: "Home", hint: "Page", href: "/", keywords: "start" },
 ];
 
@@ -75,14 +75,29 @@ function Palette({ pieces, onClose }: { pieces: Item[]; onClose: () => void }) {
   const list = useRef<HTMLUListElement>(null);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
-  const results = useMemo(() => search(query, [...ITEMS, ...pieces]), [query, pieces]);
+  // The server's list repeats the animations this menu already has: each page once, the first entry wins.
+  const all = useMemo(() => [...ITEMS, ...pieces].filter((item, i, list) => list.findIndex((x) => x.href === item.href) === i), [pieces]);
+  const results = useMemo(() => search(query, all), [query, all]);
   const base = useId();
   const optionId = (i: number) => `${base}-opt-${i}`;
 
-  useEffect(() => {
+  // The blueprint: measured once the panel is open, then drawn over it and cleared (never under reduced motion).
+  const [plan, setPlan] = useState<{ frame: { w: number; h: number }; boxes: Box[]; margin: number } | null>(null);
+  useLayoutEffect(() => {
     const d = dialog.current;
     d?.showModal();
-    return () => d?.close();
+    const body = d?.firstElementChild as HTMLElement | null;
+    let timer = 0;
+    if (body && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const r = body.getBoundingClientRect();
+      const boxes = [...body.querySelectorAll<HTMLElement>("[data-bp]")].slice(0, 4).map((el) => {
+        const b = el.getBoundingClientRect();
+        return { x: b.left - r.left, y: b.top - r.top, w: b.width, h: b.height };
+      }).filter((b) => b.y + b.h <= r.height + 1);
+      setPlan({ frame: { w: r.width, h: r.height }, boxes, margin: window.innerWidth - r.right }); // sizes are only known once the dialog is open
+      timer = window.setTimeout(() => setPlan(null), BLUEPRINT_MS);
+    }
+    return () => { clearTimeout(timer); d?.close(); };
   }, []);
 
   // Keep the highlighted row in view as the arrow keys move it.
@@ -110,11 +125,13 @@ function Palette({ pieces, onClose }: { pieces: Item[]; onClose: () => void }) {
   return (
     <dialog
       ref={dialog}
-      onClose={onClose}
+      // A close event that arrives after the dialog was opened again (React's development double mount) is stale.
+      onClose={() => { if (!dialog.current?.open) onClose(); }}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       aria-label="Search components"
-      className="mx-auto mt-[14vh] w-[min(680px,calc(100vw-32px))] border border-ink-2 bg-panel p-0 text-ink backdrop:bg-stage/70 backdrop:backdrop-blur-sm"
+      className="mx-auto mt-[14vh] w-[min(680px,calc(100vw-32px))] overflow-visible bg-transparent p-0 text-ink backdrop:bg-stage/70 backdrop:backdrop-blur-sm"
     >
+      <div className={cn("border border-ink-2 bg-panel", plan && "bp-body")}>
       <div className="flex h-7 items-center gap-1 border-b border-line px-2 text-[18px]">
         <span aria-hidden="true" className="text-ink-2">
           &gt;
@@ -133,6 +150,7 @@ function Palette({ pieces, onClose }: { pieces: Item[]; onClose: () => void }) {
           placeholder="Search components…"
           spellCheck={false}
           autoComplete="off"
+          data-bp
           className="h-full min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-ink-2"
         />
         <kbd className="label border border-line px-[6px] py-[2px] text-ink-2">Esc</kbd>
@@ -143,6 +161,7 @@ function Palette({ pieces, onClose }: { pieces: Item[]; onClose: () => void }) {
             key={item.id}
             id={optionId(i)}
             data-index={i}
+            data-bp={i < 3 ? "" : undefined}
             role="option"
             aria-selected={i === active}
             onMouseMove={() => setActive(i)}
@@ -164,6 +183,8 @@ function Palette({ pieces, onClose }: { pieces: Item[]; onClose: () => void }) {
         <span>↑↓ move · Enter open · Esc close</span>
         <span className="nums hidden sm:inline">{results.length} results</span>
       </p>
+      </div>
+      {plan && <SearchBlueprint {...plan} />}
     </dialog>
   );
 }

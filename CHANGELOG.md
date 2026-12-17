@@ -3,6 +3,15 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Search opens as a blueprint
+
+- **Cmd+K search draws itself.** On opening, a dotted construction frame with corner
+  handles and guides is drawn around the panel, its size and a running clock count in
+  as a readout, each part is boxed and measured in the margin, and the panel wipes in
+  while the drawing clears: about 0.6 s, and you can type from the first frame. Skipped
+  under reduced motion; on phones the margin measurements are left out.
+- Search no longer lists each animation twice.
+
 ## 2026-12-17 — Data components, light pages, image to ASCII converter
 
 - **Data components.** Sparkline, Bar chart, Contribution graph and Uptime bars draw
