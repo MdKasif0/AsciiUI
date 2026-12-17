@@ -63,9 +63,15 @@ for (const slug of pieces) {
   console.log(`ok  ${slug.padEnd(20)} ${files.map((f) => f.path.split("/").pop()).join(" + ")}`);
 }
 
+// The catalog's style labels (the grid ships them without the runtime) match the runtime's STYLES.
+const stylesIn = (file: string, re: RegExp, from: string) => [...readFileSync(join(process.cwd(), file), "utf8").split(from).pop()!.split("};")[0].matchAll(re)].map((m) => `${m[1]}=${m[2]}`).join(",");
+const runtimeStyles = stylesIn("src/animations/runtime/ascii-stage.tsx", /^  (\w+): \{ label: "([^"]+)"/gm, "export const STYLES");
+const catalogStyles = stylesIn("src/animations/catalog.ts", /(\w+): "([^"]+)"(?=[,\n])/g, "export const STYLE_LABELS");
+if (!runtimeStyles || runtimeStyles !== catalogStyles) failures.push(`style labels differ: runtime ${runtimeStyles}, catalog ${catalogStyles}`);
+
 if (failures.length) {
   console.error(`\n${failures.length} problem(s):\n${failures.map((f) => `  - ${f}`).join("\n")}`);
   process.exit(1);
 }
 console.log(`\nAll ${META.length} component prompts contain their source file byte for byte.`);
-console.log(`All ${pieces.length} animation prompts carry their files byte for byte, and their usage matches the settings.`);
+console.log(`All ${pieces.length} animation prompts carry their files byte for byte, and their usage matches the settings. The grid's style labels match the runtime.`);

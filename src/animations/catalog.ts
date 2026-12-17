@@ -1,0 +1,70 @@
+"use client";
+
+// What the grid, the detail pages and the home page need to know about the pieces, with no piece code in it.
+// Each piece's code loads on its own (next/dynamic) when its stage is about to be seen.
+import dynamic from "next/dynamic";
+import { createElement as h, type ComponentType } from "react";
+import type { PieceProps, PresetName, StyleName } from "./runtime/ascii-stage";
+
+/** The four jobs, in filter order. */
+export const JOBS = ["Hero backgrounds", "Brand and content", "Transitions and loaders", "Interaction and states"] as const;
+export type Job = (typeof JOBS)[number];
+
+export type PieceMeta = {
+  slug: string; name: string; job: Job; use: string; description: string; tags: readonly string[];
+  /** CSS aspect-ratio the piece keeps when no className sizes it. */
+  aspect: string; defaultPreset: PresetName; posterT: number; layers: readonly string[];
+};
+export type PieceComponent = ComponentType<PieceProps & Record<string, unknown>>;
+/** preview: props for cards and the lab, on top of the defaults (a wipe that loops, say). */
+export type Piece = { meta: PieceMeta; Component: PieceComponent; defaults: Record<string, unknown>; preview: Record<string, unknown> };
+
+/** Style names and labels, as in the runtime's STYLES (check:prompts keeps them equal), without loading it. */
+export const STYLE_LABELS: Record<StyleName, string> = {
+  classic: "Classic", detailed: "Detailed", blocks: "Blocks", braille: "Braille", dots: "Round dots",
+  dither: "Dither", tiles: "Tiles", bricks: "Bricks", phosphor: "Phosphor", sparse: "Sparse",
+};
+export const STYLE_NAMES = Object.keys(STYLE_LABELS) as StyleName[];
+
+const ui = "var(--font-ui, ui-sans-serif, system-ui, sans-serif)";
+/** Extra props the site shows a piece with: a headline inside the hero, a link under the 404. */
+export const PREVIEWS: Record<string, Record<string, unknown>> = {
+  "fluid-hero": {
+    children: h("div", { style: { fontFamily: ui, color: "#F4F1EA" } },
+      h("h2", { style: { fontSize: "clamp(32px, 5vw, 64px)", lineHeight: 1.02, letterSpacing: "-0.02em", fontWeight: 600, margin: 0 } }, "Ship the thing people remember."),
+      h("p", { style: { fontSize: "clamp(15px, 1.4vw, 18px)", lineHeight: 1.5, color: "#B9B5AC", margin: "16px 0 24px", maxWidth: "30rem" } }, "A headline over live ink. Move your cursor through it, or tap to make a splash."),
+      h("a", { href: "#", style: { display: "inline-block", padding: "10px 18px", background: "#F4F1EA", color: "#0B0B0C", textDecoration: "none", fontSize: 15 } }, "Get started")),
+  },
+  "text-effect": {
+    style: { margin: 0, padding: "clamp(24px, 6vw, 80px)", color: "#F4F1EA", fontFamily: ui, fontSize: "clamp(32px, 6vw, 72px)", lineHeight: 1.05, letterSpacing: "-0.02em", fontWeight: 600 },
+  },
+  "scramble-reveal": { loop: true },
+  "signal-lost": {
+    children: h("a", { href: "#", style: { padding: "8px 16px", border: "1px solid #3A3A42", color: "#E8E5DE", background: "rgba(0,0,0,0.6)", textDecoration: "none", fontFamily: ui, fontSize: 14 } }, "Back to home"),
+  },
+};
+
+const lazy = (load: () => Promise<{ default: ComponentType<never> }>) => dynamic(load as () => Promise<{ default: PieceComponent }>, { ssr: false });
+/** One loader per piece. Each import() is written out so the bundler makes one chunk per piece. */
+export const LOADERS: Record<string, PieceComponent> = {
+  "fluid-hero": lazy(() => import("./pieces/fluid-hero")),
+  medusa: lazy(() => import("./pieces/medusa")),
+  globe: lazy(() => import("./pieces/globe")),
+  "ascii-video": lazy(() => import("./pieces/ascii-video")),
+  "ascii-image": lazy(() => import("./pieces/ascii-image")),
+  "logo-3d": lazy(() => import("./pieces/logo-3d")),
+  "wordmark-assemble": lazy(() => import("./pieces/wordmark-assemble")),
+  "scramble-reveal": lazy(() => import("./pieces/scramble-reveal")),
+  "orbit-loader": lazy(() => import("./pieces/orbit-loader")),
+  "text-effect": lazy(() => import("./pieces/text-effect")),
+  "signal-lost": lazy(() => import("./pieces/signal-lost")),
+  flashlight: lazy(() => import("./pieces/flashlight")),
+};
+
+/** A piece from the meta and defaults the server read from its file, with its loader. */
+export const lazyPiece = ({ meta, defaults }: { meta: PieceMeta; defaults: Record<string, unknown> }): Piece =>
+  ({ meta, defaults, preview: PREVIEWS[meta.slug] ?? {}, Component: LOADERS[meta.slug] });
+
+/** Pieces drawn in the DOM (no glyph style, no canvas). */
+export const DOM_PIECES = new Set(["text-effect"]);
+export const posterSrc = (slug: string, style = "") => `/posters/${slug}${style && !DOM_PIECES.has(slug) ? `-${style}` : ""}.webp`;

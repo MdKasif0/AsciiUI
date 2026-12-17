@@ -1,4 +1,4 @@
-// asciiui-media v1.0.0
+// asciiui-media v1.0.1
 import type { FieldContext } from "./ascii-stage";
 
 /**
@@ -81,6 +81,7 @@ export function mediaField(src: string | Blob | HTMLVideoElement | HTMLImageElem
     field: (ctx) => {
       lastCall = performance.now();
       const v = element instanceof HTMLVideoElement ? element : null;
+      if (v) watch();
       if (v?.paused && !api.error) v.play().catch(() => undefined);
       const w0 = v ? v.videoWidth : (element as HTMLImageElement).naturalWidth, h0 = v ? v.videoHeight : (element as HTMLImageElement).naturalHeight;
       const ready = v ? v.readyState >= 2 : (element as HTMLImageElement).complete;
@@ -122,6 +123,10 @@ export function mediaField(src: string | Blob | HTMLVideoElement | HTMLImageElem
     },
   };
   // When the stage stops asking for frames (paused, scrolled away, hidden tab), stop decoding the video too.
-  if (element instanceof HTMLVideoElement) watching = window.setInterval(() => { if (performance.now() - lastCall > 400 && !element.paused) element.pause(); }, 250);
+  // While the stage draws, a slow timer watches for it to stop, then pauses the video and stops itself.
+  const watch = () => {
+    if (watching || !(element instanceof HTMLVideoElement)) return;
+    watching = window.setInterval(() => { if (performance.now() - lastCall > 400) { element.pause(); clearInterval(watching); watching = 0; } }, 250);
+  };
   return api;
 }

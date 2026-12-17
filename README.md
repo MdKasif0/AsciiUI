@@ -87,6 +87,51 @@ The library page, detail page, command search, sitemap and copy prompt pick
 the new entry up on their own. Project rules and the design system are in
 [`AGENTS.md`](AGENTS.md).
 
+## How the animation runtime works
+
+The animated pieces (`/animations`) draw on a `<canvas>` through one engine,
+`src/animations/runtime/ascii-stage.tsx`. It is a single React-only file that is
+copied into the visitor's project with every piece, so it stays readable.
+
+- A piece is a `field(ctx)` function, called once a frame. For every cell it
+  writes brightness, colour, opacity, which style layer draws it and,
+  optionally, depth. `ctx` has the time, the grid size, the pointer and small
+  helpers (hash, noise, fbm, a raymarcher for signed distance fields).
+- The stage turns that into glyphs: each glyph is drawn once into an atlas,
+  and frames are stamped from it, then tinted by the palette and finished with
+  glow, scanlines, grain and so on. A preset is a named set of those choices.
+- It runs one `requestAnimationFrame` loop that stops when the stage is off
+  screen or the tab is hidden, keeps a still poster frame under
+  `prefers-reduced-motion`, shows a pause button (WCAG 2.2.2) and lowers its
+  own quality (glow first, then columns) if frames get slow.
+- `paused` with `seek={t}` draws the frame at time `t`, the same frame on
+  every machine: pieces use `ctx.t` and `ctx.hash`, never `Math.random()`.
+- The first line, `// asciiui-stage v1.0.1`, is its version: the copy prompt
+  tells the AI to keep an existing copy with the same line. Bump it whenever
+  the file changes. `media-field.ts` (images and video) has its own.
+- Where a browser lacks a feature it degrades quietly: no `ctx.filter`
+  (older Safari) means a softer glow from two smoothed scalings; no WebM
+  recording means MP4, or only the PNG export, and the export row says so.
+
+## Add an animated piece
+
+1. **Write `src/animations/pieces/<slug>.tsx`.** Import only React and the
+   runtime. Export a default component, `meta` (slug, name, job, a one-line
+   `use`, description, tags, aspect, defaultPreset, posterT, layers) and
+   `defaults`, and take the shared `PieceProps`. Keep per-stage state in a
+   factory outside the component, and draw through `<AsciiStage>`.
+   Keep `meta` and `defaults` plain literals: the server reads them from the
+   file, so the grid never ships piece code.
+2. **List it** in `src/animations/catalog.ts` (`LOADERS`, and `PREVIEWS` if the
+   site shows it with extra props), in `src/animations/registry.ts` (the lab),
+   in `src/animations/controls.ts` (its own settings for the panel) and in
+   `ORDER` in `src/lib/animation-meta.ts`.
+3. **Check it**: `pnpm check:prompts`, then the piece in `/lab/pieces/?p=<slug>`
+   for its frame rate (at 4× CPU throttling too), with reduced motion on, and
+   off screen.
+4. **Render its posters and social card** from the production build with
+   `pnpm posters http://localhost:3000 <slug>`, and commit them.
+
 ## Stack
 
 Next.js 16 (App Router, static export), React 19, TypeScript, Tailwind CSS v4.

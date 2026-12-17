@@ -76,7 +76,7 @@ rules when it is next changed, and never add new work in the old style.
 - `src/animations/runtime/ascii-stage.tsx` — the canvas engine for `/animations`
   pieces. One self-contained file (React only, about 860 lines) that is copied into
   users' projects next to every piece, so keep it readable. Its first line,
-  `// asciiui-stage v1.0.0`, lets a prompt say to skip it when the user already has
+  `// asciiui-stage v1.0.1`, lets a prompt say to skip it when the user already has
   it: bump it whenever the file changes (`media-field.ts` has `asciiui-media`). It holds the 10 styles
   (Classic, Detailed, Blocks, Braille, Round dots, Dither, Tiles, Bricks, Phosphor,
   Sparse), the palettes, the 10 presets (`PRESETS`), callouts, `createRenderer` (the
@@ -94,10 +94,15 @@ rules when it is next changed, and never add new work in the old style.
   onTime for a play bar) plus its own content props. Text effects is the one piece
   drawn in the DOM, with no runtime: it has no glyph style and no poster per style. Keep
   piece state in a factory outside the component (the React compiler rejects
-  mutable state in a `useMemo` closure). `src/animations/registry.ts` lists them,
-  with optional `preview` props for cards and the lab; `src/animations/controls.ts`
-  lists each piece's own props as controls for the lab and the detail page. A new
-  piece needs its entry in both, and in `ORDER` in `src/app/animations/[slug]/page.tsx`.
+  mutable state in a `useMemo` closure). Keep `meta` and `defaults` plain literals:
+  `src/lib/animation-meta.ts` reads them from the file on the server.
+  `src/animations/catalog.ts` is what the site's pages import: no piece code, a
+  next/dynamic loader per piece (`LOADERS`), the `preview` props and the style
+  labels (check:prompts keeps them equal to the runtime's). `registry.ts` loads
+  every piece at once and is for the lab and the poster page only.
+  `src/animations/controls.ts` lists each piece's own props as controls. A new
+  piece needs an entry in `LOADERS`, the registry, controls and `ORDER` in
+  `animation-meta.ts`.
 - `public/media/` — demo media the pieces use by default, all rendered for AsciiUI
   (no third-party footage).
 - `src/app/lab/` — engine test bench (not linked, `noindex`, not in the sitemap):
@@ -116,6 +121,12 @@ rules when it is next changed, and never add new work in the old style.
   and go live only while hovered, focused or, on touch, centred; `live.ts` keeps at
   most 2 running. Server code reads piece meta with `src/lib/animation-meta.ts`
   (a "use client" file's exports are client references on the server).
+- `src/components/animations/LazyPiece.tsx` — a piece that loads its code only
+  near the viewport, with its poster in place until then (the home page).
+- `public/og/animations/` — a 1200 × 630 social card per piece, and a 4 s muted
+  clip (og:video) for the hero backgrounds, made by `pnpm posters` (`--og` for
+  only these) from `/lab/poster?p=<slug>&og=1`; the clip needs ffmpeg.
+- `CHANGELOG.md` — what changed, newest first, with runtime versions.
 - `public/posters/` — one WebP per piece and style, drawn at posterT by
   `pnpm posters [base-url] [slug]` (scripts/posters.ts drives this Mac's Chrome
   over the DevTools protocol through `/lab/poster`, no packages). Run it against

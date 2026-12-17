@@ -63,20 +63,22 @@ function clip(dir: string, F: number) {
 }
 
 function createField() {
-  let t0 = -1, done = false, cut = "";
+  let last = -1, done = false, cut = "";
   const fill = [232, 229, 222];
   return (c: FieldContext, o: Live, media: MediaField | null, under: HTMLElement | null, still: boolean) => {
     const { cols, rows, aspect, t, lum, r, g, b } = c;
-    if (t0 < 0 || t < t0) { t0 = t; done = false; }
+    // The wipe runs on the stage's own clock, which starts at 0, so a paused stage sought to a time shows that moment.
+    if (t < last) done = false;
+    last = t;
     let e: number;
     if (still) e = o.reverse ? 0 : 1;
     else if (o.progress !== undefined) e = c.clamp(o.progress);
     else if (o.loop) {
       // Reveal, hold 1.6 s, hide, hold 1.0 s.
-      const d = o.duration, cycle = 2 * d + 2.6, k = (t - t0) % cycle;
+      const d = o.duration, cycle = 2 * d + 2.6, k = t % cycle;
       e = k < d ? ease(k / d) : k < d + 1.6 ? 1 : k < 2 * d + 1.6 ? 1 - ease((k - d - 1.6) / d) : 0;
     } else {
-      const P = c.clamp((t - t0) / o.duration);
+      const P = c.clamp(t / o.duration);
       e = ease(o.reverse ? 1 - P : P);
       if (P >= 1 && !done) { done = true; o.onDone?.(); }
     }

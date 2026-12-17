@@ -1,9 +1,11 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pieceFiles } from "@/lib/animation-files";
-import { pieceSlugs, readPieceMeta, type ServerPieceMeta } from "@/lib/animation-meta";
-import { pageMeta } from "@/lib/site";
+import { pieceSlugs, readPieceDefaults, readPieceMeta, type ServerPieceMeta } from "@/lib/animation-meta";
+import { pageMeta, site } from "@/lib/site";
 import { Studio } from "./Studio";
 
 export const dynamicParams = false;
@@ -16,15 +18,19 @@ export async function generateMetadata({ params }: PageProps<"/animations/[slug]
   const { slug } = await params;
   if (!pieceSlugs().includes(slug)) return {};
   const m = readPieceMeta(slug);
-  return pageMeta({ title: `${m.name} · animated ASCII`, description: `${m.description} Live, with every setting, and a prompt that carries them.`, path: `/animations/${slug}/` });
+  // The card and clip come from `pnpm posters` (public/og/animations); a piece without a clip has no og:video.
+  const clip = existsSync(join(process.cwd(), "public", "og", "animations", `${slug}.mp4`));
+  return pageMeta({
+    title: `${m.name} · animated ASCII`, description: `${m.description} Live, with every setting, and a prompt that carries them.`, path: `/animations/${slug}/`,
+    image: { url: `/og/animations/${slug}.jpg`, width: 1200, height: 630, alt: `${m.name}: ${m.use}` },
+    video: clip ? { url: `${site.url}/og/animations/${slug}.mp4`, width: 960, height: 504, type: "video/mp4" } : undefined,
+  });
 }
 
-/** Library order for previous and next; related pieces do the same job. */
-const ORDER = ["fluid-hero", "medusa", "globe", "ascii-video", "ascii-image", "logo-3d", "wordmark-assemble", "scramble-reveal", "orbit-loader", "text-effect", "signal-lost", "flashlight"];
-
+// Previous and next follow the library order (pieceSlugs); related pieces do the same job.
 export default async function AnimationPage({ params }: PageProps<"/animations/[slug]">) {
   const { slug } = await params;
-  const all = pieceSlugs().sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99)).map(readPieceMeta);
+  const all = pieceSlugs().map(readPieceMeta);
   const index = all.findIndex((m) => m.slug === slug);
   if (index < 0) notFound();
   const meta = all[index], prev = all[(index - 1 + all.length) % all.length], next = all[(index + 1) % all.length];
@@ -48,7 +54,7 @@ export default async function AnimationPage({ params }: PageProps<"/animations/[
       </nav>
       <h1 className="mt-1 text-[clamp(32px,4vw,52px)] leading-[1.05] font-medium tracking-[-0.02em]">{meta.name}</h1>
       <p className="mt-1 max-w-[70ch] text-[16px] leading-relaxed text-ink-2">{meta.description}</p>
-      <Studio slug={slug} component={component} files={files} />
+      <Studio entry={{ meta, defaults: readPieceDefaults(slug) }} component={component} files={files} />
       <nav aria-label="More animations" className="mt-8 border-t border-line pt-4">
         <h2 className="text-[20px] font-medium">More for {meta.job.toLowerCase()}</h2>
         <div className="mt-2 grid gap-2 sm:grid-cols-3">{related.map((m) => <div key={m.slug}>{link(m, m.use)}</div>)}</div>

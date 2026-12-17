@@ -3,17 +3,15 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import type { Piece } from "@/animations/registry";
+import { DOM_PIECES, posterSrc, type Piece } from "@/animations/catalog";
 import type { StyleName } from "@/animations/runtime/ascii-stage";
 import { useLive } from "./live";
 
-const posterSrc = (slug: string, style: string, dom: boolean) => `/posters/${slug}${style && !dom ? `-${style}` : ""}.webp`;
-/** Pieces drawn in the DOM (no glyph style, no canvas). */
-export const DOM_PIECES = new Set(["text-effect"]);
 
 /**
  * A contact-sheet card: the still poster, and the live piece only while hovered or focused, or on touch while
  * centred in view, and only if one of the two live slots is free. Under reduced motion it stays a poster.
+ * The piece's code loads only when the card first goes live.
  */
 export function PieceCard({ piece, style, priority }: { piece: Piece; style: string; priority?: boolean }) {
   const { meta } = piece, dom = DOM_PIECES.has(meta.slug);
@@ -51,7 +49,7 @@ export function PieceCard({ piece, style, priority }: { piece: Piece; style: str
         style={{ aspectRatio: aspect }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element -- static export: posters are plain WebP files */}
-        <img src={posterSrc(meta.slug, style, dom)} alt="" width={800} height={450} loading={priority ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={posterSrc(meta.slug, style)} alt="" width={800} height={450} loading={priority ? "eager" : "lazy"} decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         {live && (
           <div inert className="piece-card-live absolute inset-0 transition-opacity duration-150" style={{ opacity: ready || dom ? 1 : 0, display: dom ? "grid" : undefined, alignContent: "center" }}>
             <Live {...piece.defaults} {...piece.preview} asciiStyle={(style || undefined) as StyleName | undefined}
