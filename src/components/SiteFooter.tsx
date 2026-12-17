@@ -40,6 +40,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/convert/" className={`${link} inline-block py-[4px]`}>
+                  Image to ASCII converter
+                </Link>
+              </li>
+              <li>
                 <a href={site.github} target="_blank" rel="noopener noreferrer" className={`${link} inline-block py-[4px]`}>
                   Source on GitHub ↗
                 </a>

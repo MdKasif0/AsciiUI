@@ -1,5 +1,5 @@
-export const ASCIIUI_CORE = "1.1.0";
-// asciiui-core v1.1.0
+export const ASCIIUI_CORE = "1.2.0";
+// asciiui-core v1.2.0
 
 /**
  * The AsciiUI engine, with no framework: draws an ASCII field to a <canvas> on a grid of cells.
@@ -38,6 +38,10 @@ export type FieldContext = {
   alpha: Float32Array; layer: Uint8Array;
   /** 0 near to 1 far. Palettes set to follow depth use it; cells left at -1 fall back to lum. */
   depth: Float32Array;
+  /** True when the stage sits on a light background (its own, or the page's showing through). */
+  paper: boolean;
+  /** A field whose r/g/b are real-world colours (a photo) sets this each frame: on paper it inverts lum instead, and keeps the colours. */
+  trueColour: boolean;
   /** Set true when there is nothing to show yet (media still loading): a stopped stage tries again soon. */
   pending: boolean;
   /** Seeded random numbers (mulberry32), reseeded every frame from seed and frame. */
@@ -64,8 +68,14 @@ export type AsciiStageProps = {
   palette?: PaletteSpec;
   /** One brand colour for every cell; overrides the palette. */
   colour?: string;
-  /** Painted behind the glyphs (a CSS colour). Leave out for transparent. */
+  /**
+   * Painted behind the glyphs (a CSS colour). Leave out, or "transparent", to draw on the page itself.
+   * On a light background (yours, or the page's when it shows through) the glyphs are flipped to dark ink of the
+   * same contrast, and glow, scanlines and grain turn off: they look muddy on paper. Dark glyphs on a dark page flip too.
+   */
   background?: string;
+  /** "multiply" blends the glyphs into what is under them, like ink on paper (the Printed page preset). */
+  blend?: "normal" | "multiply";
   cols?: "auto" | number;
   /** Used when cols is "auto": cell width = fontSize × 0.6 + letterSpacing, kept between minCols and maxCols. */
   fontSize?: number; minCols?: number; maxCols?: number;
@@ -154,17 +164,18 @@ const BAYER = (() => {
 /** The parts of a look a preset sets. Spread one onto a stage: `<AsciiStage {...PRESETS.amber.props} field={…} />`. */
 export type PresetProps = Pick<
   AsciiStageProps,
-  "style" | "palette" | "colour" | "background" | "glow" | "scanlines" | "grain" | "vignette" | "chroma" | "curve" | "outlines" | "annotate" | "timer"
+  "style" | "palette" | "colour" | "background" | "blend" | "glow" | "scanlines" | "grain" | "vignette" | "chroma" | "curve" | "outlines" | "annotate" | "timer"
 >;
 // Every finishing pass is named in each preset, so switching presets never leaves one behind.
-const none = { glow: 0, scanlines: 0, grain: 0, vignette: 0, chroma: 0, curve: 0, outlines: 0, background: undefined, colour: undefined, annotate: false, timer: false };
+const none = { glow: 0, scanlines: 0, grain: 0, vignette: 0, chroma: 0, curve: 0, outlines: 0, background: undefined, blend: undefined, colour: undefined, annotate: false, timer: false };
 export const PRESETS = {
   signal: { name: "Signal", props: { ...none, style: "classic", palette: "source", outlines: 0.45, glow: 0.35, vignette: 0.3 } },
   mono: { name: "Mono", props: { ...none, style: "classic", palette: "mono" } },
   oldMonitor: { name: "Old monitor", props: { ...none, style: "phosphor", palette: "phosphor", scanlines: 0.5, glow: 0.6, curve: 0.35, vignette: 0.45, grain: 0.12 } },
   amber: { name: "Amber", props: { ...none, style: "classic", palette: "amber", glow: 0.5, scanlines: 0.25, vignette: 0.3 } },
   digitalRain: { name: "Digital rain", props: { ...none, style: { style: "sparse", chars: " .:+01" }, palette: "phosphor", glow: 0.7, chroma: 0.15 } },
-  printedPage: { name: "Printed page", props: { ...none, style: "classic", palette: ["#8a857a", "#1b1a17"], background: "#EDE9DF" } },
+  // Dark ink straight on the page, in halftone dots, multiplied into whatever is under it. For light pages.
+  printedPage: { name: "Printed page", props: { ...none, style: "dots", colour: "#1C1B19", background: "transparent", blend: "multiply" } },
   halftone: { name: "Halftone", props: { ...none, style: "dots", palette: "source", vignette: 0.25 } },
   trueColour: { name: "True colour", props: { ...none, style: "detailed", palette: "source", glow: 0.3 } },
   brickMosaic: { name: "Brick mosaic", props: { ...none, style: "bricks", palette: "source" } },
@@ -189,6 +200,8 @@ export type PieceProps = {
   onStats?: (s: StageStats) => void;
   /** Override the preset's look: the glyph style, the glyph font, extra space between cells and the finishing passes. */
   asciiStyle?: StyleSpec; glyphFont?: string; letterSpacing?: number; glow?: number; scanlines?: number; grain?: number;
+  /** Draw no background: the page shows through. On a light page the glyphs turn to dark ink by themselves. */
+  transparent?: boolean;
   /** While paused, show this time; and a clock. For a play bar. */
   seek?: number; onTime?: (t: number) => void;
 };
@@ -197,7 +210,7 @@ export type PieceProps = {
 export function pieceStage(p: PieceProps, fallback: PresetName): Omit<AsciiStageProps, "field"> {
   const look: PresetProps = (PRESETS[p.preset ?? fallback] ?? PRESETS[fallback]).props;
   return {
-    ...look, palette: p.palette ?? look.palette, colour: p.color ?? look.colour, speed: p.speed, paused: p.paused,
+    ...look, background: p.transparent ? "transparent" : look.background, palette: p.palette ?? look.palette, colour: p.color ?? look.colour, speed: p.speed, paused: p.paused,
     style: p.asciiStyle ?? look.style, font: p.glyphFont, letterSpacing: p.letterSpacing,
     glow: p.glow ?? look.glow, scanlines: p.scanlines ?? look.scanlines, grain: p.grain ?? look.grain,
     interactive: p.interactive, onStats: p.onStats, seek: p.seek, onTime: p.onTime, cols: p.cols ?? "auto", fontSize: 9, minCols: 80, maxCols: 180, fps: 60,
@@ -328,6 +341,31 @@ const hexToRgb = (hex: string): Vec3 => {
   const h = hex.replace("#", ""), f = h.length === 3 ? [...h].map((c) => c + c).join("") : h;
   return [0, 2, 4].map((i) => parseInt(f.slice(i, i + 2), 16) || 0) as Vec3;
 };
+/** sRGB (0-255) to linear light, and a 4096-step table back. */
+const LINEAR = Float32Array.from({ length: 256 }, (_, i) => { const c = i / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; });
+const ENCODE = Uint8ClampedArray.from({ length: 4096 }, (_, i) => { const c = i / 4095; return 255 * (c <= 0.0031308 ? c * 12.92 : 1.055 * c ** (1 / 2.4) - 0.055) + 0.5; });
+const luminance = (r: number, g: number, b: number) => 0.2126 * LINEAR[r | 0] + 0.7152 * LINEAR[g | 0] + 0.0722 * LINEAR[b | 0];
+/** Above this a colour reads as light: it has more contrast with black than with white. */
+const LIGHT = 0.18;
+let parser: CanvasRenderingContext2D | null = null;
+/** Any CSS colour as [r, g, b, alpha], or null if the browser can't read it. */
+function cssRgba(css: string): [number, number, number, number] | null {
+  parser ??= document.createElement("canvas").getContext("2d");
+  if (!parser) return null;
+  parser.fillStyle = "#000"; parser.fillStyle = css;
+  const v = String(parser.fillStyle), m = v[0] === "#" ? hexToRgb(v) : /rgba?\(([^)]+)\)/.exec(v)?.[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+  return m && m.length >= 3 ? [m[0], m[1], m[2], m[3] ?? 1] : null;
+}
+/**
+ * The same contrast on the other kind of background: a glyph with luminance Y on black gets the luminance whose
+ * contrast with white is the same (and back again: it is its own inverse). Hue is kept; light is scaled or mixed with white.
+ * boost multiplies that contrast: on paper it makes up for the glow that is switched off there.
+ */
+function flipColour(out: Vec3, r: number, g: number, b: number, boost = 1) {
+  const Y = luminance(r, g, b), T = clamp(0.0525 / ((Y + 0.05) * boost) - 0.05), down = T <= Y, k = down ? (Y > 0 ? T / Y : 0) : (T - Y) / (1 - Y || 1);
+  out[0] = r; out[1] = g; out[2] = b;
+  for (let j = 0; j < 3; j++) { const l = LINEAR[out[j] | 0]; out[j] = ENCODE[((down ? l * k : l + (1 - l) * k) * 4095) | 0]; }
+}
 /** 256 colours across the stops: index = lum (or depth) × 255. */
 function buildLut(stops: string[]) {
   const lut = new Uint8Array(768), rgb = stops.map(hexToRgb);
@@ -353,10 +391,13 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
   let xs = new Int32Array(0), ys = new Int32Array(0), layoutKey = "", atlasKey = "", lutKey = "\u0000", seedKey = NaN, fontsAsked = "";
   let atlas: Surface | null = null, ax = new Int32Array(0), ay = new Int32Array(0), bevel: Surface | null = null;
   let layers: { kind: number; map: Int16Array; base: number; top: number }[] = [], edgeSlots = new Int16Array(4).fill(-1);
-  let lut = new Uint8Array(768), flat: Vec3 | null = null, byDepth = false, source = true;
+  let lut = new Uint8Array(768), flat: Vec3 | null = null, byDepth = false, source = true, inkLight = true;
+  // What is behind the glyphs, looked up every 30 frames and whenever the props change: light flips the ink.
+  let backdrop = { light: false, css: "rgb(0,0,0)" }, probedAt = -99, probedFor: AsciiStageProps | null = null, blendSet = "";
+  const flipped: Vec3 = [0, 0, 0];
   // The stage's cells. The same arrays as the field's, except under braille, which samples the field finer.
   let cell: Pick<FieldContext, "lum" | "r" | "g" | "b" | "alpha" | "layer" | "depth"> = { lum: new Float32Array(0), r: new Uint8ClampedArray(0), g: new Uint8ClampedArray(0), b: new Uint8ClampedArray(0), alpha: new Float32Array(0), layer: new Uint8Array(0), depth: new Float32Array(0) };
-  let bits = new Uint8Array(0), bricks = new Int32Array(0);
+  let bits = new Uint8Array(0), bricks = new Int32Array(0), drawn = new Int16Array(0), glyphs: string[] = [];
   const colour = surface(1, 1), glowMap = surface(1, 1), glow = surface(1, 1);
   let colourImg = new ImageData(1, 1), glowImg = new ImageData(1, 1);
   // Full-size layers are made only when their effect is on: at 2880 × 2945 each one is 34 MB.
@@ -395,6 +436,7 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     xs = Int32Array.from({ length: cols }, (_, x) => ox + Math.round(x * px));
     ys = Int32Array.from({ length: rows }, (_, y) => oy + Math.round(y * py));
     const n = cols * rows, fn = n * sx * sy;
+    if (drawn.length !== n) drawn = new Int16Array(n).fill(-1);
     const arrays = (m: number) => ({ lum: new Float32Array(m), r: new Uint8ClampedArray(m), g: new Uint8ClampedArray(m), b: new Uint8ClampedArray(m), alpha: new Float32Array(m), layer: new Uint8Array(m), depth: new Float32Array(m) });
     if (ctx.lum?.length !== fn) Object.assign(ctx, arrays(fn));
     cell = sx === 1 ? ctx : cell.lum.length === n ? cell : arrays(n);
@@ -414,6 +456,8 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     const key = `${sw}x${sh}|${fontPx}|${family}|${chars.join("")}|${kinds.join()}|${specs.map((s) => s.shape).join()}|${unit}`;
     const slot = new Map<string, number>(), draws: ((x: Ctx2D) => void)[] = [];
     const add = (k: string, d: (x: Ctx2D) => void) => { if (!slot.has(k)) { slot.set(k, draws.length); draws.push(d); } return slot.get(k)!; };
+    // The character each slot stands for, for text(): glyphs are themselves; shapes get the nearest character.
+    const glyphOf = (k: string) => k.length === 1 ? k : k[0] === "b" ? String.fromCharCode(0x2800 + Number(k.slice(1))) : k[0] === "d" ? ".·•●"[Math.min(3, (Number(k.slice(1)) - 1) >> 2)] : k === "square" ? "■" : "█";
     const font = `${fontPx}px ${family}`, cx = sw / 2, cy = sh / 2;
     chars.forEach((c) => add(c, (x) => { x.font = font; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(c, cx, cy + fontPx * 0.04); }));
     const circle = (x: Ctx2D, ccx: number, ccy: number, r: number) => { x.beginPath(); x.arc(ccx, ccy, r, 0, Math.PI * 2); x.fill(); };
@@ -436,6 +480,7 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
       return { kind, map: new Int16Array(0), base, top: 0 };
     });
     edgeSlots = Int16Array.from(["-", "\\", "|", "/"], (c) => slot.get(c) ?? -1);
+    glyphs = []; for (const [k, i] of slot) glyphs[i] = glyphOf(k);
     if (key !== atlasKey) {
       atlasKey = key;
       const perRow = Math.max(1, Math.floor(4096 / sw)), count = Math.max(1, draws.length);
@@ -482,6 +527,28 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     byDepth = typeof spec === "object" && !Array.isArray(spec) && spec.by === "depth";
     source = !flat && !stops.length;
     if (stops.length) lut = buildLut(stops);
+    // Light ink: what the brightest cells get reads as light. The field's own colours count as light.
+    let top = 0;
+    if (flat) top = luminance(...flat);
+    else if (source) top = 1;
+    else for (let i = 0; i < 768; i += 3) top = Math.max(top, luminance(lut[i], lut[i + 1], lut[i + 2]));
+    inkLight = top > LIGHT;
+  }
+
+  /** The stage's own background if it paints one, else the nearest painted box behind it (the page; white if none). */
+  function probe(p: AsciiStageProps) {
+    if (raw === probedFor && frame - probedAt < 30) return;
+    probedFor = raw; probedAt = frame;
+    let c = p.background && p.background !== "transparent" ? cssRgba(p.background) : null;
+    if (!c || c[3] < 0.5) {
+      c = null;
+      for (let el: Element | null = host; el && !c; el = el.parentElement ?? ((el.getRootNode() as ShadowRoot).host ?? null)) {
+        const v = cssRgba(getComputedStyle(el).backgroundColor);
+        if (v && v[3] >= 0.5) c = v;
+      }
+    }
+    const [r, g, b] = c ?? [255, 255, 255], css = `rgb(${r | 0},${g | 0},${b | 0})`;
+    if (css !== backdrop.css) backdrop = { light: luminance(r, g, b) > LIGHT, css };
   }
 
   /** Braille samples the field at 2 × 4 per cell: average it down, and light each cell's dots by ordered threshold. */
@@ -511,7 +578,9 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
         main.globalCompositeOperation = "lighter"; main.globalAlpha = clamp(p.chroma); main.drawImage(s, dx, 0);
       }
     }
-    if (p.glow && level < 1) {
+    // Glow, scanlines and grain add light: on a light page they only grey it, so they are off there.
+    const dark = !backdrop.light;
+    if (p.glow && level < 1 && dark) {
       // Blur the per-cell light (colour × lum), not the drawn frame: reading the
       // frame back would stall the GPU, and this source is only cols × rows pixels.
       const [gc, gx] = glow;
@@ -533,11 +602,11 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
       for (let k = p.glow; k > 0; k -= 1) { main.globalAlpha = Math.min(1, k); main.drawImage(gc, 0, 0, W, H); }
     }
     main.globalAlpha = 1;
-    if (p.scanlines) {
+    if (p.scanlines && dark) {
       if (!scanPattern) { const [s, x] = surface(1, 2 * unit); x.fillStyle = "#000"; x.fillRect(0, unit, 1, unit); scanPattern = main.createPattern(s, "repeat"); }
       main.globalCompositeOperation = "source-atop"; main.globalAlpha = clamp(p.scanlines); main.fillStyle = scanPattern!; main.fillRect(0, 0, W, H);
     }
-    if (p.grain) {
+    if (p.grain && dark) {
       if (!grainPattern) {
         const [s, x] = surface(128, 128), img = x.createImageData(128, 128), rnd = mulberry32(7);
         for (let i = 0; i < img.data.length; i += 4) { img.data.fill(rnd() ** 3 * 255, i, i + 3); img.data[i + 3] = 255; }
@@ -580,14 +649,21 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     if (key !== layoutKey) { layoutKey = key; layout(); }
     if (!atlas || !rows) return 0;
     palette(p);
+    probe(p);
+    const bl = p.blend === "multiply" ? "multiply" : "";
+    if (bl !== blendSet) { blendSet = bl; canvas.style.mixBlendMode = bl; }
     const seed = p.seed ?? 1;
     if (seed !== seedKey) { seedKey = seed; Object.assign(ctx, makeNoise(seed)); }
-    Object.assign(ctx, { t, dt, frame, seed, rand: mulberry32((seed * 7919) ^ (frame * 104729)), scrollProgress, pending: false });
+    Object.assign(ctx, { t, dt, frame, seed, rand: mulberry32((seed * 7919) ^ (frame * 104729)), scrollProgress, pending: false, paper: backdrop.light, trueColour: false });
     const f = ctx;
     f.lum.fill(0); f.alpha.fill(1); f.r.fill(255); f.g.fill(255); f.b.fill(255); f.layer.fill(0); f.depth.fill(-1);
     p.field(ctx);
     frame++;
     if (sx !== 1) resolve();
+    // Light glyphs on a light page (or dark on dark) swap to the same contrast on the other side. A photo's own colours stay: it inverted lum instead.
+    const flip = backdrop.light === inkLight && !(ctx.trueColour && source);
+    // Glow is off on paper: the ink gets the contrast it would have added back (up to half again, at full glow).
+    const boost = flip && backdrop.light ? 1 + clamp(p.glow ?? 0) * 0.5 : 1;
 
     main.globalCompositeOperation = "source-over";
     main.clearRect(0, 0, W, H);
@@ -619,6 +695,7 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
           case K.tiles: s = l > 0.03 ? L.base : -1; break;
           case K.bricks: s = l > 0.03 ? L.base : -1; if (s >= 0) bricks[nb++] = i; break;
         }
+        drawn[i] = s;
         if (s < 0) { c[o + 3] = gl[o + 3] = 0; continue; }
         main.drawImage(atlas, ax[s], ay[s], sw, sh, xs[x], ys[y], sw, sh);
         let cr: number, cg: number, cb: number;
@@ -634,6 +711,7 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
           for (let q = 0; q < 16; q++) { const [qr, qg, qb] = brickRgb[q], dd = (qr - cr) ** 2 + (qg - cg) ** 2 + (qb - cb) ** 2; if (dd < bd) { bd = dd; best = q; } }
           [cr, cg, cb] = brickRgb[best];
         }
+        if (flip) { flipColour(flipped, cr, cg, cb, boost); [cr, cg, cb] = flipped; }
         c[o] = gl[o] = cr; c[o + 1] = gl[o + 1] = cg; c[o + 2] = gl[o + 2] = cb;
         c[o + 3] = a * 255; gl[o + 3] = a * l * 255;
       }
@@ -666,6 +744,10 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     set level(v: number) { level = v; },
     get level() { return level; },
     geometry: (): Geometry => ({ cols, rows, px, py, ox, oy, sx, sy }),
+    /** The last frame as text, one line per row: the characters glyph styles drew, and the nearest ones for shapes. */
+    text: () => Array.from({ length: rows }, (_, y) => Array.from(drawn.subarray(y * cols, (y + 1) * cols), (s) => (s < 0 ? " " : glyphs[s] ?? " ")).join("").trimEnd()).join("\n"),
+    /** What is behind the glyphs, as last looked up: light or not, and its colour. */
+    get backdrop() { return backdrop; },
     dispose() { atlas = scratch = vignette = bevel = null; },
   };
 }
@@ -678,8 +760,6 @@ const MOTION = "(prefers-reduced-motion: reduce)";
 const UI_FONT = "var(--font-ui, 'Instrument Sans', ui-sans-serif, system-ui, sans-serif)";
 const BUTTON_CSS = `position:absolute;right:8px;bottom:8px;padding:4px 10px;font-family:${UI_FONT};font-size:12px;line-height:1.4;color:#E8E5DE;background:rgba(0,0,0,0.72);border:1px solid #26262A;border-radius:0;cursor:pointer`;
 const LABEL_CSS = `position:absolute;left:0;top:0;white-space:nowrap;font-family:${UI_FONT};font-size:11px;line-height:1.35;pointer-events:auto;user-select:text;font-variant-numeric:tabular-nums`;
-/** Labels in dark ink when the stage's background is light. */
-const isLight = (css?: string) => !!css && /^#[0-9a-f]{3,6}$/i.test(css) && ((c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2])(hexToRgb(css)) > 140;
 const clock = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(2).padStart(5, "0")}`;
 const el = <K extends keyof HTMLElementTagNameMap>(tag: K, css = "", attrs: Record<string, string> = {}) => {
   const e = document.createElement(tag);
@@ -701,8 +781,14 @@ export type Stage = {
   seek(t: number): void;
   /** Stop, and remove what the stage added to the page. */
   destroy(): void;
+  /** The frame on screen as text (for "Copy as text"). */
+  text(): string;
   readonly running: boolean;
 };
+
+const stages = new WeakMap<HTMLCanvasElement, Stage>();
+/** The stage drawing on a canvas, if any: for page code that finds the canvas in the DOM (a "Copy as text" button). */
+export const stageOf = (canvas: HTMLCanvasElement) => stages.get(canvas);
 
 /**
  * A stage on a <canvas>, with no framework: the loop, sizing, pointer, the callouts and clock over the canvas, the
@@ -725,7 +811,8 @@ export function createStage(canvas: HTMLCanvasElement, field: AsciiStageProps["f
   /** Draw one frame, refresh the labels at 10 Hz, keep the stats. */
   function frame(dt: number) {
     const rect = host!.getBoundingClientRect(), vh = innerHeight || 1;
-    const ms = R.draw(t, dt, clamp((vh - rect.top) / (vh + rect.height)));
+    const seen = R.backdrop, ms = R.draw(t, dt, clamp((vh - rect.top) / (vh + rect.height)));
+    if (R.backdrop !== seen) chrome(); // the page behind turned light or dark: the labels' ink follows
     drawn++;
     if (!raf || performance.now() - labelsAt >= 100) { labelsAt = performance.now(); labels(); }
     if (!raf && R.ctx.pending && !retry) retry = window.setTimeout(() => { retry = 0; if (alive && !raf) frame(0); }, 150);
@@ -820,9 +907,9 @@ export function createStage(canvas: HTMLCanvasElement, field: AsciiStageProps["f
     else { canvas.removeAttribute("role"); canvas.removeAttribute("aria-label"); canvas.setAttribute("aria-hidden", "true"); }
 
     const callouts = p.annotate ? p.callouts ?? [] : [];
-    const [ink, ink2] = isLight(p.background) ? ["#1B1A17", "#5F5B53"] : ["#E8E5DE", "#8C8982"];
+    const [ink, ink2] = R.backdrop.light ? ["#1B1A17", "#5F5B53"] : ["#E8E5DE", "#8C8982"];
     // A soft halo in the background colour keeps labels readable over bright glyphs or video.
-    const halo = p.background ?? "#000";
+    const halo = R.backdrop.css;
     const key = callouts.length || p.timer ? `${callouts.length}|${p.timer}|${p.caption}|${ink}|${halo}|${!!(p.readCallouts && p.ariaLabel)}` : "";
     if (key !== overlayKey) {
       overlayKey = key;
@@ -899,7 +986,7 @@ export function createStage(canvas: HTMLCanvasElement, field: AsciiStageProps["f
   refresh();
   if (options.seek !== undefined) seek(options.seek);
 
-  return {
+  const api: Stage = {
     update(next) {
       const before = latest.seek;
       latest = { ...next, field: next.field ?? latest.field };
@@ -918,7 +1005,11 @@ export function createStage(canvas: HTMLCanvasElement, field: AsciiStageProps["f
       listeners.abort();
       overlay?.remove(); button?.remove();
       R.dispose();
+      stages.delete(canvas);
     },
+    text: () => R.text(),
     get running() { return isRunning(); },
   };
+  stages.set(canvas, api);
+  return api;
 }

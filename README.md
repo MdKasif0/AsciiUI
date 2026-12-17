@@ -1,8 +1,13 @@
 # AsciiUI
 
 A free library of ASCII art UI components: loaders, text effects, buttons,
-cards, dividers and empty states, plus animated pieces for real pages: hero
-backgrounds, logos, image cards, loaders and 404s. **[asciiui.site](https://asciiui.site)**
+cards, dividers, empty states and data (sparkline, bar chart, contribution graph,
+uptime bars), plus animated pieces for real pages: hero backgrounds, logos, image
+cards, loaders and 404s. **[asciiui.site](https://asciiui.site)**
+
+There is also a free [image to ASCII art converter](https://asciiui.site/convert/):
+drop an image or a short video and it is drawn in any of the ten glyph styles, in your
+browser. Your file never leaves your device.
 
 Browse the components, watch each one run live, then click **Copy prompt**.
 Paste that prompt into your AI coding tool (Claude Code, Cursor, Copilot and
@@ -18,6 +23,12 @@ so on) and it adds that exact component to your project.
   engine. Both pause off screen and stay still for visitors who prefer reduced
   motion. Art that carries meaning has an accessible name; decorative art is
   hidden from screen readers.
+- Everything works on light pages too. Components draw in `currentColor`, so they
+  follow your text colour. Pieces take `transparent` (no background drawn) and turn their
+  ink dark on a light page by themselves, and glow, scanlines and grain switch off there.
+  The Printed page preset is dark ink on paper.
+- Data components only draw the numbers you pass: empty data shows an empty state,
+  and each one also renders a visually hidden table for screen readers.
 - All art is original.
 
 ## Run it locally
@@ -107,8 +118,12 @@ copied into the visitor's project with every piece, so it stays readable.
 - The engine is `core.ts`, with no framework: `createStage(canvas, field, options)`
   returns `{ update, pause, play, seek, destroy }`. `ascii-stage.tsx` is the React
   wrapper (`<AsciiStage>`), and the `<ascii-piece>` script tag runs the same files.
-- Each runtime file's second line is its version (`// asciiui-core v1.1.0`,
-  `// asciiui-stage v1.1.0`, `// asciiui-media v1.1.0`): the copy prompt tells the AI to
+- On a light background (the stage's own, or the page's behind a transparent stage)
+  the engine flips each glyph's colour to the one with the same contrast on white,
+  keeping its hue, and leaves out glow, scanlines and grain. A piece that draws the
+  picture's own colours (true colour) keeps them.
+- Each runtime file's second line is its version (`// asciiui-core v1.2.0`,
+  `// asciiui-stage v1.1.0`, `// asciiui-media v1.2.0`): the copy prompt tells the AI to
   keep an existing copy with the same line. Bump it whenever the file changes.
 - Where a browser lacks a feature it degrades quietly: no `ctx.filter`
   (older Safari) means a softer glow from two smoothed scalings; no WebM
@@ -142,10 +157,13 @@ copied into the visitor's project with every piece, so it stays readable.
    browser is downloaded), paused at its `posterT`, and screenshots the stage:
    1200 wide at the piece's aspect (960 × 1200 for a 4 / 5 piece), as WebP at
    quality 80, in its default look and in every glyph style. It writes
-   `public/posters/<slug>.webp`, `<slug>-<style>.webp` and a hash of the piece's
-   source in `public/posters/manifest.json`, then the social card
+   `public/posters/<slug>.webp`, `<slug>-<style>.webp`, `<slug>-light.webp` (drawn
+   transparent on white) and a hash of the piece's source in
+   `public/posters/manifest.json`, then the social card
    (`public/social/animations/<slug>.jpg`). If a dev server is already running,
-   pass `--base=http://localhost:3000` to use it.
+   pass `--base=http://localhost:3000` to use it. `--light` makes only the light
+   posters. Each light poster's ink is measured against white: the run fails if a
+   piece reads under 3:1 there and worse than it does on black.
 
    `pnpm build` (and `pnpm check:posters`) fails until this is done, and again
    whenever the piece's file changes, with a message such as "Poster for medusa
@@ -159,7 +177,9 @@ Every item installs four ways, all from the same source files as the preview:
 - **shadcn registry**: `npx shadcn@latest add https://asciiui.site/r/<name>.json`
   (`pnpm registry` regenerates `registry.json`; `pnpm build` runs `shadcn build`).
 - **Script tag**, for any website: `<script type="module" src="https://asciiui.site/v1/asciiui.js"></script>`
-  then `<ascii-piece name="medusa"></ascii-piece>` (`pnpm embed` builds `public/v1`).
+  then `<ascii-piece name="medusa"></ascii-piece>`, for components too:
+  `<ascii-piece name="sparkline" props='{"values":[3,5,2,8]}'></ascii-piece>`
+  (`pnpm embed` builds `public/v1`).
 - **MCP server**: `claude mcp add asciiui -- npx -y asciiui-mcp` (`packages/mcp`).
 - **Copy prompt** on every page, and `llms.txt` / `llms-full.txt` / `<page>.md` for AI tools
   (`pnpm llms`).

@@ -1,9 +1,9 @@
-// pnpm posters [slug…] [--og] [--base=http://localhost:3000] — run on your machine, never in CI or the hosted build.
+// pnpm posters [slug…] [--og] [--light] [--base=http://localhost:3000] — run on your machine, never in CI or the hosted build.
 //
 // Starts the dev server (or uses --base), opens every animated piece with Playwright in the Chrome installed here, paused
 // at its posterT, and screenshots the stage: 1200 wide at the piece's aspect (960 × 1200 for a 4 / 5 piece), WebP at
-// quality 80, once in its default look and once per glyph style. Writes public/posters/<slug>.webp and
-// <slug>-<style>.webp, and records a hash of each piece's source in public/posters/manifest.json, which
+// quality 80, once in its default look, once per glyph style and once transparent on white. Writes public/posters/<slug>.webp,
+// <slug>-<style>.webp and <slug>-light.webp (--light makes only the light ones), and records a hash of each piece's source in public/posters/manifest.json, which
 // `pnpm check:posters` (part of `pnpm build`) compares. Commit public/posters afterwards.
 //
 // Then a 1200 × 630 social card per piece (public/social/animations/<slug>.jpg) and, where motion is the point and ffmpeg
@@ -16,7 +16,7 @@ import { chromium, type Page } from "playwright";
 import { manifestPath, pieceSlugs, postersDir, posterFiles, readManifest, root, sourceHash } from "./poster-files.ts";
 
 const flags = process.argv.slice(2).filter((a) => a.startsWith("--")), only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
-const ogOnly = flags.includes("--og");
+const ogOnly = flags.includes("--og"), lightOnly = flags.includes("--light");
 const slugs = pieceSlugs().filter((s) => !only.length || only.includes(s));
 if (only.length && slugs.length !== only.length) throw new Error(`No piece called ${only.filter((s) => !slugs.includes(s)).join(", ")}`);
 /** Pieces whose motion is the point get a clip for og:video. */
@@ -63,6 +63,35 @@ async function capture(box: { x: number; y: number; width: number; height: numbe
   return Buffer.from(data, "base64");
 }
 
+/**
+ * Art on white has to stay readable at default settings: the glyphs' median contrast with white is at least 3:1 (WCAG's
+ * figure for graphics), or at least what it is on black for a piece that is quiet by design there too.
+ */
+const MIN_CONTRAST = 3;
+const faint: string[] = [];
+/** The median contrast of the ink with its page: every drawn pixel (alpha over half) as it lands on white, or on black. */
+const inkOnWhite = (onBlack = false) => page.evaluate((onBlack) => {
+  const lin = (v: number) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+  const ratios: number[] = [];
+  for (const c of document.querySelectorAll<HTMLCanvasElement>("[data-poster] canvas")) {
+    const d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data;
+    for (let i = 0; i < d.length; i += 4 * 7) {
+      const a = d[i + 3] / 255;
+      if (a < 0.5) continue;
+      const [r, g, b] = [0, 1, 2].map((k) => d[i + k] * a + (onBlack ? 0 : 255 * (1 - a))), Y = 0.2126 * lin(r) + 0.7152 * lin(g) + 0.0722 * lin(b);
+      ratios.push(onBlack ? (Y + 0.05) / 0.05 : 1.05 / (Y + 0.05));
+    }
+  }
+  // A piece drawn in the DOM (text effects): its text colour.
+  if (!ratios.length) {
+    const el = document.querySelector("[data-poster] .te-cell, [data-poster] span");
+    const m = el ? /\d+(\.\d+)?/g[Symbol.match](getComputedStyle(el).color)?.map(Number) : null;
+    if (m) { const Y = 0.2126 * lin(m[0]) + 0.7152 * lin(m[1]) + 0.0722 * lin(m[2]); ratios.push(onBlack ? (Y + 0.05) / 0.05 : 1.05 / (Y + 0.05)); }
+  }
+  ratios.sort((a, b) => a - b);
+  return { median: ratios[ratios.length >> 1] ?? 0 };
+}, onBlack);
+
 if (!ogOnly) {
   mkdirSync(postersDir, { recursive: true });
   const manifest = readManifest();
@@ -70,19 +99,30 @@ if (!ogOnly) {
   for (const slug of slugs) {
     for (const file of posterFiles(slug)) {
       const style = file.slice(slug.length + 1, -".webp".length);
-      const box = await open(page, `${base}/lab/poster/?p=${slug}${style ? `&s=${style}` : ""}`);
+      if (lightOnly && style !== "light") continue;
+      const box = await open(page, `${base}/lab/poster/?p=${slug}${style === "light" ? "&light=1" : style ? `&s=${style}` : ""}`);
       const data = await capture(box, "webp", 80);
       writeFileSync(join(postersDir, file), data);
       total += data.length;
-      console.log(`${(slug + (style ? ` ${style}` : "")).padEnd(30)} ${box.width}×${box.height} ${(data.length / 1024).toFixed(0).padStart(4)} KB`);
+      const ink = style === "light" ? await inkOnWhite() : null;
+      let note = "";
+      if (ink) {
+        await open(page, `${base}/lab/poster/?p=${slug}`);
+        const black = await inkOnWhite(true);
+        note = ink.median ? `  ink on white ${ink.median.toFixed(1)}:1 (on black ${black.median.toFixed(1)}:1)` : "  nothing drawn at posterT";
+        if (ink.median && ink.median < Math.min(MIN_CONTRAST, black.median - 0.05)) faint.push(`${slug} (${ink.median.toFixed(1)}:1 on white, ${black.median.toFixed(1)}:1 on black)`);
+      }
+      console.log(`${(slug + (style ? ` ${style}` : "")).padEnd(30)} ${box.width}×${box.height} ${(data.length / 1024).toFixed(0).padStart(4)} KB${note}`);
     }
     manifest.pieces[slug] = { source: sourceHash(slug), files: posterFiles(slug) };
     writeFileSync(manifestPath, JSON.stringify({ pieces: Object.fromEntries(Object.entries(manifest.pieces).sort(([a], [b]) => a.localeCompare(b))) }, null, 2) + "\n");
   }
   console.log(`\n${(total / 1024 / 1024).toFixed(2)} MB written to public/posters`);
+  if (faint.length) { console.error(`Too faint on white at default settings: ${faint.join(", ")}`); process.exitCode = 1; }
 }
 
 // Social cards: the posterT frame full bleed, with the piece's name.
+if (lightOnly) { await browser.close(); if (dev) process.kill(-dev.pid!); process.exit(); }
 const og = join(root, "public", "social", "animations");
 mkdirSync(og, { recursive: true });
 await page.setViewportSize({ width: 1200, height: 700 });

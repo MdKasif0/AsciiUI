@@ -19,6 +19,12 @@ import BracketButton from "./bracket-button";
 import LineSpinner from "./line-spinner";
 import TerminalWindow from "./terminal-window";
 import WaveDivider from "./wave-divider";
+import Sparkline from "./sparkline";
+import BarChart from "./bar-chart";
+import ContributionGraph from "./contribution-graph";
+import UptimeBars from "./uptime-bars";
+import TerminalDemo from "./terminal-demo";
+import { COMPONENT_EXAMPLES } from "@/lib/component-examples";
 import { META, type AsciiMeta } from "./meta";
 
 export { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "./meta";
@@ -26,7 +32,8 @@ export { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "./meta";
 /** Props every ASCII component accepts. Animated ones also take speed and paused. */
 export type BaseAsciiProps = { color?: string; className?: string; speed?: number; paused?: boolean };
 
-export type AsciiEntry = AsciiMeta & { Component: ComponentType<BaseAsciiProps> };
+/** example: demo props for the site's previews (data components show an empty state without data). */
+export type AsciiEntry = AsciiMeta & { Component: ComponentType<BaseAsciiProps>; example: Record<string, unknown> };
 
 const COMPONENTS: Record<string, ComponentType<BaseAsciiProps>> = {
   "line-spinner": LineSpinner,
@@ -49,9 +56,14 @@ const COMPONENTS: Record<string, ComponentType<BaseAsciiProps>> = {
   "scissors-cut-line": ScissorsCutLine,
   "not-found": NotFound,
   "empty-inbox": EmptyInbox,
+  sparkline: Sparkline,
+  "bar-chart": BarChart,
+  "contribution-graph": ContributionGraph,
+  "uptime-bars": UptimeBars,
+  "terminal-demo": TerminalDemo,
 };
 
 /** Metadata joined with the live component, in library order. */
-export const registry: AsciiEntry[] = META.map((m) => ({ ...m, Component: COMPONENTS[m.slug] }));
+export const registry: AsciiEntry[] = META.map((m) => ({ ...m, Component: COMPONENTS[m.slug], example: COMPONENT_EXAMPLES[m.slug] ?? {} }));
 
 export const getEntry = (slug: string) => registry.find((e) => e.slug === slug);

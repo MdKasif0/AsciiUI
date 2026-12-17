@@ -7,7 +7,7 @@ import { CATEGORIES, META } from "../ascii/meta.ts";
 import { CHILDREN, usage as pieceUsage } from "./animation-prompt.ts";
 import { pieceFiles } from "./animation-files.ts";
 import { pieceSlugs, readPieceDefaults, readPieceMeta } from "./animation-meta.ts";
-import { CHANNELS, FONT_NOTE, PACKAGE_MANAGERS, SCRIPT_ATTRS, SITE, installCommand, itemUrl, registryName, scriptTag } from "./install.ts";
+import { CHANNELS, FONT_NOTE, PACKAGE_MANAGERS, SCRIPT_ATTRS, SITE, componentScriptName, installCommand, itemUrl, registryName, scriptTag, usageProps } from "./install.ts";
 
 export type Prop = { name: string; type: string; optional: boolean; doc?: string; default?: string };
 
@@ -173,6 +173,9 @@ export function markdown(d: ItemDoc, level = 1): string {
     "With the shadcn CLI, into your components folder (run `npx shadcn@latest init` first if the project has no components.json):",
     "",
     fence("bash", PACKAGE_MANAGERS.map((p) => installCommand(registryName(d.kind, d.slug), p.id)).join("\n")),
+    ...(d.kind === "component" && CHANNELS.scriptTag
+      ? ["", `On any website (Webflow, Framer, WordPress, plain HTML), with no build step (guides: ${SITE}/install/). Props go in props as JSON; color, text, speed and paused can be attributes:`, "",
+        fence("html", scriptTag(componentScriptName(d.slug, pieceSlugs()), usageProps(META.find((m) => m.slug === d.slug)!.usage)))] : []),
     ...(d.kind === "animation" && CHANNELS.scriptTag
       ? ["", `On any website (Webflow, Framer, WordPress, plain HTML), with no build step (guides: ${SITE}/install/):`, "", fence("html", scriptTag(d.slug, {}, {}, CHILDREN[d.slug])), "",
         `Settings go in attributes: ${SCRIPT_ATTRS.join(", ")}, plus transparent (no black behind it) and fill (fill a box you size). Any other prop goes in props as JSON, for example props='{"${d.props.find((p) => !(SCRIPT_ATTRS as readonly string[]).includes(p.name))?.name ?? "caption"}": …}'.`] : []),
@@ -226,7 +229,7 @@ const INTRO = [
 function installSection() {
   const ways = [
     `shadcn registry, for React projects (Next.js, Vite, Remix) with a components.json: \`npx shadcn@latest add ${itemUrl("<name>")}\` (or pnpm dlx, yarn dlx, bunx --bun). An animation brings its runtime with it the first time. Each line below gives the exact command.`,
-    ...(CHANNELS.scriptTag ? [`Script tag, for any website with no build step (Webflow, Framer, WordPress, plain HTML): \`${scriptTag("<slug>").replace(/\n/g, " ")}\`. Animations only. Guides: ${SITE}/install/`] : []),
+    ...(CHANNELS.scriptTag ? [`Script tag, for any website with no build step (Webflow, Framer, WordPress, plain HTML): \`${scriptTag("<slug>").replace(/\n/g, " ")}\`. Animations by slug; components too, with props as JSON (a component whose slug an animation has is <slug>-component). Guides: ${SITE}/install/`] : []),
     "Copy prompt: every page has a Copy prompt button. Paste it into an AI coding tool and it adds the exact file to the project.",
     ...(CHANNELS.mcp ? [`MCP server, so your AI coding tool can search, read and install pieces itself: \`npx -y asciiui-mcp\`. Setup: ${SITE}/mcp/`] : []),
   ];

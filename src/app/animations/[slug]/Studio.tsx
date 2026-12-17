@@ -10,6 +10,9 @@ import { buttonClasses } from "@/components/ui/Button";
 import { CHILDREN, buildAnimationPrompt, usage, type PromptFile } from "@/lib/animation-prompt";
 import { PACKAGE_MANAGERS, installCommand, registryName, scriptTag, type PackageManager } from "@/lib/install";
 import { cn } from "@/lib/cn";
+import { BackgroundSwitch, stageStyle, type StageBg } from "@/components/StageBackground";
+import { DropZone, type Picked, type Sample } from "@/app/convert/DropZone";
+import { stageOf } from "@/animations/runtime/core";
 
 const PRESET_NAMES = Object.keys(PRESETS) as PresetName[];
 const PALETTE_NAMES = (Object.keys(PALETTES) as PaletteName[]).filter((p) => p !== "source");
@@ -41,17 +44,21 @@ function Row({ label, value, children }: { label: string; value?: string; childr
   );
 }
 
-export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; defaults: Record<string, unknown> }; component: string; files: PromptFile[] }) {
+/** convert: the /convert page. The piece (ASCII video) shows the visitor's own file, dropped or pasted, or a sample. */
+export function Studio({ entry, component, files, convert }: { entry: { meta: PieceMeta; defaults: Record<string, unknown> }; component: string; files: PromptFile[]; convert?: { samples: Sample[] } }) {
   // The piece's code loads with next/dynamic: the page ships without it, and the poster shows until it draws.
   const piece = useMemo(() => lazyPiece(entry), [entry]), slug = entry.meta.slug;
   // A piece with no runtime file is drawn in the DOM: no glyph style, no canvas to export.
   const { meta } = piece, dom = files.length === 1;
   // Only what the visitor changed: the usage and the prompt carry exactly these.
-  const [settings, setSettings] = useState<Record<string, unknown>>({});
+  // The converter starts on its first sample, with the demo clip's labels and timer off.
+  const [settings, setSettings] = useState<Record<string, unknown>>(() => (convert ? { src: convert.samples[0].src, alt: convert.samples[0].alt, labels: [], timer: false } : {}));
+  const [picked, setPicked] = useState<Picked | null>(null);
   const [media, setMedia] = useState<Record<string, File>>({});
   const [paused, setPaused] = useState(false), [seek, setSeek] = useState<number | undefined>(undefined), [compare, setCompare] = useState(false);
   const [tab, setTab] = useState<Tab>("install"), [file, setFile] = useState(files.length - 1), [pm, setPm] = useState<PackageManager>("npm");
   const [reduced, setReduced] = useState(false), [sheet, setSheet] = useState(false), [full, setFull] = useState(false), [rec, setRec] = useState<"idle" | "rec" | "none">("idle"), [format, setFormat] = useState<VideoFormat | null>(null);
+  const [bg, setBgState] = useState<StageBg>("black"), light = bg !== "black";
   const stage = useRef<HTMLDivElement>(null), clockEl = useRef<HTMLSpanElement>(null), scrub = useRef<HTMLInputElement>(null), dragging = useRef(false);
 
   // A style picked in the grid comes along in ?s=.
@@ -68,6 +75,15 @@ export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; 
     return () => document.removeEventListener("fullscreenchange", onFull);
   }, [dom]);
 
+  // The converter's first sample: its size sets the stage's shape.
+  useEffect(() => {
+    const first = convert?.samples[0];
+    if (!first) return;
+    const img = new Image();
+    img.onload = () => setPicked((p) => p ?? { kind: "image", name: first.src.split("/").pop()!, width: img.naturalWidth, height: img.naturalHeight, src: first.src });
+    img.src = first.src;
+  }, [convert]);
+
   const defaults = useMemo(() => ({ ...piece.defaults, preset: meta.defaultPreset, speed: 1 }), [piece, meta.defaultPreset]);
   const preset = (settings.preset as PresetName | undefined) ?? meta.defaultPreset;
   const look = PRESETS[preset].props as Record<string, unknown>;
@@ -75,6 +91,9 @@ export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; 
   const own = (settings.palette ?? look.palette) === "source" && settings.color === undefined;
   const value = (k: string): unknown => (k in settings ? settings[k] : k in piece.preview ? piece.preview[k] : k in piece.defaults ? piece.defaults[k] : look[k]);
   const set = (k: string, v: unknown) => setSettings((o) => { const n = { ...o }; if (v === undefined || JSON.stringify(v) === JSON.stringify((defaults as Record<string, unknown>)[k])) delete n[k]; else n[k] = v; return n; });
+
+  // A light stage stands in for the visitor's own page: the piece goes transparent on it, and the usage says so.
+  const setBg = (b: StageBg) => { setBgState(b); set("transparent", b === "black" ? undefined : true); };
 
   const onTime = (t: number) => {
     if (clockEl.current) clockEl.current.textContent = clock(t);
@@ -84,24 +103,35 @@ export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; 
   const Piece = piece.Component;
   // Preset tiles are buttons: they get the piece alone, without a headline's link inside.
   const tilePreview = Object.fromEntries(Object.entries(piece.preview).filter(([k]) => k !== "children"));
-  const aspect = meta.aspect === "auto" ? "16 / 9" : meta.aspect;
+  // The converter's stage takes the shape of the picture (within 9:16 and 21:9), so all of it shows.
+  const aspect = convert && picked ? `${Math.round(Math.min(21 / 9, Math.max(9 / 16, picked.width / picked.height)) * 1000)} / 1000` : meta.aspect === "auto" ? "16 / 9" : meta.aspect;
   // A tall piece (4:5) is kept within the window: its width follows from 78% of the height.
   const ratio = aspect.split("/").map(Number).reduce((w, h) => w / h);
   const children = CHILDREN[slug];
-  const prompt = useMemo(() => buildAnimationPrompt({ slug, name: meta.name, job: meta.job, component, files, settings, defaults, children }), [slug, meta, component, files, settings, defaults, children]);
+  const ownFile = convert && media.src ? media.src.name : "";
+  const prompt = useMemo(() => buildAnimationPrompt({ slug, name: meta.name, job: meta.job, component, files, settings, defaults, children })
+    + (ownFile ? `\nMy media file is ${ownFile}. I'll put it in my site's public folder, so src="/${ownFile}". If it goes somewhere else, change src to match.\n` : ""), [slug, meta, component, files, settings, defaults, children, ownFile]);
   const snippet = useMemo(() => usage({ slug, component, settings, defaults, children }), [slug, component, settings, defaults, children]);
   const install = installCommand(registryName("animation", slug), pm);
   const html = useMemo(() => scriptTag(slug, settings, defaults, children), [slug, settings, defaults, children]);
 
   const canvas = () => [...(stage.current?.querySelectorAll("canvas") ?? [])].pop();
   const save = (blob: Blob, name: string) => { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
-  const png = () => canvas()?.toBlob((b) => b && save(b, `${slug}.png`), "image/png");
+  const base = convert ? `ascii-${(picked?.name ?? "art").replace(/\.[^.]+$/, "")}` : slug;
+  const png = () => canvas()?.toBlob((b) => b && save(b, `${base}.png`), "image/png");
+  // A dropped file plays under its own name; a sample keeps its address on this site.
+  const pick = (p: Picked) => {
+    setPicked(p); setPaused(false); setSeek(undefined);
+    setMedia(p.file ? { src: p.file } : {});
+    const sample = convert?.samples.find((x) => x.src === p.src);
+    setSettings((o) => ({ ...o, src: p.file ? `/${p.name}` : p.src, alt: sample?.alt ?? (p.kind === "video" ? "Your video, drawn in text characters" : "Your image, drawn in text characters") }));
+  };
   const record = () => {
     const c = canvas();
     if (!c || rec !== "idle" || !format) return;
     const r = new MediaRecorder(c.captureStream(60), { mimeType: format.type, videoBitsPerSecond: 8e6 }), parts: Blob[] = [];
     r.ondataavailable = (e) => e.data.size && parts.push(e.data);
-    r.onstop = () => { setRec("idle"); save(new Blob(parts, { type: format.type.split(";")[0] }), `${slug}.${format.ext}`); };
+    r.onstop = () => { setRec("idle"); save(new Blob(parts, { type: format.type.split(";")[0] }), `${base}.${format.ext}`); };
     // The stage only draws while it is on screen, so bring it into view first.
     stage.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
     setPaused(false); setSeek(undefined); setRec("rec"); r.start(); setTimeout(() => r.stop(), 6000);
@@ -126,6 +156,7 @@ export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; 
       </Row>
     );
     if (c.kind === "text") return <Row key={c.key} label={c.label}><input data-control={c.key} aria-label={c.label} className={input} value={String(v ?? "")} onChange={(e) => set(c.key, e.target.value)} /></Row>;
+    if (c.kind === "media" && convert) return null; // the drop zone above the stage takes the file
     if (c.kind === "media") {
       const take = (f?: File) => { if (!f) return; setMedia((m) => ({ ...m, [c.key]: f })); set(c.key, `/media/${f.name}`); };
       return (
@@ -168,11 +199,13 @@ export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; 
             </select>
             {colourMode === "one" && <input type="color" aria-label="Colour" className="h-[32px] w-full border border-line bg-stage" value={String(settings.color)} onChange={(e) => set("color", e.target.value.toUpperCase())} />}
           </Row>
+          <label className="flex items-center justify-between gap-1 text-[13px]"><span className="text-ink-2">Transparent background</span><input data-control="transparent" type="checkbox" checked={!!settings.transparent || preset === "printedPage"} disabled={preset === "printedPage"} onChange={(e) => set("transparent", e.target.checked || undefined)} /></label>
           {(["glow", "scanlines", "grain"] as const).map((k) => (
             <Row key={k} label={k[0].toUpperCase() + k.slice(1)} value={Number(value(k) ?? 0).toFixed(2)}>
-              <input type="range" aria-label={k} min={0} max={1} step={0.05} value={Number(value(k) ?? 0)} onChange={(e) => set(k, Number(e.target.value))} />
+              <input type="range" aria-label={k} aria-describedby={light ? "paper-note" : undefined} min={0} max={1} step={0.05} value={Number(value(k) ?? 0)} onChange={(e) => set(k, Number(e.target.value))} />
             </Row>
           ))}
+          {light && <p id="paper-note" className="text-[13px] leading-snug text-ink-2">On a light page glow, scanlines and grain turn themselves off, and light glyphs turn to dark ink of the same contrast.</p>}
         </>
       )}
       <Row label="Speed" value={`${Number(value("speed") ?? 1).toFixed(2)}×`}><input type="range" aria-label="Speed" min={0.25} max={2} step={0.05} value={Number(value("speed") ?? 1)} onChange={(e) => set("speed", Number(e.target.value))} /></Row>
@@ -188,7 +221,7 @@ export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; 
   const view = (extra: Record<string, unknown>, label?: string) => (
     <div className="relative mx-auto min-w-0 flex-1" style={{ aspectRatio: full ? undefined : aspect, height: full ? "100%" : undefined, maxWidth: full ? undefined : `calc(78svh * ${ratio})` }}>
       {/* The poster holds the place until the piece's code has loaded and drawn over it. */}
-      <div className="absolute inset-0 bg-cover bg-center" style={dom ? { display: "grid", alignContent: "center" } : { backgroundImage: `url(${posterSrc(slug, (settings.asciiStyle as string | undefined) ?? "")})` }}>
+      <div className="absolute inset-0 bg-cover bg-center" style={dom ? { display: "grid", alignContent: "center" } : convert ? {} : light ? { backgroundImage: settings.asciiStyle || preset !== meta.defaultPreset ? undefined : `url(${posterSrc(slug, "", true)})` } : { backgroundImage: `url(${posterSrc(slug, (settings.asciiStyle as string | undefined) ?? "")})` }}>
         <Piece {...props} {...extra} className={dom ? undefined : "h-full w-full"} />
       </div>
       {label && <span className="absolute top-1 left-1 border border-line bg-stage/80 px-[6px] text-[12px] text-ink-2">{label}</span>}
@@ -198,8 +231,9 @@ export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; 
   return (
     <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
       <div className="min-w-0">
+        {convert && <DropZone samples={convert.samples} current={String(settings.src ?? "")} onPick={pick} />}
         {/* The play bar below has the Pause button, so the stage's own is hidden; under reduced motion it stays, as the stage's Play. */}
-        <div ref={stage} className={cn(!reduced && "piece-card-live", "flex border border-line bg-stage", full && "h-full items-center")}>
+        <div ref={stage} style={stageStyle(bg)} className={cn(!reduced && "piece-card-live", "flex border border-line", !light && "bg-stage", full && "h-full items-center")}>
           {compare && !dom ? <>{view({ preset: "mono", asciiStyle: undefined, palette: undefined, color: undefined }, "Mono")}{view({}, PRESETS[preset].name)}</> : view({})}
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-1">
@@ -210,13 +244,14 @@ export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; 
           <span ref={clockEl} className="w-[56px] font-mono text-[13px] tabular-nums text-ink-2">0:00.0</span>
           {!dom && <button type="button" aria-pressed={compare} className={quiet(compare)} onClick={() => setCompare((v) => !v)}>Compare</button>}
           <button type="button" className={quiet(false)} onClick={() => stage.current?.requestFullscreen?.()}>Fullscreen</button>
+          <BackgroundSwitch value={bg} onChange={setBg} />
         </div>
         {!dom && (
           <div className="mt-3">
             <h2 className="text-[15px] text-ink">Presets</h2>
             <div className="mt-1 grid grid-cols-2 gap-1 sm:grid-cols-5">
-              {PRESET_NAMES.map((n) => <PresetTile key={n} name={n} on={n === preset} aspect={aspect} onPick={() => setSettings((o) => { const x = { ...o }; for (const k of ["asciiStyle", "palette", "color", "glow", "scanlines", "grain"]) delete x[k]; if (n === meta.defaultPreset) delete x.preset; else x.preset = n; return x; })}>
-                <Piece {...piece.defaults} {...tilePreview} {...media} preset={n} paused interactive={false} className="h-full w-full" />
+              {PRESET_NAMES.map((n) => <PresetTile key={n} name={n} on={n === preset} aspect={aspect} onPick={() => { if (n === "printedPage" && !light) setBg("white"); setSettings((o) => { const x = { ...o }; for (const k of ["asciiStyle", "palette", "color", "glow", "scanlines", "grain"]) delete x[k]; if (n === meta.defaultPreset) delete x.preset; else x.preset = n; return x; }); }}>
+                <Piece {...piece.defaults} {...tilePreview} {...(convert ? { src: settings.src, alt: settings.alt, labels: [], timer: false } : {})} {...media} preset={n} paused interactive={false} className="h-full w-full" />
               </PresetTile>)}
             </div>
           </div>
@@ -252,11 +287,17 @@ export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; 
           <pre className="max-h-[420px] overflow-auto bg-stage p-2 font-mono text-[12px] leading-[1.55] whitespace-pre text-ink [font-variant-ligatures:none]">
             {tab === "install" ? install : tab === "html" ? html : tab === "prompt" ? prompt : tab === "code" ? files[file].source : snippet}
           </pre>
-          {(tab === "usage" || tab === "html") && Object.keys(media).length > 0 && <p className="border-t border-line px-2 py-1 text-[13px] text-ink-2">Your file stays in this browser. Put it in your site&apos;s public/media folder, or point src at its address.</p>}
+          {convert ? (
+            <p className="border-t border-line px-2 py-1 text-[13px] text-ink-2">
+              {ownFile ? <>Your file stays on this device. To use it on your site, put {ownFile} in your site&apos;s public folder: src=&quot;/{ownFile}&quot; points at it.</> : <>This is a sample. For your own file, put it in your site&apos;s public folder and set src to its name, such as src=&quot;/my-photo.jpg&quot;.</>}
+              {" "}The piece fills a 16:9 box; to keep your file&apos;s shape, give it a className with its aspect ratio.
+            </p>
+          ) : (tab === "usage" || tab === "html") && Object.keys(media).length > 0 && <p className="border-t border-line px-2 py-1 text-[13px] text-ink-2">Your file stays in this browser. Put it in your site&apos;s public/media folder, or point src at its address.</p>}
         </div>
         {!dom && (
           <div className="mt-2 flex flex-wrap items-center gap-1">
             <button type="button" className={quiet(false)} onClick={png}>Save frame (PNG)</button>
+            {convert && picked?.kind !== "video" && <CopyButton variant="quiet" getText={() => { const c = canvas(); return (c && stageOf(c)?.text()) ?? ""; }} label="Copy as text" announce="The art is copied as text" dialogTitle="Your art as text" />}
             {rec !== "none" && <button type="button" className={quiet(rec === "rec")} disabled={rec !== "idle"} onClick={record}>{rec === "rec" ? "Recording 6 s…" : `Record 6 s video (${format?.label ?? "WebM"})`}</button>}
             <span className="text-[13px] text-ink-2">{rec === "none" ? "This browser can't record video from a canvas, so only the PNG is offered. Both capture the stage only, not the labels." : "Both capture the stage only, not the labels."}</span>
           </div>
@@ -284,7 +325,8 @@ function PresetTile({ name, on, aspect, onPick, children }: { name: PresetName; 
   }, []);
   return (
     <button ref={box} type="button" aria-pressed={on} onClick={onPick} className={cn("group flex flex-col border text-left transition-colors duration-150", on ? "border-ink" : "border-line hover:border-ink-2")}>
-      <div inert className="piece-card-live relative w-full overflow-hidden bg-stage" style={{ aspectRatio: aspect }}>{near && children}</div>
+      {/* Printed page is made for light pages, so its tile shows it on white. */}
+      <div inert className={cn("piece-card-live relative w-full overflow-hidden", name !== "printedPage" && "bg-stage")} style={{ aspectRatio: aspect, ...(name === "printedPage" ? stageStyle("white") : {}) }}>{near && children}</div>
       <span className={cn("px-1 py-[6px] text-[13px]", on ? "bg-ink text-stage" : "text-ink")}>{PRESETS[name].name}</span>
     </button>
   );

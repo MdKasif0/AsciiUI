@@ -3,6 +3,29 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Data components, light pages, image to ASCII converter
+
+- **Data components.** Sparkline, Bar chart, Contribution graph and Uptime bars draw
+  the numbers you pass (nothing invented), show a clear empty state, and render a
+  visually hidden table for screen readers. Decimals follow your data unless you set them.
+- **Terminal install demo.** Types commands at a human pace with seeded gaps, prints
+  output, blinks a block cursor and copies only the commands. Reduced motion shows the
+  finished transcript.
+- **Light backgrounds.** Every piece takes `transparent`; on a light page its ink turns
+  dark at the same contrast, and glow, scanlines and grain switch off. New Printed page
+  preset (dark ink, dot shading, multiply). Detail pages have a Black / White /
+  Checkerboard stage switch. Each piece has a light poster, and `pnpm posters` checks
+  its ink contrast on white.
+- **Image to ASCII art converter** at `/convert/`: drop, paste or pick a sample image or
+  video, style it with the full panel, save a PNG or a 6 s WebM, copy a still as text,
+  or take it to your site as an ASCII video piece. Files stay in the browser.
+- **Script tag runs components too**: `<ascii-piece name="sparkline" props='…'>`, and
+  component pages have an HTML tab.
+- **Runtime.** `asciiui-core v1.2.0` (light backdrops, `blend`, `transparent`, the Printed
+  page preset, `stageOf(canvas).text()`), `asciiui-media v1.2.0` (inverts brightness on
+  paper; a `.mov` file with no type plays as video; no error after dispose).
+  `asciiui-stage` stays v1.1.0. Frames on dark backgrounds are unchanged.
+
 ## 2026-12-17 — Four install channels
 
 - **shadcn registry.** Every component and piece installs with

@@ -6,13 +6,15 @@ import { CopyButton } from "@/components/CopyButton";
 import { Button } from "@/components/ui/Button";
 import { CropMarks } from "@/components/editorial/Editorial";
 import { cn } from "@/lib/cn";
+import { BackgroundSwitch, stageStyle, type StageBg } from "@/components/StageBackground";
 
 const SPEEDS = [0.5, 1, 2] as const;
+/** Each swatch has a light value for the black stage and a dark one for white pages (each at least 6:1 there). */
 const SWATCHES = [
-  { name: "Paper", value: "#E8E5DE" },
-  { name: "Sand", value: "#D9B98A" },
-  { name: "Sage", value: "#9DB89A" },
-  { name: "Steel", value: "#8FA8C8" },
+  { name: "Paper", value: "#E8E5DE", paper: "#1C1B19" },
+  { name: "Sand", value: "#D9B98A", paper: "#7A5A2B" },
+  { name: "Sage", value: "#9DB89A", paper: "#3F5E3C" },
+  { name: "Steel", value: "#8FA8C8", paper: "#34506F" },
 ] as const;
 
 /** Stacked text layers (one per opacity level) merged back into one grid of characters. Hidden layers are skipped. */
@@ -48,7 +50,8 @@ type PlaygroundProps = { slug: string; name: string; animated: boolean; interact
 export function Playground({ slug, name, animated, interactive, cols, rows, className }: PlaygroundProps) {
   const [paused, setPaused] = useState(false);
   const [speed, setSpeed] = useState<(typeof SPEEDS)[number]>(1);
-  const [color, setColor] = useState<string>(SWATCHES[0].value);
+  const [swatch, setSwatch] = useState<(typeof SWATCHES)[number]["name"]>("Paper"), [bg, setBg] = useState<StageBg>("black");
+  const pick = SWATCHES.find((s) => s.name === swatch)!, color = bg === "black" ? pick.value : pick.paper;
   const art = useRef<HTMLDivElement>(null);
 
   return (
@@ -71,7 +74,8 @@ export function Playground({ slug, name, animated, interactive, cols, rows, clas
         speed={speed}
         paused={paused}
         color={color}
-        className="h-[clamp(260px,56vh,560px)] border-b border-line bg-stage p-3 sm:p-5"
+        style={stageStyle(bg)}
+        className={cn("h-[clamp(260px,56vh,560px)] border-b border-line p-3 sm:p-5", bg === "black" && "bg-stage")}
       />
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 p-2">
         {animated && (
@@ -91,18 +95,19 @@ export function Playground({ slug, name, animated, interactive, cols, rows, clas
         <div role="group" aria-label="Colour" className="flex items-center gap-1">
           {SWATCHES.map((s) => (
             <button
-              key={s.value}
+              key={s.name}
               type="button"
               title={s.name}
               aria-label={s.name}
-              aria-pressed={color === s.value}
-              onClick={() => setColor(s.value)}
-              className={cn("grid size-4 place-items-center border transition-colors duration-150", color === s.value ? "border-ink" : "border-line hover:border-ink active:bg-panel")}
+              aria-pressed={swatch === s.name}
+              onClick={() => setSwatch(s.name)}
+              className={cn("grid size-4 place-items-center border transition-colors duration-150", swatch === s.name ? "border-ink" : "border-line hover:border-ink active:bg-panel")}
             >
-              <span className="block size-2" style={{ background: s.value }} />
+              <span className="block size-2" style={{ background: bg === "black" ? s.value : s.paper }} />
             </button>
           ))}
         </div>
+        <BackgroundSwitch value={bg} onChange={setBg} />
         <CopyButton size="sm" className="sm:ml-auto" getText={() => frameText(art.current)} label="Copy as text" announce="Current frame copied as text" dialogTitle={`${name} as text`} />
       </div>
     </section>

@@ -113,7 +113,8 @@ export default function OrbitLoader(props: OrbitLoaderProps) {
       style={{ position: "relative", width: "100%", aspectRatio: p.className ? undefined : meta.aspect, background: stage.background ?? "#000" }}>
       {/* A loader ends by itself, so it needs no pause button unless it loops for a preview. */}
       <AsciiStage {...stage} field={field} posterT={meta.posterT} controls={p.loop && p.progress === undefined} />
-      <div aria-hidden style={{ position: "absolute", inset: 0, display: "grid", placeContent: "center", textAlign: "center", pointerEvents: "none", color: p.ink }}>
+      {/* Drawn without a background, the readout takes the page's text colour unless ink is changed. */}
+      <div aria-hidden style={{ position: "absolute", inset: 0, display: "grid", placeContent: "center", textAlign: "center", pointerEvents: "none", color: p.transparent && p.ink === defaults.ink ? "currentColor" : p.ink }}>
         <span ref={readout} style={{ display: p.showValue ? "block" : "none", fontFamily: "ui-monospace, Menlo, monospace", fontSize: "clamp(18px, 3.2vw, 34px)", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.02em" }}>0%</span>
         {p.label && <span style={{ fontFamily: "ui-sans-serif, system-ui, sans-serif", fontSize: "clamp(11px, 1.1vw, 13px)", opacity: 0.6, marginTop: 4 }}>{p.label}</span>}
       </div>

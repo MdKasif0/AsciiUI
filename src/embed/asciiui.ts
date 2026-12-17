@@ -1,4 +1,4 @@
-// <ascii-piece>: an AsciiUI animation on any website, from one script tag. Built to public/v1/asciiui.js by
+// <ascii-piece>: an AsciiUI animation or component on any website, from one script tag. Built to public/v1/asciiui.js by
 // scripts/embed.ts (Vite library mode). This file is the whole loader: it holds no piece code and no engine; it loads
 // /v1/pieces/<name>.js the first time a piece with that name connects. Versioned path: never a breaking change under v1.
 //
@@ -7,7 +7,7 @@
 
 import type { Mount, Mounted } from "./mount";
 
-/** Piece name → aspect ratio, written in at build time from each piece's meta (keeps the box from jumping while it loads). */
+/** Name → aspect ratio, written in at build time from each piece's meta (keeps the box from jumping while it loads). Components: "". */
 declare const __ASCIIUI_PIECES__: Record<string, string>;
 const PIECES = __ASCIIUI_PIECES__;
 const BASE = new URL(/* @vite-ignore */ ".", import.meta.url);
@@ -46,6 +46,8 @@ class AsciiPiece extends HTMLElement {
       paused: paused === null || paused === "false" ? undefined : true,
       src: a("src") ?? undefined,
       text: a("text") ?? undefined,
+      // No background: the page shows through, and on a light page the glyphs turn to dark ink.
+      transparent: this.hasAttribute("transparent") && this.getAttribute("transparent") !== "false" ? true : undefined,
       // A filled box sizes the piece; a className tells it not to keep its own aspect ratio.
       className: this.hasAttribute("fill") ? "asciiui-fill" : undefined,
     };
@@ -88,7 +90,7 @@ class AsciiPiece extends HTMLElement {
     if (!(name in PIECES)) { console.warn(`<ascii-piece>: no piece named "${name}". Pieces: ${Object.keys(PIECES).join(", ")}`); return; }
     this.loading = name;
     // Hold the piece's shape while its code loads, unless the page sizes the box.
-    if (!this.hasAttribute("fill")) this.stage.style.aspectRatio = PIECES[name].replace(/\s/g, "");
+    if (!this.hasAttribute("fill") && PIECES[name]) this.stage.style.aspectRatio = PIECES[name];
     load(name).then(({ mount }) => {
       if (this.loading !== name || !this.isConnected || !this.stage) return;
       this.stage.style.aspectRatio = "";

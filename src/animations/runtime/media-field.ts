@@ -1,5 +1,5 @@
 import type { FieldContext } from "./core";
-// asciiui-media v1.1.0
+// asciiui-media v1.2.0
 
 /**
  * mediaField: turns the user's own image or video into a field for AsciiStage.
@@ -11,6 +11,7 @@ import type { FieldContext } from "./core";
  *
  * Each frame it draws the media into a canvas the size of the stage's grid
  * and reads those pixels back: lum from their brightness, r/g/b from their colour.
+ * On a light page (ctx.paper) lum is flipped, so the ink goes where the picture is dark, as on paper.
  */
 export type MediaOptions = {
   /** 1 leaves it as it is; above 1 adds contrast. */
@@ -42,13 +43,15 @@ const LOAD_ERROR =
 export function mediaField(src: string | Blob | HTMLVideoElement | HTMLImageElement, options: MediaOptions & { onError?: (message: string) => void } = {}): MediaField {
   let opts = { contrast: 1, gamma: 1, invert: false, crop: "cover" as const, removeBackground: 0, ...options };
   const url = typeof src === "string" ? src : src instanceof Blob ? URL.createObjectURL(src) : null;
-  const isVideo = src instanceof HTMLVideoElement || (src instanceof Blob ? src.type.startsWith("video/") : typeof src === "string" && VIDEO.test(src));
+  const isVideo = src instanceof HTMLVideoElement || (src instanceof Blob ? src.type.startsWith("video/") || (src instanceof File && !src.type.startsWith("image/") && VIDEO.test(src.name)) : typeof src === "string" && VIDEO.test(src));
   const element = typeof src === "object" && !(src instanceof Blob) ? src : document.createElement(isVideo ? "video" : "img");
   if (url) {
     if (typeof src === "string") element.crossOrigin = "anonymous"; // asks for CORS, so the pixels stay readable
     element.src = url;
   }
-  const fail = (message: string) => { if (!api.error) { api.error = message; options.onError?.(message); } };
+  let disposed = false;
+  // Once disposed, the element's late events (a load cut short, a revoked blob URL) are not this field's errors.
+  const fail = (message: string) => { if (!api.error && !disposed) { api.error = message; options.onError?.(message); } };
   // A refused CORS request fails the load itself (the canvas is never tainted), so listen for that too.
   element.addEventListener("error", () => fail(LOAD_ERROR), { once: true });
   if (element instanceof HTMLVideoElement) {
@@ -73,6 +76,7 @@ export function mediaField(src: string | Blob | HTMLVideoElement | HTMLImageElem
     element, error: null,
     set: (o) => { opts = { ...opts, ...o }; build(); },
     dispose: () => {
+      disposed = true;
       clearInterval(watching);
       if (element instanceof HTMLVideoElement) element.pause();
       if (url && src instanceof Blob) URL.revokeObjectURL(url);
@@ -112,10 +116,12 @@ export function mediaField(src: string | Blob | HTMLVideoElement | HTMLImageElem
         ctx.alpha.fill(0);
         return;
       }
-      const { lum, r, g, b, alpha } = ctx, cut = opts.removeBackground;
+      // On a light page the darks of the picture are where the ink goes: lum flips, and its colours stay its own.
+      const { lum, r, g, b, alpha } = ctx, cut = opts.removeBackground, paper = ctx.paper;
+      ctx.trueColour = true;
       for (let i = 0, o = 0; i < lum.length; i++, o += 4) {
         const R = px[o], G = px[o + 1], B = px[o + 2], l = curve[(0.2126 * R + 0.7152 * G + 0.0722 * B) | 0];
-        lum[i] = l;
+        lum[i] = paper ? 1 - l : l;
         if (opts.invert) { r[i] = 255 - R; g[i] = 255 - G; b[i] = 255 - B; } else { r[i] = R; g[i] = G; b[i] = B; }
         alpha[i] = px[o + 3] / 255;
         if (cut && l < cut) alpha[i] = 0;

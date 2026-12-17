@@ -1,6 +1,7 @@
 // pnpm embed — builds the script-tag channel into public/v1 with Vite library mode (prebuild runs it):
 //   public/v1/asciiui.js          the <ascii-piece> loader (no engine, no piece code)
-//   public/v1/pieces/<slug>.js    one ES module per piece: the piece's own source file, unchanged
+//   public/v1/pieces/<slug>.js    one ES module per piece (and per component, as <ascii-piece name="sparkline">): its own
+//                                 source file, unchanged. A component whose slug an animation already has is <slug>-component.
 //   public/v1/chunks/*.js         what pieces share: the engine (core.ts and its React wrapper) and preact/compat
 //   public/v1/fonts/              JetBrains Mono and its licence, for pages that want the site's glyph font
 // React is aliased to preact/compat, so the files the site previews and the registry installs run without React.
@@ -10,9 +11,13 @@ import { gzipSync } from "node:zlib";
 import { join } from "node:path";
 import { build, type InlineConfig } from "vite";
 import { pieceSlugs, readPieceMeta } from "../src/lib/animation-meta.ts";
+import { META } from "../src/ascii/meta.ts";
+import { componentScriptName } from "../src/lib/install.ts";
 
 const root = process.cwd(), out = join(root, "public", "v1"), tmp = join(root, "node_modules", ".cache", "asciiui-embed");
 const slugs = pieceSlugs();
+// Components go in by their script-tag name: [name, source file].
+const components = META.map((m) => [componentScriptName(m.slug, slugs), join(root, "src", "ascii", `${m.slug}.tsx`)] as const);
 rmSync(out, { recursive: true, force: true });
 rmSync(tmp, { recursive: true, force: true });
 mkdirSync(tmp, { recursive: true });
@@ -38,19 +43,26 @@ for (const slug of slugs) writeFileSync(join(tmp, `${slug}.ts`), [
   `import { mounter } from ${JSON.stringify(join(root, "src", "embed", "mount.ts"))};`,
   `export const mount = mounter(Piece as never, defaults as Record<string, unknown>);`,
 ].join("\n"));
+for (const [name, file] of components) writeFileSync(join(tmp, `${name}.ts`), [
+  `import Component from ${JSON.stringify(file)};`,
+  `import { mounter } from ${JSON.stringify(join(root, "src", "embed", "mount.ts"))};`,
+  `export const mount = mounter(Component as never, {});`,
+].join("\n"));
+const entries = [...slugs, ...components.map(([n]) => n)];
 
 await build({
   ...shared,
   build: {
     outDir: out, emptyOutDir: false, minify: true, target: "es2022", copyPublicDir: false,
-    lib: { entry: Object.fromEntries(slugs.map((s) => [s, join(tmp, `${s}.ts`)])), formats: ["es"], fileName: (_f, name) => `pieces/${name}.js` },
+    lib: { entry: Object.fromEntries(entries.map((s) => [s, join(tmp, `${s}.ts`)])), formats: ["es"], fileName: (_f, name) => `pieces/${name}.js` },
     rolldownOptions: { onLog: quiet as never, output: { chunkFileNames: "chunks/[name]-[hash].js" } },
   },
 });
 
 await build({
   ...shared,
-  define: { ...shared.define, __ASCIIUI_PIECES__: JSON.stringify(Object.fromEntries(slugs.map((s) => [s, readPieceMeta(s).aspect]))) },
+  // Each name's aspect ratio, to hold the box's shape while it loads. Components size themselves: "".
+  define: { ...shared.define, __ASCIIUI_PIECES__: JSON.stringify(Object.fromEntries([...slugs.map((s) => [s, String(readPieceMeta(s).aspect).replace(/\s/g, "")]), ...components.map(([n]) => [n, ""])])) },
   build: {
     outDir: out, emptyOutDir: false, minify: true, target: "es2022", copyPublicDir: false,
     lib: { entry: join(root, "src", "embed", "asciiui.ts"), formats: ["es"], fileName: () => "asciiui.js" },
@@ -67,7 +79,7 @@ const chunks = readdirSync(join(out, "chunks")).map((f) => ({ f, size: gz(join(o
 const loader = gz(join(out, "asciiui.js")), engine = chunks.reduce((s, c) => s + c.size, 0);
 const report = {
   loader, chunks: Object.fromEntries(chunks.map((c) => [c.f, c.size])),
-  pieces: Object.fromEntries(slugs.map((s) => [s, gz(join(out, "pieces", `${s}.js`))])),
+  pieces: Object.fromEntries(entries.map((s) => [s, gz(join(out, "pieces", `${s}.js`))])),
 };
 writeFileSync(join(tmp, "sizes.json"), JSON.stringify(report, null, 2));
 // The engine chunk is named for the wrapper (ascii-stage); preact/compat lands with mount.

@@ -75,3 +75,36 @@ export function scriptTag(slug: string, settings: Record<string, unknown> = {}, 
   const inner = children?.replace(/^\{\/\*\s*(.*?)\s*\*\/\}$/, "<!-- $1 -->");
   return `<script type="module" src="${SCRIPT_URL}"></script>\n${inner ? `${open}\n  ${inner}\n</ascii-piece>` : `${open}</ascii-piece>`}`;
 }
+
+/** The name a component goes by in <ascii-piece>: its slug, or <slug>-component where an animation already has that name under /v1/. */
+export const componentScriptName = (slug: string, pieceSlugs: readonly string[]) => (pieceSlugs.includes(slug) ? `${slug}-component` : slug);
+
+/**
+ * A component's usage line (`<BarChart title="Visits" data={[{ label: "A", value: 1 }]} />`) read back into props:
+ * strings, numbers, booleans and literal arrays and objects. Anything else (a function, a variable) is left out.
+ */
+export function usageProps(usage: string): Record<string, unknown> {
+  const out: Record<string, unknown> = {}, src = usage.trim().replace(/^<\w+/, "").replace(/\/?>[\s\S]*$/, "");
+  let i = 0;
+  while (i < src.length) {
+    const m = /^\s*([A-Za-z_]\w*)/.exec(src.slice(i));
+    if (!m) break;
+    const name = m[1];
+    i += m[0].length;
+    if (src[i] !== "=") { out[name] = true; continue; }
+    i++;
+    if (src[i] === '"') { const end = src.indexOf('"', i + 1); out[name] = src.slice(i + 1, end); i = end + 1; continue; }
+    if (src[i] !== "{") break;
+    let depth = 0, j = i;
+    for (; j < src.length; j++) {
+      const c = src[j];
+      if (c === '"') { j = src.indexOf('"', j + 1); continue; }
+      if (c === "{" || c === "[") depth++;
+      else if ((c === "}" || c === "]") && --depth === 0) break;
+    }
+    const expr = src.slice(i + 1, j).trim();
+    i = j + 1;
+    try { out[name] = JSON.parse(expr.replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g, '$1"$2":')); } catch { /* not a literal: leave it out */ }
+  }
+  return out;
+}
