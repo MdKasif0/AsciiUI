@@ -31,6 +31,11 @@ import LatencySpread from "./latency-spread";
 import Candles from "./candles";
 import ProcessMonitor from "./process-monitor";
 import LogStream from "./log-stream";
+import BulletMeter from "./bullet-meter";
+import StatStrip from "./stat-strip";
+import Funnel from "./funnel";
+import BubblePlot from "./bubble-plot";
+import DotMap from "./dot-map";
 import { META, type AsciiMeta } from "./meta";
 
 export { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "./meta";
@@ -72,6 +77,11 @@ const COMPONENTS: Record<string, ComponentType<BaseAsciiProps>> = {
   "candles": Candles,
   "process-monitor": ProcessMonitor,
   "log-stream": LogStream,
+  "bullet-meter": BulletMeter,
+  "stat-strip": StatStrip,
+  "funnel": Funnel,
+  "bubble-plot": BubblePlot,
+  "dot-map": DotMap,
 };
 
 /** Metadata joined with the live component, in library order. Live data components show through a site-only feed. */

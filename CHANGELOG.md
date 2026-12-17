@@ -3,6 +3,25 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Live data, part 2
+
+- **Five more live data components** in the Live data category, each with a main finding
+  for screen readers and a visually hidden table of the same numbers.
+  - **Bullet meter**: KPIs against targets, with poor, ok and good bands in ░ ▒ ▓ three
+    rows tall, the value as a bar that fills once on first view, and the target as a ┃
+    through all three rows.
+  - **Stat strip**: KPI tiles with the value three rows high, counting up once on first
+    view, its change as ▲ or ▼ in its sign's colour (`lowerIsBetter` turns that round)
+    and a sparkline. Tiles wrap to two columns, then one.
+  - **Funnel**: centred bars placed to the half character, the drop between each pair of
+    stages, and the biggest drop marked and named.
+  - **Bubble plot**: points sized by area and coloured by group, labels that step aside
+    for each other, log axes, and `frames` that move between named sets with the name
+    large behind the emptiest corner.
+  - **Dot map**: a world map in dots from Natural Earth 110m land (public domain;
+    `pnpm land:mask` writes the mask into the component), places sized by weight, a ping
+    from each in turn, and great-circle paths with a dot travelling along them.
+
 ## 2026-12-17 — Live data, part 1
 
 - **Five live data components**, in a new Live data category. They draw only the data

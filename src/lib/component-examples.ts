@@ -76,6 +76,40 @@ export function logLine(i: number) {
   return { t: LOG_START + i * 1000 + Math.floor(hash(i, 34) * 600), level, source, msg: msg(i) };
 }
 
+/** Sample data: four dashboard numbers with a fortnight of history each. */
+function stats() {
+  const series = (base: number, trend: number, k: number) => Array.from({ length: 14 }, (_, i) => Math.round(base * (1 + trend * i + (hash(i, k) - 0.5) * 0.12)));
+  return [
+    { label: "Revenue", value: 48230, unit: "USD", delta: 12.4, series: series(40000, 0.014, 41) },
+    { label: "Active users", value: 3184, delta: 4.1, series: series(3000, 0.004, 42) },
+    { label: "Churn", value: 2.4, unit: "%", delta: -8.2, lowerIsBetter: true, series: series(26, -0.006, 43) },
+    { label: "p95 latency", value: 182, unit: "ms", delta: 6.5, lowerIsBetter: true, series: series(170, 0.005, 44) },
+  ];
+}
+
+/** Sample data: twelve made-up companies over four years, engineers (log) against deploys a week, sized by revenue. */
+function teams() {
+  const names = ["Pollen", "Granary", "Wicket", "Lantern", "Ferro", "Bramble", "Quay", "Tessel", "Orrery", "Sable", "Kiln", "Mosaic"];
+  const groups = ["startups", "scale-ups", "enterprise"];
+  return ["2023", "2024", "2025", "2026"].map((name, y) => ({
+    name,
+    points: names.map((label, n) => {
+      const g = n % 3, size0 = [4, 30, 220][g] * (0.6 + hash(n, 51)), grow = 1 + (0.15 + hash(n, 52) * 0.5) * (2 - g * 0.6);
+      const x = Math.round([8, 90, 900][g] * (0.5 + hash(n, 53)) * grow ** y), pace = [6, 14, 9][g] * (0.6 + hash(n, 54) * 0.9);
+      return { label, group: groups[g], x, y: Math.round(pace * (1 + y * (0.35 - g * 0.12)) * 10) / 10, size: Math.round(size0 * grow ** y) };
+    }),
+  }));
+}
+
+/** Sample data: ten edge regions (real cities, made-up traffic) and the links between them. */
+const REGIONS = [
+  { label: "Virginia", lat: 38.9, lon: -77.4, weight: 12 }, { label: "Oregon", lat: 45.6, lon: -122.7, weight: 7 },
+  { label: "São Paulo", lat: -23.5, lon: -46.6, weight: 4 }, { label: "Frankfurt", lat: 50.1, lon: 8.7, weight: 10 },
+  { label: "London", lat: 51.5, lon: -0.1, weight: 8 }, { label: "Mumbai", lat: 19.1, lon: 72.9, weight: 5 },
+  { label: "Singapore", lat: 1.35, lon: 103.8, weight: 9 }, { label: "Tokyo", lat: 35.7, lon: 139.7, weight: 8 },
+  { label: "Sydney", lat: -33.9, lon: 151.2, weight: 3 }, { label: "Johannesburg", lat: -26.2, lon: 28.0, weight: 2 },
+];
+
 export const COMPONENT_EXAMPLES: Record<string, Record<string, unknown>> = {
   sparkline: { title: "Signups per day", range: true, values: [42, 48, 45, 51, 58, 55, 49, 61, 67, 64, 72, 69, 75, 82, 78, 71, 88, 94, 90, 97, 105, 101, 96, 112, 118, 114, 109, 126, 133, 129, 141, 152] },
   "bar-chart": { title: "Visits by browser", unit: "%", decimals: 1, data: [{ label: "Chrome", value: 61.4 }, { label: "Safari", value: 24.1 }, { label: "Edge", value: 6.8 }, { label: "Firefox", value: 5.3 }, { label: "Other", value: 2.4 }] },
@@ -87,4 +121,9 @@ export const COMPONENT_EXAMPLES: Record<string, Record<string, unknown>> = {
   "process-monitor": { title: "Web server (demo data)", width: 80, rows: 8 },
   "log-stream": { title: "App log (sample data)", filter: "slow", width: 76, height: 12, lines: Array.from({ length: 40 }, (_, i) => logLine(i)) },
   "ranked-bars": { title: "Weekly downloads by plugin, thousands (sample data)", unit: "k", width: 72, ...race() },
+  "bullet-meter": { title: "Quarter goals (sample data)", width: 72, items: [{ label: "New signups", value: 1240, target: 1500, ranges: [600, 1200, 1800] }, { label: "Activation", value: 38.5, target: 40, ranges: [20, 35, 50], unit: "%" }, { label: "Net revenue", value: 182400, target: 160000, ranges: [100000, 150000, 200000], unit: "USD" }, { label: "Customer rating", value: 4.6, target: 4.5, ranges: [3, 4, 5], unit: "of 5" }] },
+  "stat-strip": { title: "Last 30 days (sample data)", width: 72, metrics: stats() },
+  funnel: { title: "Signup funnel (sample data)", width: 72, stages: [{ label: "Visited", count: 48210 }, { label: "Viewed pricing", count: 14630 }, { label: "Started signup", count: 5120 }, { label: "Verified email", count: 4380 }, { label: "Paid", count: 1180 }] },
+  "bubble-plot": { title: "Teams by size and pace (sample data)", xLabel: "engineers", yLabel: "deploys per week", xLog: true, width: 72, height: 16, frames: teams() },
+  "dot-map": { title: "Edge regions (sample data)", width: 72, points: REGIONS, arcs: [{ from: 0, to: 3 }, { from: 3, to: 5 }, { from: 6, to: 8 }, { from: 1, to: 7 }, { from: 0, to: 2 }] },
 };

@@ -988,6 +988,161 @@
       }
     },
     {
+      "name": "bullet-meter",
+      "type": "registry:component",
+      "title": "Bullet meter",
+      "description": "KPIs against their targets: ░ ▒ ▓ bands for poor, ok and good, the value as a solid bar that fills on first view, the target as a tall ┃ mark.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/bullet-meter.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/bullet-meter.tsx"
+        }
+      ],
+      "docs": "Use it like this: <BulletMeter title=\"This month (sample data)\" items={[{ label: \"API calls\", value: 81200, target: 100000, ranges: [50000, 90000, 120000] }, { label: \"Storage\", value: 41.5, target: 50, ranges: [20, 45, 60], unit: \"GB\" }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "bullet-meter",
+        "category": "Live data",
+        "tags": [
+          "kpi",
+          "target",
+          "progress",
+          "dashboard"
+        ],
+        "usage": "<BulletMeter title=\"This month (sample data)\" items={[{ label: \"API calls\", value: 81200, target: 100000, ranges: [50000, 90000, 120000] }, { label: \"Storage\", value: 41.5, target: 50, ranges: [20, 45, 60], unit: \"GB\" }]} />",
+        "page": "https://asciiui.site/components/bullet-meter/"
+      }
+    },
+    {
+      "name": "stat-strip",
+      "type": "registry:component",
+      "title": "Stat strip",
+      "description": "A row of KPI tiles: each value three rows tall and counting up once, its change as ▲ or ▼ in its sign's colour, and a sparkline of its history. Wraps to two columns, then one.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/stat-strip.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/stat-strip.tsx"
+        }
+      ],
+      "docs": "Use it like this: <StatStrip title=\"Last 30 days (sample data)\" metrics={[{ label: \"Revenue\", value: 48200, unit: \"USD\", delta: 12.4, series: [31, 33, 36, 35, 40, 44, 48] }, { label: \"Churn\", value: 2.4, unit: \"%\", delta: -0.3, lowerIsBetter: true }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "stat-strip",
+        "category": "Live data",
+        "tags": [
+          "kpi",
+          "stats",
+          "numbers",
+          "dashboard"
+        ],
+        "usage": "<StatStrip title=\"Last 30 days (sample data)\" metrics={[{ label: \"Revenue\", value: 48200, unit: \"USD\", delta: 12.4, series: [31, 33, 36, 35, 40, 44, 48] }, { label: \"Churn\", value: 2.4, unit: \"%\", delta: -0.3, lowerIsBetter: true }]} />",
+        "page": "https://asciiui.site/components/stat-strip/"
+      }
+    },
+    {
+      "name": "funnel",
+      "type": "registry:component",
+      "title": "Funnel",
+      "description": "Conversion stages as centred bars that narrow by count, the drop between each pair, and the biggest drop marked. Bars fill top to bottom on first view.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/funnel.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/funnel.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Funnel title=\"Signup funnel (sample data)\" stages={[{ label: \"Visited\", count: 48210 }, { label: \"Viewed pricing\", count: 14630 }, { label: \"Started signup\", count: 5120 }, { label: \"Paid\", count: 1180 }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "funnel",
+        "category": "Live data",
+        "tags": [
+          "funnel",
+          "conversion",
+          "growth",
+          "chart"
+        ],
+        "usage": "<Funnel title=\"Signup funnel (sample data)\" stages={[{ label: \"Visited\", count: 48210 }, { label: \"Viewed pricing\", count: 14630 }, { label: \"Started signup\", count: 5120 }, { label: \"Paid\", count: 1180 }]} />",
+        "page": "https://asciiui.site/components/funnel/"
+      }
+    },
+    {
+      "name": "bubble-plot",
+      "type": "registry:component",
+      "title": "Bubble plot",
+      "description": "Points on two axes as bubbles of · • ● sized by value and coloured by group, labels that step aside for each other, log axes and frames that move between years.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/bubble-plot.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/bubble-plot.tsx"
+        }
+      ],
+      "docs": "Use it like this: <BubblePlot title=\"Teams by size and speed (sample data)\" xLabel=\"engineers\" yLabel=\"deploys per week\" xLog points={[{ x: 12, y: 9, size: 3, group: \"startups\", label: \"Pollen\" }, { x: 840, y: 31, size: 40, group: \"enterprise\", label: \"Granary\" }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "bubble-plot",
+        "category": "Live data",
+        "tags": [
+          "scatter",
+          "bubble",
+          "chart",
+          "comparison"
+        ],
+        "usage": "<BubblePlot title=\"Teams by size and speed (sample data)\" xLabel=\"engineers\" yLabel=\"deploys per week\" xLog points={[{ x: 12, y: 9, size: 3, group: \"startups\", label: \"Pollen\" }, { x: 840, y: 31, size: 40, group: \"enterprise\", label: \"Granary\" }]} />",
+        "page": "https://asciiui.site/components/bubble-plot/"
+      }
+    },
+    {
+      "name": "dot-map",
+      "type": "registry:component",
+      "title": "Dot map",
+      "description": "A world map in dots with your places marked by weight, a ping ring from each in turn, and great-circle paths with a dot travelling along them.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/dot-map.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/dot-map.tsx"
+        }
+      ],
+      "docs": "Use it like this: <DotMap title=\"Our regions (sample data)\" points={[{ lat: 50.1, lon: 8.7, label: \"Frankfurt\", weight: 9 }, { lat: 39.0, lon: -77.5, label: \"Virginia\", weight: 12 }, { lat: 1.35, lon: 103.8, label: \"Singapore\", weight: 6 }]} arcs={[{ from: 1, to: 0 }, { from: 0, to: 2 }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "dot-map",
+        "category": "Live data",
+        "tags": [
+          "map",
+          "world",
+          "locations",
+          "servers"
+        ],
+        "usage": "<DotMap title=\"Our regions (sample data)\" points={[{ lat: 50.1, lon: 8.7, label: \"Frankfurt\", weight: 9 }, { lat: 39.0, lon: -77.5, label: \"Virginia\", weight: 12 }, { lat: 1.35, lon: 103.8, label: \"Singapore\", weight: 6 }]} arcs={[{ from: 1, to: 0 }, { from: 0, to: 2 }]} />",
+        "page": "https://asciiui.site/components/dot-map/"
+      }
+    },
+    {
       "name": "fluid-hero",
       "type": "registry:component",
       "title": "Fluid hero",
