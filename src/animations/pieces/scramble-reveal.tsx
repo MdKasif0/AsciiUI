@@ -15,7 +15,7 @@ export const meta = {
   tags: ["transition", "image", "loading", "wipe", "overlay"],
   aspect: "16 / 9",
   defaultPreset: "trueColour",
-  posterT: 0,
+  posterT: 1.1,
   layers: ["Scramble band", "Image or colour (real HTML underneath)"],
 } as const;
 

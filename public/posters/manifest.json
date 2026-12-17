@@ -69,7 +69,7 @@
       ]
     },
     "aurora-ribbon": {
-      "source": "d7adf1b44bcb156f",
+      "source": "60e2f206d979e3ef",
       "files": [
         "aurora-ribbon.webp",
         "aurora-ribbon-classic.webp",
@@ -188,7 +188,7 @@
       ]
     },
     "flashlight": {
-      "source": "5b30fda7a9806d47",
+      "source": "f73e711645ec084a",
       "files": [
         "flashlight.webp",
         "flashlight-classic.webp",
@@ -256,7 +256,7 @@
       ]
     },
     "horizon-grid": {
-      "source": "10de86de846f32ca",
+      "source": "3cbb71c8d17a140e",
       "files": [
         "horizon-grid.webp",
         "horizon-grid-classic.webp",
@@ -443,7 +443,7 @@
       ]
     },
     "orbit-loader": {
-      "source": "50baf84aebb33b85",
+      "source": "6f391f9a7d131730",
       "files": [
         "orbit-loader.webp",
         "orbit-loader-classic.webp",
@@ -477,7 +477,7 @@
       ]
     },
     "pulse-wave": {
-      "source": "0fac3cf424cd589f",
+      "source": "df2f141f8e91a703",
       "files": [
         "pulse-wave.webp",
         "pulse-wave-classic.webp",
@@ -562,7 +562,7 @@
       ]
     },
     "scramble-reveal": {
-      "source": "e453c0d3b50d5f72",
+      "source": "aedc0ae4e9107e13",
       "files": [
         "scramble-reveal.webp",
         "scramble-reveal-classic.webp",
@@ -613,7 +613,7 @@
       ]
     },
     "solar-eclipse": {
-      "source": "2538d17c8e0ebdab",
+      "source": "ccc7454c084bab44",
       "files": [
         "solar-eclipse.webp",
         "solar-eclipse-classic.webp",
@@ -647,7 +647,7 @@
       ]
     },
     "terrain-wave": {
-      "source": "08a7458bd194ec34",
+      "source": "f27139efda4643d0",
       "files": [
         "terrain-wave.webp",
         "terrain-wave-classic.webp",
@@ -664,14 +664,14 @@
       ]
     },
     "text-effect": {
-      "source": "f31151ac3fa51549",
+      "source": "c6f0530e578f3038",
       "files": [
         "text-effect.webp",
         "text-effect-light.webp"
       ]
     },
     "torus-knot": {
-      "source": "17d4ec8eb48fed60",
+      "source": "4a613b7d7ad4083c",
       "files": [
         "torus-knot.webp",
         "torus-knot-classic.webp",

@@ -183,7 +183,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
           <Row label="Style">
             <div role="group" aria-label="Style" className="grid grid-cols-3 gap-[6px]">
               {STYLE_NAMES.map((s) => {
-                const on = (settings.asciiStyle ?? (typeof look.style === "string" ? look.style : (look.style as { style?: string } | undefined)?.style)) === s;
+                const on = (settings.asciiStyle ?? (preset === meta.defaultPreset ? meta.style : undefined) ?? (typeof look.style === "string" ? look.style : (look.style as { style?: string } | undefined)?.style)) === s;
                 return <button key={s} type="button" aria-pressed={on} onClick={() => set("asciiStyle", s)} className={quiet(on, "w-full px-[6px] text-[13px]")}>{STYLE_LABELS[s]}</button>;
               })}
             </div>

@@ -14,6 +14,7 @@ export const meta = {
   tags: ["cursor", "reveal", "teaser", "dark", "touch"],
   aspect: "16 / 9",
   defaultPreset: "trueColour",
+  style: "braille",
   posterT: 0.4,
   layers: ["Message", "Engraving", "Dust"],
 } as const;
@@ -111,9 +112,11 @@ export default function Flashlight(props: FlashlightProps) {
     return (c: FieldContext) => draw(c, latest.current);
   }, []);
   const stage = pieceStage(p, meta.defaultPreset);
+  // Under its own preset it draws in Braille: eight dots a cell resolve the form, where a letter ramp turns it to noise.
+  const style = !p.asciiStyle && (p.preset ?? meta.defaultPreset) === meta.defaultPreset ? meta.style : stage.style;
   return (
     <div className={p.className} style={{ position: "relative", width: "100%", aspectRatio: p.className ? undefined : meta.aspect, background: stage.background ?? "#000" }}>
-      <AsciiStage {...stage} field={field} posterT={meta.posterT} ariaLabel={p.ariaLabel ?? p.text} />
+      <AsciiStage {...stage} style={style} field={field} posterT={meta.posterT} ariaLabel={p.ariaLabel ?? p.text} />
     </div>
   );
 }
