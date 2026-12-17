@@ -3,6 +3,27 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Explainers
+
+- **A new Explainers category**: five animated diagrams that explain how a system works.
+  Each takes `step` (controlled, for scroll stories) or plays on its own, holds on hover
+  and focus, shows its last frame under reduced motion, and carries a summary for screen
+  readers and a visually hidden table.
+  - **Flow map**: services laid out in columns, edges routed around boxes, packets at a
+    pace set by each edge's requests per second. Click or focus a service to light its
+    upstream and downstream path. A status change flashes that box twice.
+  - **Rollout gates**: the traffic split, a step ladder, a chart per gate against its
+    dashed limit, and checks that tick one by one. The first breach in the data rolls
+    the release back to 0%.
+  - **Cache path**: requests from regions to an edge cache. Hits come back from the edge
+    and misses go on to origin. A table shows each path's freshness, its TTL draining and
+    its hits, with a hit ratio computed from the run.
+  - **Job queue**: a seeded run of a queue, workers with progress bars, failures backing
+    off 2 s, 4 s and 8 s in a retry lane, a dead-letter box and live counters.
+  - **Git graph**: commit history in lanes, one colour per branch, merges curving in and
+    out, and tags in brackets. New commits drop in at the top. Above six lanes the rest
+    fold into the last one, and a footer says how many.
+
 ## 2026-12-17 — Live data, part 2
 
 - **Five more live data components** in the Live data category, each with a main finding

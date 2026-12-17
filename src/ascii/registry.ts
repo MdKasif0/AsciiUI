@@ -36,6 +36,11 @@ import StatStrip from "./stat-strip";
 import Funnel from "./funnel";
 import BubblePlot from "./bubble-plot";
 import DotMap from "./dot-map";
+import FlowMap from "./flow-map";
+import RolloutGates from "./rollout-gates";
+import CachePath from "./cache-path";
+import JobQueue from "./job-queue";
+import GitGraph from "./git-graph";
 import { META, type AsciiMeta } from "./meta";
 
 export { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "./meta";
@@ -82,6 +87,11 @@ const COMPONENTS: Record<string, ComponentType<BaseAsciiProps>> = {
   "funnel": Funnel,
   "bubble-plot": BubblePlot,
   "dot-map": DotMap,
+  "flow-map": FlowMap,
+  "rollout-gates": RolloutGates,
+  "cache-path": CachePath,
+  "job-queue": JobQueue,
+  "git-graph": GitGraph,
 };
 
 /** Metadata joined with the live component, in library order. Live data components show through a site-only feed. */

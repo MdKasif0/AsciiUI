@@ -1143,6 +1143,161 @@
       }
     },
     {
+      "name": "flow-map",
+      "type": "registry:component",
+      "title": "Flow map",
+      "description": "Your architecture in columns: boxes with a status dot, routed edges that never cross a box, packets at each edge's traffic, and a path that lights up when you click or focus a node.",
+      "categories": [
+        "component",
+        "explainers"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/flow-map.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/flow-map.tsx"
+        }
+      ],
+      "docs": "Use it like this: <FlowMap title=\"How a checkout request flows (sample data)\" nodes={[{ id: \"web\", label: \"Browser\" }, { id: \"api\", label: \"API\", sub: \"3 pods\" }, { id: \"db\", label: \"Postgres\", status: \"warn\" }]} edges={[{ from: \"web\", to: \"api\", rps: 420 }, { from: \"api\", to: \"db\", rps: 260 }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "flow-map",
+        "category": "Explainers",
+        "tags": [
+          "architecture",
+          "diagram",
+          "how it works",
+          "status"
+        ],
+        "usage": "<FlowMap title=\"How a checkout request flows (sample data)\" nodes={[{ id: \"web\", label: \"Browser\" }, { id: \"api\", label: \"API\", sub: \"3 pods\" }, { id: \"db\", label: \"Postgres\", status: \"warn\" }]} edges={[{ from: \"web\", to: \"api\", rps: 420 }, { from: \"api\", to: \"db\", rps: 260 }]} />",
+        "page": "https://asciiui.site/components/flow-map/"
+      }
+    },
+    {
+      "name": "rollout-gates",
+      "type": "registry:component",
+      "title": "Rollout gates",
+      "description": "A staged release: the traffic split, a step ladder, a chart per gate against its limit, and checks that tick one by one, or roll the release back.",
+      "categories": [
+        "component",
+        "explainers"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/rollout-gates.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/rollout-gates.tsx"
+        }
+      ],
+      "docs": "Use it like this: <RolloutGates title=\"Checkout v2 (sample data)\" steps={[1, 5, 25, 50, 100]} gates={[{ name: \"Error rate\", unit: \"%\", limit: 1, series: [0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 1.4, 1.6] }, { name: \"p95 latency\", unit: \" ms\", limit: 300, series: [182, 190, 188, 201, 214, 236, 240, 251] }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "rollout-gates",
+        "category": "Explainers",
+        "tags": [
+          "deploy",
+          "canary",
+          "release",
+          "ci"
+        ],
+        "usage": "<RolloutGates title=\"Checkout v2 (sample data)\" steps={[1, 5, 25, 50, 100]} gates={[{ name: \"Error rate\", unit: \"%\", limit: 1, series: [0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 1.4, 1.6] }, { name: \"p95 latency\", unit: \" ms\", limit: 300, series: [182, 190, 188, 201, 214, 236, 240, 251] }]} />",
+        "page": "https://asciiui.site/components/rollout-gates/"
+      }
+    },
+    {
+      "name": "cache-path",
+      "type": "registry:component",
+      "title": "Cache path",
+      "description": "Requests from regions to an edge cache: hits answer from the edge, misses go on to origin and back; per-path freshness, TTLs draining and the hit ratio from the run.",
+      "categories": [
+        "component",
+        "explainers"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/cache-path.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/cache-path.tsx"
+        }
+      ],
+      "docs": "Use it like this: <CachePath title=\"Edge cache (sample data)\" regions={[\"us-east\", \"eu-west\", \"ap-south\"]} paths={[{ path: \"/\", ttl: 60 }, { path: \"/pricing\", ttl: 120 }, { path: \"/api/plans\", ttl: 10 }]} originMs={180} edgeMs={12} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "cache-path",
+        "category": "Explainers",
+        "tags": [
+          "cdn",
+          "cache",
+          "performance",
+          "edge"
+        ],
+        "usage": "<CachePath title=\"Edge cache (sample data)\" regions={[\"us-east\", \"eu-west\", \"ap-south\"]} paths={[{ path: \"/\", ttl: 60 }, { path: \"/pricing\", ttl: 120 }, { path: \"/api/plans\", ttl: 10 }]} originMs={180} edgeMs={12} />",
+        "page": "https://asciiui.site/components/cache-path/"
+      }
+    },
+    {
+      "name": "job-queue",
+      "type": "registry:component",
+      "title": "Job queue",
+      "description": "Background jobs: a queue of slots, workers with progress bars, failures that back off 2 s, 4 s, 8 s in a retry lane and a dead-letter box, with live counters.",
+      "categories": [
+        "component",
+        "explainers"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/job-queue.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/job-queue.tsx"
+        }
+      ],
+      "docs": "Use it like this: <JobQueue title=\"Image pipeline (sample data)\" workers={3} rate={1.2} failRate={0.2} maxRetries={3} labels={[\"resize image\", \"send email\", \"export csv\"]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "job-queue",
+        "category": "Explainers",
+        "tags": [
+          "queue",
+          "jobs",
+          "workers",
+          "retries"
+        ],
+        "usage": "<JobQueue title=\"Image pipeline (sample data)\" workers={3} rate={1.2} failRate={0.2} maxRetries={3} labels={[\"resize image\", \"send email\", \"export csv\"]} />",
+        "page": "https://asciiui.site/components/job-queue/"
+      }
+    },
+    {
+      "name": "git-graph",
+      "type": "registry:component",
+      "title": "Git graph",
+      "description": "Commit history as lanes, one colour per branch, merges curving in and out, short ids, authors and [tags]; new commits drop in at the top.",
+      "categories": [
+        "component",
+        "explainers"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/git-graph.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/git-graph.tsx"
+        }
+      ],
+      "docs": "Use it like this: <GitGraph title=\"Release history (sample data)\" commits={[{ id: \"9f3c2a1\", parents: [\"4be81d0\", \"c71a9e2\"], branch: \"main\", message: \"Merge search\", tag: \"v1.4.0\" }, { id: \"c71a9e2\", parents: [\"4be81d0\"], branch: \"feat/search\", message: \"Add search\" }, { id: \"4be81d0\", parents: [], branch: \"main\", message: \"First release\" }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "git-graph",
+        "category": "Explainers",
+        "tags": [
+          "git",
+          "changelog",
+          "history",
+          "release notes"
+        ],
+        "usage": "<GitGraph title=\"Release history (sample data)\" commits={[{ id: \"9f3c2a1\", parents: [\"4be81d0\", \"c71a9e2\"], branch: \"main\", message: \"Merge search\", tag: \"v1.4.0\" }, { id: \"c71a9e2\", parents: [\"4be81d0\"], branch: \"feat/search\", message: \"Add search\" }, { id: \"4be81d0\", parents: [], branch: \"main\", message: \"First release\" }]} />",
+        "page": "https://asciiui.site/components/git-graph/"
+      }
+    },
+    {
       "name": "fluid-hero",
       "type": "registry:component",
       "title": "Fluid hero",

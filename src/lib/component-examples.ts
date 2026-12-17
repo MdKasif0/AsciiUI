@@ -110,6 +110,36 @@ const REGIONS = [
   { label: "Sydney", lat: -33.9, lon: 151.2, weight: 3 }, { label: "Johannesburg", lat: -26.2, lon: 28.0, weight: 2 },
 ];
 
+/** Sample data: a made-up shop's request path, with one service struggling and one down. */
+const SHOP_NODES = [
+  { id: "web", label: "Browser", sub: "storefront" }, { id: "edge", label: "Edge", sub: "cache, WAF" }, { id: "api", label: "API", sub: "3 pods" },
+  { id: "auth", label: "Auth", sub: "sessions" }, { id: "db", label: "Postgres", sub: "primary" }, { id: "queue", label: "Queue", sub: "jobs", status: "warn" },
+  { id: "search", label: "Search", sub: "index", status: "down" },
+];
+export const SHOP_FLOW = {
+  nodes: SHOP_NODES,
+  edges: [{ from: "web", to: "edge", rps: 1200 }, { from: "edge", to: "api", rps: 420 }, { from: "api", to: "auth", rps: 380 }, { from: "api", to: "db", rps: 260 }, { from: "api", to: "queue", rps: 40 }, { from: "api", to: "search", rps: 90 }],
+};
+
+/** Sample data: a canary whose error rate climbs past its limit at the 50% step. */
+const gateSeries = (base: number, drift: number, jump: number, k: number) => Array.from({ length: 20 }, (_, i) => Math.round((base + drift * i + (i >= 13 ? jump : 0) + (hash(i, k) - 0.5) * base * 0.2) * 100) / 100);
+
+/** Sample data: a short, made-up release history on four branches, newest first. */
+const HISTORY = [
+  ["e41b9c7", ["a90d2f3", "77c3e01"], "main", "Merge fix/login-redirect", "Ines", "v1.4.1"],
+  ["77c3e01", ["a90d2f3"], "fix/login-redirect", "Keep the return path after sign-in", "Tomas"],
+  ["a90d2f3", ["5d0e6b8", "c2f8a14"], "main", "Merge feat/search", "Ines", "v1.4.0"],
+  ["c2f8a14", ["8b17f50"], "feat/search", "Highlight matches in results", "Priya"],
+  ["5d0e6b8", ["3e9a7c2"], "main", "Update dependencies", "Ines"],
+  ["8b17f50", ["0f4d2e9"], "feat/search", "Search the docs index as you type", "Priya"],
+  ["3e9a7c2", ["9c6b1a4", "61a0f3d"], "main", "Merge docs/install", "Ines"],
+  ["61a0f3d", ["9c6b1a4"], "docs/install", "Add the script-tag guide", "Wen"],
+  ["0f4d2e9", ["9c6b1a4"], "feat/search", "Index page titles and headings", "Priya"],
+  ["9c6b1a4", ["2a85d10"], "main", "Tighten the header on phones", "Tomas", "v1.3.0"],
+  ["2a85d10", ["f03c7b6"], "main", "Fix copy button focus ring", "Wen"],
+  ["f03c7b6", [], "main", "First public release", "Ines", "v1.0.0"],
+].map(([id, parents, branch, message, author, tag]) => ({ id, parents, branch, message, author, ...(tag ? { tag } : {}) }));
+
 export const COMPONENT_EXAMPLES: Record<string, Record<string, unknown>> = {
   sparkline: { title: "Signups per day", range: true, values: [42, 48, 45, 51, 58, 55, 49, 61, 67, 64, 72, 69, 75, 82, 78, 71, 88, 94, 90, 97, 105, 101, 96, 112, 118, 114, 109, 126, 133, 129, 141, 152] },
   "bar-chart": { title: "Visits by browser", unit: "%", decimals: 1, data: [{ label: "Chrome", value: 61.4 }, { label: "Safari", value: 24.1 }, { label: "Edge", value: 6.8 }, { label: "Firefox", value: 5.3 }, { label: "Other", value: 2.4 }] },
@@ -125,5 +155,10 @@ export const COMPONENT_EXAMPLES: Record<string, Record<string, unknown>> = {
   "stat-strip": { title: "Last 30 days (sample data)", width: 72, metrics: stats() },
   funnel: { title: "Signup funnel (sample data)", width: 72, stages: [{ label: "Visited", count: 48210 }, { label: "Viewed pricing", count: 14630 }, { label: "Started signup", count: 5120 }, { label: "Verified email", count: 4380 }, { label: "Paid", count: 1180 }] },
   "bubble-plot": { title: "Teams by size and pace (sample data)", xLabel: "engineers", yLabel: "deploys per week", xLog: true, width: 72, height: 16, frames: teams() },
+  "flow-map": { title: "How a checkout request flows (sample data)", width: 72, ...SHOP_FLOW },
+  "rollout-gates": { title: "Checkout v2 rollout (sample data)", width: 72, gates: [{ name: "Error rate", unit: "%", limit: 1, series: gateSeries(0.3, 0.02, 0.9, 61) }, { name: "p95 latency", unit: " ms", limit: 300, series: gateSeries(190, 3, 20, 62) }, { name: "CPU", unit: "%", limit: 80, series: gateSeries(42, 1, 6, 63) }] },
+  "cache-path": { title: "Edge cache (sample data)", width: 72, regions: ["us-east", "eu-west", "ap-south"], paths: [{ path: "/", ttl: 60 }, { path: "/pricing", ttl: 120 }, { path: "/docs/start", ttl: 30 }, { path: "/api/plans", ttl: 10 }], originMs: 180, edgeMs: 12 },
+  "job-queue": { title: "Image pipeline (sample data)", width: 72, workers: 3, rate: 1.2, failRate: 0.2, maxRetries: 3, seed: 4, labels: ["resize image", "send email", "export csv", "sync crm"] },
+  "git-graph": { title: "Release history (sample data)", width: 72, autoplay: true, commits: HISTORY },
   "dot-map": { title: "Edge regions (sample data)", width: 72, points: REGIONS, arcs: [{ from: 0, to: 3 }, { from: 3, to: 5 }, { from: 6, to: 8 }, { from: 1, to: 7 }, { from: 0, to: 2 }] },
 };

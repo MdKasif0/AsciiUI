@@ -2,10 +2,11 @@
 // Site only, never copied into a user's project: wrappers that feed a live data component on its detail page and card,
 // the way a visitor's own app would (through its ref or hook). The component itself is the same file the prompt
 // carries. Feeds are seeded, stop while paused and never start under reduced motion, so baselines stay still.
-import { useEffect, useRef, type ComponentType } from "react";
+import { useEffect, useRef, useState, type ComponentType } from "react";
 import LatencySpread, { type LatencySpreadHandle, type LatencySpreadProps } from "@/ascii/latency-spread";
 import ProcessMonitor, { useDemoSystem, type ProcessMonitorProps } from "@/ascii/process-monitor";
 import LogStream, { type LogStreamHandle, type LogStreamProps } from "@/ascii/log-stream";
+import FlowMap, { type FlowMapProps } from "@/ascii/flow-map";
 import { LATENCY_SERVICES, latencySample, logLine } from "./component-examples";
 
 type Base = { color?: string; className?: string; speed?: number; paused?: boolean };
@@ -39,8 +40,17 @@ function LogPreview(props: LogStreamProps & Base) {
   return <LogStream ref={ref} {...props} />;
 }
 
+/** Flips Search between down and ok every 6 s, the way a status feed would, so the border flash shows. */
+function FlowPreview(props: FlowMapProps & Base) {
+  const [up, setUp] = useState(false);
+  useFeed(() => setUp((u) => !u), 6000, props.paused, props.speed);
+  const nodes = props.nodes?.map((n) => (n.id === "search" ? { ...n, status: up ? ("ok" as const) : ("down" as const) } : n));
+  return <FlowMap {...props} nodes={nodes} />;
+}
+
 export const PREVIEWS: Record<string, ComponentType<Base>> = {
   "latency-spread": LatencyPreview,
   "process-monitor": ProcessPreview,
   "log-stream": LogPreview,
+  "flow-map": FlowPreview,
 };
