@@ -58,13 +58,13 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
 
   return (
     <article className="mx-auto max-w-content px-2 pt-6 pb-10 sm:px-3 sm:pt-8 sm:pb-14">
-      <div className="label flex items-center justify-between gap-2 border-b border-border pb-2 text-muted">
+      <div className="label flex items-center justify-between gap-2 border-b border-line pb-2 text-ink-2">
         <nav aria-label="Breadcrumb">
-          <Link href="/components/" className="transition-colors duration-150 hover:text-text">
+          <Link href="/components/" className="transition-colors duration-150 hover:text-ink">
             Components
           </Link>
           <span aria-hidden="true"> / </span>
-          <Link href={`/components/?c=${meta.category}`} className="transition-colors duration-150 hover:text-text">
+          <Link href={`/components/?c=${meta.category}`} className="transition-colors duration-150 hover:text-ink">
             {CATEGORIES[meta.category]}
           </Link>
         </nav>
@@ -75,8 +75,8 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
 
       <header className="mt-4 grid gap-5 sm:mt-6 lg:grid-cols-12 lg:gap-3">
         <div className="lg:col-span-7">
-          <h1 className="text-display font-extralight text-balance">{meta.name}</h1>
-          <p className="mt-3 max-w-[52ch] text-lede text-muted">{meta.description}</p>
+          <h1 className="text-display text-balance">{meta.name}</h1>
+          <p className="mt-3 max-w-[52ch] text-lede text-ink-2">{meta.description}</p>
           <ul className="mt-3 flex flex-wrap gap-1" aria-label="Tags">
             {meta.tags.map((t) => (
               <li key={t}>
@@ -85,10 +85,10 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
             ))}
           </ul>
         </div>
-        <dl className="self-end border-t border-border lg:col-span-4 lg:col-start-9">
+        <dl className="self-end border-t border-line lg:col-span-4 lg:col-start-9">
           {facts.map(([k, v]) => (
-            <div key={k} className="flex items-baseline justify-between gap-2 border-b border-border py-[10px]">
-              <dt className="label shrink-0 text-muted">{k}</dt>
+            <div key={k} className="flex items-baseline justify-between gap-2 border-b border-line py-[10px]">
+              <dt className="label shrink-0 text-ink-2">{k}</dt>
               <dd className="min-w-0 text-right text-small">{v}</dd>
             </div>
           ))}
@@ -106,19 +106,19 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
         ]}
       />
 
-      <nav aria-label="Previous and next" className="mt-10 grid grid-cols-2 border-y border-border sm:mt-14">
-        <Link href={`/components/${prev.slug}/`} className="group flex min-w-0 flex-col gap-1 py-3 pr-2 transition-colors duration-150 active:bg-surface">
-          <span className="label nums text-muted">← No. {catalogueNo((index - 1 + META.length) % META.length)}</span>
-          <span className="truncate text-[clamp(18px,2.6vw,32px)] leading-tight font-light tracking-tight transition-transform duration-150 group-hover:-translate-x-[4px]">{prev.name}</span>
+      <nav aria-label="Previous and next" className="mt-10 grid grid-cols-2 border-y border-line sm:mt-14">
+        <Link href={`/components/${prev.slug}/`} className="group flex min-w-0 flex-col gap-1 py-3 pr-2 transition-colors duration-150 active:bg-panel">
+          <span className="label nums text-ink-2">Previous · No. {catalogueNo((index - 1 + META.length) % META.length)}</span>
+          <span className="truncate text-[clamp(18px,2.6vw,32px)] leading-tight tracking-tight transition-transform duration-150 group-hover:-translate-x-[4px]">{prev.name}</span>
         </Link>
-        <Link href={`/components/${next.slug}/`} className="group flex min-w-0 flex-col items-end gap-1 border-l border-border py-3 pl-2 text-right transition-colors duration-150 active:bg-surface">
-          <span className="label nums text-muted">No. {catalogueNo((index + 1) % META.length)} →</span>
-          <span className="max-w-full truncate text-[clamp(18px,2.6vw,32px)] leading-tight font-light tracking-tight transition-transform duration-150 group-hover:translate-x-[4px]">{next.name}</span>
+        <Link href={`/components/${next.slug}/`} className="group flex min-w-0 flex-col items-end gap-1 border-l border-line py-3 pl-2 text-right transition-colors duration-150 active:bg-panel">
+          <span className="label nums text-ink-2">Next · No. {catalogueNo((index + 1) % META.length)}</span>
+          <span className="max-w-full truncate text-[clamp(18px,2.6vw,32px)] leading-tight tracking-tight transition-transform duration-150 group-hover:translate-x-[4px]">{next.name}</span>
         </Link>
       </nav>
 
       <section aria-labelledby="related-title" className="mt-10 sm:mt-14">
-        <SectionRail index="→" id="related-title" title="Related components" meta={`${more.length} picks`} />
+        <SectionRail index="∗" id="related-title" title="Related components" meta={`${more.length} picks`} />
         <ul className={hairlineGrid("mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3")}>
           {more.map((m) => (
             <li key={m.slug} className="min-w-0">

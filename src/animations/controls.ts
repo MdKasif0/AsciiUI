@@ -125,4 +125,29 @@ export const CONTROLS: Record<string, Control[]> = {
     { key: "font", kind: "text", label: "Font" },
     { key: "weight", kind: "range", min: 100, max: 900, step: 100, label: "Weight" },
   ],
+  "matrix-rain": [
+    { key: "density", kind: "range", min: 0.2, max: 1, step: 0.05, label: "Density" },
+    { key: "length", kind: "range", min: 0.2, max: 1.5, step: 0.05, label: "Trail length" },
+    { key: "mesh", kind: "toggle", label: "Dot mesh" },
+    { key: "ink", kind: "colour", label: "Rain colour" },
+  ],
+  starfield: [
+    { key: "density", kind: "range", min: 0.2, max: 2, step: 0.05, label: "Density" },
+    { key: "streaks", kind: "toggle", label: "Streaks" },
+    { key: "steer", kind: "range", min: 0, max: 1, step: 0.05, label: "Follow the pointer" },
+    { key: "ink", kind: "colour", label: "Star colour" },
+  ],
+  "ripple-field": [
+    { key: "drops", kind: "range", min: 1, max: 5, step: 1, label: "Drops" },
+    { key: "spacing", kind: "range", min: 0.5, max: 2, step: 0.05, label: "Ring spacing" },
+    { key: "follow", kind: "toggle", label: "Pointer adds a drop" },
+    { key: "fade", kind: "range", min: 0, max: 1, step: 0.05, label: "Edge fade" },
+    { key: "ink", kind: "colour", label: "Ring colour" },
+  ],
+  "drifting-dunes": [
+    { key: "wind", kind: "range", min: 0, max: 3, step: 0.05, label: "Wind" },
+    { key: "stars", kind: "toggle", label: "Stars" },
+    { key: "sand", kind: "colour", label: "Sand colour" },
+    { key: "sky", kind: "colour", label: "Sky colour" },
+  ],
 };

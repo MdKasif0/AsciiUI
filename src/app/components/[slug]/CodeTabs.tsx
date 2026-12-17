@@ -23,8 +23,8 @@ export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string;
   };
 
   return (
-    <section aria-label={`${name} prompt and code`} className={cn("border border-border bg-surface", className)}>
-      <div className="flex flex-wrap items-center justify-between gap-1 border-b border-border pr-1">
+    <section aria-label={`${name} prompt and code`} className={cn("border border-line bg-panel", className)}>
+      <div className="flex flex-wrap items-center justify-between gap-1 border-b border-line pr-1">
         <div role="tablist" aria-label="Prompt, code and usage" className="flex" onKeyDown={onKeyDown}>
           {tabs.map((t, i) => (
             <button
@@ -41,7 +41,7 @@ export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string;
               onClick={() => setActive(i)}
               className={cn(
                 "label -mb-px h-5 border-b px-2 transition-colors duration-150 focus-visible:outline-offset-[-2px]",
-                i === active ? "border-accent text-accent" : "border-transparent text-muted hover:text-text active:bg-bg",
+                i === active ? "border-ink bg-ink text-stage" : "border-transparent text-ink-2 hover:text-ink active:bg-stage",
               )}
             >
               {t.label}
@@ -52,9 +52,9 @@ export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string;
       </div>
       {tabs.map((t, i) => (
         <div key={t.id} role="tabpanel" id={`${base}-panel-${t.id}`} aria-labelledby={`${base}-tab-${t.id}`} hidden={i !== active}>
-          <p className="border-b border-border px-2 py-1 text-[13px] text-muted">{t.hint}</p>
+          <p className="border-b border-line px-2 py-1 text-[13px] text-ink-2">{t.hint}</p>
           {/* tabIndex lets keyboard users scroll long code. */}
-          <pre tabIndex={0} className="max-h-[480px] overflow-auto p-2 text-[13px] leading-[1.55] text-text focus-visible:outline-offset-[-2px]">
+          <pre tabIndex={0} className="max-h-[480px] overflow-auto p-2 text-[13px] leading-[1.55] text-ink focus-visible:outline-offset-[-2px]">
             <code>{t.text}</code>
           </pre>
         </div>

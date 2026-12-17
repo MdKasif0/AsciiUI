@@ -42,7 +42,7 @@ export default async function OpengraphImage() {
 
   return new ImageResponse(
     (
-      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#08080A", color: "#EDEDE8", fontFamily: "JetBrains Mono", padding: 72, border: "1px solid #222228" }}>
+      <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", background: "#000000", color: "#E8E5DE", fontFamily: "JetBrains Mono", padding: 72, border: "1px solid #222228" }}>
         <div style={{ display: "flex", flexDirection: "column" }}>
           {banner.map((row, y) => (
             <div key={y} style={{ display: "flex", height: cell, fontSize: cell, lineHeight: 1, whiteSpace: "pre" }}>
@@ -57,13 +57,13 @@ export default async function OpengraphImage() {
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 60, lineHeight: 1.1, letterSpacing: -1 }}>ASCII art components</div>
           <div style={{ fontSize: 60, lineHeight: 1.1, letterSpacing: -1 }}>for your website.</div>
-          <div style={{ display: "flex", marginTop: 28, fontSize: 26, color: "#8A8A93" }}>Copy a prompt. Paste it into your AI tool. Ship it.</div>
+          <div style={{ display: "flex", marginTop: 28, fontSize: 26, color: "#8C8982" }}>Copy a prompt. Paste it into your AI tool. Ship it.</div>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#8A8A93", letterSpacing: 3 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#8C8982", letterSpacing: 3 }}>
           <span>{site.domain.toUpperCase()}</span>
           <span style={{ display: "flex", alignItems: "center" }}>
             {META.length} FREE COMPONENTS
-            <span style={{ display: "flex", width: 13, height: 26, marginLeft: 12, background: "#FFB000" }} />
+            <span style={{ display: "flex", width: 13, height: 26, marginLeft: 12, background: "#E8E5DE" }} />
           </span>
         </div>
       </div>

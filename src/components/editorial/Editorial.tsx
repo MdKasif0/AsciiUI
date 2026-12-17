@@ -32,15 +32,15 @@ export function SectionRail({
   className?: string;
 }) {
   return (
-    <div className={cn("flex items-center gap-2 border-t border-border pt-2", className)}>
-      <span aria-hidden="true" className="label nums text-muted">
+    <div className={cn("flex items-center gap-2 border-t border-line pt-2", className)}>
+      <span aria-hidden="true" className="label nums text-ink-2">
         {index}
       </span>
-      <Heading id={id} className="label text-text">
+      <Heading id={id} className="label text-ink">
         {title}
       </Heading>
-      <span aria-hidden="true" className="h-px min-w-2 flex-1 translate-y-px border-b border-dotted border-border-strong" />
-      {meta && <div className="label shrink-0 text-muted">{meta}</div>}
+      <span aria-hidden="true" className="h-px min-w-2 flex-1 translate-y-px border-b border-dotted border-ink-2" />
+      {meta && <div className="label shrink-0 text-ink-2">{meta}</div>}
     </div>
   );
 }

@@ -12,37 +12,47 @@ their AI coding tool, and gets that exact component in their own website.
   `pnpm preview` serves it (`next start` does not work with a static export).
 - No database, no auth, no server code (route handlers, server actions,
   middleware/proxy, ISR), no UI kit.
-- Font: JetBrains Mono variable, self-hosted from the official JetBrains release
-  via `next/font/local` (`src/fonts/jetbrains-mono/`, licence in `OFL.txt`).
-  Never switch to the Google Fonts version: its subsets can drop box-drawing
-  characters and break alignment.
+- Fonts: JetBrains Mono variable (ASCII art and code) and Instrument Sans
+  variable (everything else), both self-hosted via `next/font/local` from
+  `src/fonts/`, each with its `OFL.txt`. Never switch JetBrains Mono to the
+  Google Fonts version: its subsets can drop box-drawing characters and break
+  alignment.
 
 ## Rules
 
 1. ASCII components have no dependencies except React.
 2. The live preview and the copied prompt always come from the same source file.
 3. All art is original, never copied from other sites.
+4. Components (`src/ascii/`) are static and text components, plus small UI parts
+   that move (spinner, progress bar, typing dots, typewriter, scramble text,
+   loading button). A scene or background is an animation piece
+   (`src/animations/`), never a component. Rule of thumb: a UI part that moves
+   stays in Components; a scene or background goes to Animations. When one
+   moves, list it in `src/lib/moved.ts`, keep a redirect page at its old URL and
+   a line in `public/_redirects` (check:prompts checks all three).
 
 ## Design rules
 
-These rules cover the whole site, including the coming `/animations` section.
-The pages built before them (amber accent, mono everywhere, uppercase labels,
-"→" after links) still use the previous system; move each page over to these
-rules when it is next changed, and never add new work in the old style.
+One design system for the whole site: home, Components, Animations, the 404.
+There is no older system left; don't bring one back (no amber, no mono
+interface text, no uppercase labels).
 
 - Mood: calm and editorial. The pieces are the show; the page around them is
   quiet. Not a neon hacker theme.
 - Colours (CSS variables in `src/app/globals.css`):
   `--stage #000000` (true black behind animations, so glyph glow reads),
   `--panel #141416`, `--line #26262A`, `--ink #E8E5DE`, `--ink-2 #8C8982`.
-  No accent colour: each piece's palette is the colour. A button that is on or
-  selected inverts to `--ink` on `--stage`.
-- Square corners, 1px borders, no shadows, no gradients in page chrome.
-- Type: JetBrains Mono only for ASCII art and code. All other text
-  (navigation, labels, body, buttons) is Instrument Sans, self-hosted as a
-  variable woff2 via `next/font/local` with its OFL licence kept beside it.
-  Sentence case everywhere. No all-caps labels, no labels above headings, no
-  "→" after link text.
+  These five are the whole palette; Tailwind's own colours are switched off
+  (`bg-stage`, `bg-panel`, `border-line`, `text-ink`, `text-ink-2`). No accent
+  colour: each piece's palette is the colour. Anything on, selected or active
+  (buttons, chips, filters, tabs, menu rows) inverts to `--ink` on `--stage`.
+  Copy success is a check mark and the word: "✓ Copied", never a colour.
+- Square corners, 1px `--line` borders, no shadows, no gradients.
+- Type: JetBrains Mono only inside ASCII art and code blocks. All interface
+  text (navigation, labels, body, buttons, headings) is Instrument Sans.
+  Sentence case everywhere. No all-caps labels, no wide tracking on labels, no
+  "→" after link text. Instrument Sans has weights 400 to 700: don't ask for
+  thin or light.
 - Motion: pieces may move; page chrome barely does. Chrome responds to user
   actions and does not decorate. UI transitions under 200ms. Respect
   `prefers-reduced-motion`.
@@ -64,7 +74,8 @@ rules when it is next changed, and never add new work in the old style.
 
 - `src/app/layout.tsx` — root layout: header (wordmark, Components, GitHub) and footer
 - `src/components/ui/` — reusable `Button`, `Chip`, `Panel`
-- `src/app/page.tsx` — home page; `src/components/home/` holds its backdrop, diagrams,
+- `src/app/page.tsx` — home page (the block-letter masthead, no background behind it);
+  `src/components/home/` holds its diagrams,
   the rotating `HeroSpecimen` (pauses on hover, focus, button and reduced motion) and
   `PromptLines` (a prompt with CSS line numbers, so copying never picks them up)
 - `src/app/not-found.tsx`, `sitemap.ts`, `robots.ts`, `icon.svg` — 404, SEO files and
@@ -127,11 +138,14 @@ rules when it is next changed, and never add new work in the old style.
   clip (og:video) for the hero backgrounds, made by `pnpm posters` (`--og` for
   only these) from `/lab/poster?p=<slug>&og=1`; the clip needs ffmpeg.
 - `CHANGELOG.md` — what changed, newest first, with runtime versions.
-- `public/posters/` — one WebP per piece and style, drawn at posterT by
-  `pnpm posters [base-url] [slug]` (scripts/posters.ts drives this Mac's Chrome
-  over the DevTools protocol through `/lab/poster`, no packages). Run it against
-  `pnpm build && pnpm preview` (the dev server's badge would show) after changing a
-  piece's look, and commit the files.
+- `public/posters/` — one WebP per piece and style (1200 wide at the piece's aspect,
+  960 × 1200 for 4 / 5, quality 80), drawn paused at posterT, plus `manifest.json`
+  with a hash of each piece's source. Made on your machine only, never in CI or the
+  hosted build: `pnpm posters [slug…]` (`scripts/posters.ts`) starts the dev server
+  and drives the installed Chrome with Playwright (a dev dependency; it downloads no
+  browsers) through `/lab/poster`. `pnpm build` starts with `pnpm check:posters`,
+  which fails if a piece has no poster or its source changed since: run
+  `pnpm posters` and commit `public/posters` (and `public/social`).
 - `src/lib/animation-prompt.ts` — the animation Copy prompt, built in the browser
   from the panel's settings (only what differs from the defaults goes in the usage);
   `src/lib/animation-files.ts` reads the files a piece needs. `pnpm check:prompts`

@@ -3,6 +3,23 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — One design system, scenes moved, posters checked
+
+- **One design system** on every page: five colours (stage, panel, line, ink,
+  ink-2) and no amber. Selected and active states invert to ink on stage;
+  copying shows "✓ Copied". Interface text is Instrument Sans in sentence case;
+  JetBrains Mono is only in ASCII art and code. No "→" after link text.
+- **Scenes moved to Animations.** Matrix rain, Starfield, Ripple field and
+  Drifting dunes are now animation pieces on the canvas runtime, with their
+  own settings. Components keeps 20 static, text and small UI components. The
+  old URLs (`/components/matrix-rain/` and so on) redirect. Cmd+K finds
+  animations too.
+- **Home hero**: the block-letter masthead with no background behind it.
+- **Posters are made locally and checked at build.** `pnpm posters` renders
+  them with Playwright (dev dependency only) at 1200 wide, paused at each
+  piece's posterT, and records a hash of each piece's source;
+  `pnpm build` fails if one is missing or out of date.
+
 ## 2026-12-17 — Animations audit
 
 - **Smaller pages.** The `/animations` grid no longer ships any piece code:
