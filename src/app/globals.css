@@ -6,13 +6,20 @@
   --bg: #08080a;
   --surface: #0e0e11;
   --raise: #141418; /* hover surface */
-  --line: #141418; /* hairline grid lines, quieter than borders */
+  --line: #26262a; /* 1px rules and control borders */
   --border: #222228;
   --border-strong: #3a3a42;
   --text: #edede8;
   --muted: #8a8a93;
   /* Amber: only for active states, copy success and the cursor. */
   --accent: #ffb000;
+
+  /* Design rules (AGENTS.md): true black behind animations, quiet chrome, no accent. */
+  --stage: #000000;
+  --panel: #141416;
+  --ink: #e8e5de;
+  --ink-2: #8c8982;
+  --font-ui: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
 
   --duration: 150ms; /* every UI transition stays under 200ms */
 
@@ -34,11 +41,16 @@
   --color-text: var(--text);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-stage: var(--stage);
+  --color-panel: var(--panel);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
   --color-transparent: transparent;
   --color-current: currentColor;
 
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --font-sans: var(--font-mono);
+  --font-ui: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
 
   /* 8px spacing scale: p-1 = 8px, p-2 = 16px, gap-3 = 24px … */
   --spacing: 8px;
@@ -238,4 +250,9 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Live cards in the animations grid run only while hovered: the stage's own Pause button is not needed there. */
+.piece-card-live button {
+  display: none;
 }

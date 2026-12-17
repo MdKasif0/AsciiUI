@@ -1,3 +1,4 @@
+// asciiui-stage v1.0.0
 "use client";
 
 /**
@@ -91,6 +92,10 @@ export type AsciiStageProps = {
   /** Describes the piece for screen readers. Leave out when it is decorative. */
   ariaLabel?: string;
   onStats?: (stats: StageStats) => void;
+  /** Seconds to show while paused: a scrub bar sets it. */
+  seek?: number;
+  /** Called with the time after every drawn frame, for a clock. */
+  onTime?: (t: number) => void;
 };
 
 /* ── Styles and palettes ─────────────────────────────────────────────────── */
@@ -177,6 +182,10 @@ export type PieceProps = {
   cols?: "auto" | number;
   /** Frame rate and timing, for diagnostics. */
   onStats?: (s: StageStats) => void;
+  /** Override the preset's look: the glyph style, the glyph font, extra space between cells and the finishing passes. */
+  asciiStyle?: StyleSpec; glyphFont?: string; letterSpacing?: number; glow?: number; scanlines?: number; grain?: number;
+  /** While paused, show this time; and a clock. For a play bar. */
+  seek?: number; onTime?: (t: number) => void;
 };
 
 /** A piece's shared props as stage props: the preset's look, then the palette and colour on top. */
@@ -184,7 +193,9 @@ export function pieceStage(p: PieceProps, fallback: PresetName): Omit<AsciiStage
   const look: PresetProps = (PRESETS[p.preset ?? fallback] ?? PRESETS[fallback]).props;
   return {
     ...look, palette: p.palette ?? look.palette, colour: p.color ?? look.colour, speed: p.speed, paused: p.paused,
-    interactive: p.interactive, onStats: p.onStats, cols: p.cols ?? "auto", fontSize: 9, minCols: 80, maxCols: 180, fps: 60,
+    style: p.asciiStyle ?? look.style, font: p.glyphFont, letterSpacing: p.letterSpacing,
+    glow: p.glow ?? look.glow, scanlines: p.scanlines ?? look.scanlines, grain: p.grain ?? look.grain,
+    interactive: p.interactive, onStats: p.onStats, seek: p.seek, onTime: p.onTime, cols: p.cols ?? "auto", fontSize: 9, minCols: 80, maxCols: 180, fps: 60,
   };
 }
 /** Ease in and out (cubic), for motion with weight. */
@@ -659,7 +670,7 @@ export function AsciiStage(props: AsciiStageProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const overlay = useRef<HTMLDivElement>(null);
   const latest = useRef(props);
-  const api = useRef<{ sync: (running: boolean) => void } | null>(null);
+  const api = useRef<{ sync: (running: boolean) => void; seek: (t: number) => void } | null>(null);
   const reduced = useSyncExternalStore(onMotionChange, () => matchMedia(MOTION).matches, () => false);
   const [userPaused, setUserPaused] = useState(false);
   const [played, setPlayed] = useState(false);
@@ -683,6 +694,7 @@ export function AsciiStage(props: AsciiStageProps) {
       if (!raf || performance.now() - labelsAt >= 100) { labelsAt = performance.now(); labels(); }
       if (!raf && R.ctx.pending && !retry) retry = window.setTimeout(() => { retry = 0; if (alive && !raf) frame(0); }, 150);
       report(ms);
+      latest.current.onTime?.(t);
     }
 
     /** Callout leaders (30° then flat) and the clock, as text over the canvas so they stay sharp and selectable. */
@@ -746,7 +758,7 @@ export function AsciiStage(props: AsciiStageProps) {
       if (go && !raf) { last = 0; raf = requestAnimationFrame(tick); }
       if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
       if (!go && fontReady) {
-        if (motion.matches && drawn === 0) t = latest.current.posterT ?? 0;
+        if ((motion.matches || !run) && drawn === 0) t = latest.current.posterT ?? 0; // a stage that starts stopped shows its poster
         frame(0);
       }
     }
@@ -782,7 +794,7 @@ export function AsciiStage(props: AsciiStageProps) {
     ro.observe(el);
     io.observe(el);
     resize();
-    api.current = { sync };
+    api.current = { sync, seek: (to: number) => { if (raf || !fontReady) return; t = Math.max(0, to); frame(0); } };
     const family = getComputedStyle(el).getPropertyValue("--ascii-font").trim() || "monospace";
     document.fonts.load(`16px ${family}`).catch(() => undefined).then(() => { if (!alive) return; fontReady = true; R.resize(W, H, dpr, el.clientWidth); sync(); });
 
@@ -804,6 +816,7 @@ export function AsciiStage(props: AsciiStageProps) {
     latest.current = props;
     api.current?.sync(running);
   });
+  useEffect(() => { if (props.seek !== undefined) api.current?.seek(props.seek); }, [props.seek]);
 
   const label = running ? "Pause" : "Play";
   const showButton = props.controls !== false && !props.paused;

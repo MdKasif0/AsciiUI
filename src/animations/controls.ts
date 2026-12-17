@@ -1,0 +1,128 @@
+/** Each piece's own props, as controls for the lab and the detail page. Shared props (preset, palette, colour, speed…) are added for every piece. */
+export type Control =
+  | { key: string; kind: "range"; min: number; max: number; step: number; label: string; optional?: boolean }
+  | { key: string; kind: "text"; label: string }
+  | { key: string; kind: "toggle"; label: string }
+  | { key: string; kind: "select"; label: string; options: string[] }
+  | { key: string; kind: "colour"; label: string }
+  | { key: string; kind: "media"; label: string }
+  | { key: string; kind: "labels"; label: string };
+
+export const CONTROLS: Record<string, Control[]> = {
+  "ascii-image": [
+    { key: "src", kind: "media", label: "Image" },
+    { key: "alt", kind: "text", label: "Alt text" },
+    { key: "reveal", kind: "select", label: "Reveal", options: ["hover", "lens", "none"] },
+    { key: "lensSize", kind: "range", min: 0.1, max: 0.6, step: 0.01, label: "Lens size" },
+    { key: "duration", kind: "range", min: 0.2, max: 2, step: 0.05, label: "Reveal time (s)" },
+    { key: "inverse", kind: "toggle", label: "Inverse (photo first)" },
+    { key: "crop", kind: "select", label: "Crop", options: ["cover", "contain"] },
+    { key: "contrast", kind: "range", min: 0.5, max: 3, step: 0.05, label: "Contrast" },
+    { key: "gamma", kind: "range", min: 0.3, max: 1.5, step: 0.01, label: "Gamma" },
+  ],
+  "logo-3d": [
+    { key: "text", kind: "text", label: "Text" },
+    { key: "src", kind: "text", label: "Logo URL (SVG or PNG)" },
+    { key: "font", kind: "text", label: "Font" },
+    { key: "weight", kind: "range", min: 100, max: 900, step: 100, label: "Weight" },
+    { key: "depth", kind: "range", min: 0.05, max: 1, step: 0.01, label: "Depth" },
+    { key: "motion", kind: "select", label: "Motion", options: ["sway", "turn", "still"] },
+    { key: "tilt", kind: "range", min: 0, max: 1, step: 0.05, label: "Cursor tilt" },
+    { key: "reflection", kind: "toggle", label: "Reflection" },
+    { key: "ink", kind: "colour", label: "Face colour" },
+  ],
+  "text-effect": [
+    { key: "text", kind: "text", label: "Text" },
+    { key: "effect", kind: "select", label: "Effect", options: ["decode", "glitch", "type"] },
+    { key: "trigger", kind: "select", label: "Trigger", options: ["view", "hover", "load"] },
+    { key: "as", kind: "select", label: "Element", options: ["h1", "h2", "h3", "p", "span", "a", "button"] },
+    { key: "duration", kind: "range", min: 0.2, max: 4, step: 0.05, label: "Duration (s)" },
+    { key: "delay", kind: "range", min: 0, max: 2, step: 0.05, label: "Delay (s)" },
+    { key: "glyphs", kind: "select", label: "Glyphs", options: ["symbols", "blocks", "binary", "letters"] },
+    { key: "scrambleColor", kind: "colour", label: "Scramble colour" },
+  ],
+  "fluid-hero": [
+    { key: "clearArea", kind: "select", label: "Clear area for text", options: ["left", "centre", "none"] },
+    { key: "ink", kind: "range", min: 0, max: 2, step: 0.05, label: "Ink" },
+    { key: "swirl", kind: "range", min: 0, max: 2, step: 0.05, label: "Swirl" },
+    { key: "idle", kind: "range", min: 0, max: 2, step: 0.05, label: "Idle currents" },
+  ],
+  medusa: [
+    { key: "tentacles", kind: "range", min: 4, max: 24, step: 1, label: "Tentacles" },
+    { key: "pulseHz", kind: "range", min: 0.2, max: 1.2, step: 0.05, label: "Pulse (Hz)" },
+    { key: "focus", kind: "range", min: 0, max: 1, step: 0.01, label: "Focus across the stage" },
+    { key: "depth", kind: "range", min: 0, max: 4000, step: 1, label: "Depth label (m)" },
+    { key: "labels", kind: "toggle", label: "Callouts" },
+    { key: "caption", kind: "text", label: "Caption" },
+  ],
+  "wordmark-assemble": [
+    { key: "text", kind: "text", label: "Text" },
+    { key: "tagline", kind: "text", label: "Tagline" },
+    { key: "cue", kind: "select", label: "Cue", options: ["load", "scroll", "hover", "manual"] },
+    { key: "assembled", kind: "toggle", label: "Assembled (manual cue)" },
+    { key: "delay", kind: "range", min: 0, max: 3, step: 0.1, label: "Delay (s)" },
+    { key: "duration", kind: "range", min: 0.6, max: 6, step: 0.1, label: "Duration (s)" },
+    { key: "font", kind: "select", label: "Font", options: ["ui-sans-serif, system-ui, sans-serif", "ui-serif, Georgia, serif", "ui-monospace, Menlo, monospace"] },
+    { key: "weight", kind: "range", min: 300, max: 900, step: 100, label: "Weight" },
+    { key: "ink", kind: "colour", label: "Ink" },
+  ],
+  "ascii-video": [
+    { key: "src", kind: "media", label: "Your video or image (stays in this tab)" },
+    { key: "alt", kind: "text", label: "Alt text" },
+    { key: "contrast", kind: "range", min: 0.5, max: 2.5, step: 0.05, label: "Contrast" },
+    { key: "gamma", kind: "range", min: 0.4, max: 2.5, step: 0.05, label: "Gamma" },
+    { key: "invert", kind: "toggle", label: "Invert" },
+    { key: "crop", kind: "select", label: "Crop", options: ["cover", "contain"] },
+    { key: "removeBackground", kind: "range", min: 0, max: 0.8, step: 0.02, label: "Remove background below" },
+    { key: "labels", kind: "labels", label: "Labels (x, y, text per line)" },
+    { key: "timer", kind: "toggle", label: "Timer" },
+    { key: "caption", kind: "text", label: "Caption" },
+  ],
+  "scramble-reveal": [
+    { key: "src", kind: "media", label: "Your image (stays in this tab)" },
+    { key: "alt", kind: "text", label: "Alt text" },
+    { key: "fill", kind: "colour", label: "Fill (no image)" },
+    { key: "progress", kind: "range", min: 0, max: 1, step: 0.01, label: "Progress (controlled)", optional: true },
+    { key: "duration", kind: "range", min: 0.4, max: 5, step: 0.1, label: "Duration (s)" },
+    { key: "reverse", kind: "toggle", label: "Reverse" },
+    { key: "loop", kind: "toggle", label: "Loop" },
+    { key: "direction", kind: "select", label: "Direction", options: ["right", "left", "down", "up", "centre"] },
+    { key: "band", kind: "range", min: 0.05, max: 0.5, step: 0.01, label: "Band width" },
+  ],
+  globe: [
+    { key: "spin", kind: "range", min: 0, max: 40, step: 1, label: "Spin (degrees a second)" },
+    { key: "tilt", kind: "range", min: -40, max: 60, step: 1, label: "Tilt (degrees)" },
+    { key: "focus", kind: "range", min: 0, max: 1, step: 0.01, label: "Focus across the stage" },
+    { key: "labels", kind: "toggle", label: "Callouts" },
+    { key: "lines", kind: "colour", label: "Globe lines" },
+    { key: "arcColor", kind: "colour", label: "Arcs" },
+    { key: "placeColor", kind: "colour", label: "Places" },
+  ],
+  "orbit-loader": [
+    { key: "progress", kind: "range", min: 0, max: 1, step: 0.01, label: "Progress", optional: true },
+    { key: "duration", kind: "range", min: 0.5, max: 10, step: 0.1, label: "Played fill (s)" },
+    { key: "loop", kind: "toggle", label: "Loop" },
+    { key: "label", kind: "text", label: "Label" },
+    { key: "showValue", kind: "toggle", label: "Show percentage" },
+    { key: "tilt", kind: "range", min: 0, max: 80, step: 1, label: "Tilt (degrees)" },
+    { key: "ink", kind: "colour", label: "Fill" },
+    { key: "track", kind: "colour", label: "Track" },
+  ],
+  "signal-lost": [
+    { key: "text", kind: "text", label: "Text" },
+    { key: "message", kind: "text", label: "Message" },
+    { key: "noise", kind: "range", min: 0, max: 1, step: 0.01, label: "Noise" },
+    { key: "font", kind: "text", label: "Font" },
+    { key: "weight", kind: "range", min: 100, max: 900, step: 100, label: "Weight" },
+    { key: "ink", kind: "colour", label: "Ink" },
+  ],
+  flashlight: [
+    { key: "text", kind: "text", label: "Hidden message" },
+    { key: "radius", kind: "range", min: 0.1, max: 0.6, step: 0.01, label: "Light radius" },
+    { key: "hint", kind: "range", min: 0, max: 0.3, step: 0.01, label: "Hint in the dark" },
+    { key: "light", kind: "colour", label: "Light" },
+    { key: "ink", kind: "colour", label: "Message colour" },
+    { key: "font", kind: "text", label: "Font" },
+    { key: "weight", kind: "range", min: 100, max: 900, step: 100, label: "Weight" },
+  ],
+};

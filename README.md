@@ -1,7 +1,8 @@
 # AsciiUI
 
 A free library of ASCII art UI components: loaders, backgrounds, text effects,
-buttons, cards, dividers and empty states. **[asciiui.site](https://asciiui.site)**
+buttons, cards, dividers and empty states, plus animated pieces for real pages:
+hero backgrounds, logos, image cards, loaders and 404s. **[asciiui.site](https://asciiui.site)**
 
 Browse the components, watch each one run live, then click **Copy prompt**.
 Paste that prompt into your AI coding tool (Claude Code, Cursor, Copilot and
@@ -38,7 +39,16 @@ Deploy `out/` to any static host. Checks:
 ```bash
 pnpm lint
 pnpm exec tsc --noEmit
-pnpm check:prompts  # every copy prompt contains its component file byte for byte
+pnpm check:prompts  # every copy prompt contains its files byte for byte
+```
+
+The animation cards show posters from `public/posters/`. After changing how a
+piece looks, render them again from the production build (this uses the Chrome
+installed on your machine; set `CHROME` to its path if it is elsewhere) and commit them:
+
+```bash
+pnpm build && pnpm preview   # in one terminal
+pnpm posters http://localhost:3000
 ```
 
 ## Add a component

@@ -5,10 +5,11 @@ import { useEffect, useMemo, useRef, type CSSProperties, type ElementType } from
 export const meta = {
   slug: "text-effect",
   name: "Text effects",
-  job: "Headlines and links",
+  job: "Interaction and states",
+  use: "Headlines and links that decode",
   description: "Real text that decodes from scrambling glyphs as it scrolls into view, glitches on hover, or types itself out. The words stay in the page for search engines, screen readers and copy and paste, and the layout never shifts.",
   tags: ["text", "headline", "link", "hover", "scroll"],
-  aspect: "auto",
+  aspect: "16 / 9",
   defaultPreset: "mono",
   posterT: 99,
   layers: ["Text"],

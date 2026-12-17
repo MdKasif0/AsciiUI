@@ -1,0 +1,81 @@
+// The Copy prompt for an animated piece. Pure: no React, no Node, so the detail page builds it in the
+// browser from the panel's settings, and pnpm check:prompts runs the same code under plain Node.
+
+/** A file the prompt carries: where it goes in the user's project, and its exact text. */
+export type PromptFile = { path: string; source: string; version?: string };
+
+export type AnimationPromptInput = {
+  slug: string; name: string; job: string;
+  /** The default export's name, such as Globe. */
+  component: string;
+  /** The runtime files first, then the piece. */
+  files: PromptFile[];
+  /** Props as the panel has them now. */
+  settings: Record<string, unknown>;
+  /** The piece's defaults (with defaultPreset as preset): settings equal to them are left out. */
+  defaults: Record<string, unknown>;
+  /** Text that goes between the tags, for pieces that wrap your content. */
+  children?: string;
+};
+
+/** The first line of a file, when it is a version line such as "// asciiui-stage v1.0.0". */
+export const versionLine = (source: string) => /^\/\/ (asciiui-[a-z]+ v\d+\.\d+\.\d+)\n/.exec(source)?.[1];
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+
+/** One JSX attribute. Strings are quoted when that is safe; everything else is a JSON expression. */
+export function attr(key: string, value: unknown): string {
+  if (value === true) return key;
+  if (typeof value === "string" && !/["{}\\\n]/.test(value)) return `${key}="${value}"`;
+  return `${key}={${JSON.stringify(value)}}`;
+}
+
+/** The settings that differ from the defaults, in a stable order. Values that cannot be written (a dropped File) are skipped. */
+export function changed(settings: Record<string, unknown>, defaults: Record<string, unknown>) {
+  return Object.keys(settings)
+    .filter((k) => settings[k] !== undefined && k !== "children" && !same(settings[k], defaults[k]))
+    .filter((k) => { const v = settings[k]; return v === null || ["string", "number", "boolean"].includes(typeof v) || Array.isArray(v) || Object.getPrototypeOf(v) === Object.prototype; })
+    .map((k) => [k, settings[k]] as const);
+}
+
+/** The usage snippet: the import and the element with the changed props. */
+export function usage(p: Pick<AnimationPromptInput, "slug" | "component" | "settings" | "defaults" | "children">): string {
+  const attrs = changed(p.settings, p.defaults).map(([k, v]) => attr(k, v));
+  const one = `<${p.component}${attrs.map((a) => ` ${a}`).join("")}`;
+  const open = one.length > 88 ? `<${p.component}\n${attrs.map((a) => `  ${a}`).join("\n")}\n` : one;
+  const tag = p.children ? `${open}>\n  ${p.children}\n</${p.component}>` : `${open}${open.endsWith("\n") ? "" : " "}/>`;
+  return `import ${p.component} from "@/components/ascii/pieces/${p.slug}";\n\n${tag}`;
+}
+
+/** Read the attributes back out of a usage snippet, for the check script. */
+export function parseUsage(snippet: string): Record<string, unknown> {
+  const out: Record<string, unknown> = {}, body = snippet.slice(snippet.indexOf("<"));
+  const re = /\s([A-Za-z][\w]*)(?:="([^"]*)"|=\{((?:[^{}]|\{[^{}]*\})*)\})?(?=[\s/>])/g;
+  const head = body.slice(0, body.search(/\/?>/) + 1);
+  for (const m of head.matchAll(re)) out[m[1]] = m[2] !== undefined ? m[2] : m[3] !== undefined ? JSON.parse(m[3]) : true;
+  return out;
+}
+
+export function buildAnimationPrompt(p: AnimationPromptInput): string {
+  const runtime = p.files.slice(0, -1), piece = p.files[p.files.length - 1];
+  const steps = [
+    ...runtime.map((f) => `   - ${f.path}${f.version ? ` (skip it if it already exists with the same first line, "// ${f.version}")` : ""}`),
+    `   - ${piece.path}`,
+  ].join("\n");
+  return `Add the animated ASCII piece "${p.name}" from AsciiUI (asciiui.site) to my project. Job: ${p.job}.
+
+1. Check my project first: framework, TypeScript or JavaScript, where components live, and whether it uses the App Router (then keep "use client").
+2. Create ${p.files.length === 1 ? "this file" : `these ${p.files.length} files`} in my components folder with exactly the code inside each <file> tag. Keep every character. Do not rewrite, reformat, "optimise" or merge them. Keep the folders, so the imports between them still work:
+${steps}
+3. Load a monospace font. JetBrains Mono is recommended; otherwise the piece falls back to ui-monospace.
+4. Place it like this, with my settings (fix the import path to match where you put the files):
+
+${usage(p)}
+
+5. If my project is not React, port ${p.files.length === 1 ? "the file" : "the files"} to my stack and keep all maths, ramps and timings the same.
+6. Add no packages. Keep the reduced-motion poster, the pause control and the off-screen pause.
+7. When done, list the files you changed and where you placed the piece.
+
+${p.files.map((f) => `<file path="${f.path}">\n${f.source}${f.source.endsWith("\n") ? "" : "\n"}</file>`).join("\n\n")}
+`;
+}

@@ -1,0 +1,248 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { CONTROLS, type Control } from "@/animations/controls";
+import { pieceBySlug } from "@/animations/registry";
+import { PALETTES, PRESETS, STYLES, type PaletteName, type PresetName, type StyleName } from "@/animations/runtime/ascii-stage";
+import { CopyButton } from "@/components/CopyButton";
+import { buttonClasses } from "@/components/ui/Button";
+import { buildAnimationPrompt, usage, type PromptFile } from "@/lib/animation-prompt";
+import { cn } from "@/lib/cn";
+
+const PRESET_NAMES = Object.keys(PRESETS) as PresetName[];
+const STYLE_NAMES = Object.keys(STYLES) as StyleName[];
+const PALETTE_NAMES = (Object.keys(PALETTES) as PaletteName[]).filter((p) => p !== "source");
+const FONTS: [string, string][] = [["", "JetBrains Mono"], ["ui-monospace, monospace", "System mono"], ["Menlo, monospace", "Menlo"], ["'Courier New', monospace", "Courier New"]];
+/** What a piece that wraps your content gets between its tags in the usage. */
+const CHILDREN: Record<string, string> = { "fluid-hero": "{/* your headline, text and buttons */}", "signal-lost": '<a href="/">Back to home</a>' };
+const SCRUB_MAX = 30;
+const clock = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
+const quiet = (on = false, extra?: string) => buttonClasses({ variant: "quiet", active: on, className: extra });
+const input = "h-[32px] w-full border border-line bg-stage px-1 text-[14px] text-ink outline-none focus-visible:border-ink";
+
+function Row({ label, value, children }: { label: string; value?: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-[6px]">
+      <div className="flex items-baseline justify-between gap-1 text-[13px]"><span className="text-ink-2">{label}</span>{value && <span className="tabular-nums text-ink">{value}</span>}</div>
+      {children}
+    </div>
+  );
+}
+
+export function Studio({ slug, component, files }: { slug: string; component: string; files: PromptFile[] }) {
+  const piece = pieceBySlug(slug)!;
+  // A piece with no runtime file is drawn in the DOM: no glyph style, no canvas to export.
+  const { meta } = piece, dom = files.length === 1;
+  // Only what the visitor changed: the usage and the prompt carry exactly these.
+  const [settings, setSettings] = useState<Record<string, unknown>>({});
+  const [media, setMedia] = useState<Record<string, File>>({});
+  const [paused, setPaused] = useState(false), [seek, setSeek] = useState<number | undefined>(undefined), [compare, setCompare] = useState(false);
+  const [tab, setTab] = useState<"prompt" | "code" | "usage">("prompt"), [file, setFile] = useState(files.length - 1);
+  const [reduced, setReduced] = useState(false), [sheet, setSheet] = useState(false), [full, setFull] = useState(false), [rec, setRec] = useState<"idle" | "rec" | "none">("idle");
+  const stage = useRef<HTMLDivElement>(null), clockEl = useRef<HTMLSpanElement>(null), scrub = useRef<HTMLInputElement>(null), dragging = useRef(false);
+
+  // A style picked in the grid comes along in ?s=.
+  useEffect(() => {
+    const s = new URLSearchParams(location.search).get("s");
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the URL is only known in the browser
+    if (s && STYLE_NAMES.includes(s as StyleName) && !dom) setSettings((o) => ({ ...o, asciiStyle: s }));
+    setReduced(matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (typeof MediaRecorder === "undefined" || !MediaRecorder.isTypeSupported?.("video/webm")) setRec("none");
+    const onFull = () => setFull(document.fullscreenElement === stage.current);
+    document.addEventListener("fullscreenchange", onFull);
+    return () => document.removeEventListener("fullscreenchange", onFull);
+  }, [dom]);
+
+  const defaults = useMemo(() => ({ ...piece.defaults, preset: meta.defaultPreset, speed: 1 }), [piece, meta.defaultPreset]);
+  const preset = (settings.preset as PresetName | undefined) ?? meta.defaultPreset;
+  const look = PRESETS[preset].props as Record<string, unknown>;
+  const value = (k: string): unknown => (k in settings ? settings[k] : k in piece.preview ? piece.preview[k] : k in piece.defaults ? piece.defaults[k] : look[k]);
+  const set = (k: string, v: unknown) => setSettings((o) => { const n = { ...o }; if (v === undefined || JSON.stringify(v) === JSON.stringify((defaults as Record<string, unknown>)[k])) delete n[k]; else n[k] = v; return n; });
+
+  const onTime = (t: number) => {
+    if (clockEl.current) clockEl.current.textContent = clock(t);
+    if (scrub.current && !dragging.current) scrub.current.value = String(Math.min(SCRUB_MAX, t));
+  };
+  const props = { ...piece.defaults, ...piece.preview, ...settings, ...media, paused, seek, onTime };
+  const Piece = piece.Component;
+  // Preset tiles are buttons: they get the piece alone, without a headline's link inside.
+  const tilePreview = Object.fromEntries(Object.entries(piece.preview).filter(([k]) => k !== "children"));
+  const aspect = meta.aspect === "auto" ? "16 / 9" : meta.aspect;
+  // A tall piece (4:5) is kept within the window: its width follows from 78% of the height.
+  const ratio = aspect.split("/").map(Number).reduce((w, h) => w / h);
+  const children = CHILDREN[slug];
+  const prompt = useMemo(() => buildAnimationPrompt({ slug, name: meta.name, job: meta.job, component, files, settings, defaults, children }), [slug, meta, component, files, settings, defaults, children]);
+  const snippet = useMemo(() => usage({ slug, component, settings, defaults, children }), [slug, component, settings, defaults, children]);
+
+  const canvas = () => [...(stage.current?.querySelectorAll("canvas") ?? [])].pop();
+  const save = (blob: Blob, name: string) => { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
+  const png = () => canvas()?.toBlob((b) => b && save(b, `${slug}.png`), "image/png");
+  const webm = () => {
+    const c = canvas();
+    if (!c || rec !== "idle") return;
+    const type = MediaRecorder.isTypeSupported("video/webm;codecs=vp9") ? "video/webm;codecs=vp9" : "video/webm";
+    const r = new MediaRecorder(c.captureStream(60), { mimeType: type, videoBitsPerSecond: 8e6 }), parts: Blob[] = [];
+    r.ondataavailable = (e) => e.data.size && parts.push(e.data);
+    r.onstop = () => { setRec("idle"); save(new Blob(parts, { type: "video/webm" }), `${slug}.webm`); };
+    // The stage only draws while it is on screen, so bring it into view first.
+    stage.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
+    setPaused(false); setSeek(undefined); setRec("rec"); r.start(); setTimeout(() => r.stop(), 6000);
+  };
+
+  const control = (c: Control) => {
+    const v = value(c.key), id = `ctl-${c.key}`;
+    if (c.kind === "range") {
+      const off = c.optional && v === undefined;
+      return (
+        <Row key={c.key} label={c.label} value={off ? "Played" : String(v)}>
+          {c.optional && <label className="flex items-center gap-1 text-[13px] text-ink-2"><input type="checkbox" checked={!off} onChange={(e) => set(c.key, e.target.checked ? c.min : undefined)} /> Set it yourself</label>}
+          {!off && <input id={id} data-control={c.key} type="range" min={c.min} max={c.max} step={c.step} value={Number(v ?? c.min)} onChange={(e) => set(c.key, Number(e.target.value))} aria-label={c.label} />}
+        </Row>
+      );
+    }
+    if (c.kind === "toggle") return <label key={c.key} className="flex items-center justify-between gap-1 text-[13px]"><span className="text-ink-2">{c.label}</span><input data-control={c.key} type="checkbox" checked={!!v} onChange={(e) => set(c.key, e.target.checked)} /></label>;
+    if (c.kind === "select") return <Row key={c.key} label={c.label}><select data-control={c.key} aria-label={c.label} className={input} value={String(v)} onChange={(e) => set(c.key, e.target.value)}>{c.options.map((o) => <option key={o}>{o}</option>)}</select></Row>;
+    if (c.kind === "colour") return <Row key={c.key} label={c.label} value={String(v ?? "")}><input data-control={c.key} aria-label={c.label} type="color" className="h-[32px] w-full border border-line bg-stage" value={String(v ?? "#ffffff")} onChange={(e) => set(c.key, e.target.value.toUpperCase())} /></Row>;
+    if (c.kind === "text") return <Row key={c.key} label={c.label}><input data-control={c.key} aria-label={c.label} className={input} value={String(v ?? "")} onChange={(e) => set(c.key, e.target.value)} /></Row>;
+    if (c.kind === "media") {
+      const take = (f?: File) => { if (!f) return; setMedia((m) => ({ ...m, [c.key]: f })); set(c.key, `/media/${f.name}`); };
+      return (
+        <Row key={c.key} label={c.label} value={media[c.key]?.name}>
+          <label onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); take(e.dataTransfer.files[0]); }}
+            className="flex min-h-[64px] cursor-pointer items-center justify-center border border-dashed border-line px-1 text-center text-[13px] text-ink-2 hover:border-ink-2">
+            Drop an image or video, or choose one. It stays in this browser.
+            <input type="file" accept="image/*,video/*" className="sr-only" onChange={(e) => take(e.target.files?.[0])} />
+          </label>
+        </Row>
+      );
+    }
+    return null;
+  };
+
+  const colourMode = settings.color !== undefined ? "one" : String(settings.palette ?? "");
+  const panel = (
+    <div className="flex flex-col gap-3 p-2">
+      {!dom && (
+        <>
+          <Row label="Style">
+            <div role="group" aria-label="Style" className="grid grid-cols-3 gap-[6px]">
+              {STYLE_NAMES.map((s) => {
+                const on = (settings.asciiStyle ?? (typeof look.style === "string" ? look.style : (look.style as { style?: string } | undefined)?.style)) === s;
+                return <button key={s} type="button" aria-pressed={on} onClick={() => set("asciiStyle", s)} className={quiet(on, "w-full px-[6px] text-[13px]")}>{STYLES[s].label}</button>;
+              })}
+            </div>
+          </Row>
+          <Row label="Font"><select aria-label="Glyph font" className={input} value={String(settings.glyphFont ?? "")} onChange={(e) => set("glyphFont", e.target.value || undefined)}>{FONTS.map(([v, l]) => <option key={l} value={v}>{l}</option>)}</select></Row>
+          <Row label="Detail" value={settings.cols ? `${settings.cols} columns` : "Fits the width"}>
+            <label className="flex items-center gap-1 text-[13px] text-ink-2"><input type="checkbox" checked={!settings.cols} onChange={(e) => set("cols", e.target.checked ? undefined : 120)} /> Fit the width</label>
+            {!!settings.cols && <input type="range" aria-label="Columns" min={40} max={240} step={4} value={Number(settings.cols)} onChange={(e) => set("cols", Number(e.target.value))} />}
+          </Row>
+          <Row label="Letter spacing" value={`${Number(settings.letterSpacing ?? 0)} px`}><input type="range" aria-label="Letter spacing" min={0} max={4} step={0.5} value={Number(settings.letterSpacing ?? 0)} onChange={(e) => set("letterSpacing", Number(e.target.value) || undefined)} /></Row>
+          <Row label="Palette or colour">
+            <select aria-label="Palette" className={input} value={colourMode} onChange={(e) => { const m = e.target.value; setSettings((o) => { const n = { ...o }; delete n.palette; delete n.color; if (m === "one") n.color = "#FFB547"; else if (m) n.palette = m; return n; }); }}>
+              <option value="">The preset&apos;s</option>
+              {PALETTE_NAMES.map((p) => <option key={p} value={p}>{p[0].toUpperCase() + p.slice(1)}</option>)}
+              <option value="one">One colour</option>
+            </select>
+            {colourMode === "one" && <input type="color" aria-label="Colour" className="h-[32px] w-full border border-line bg-stage" value={String(settings.color)} onChange={(e) => set("color", e.target.value.toUpperCase())} />}
+          </Row>
+          {(["glow", "scanlines", "grain"] as const).map((k) => (
+            <Row key={k} label={k[0].toUpperCase() + k.slice(1)} value={Number(value(k) ?? 0).toFixed(2)}>
+              <input type="range" aria-label={k} min={0} max={1} step={0.05} value={Number(value(k) ?? 0)} onChange={(e) => set(k, Number(e.target.value))} />
+            </Row>
+          ))}
+        </>
+      )}
+      <Row label="Speed" value={`${Number(value("speed") ?? 1).toFixed(2)}×`}><input type="range" aria-label="Speed" min={0.25} max={2} step={0.05} value={Number(value("speed") ?? 1)} onChange={(e) => set("speed", Number(e.target.value))} /></Row>
+      {(CONTROLS[slug] ?? []).length > 0 && <div className="border-t border-line pt-2 text-[15px] text-ink">{meta.name}</div>}
+      {(CONTROLS[slug] ?? []).map(control)}
+      {Object.keys(settings).length > 0 && <button type="button" className={quiet(false, "self-start")} onClick={() => { setSettings({}); setMedia({}); }}>Reset to defaults</button>}
+    </div>
+  );
+
+  const view = (extra: Record<string, unknown>, label?: string) => (
+    <div className="relative mx-auto min-w-0 flex-1" style={{ aspectRatio: full ? undefined : aspect, height: full ? "100%" : undefined, maxWidth: full ? undefined : `calc(78svh * ${ratio})` }}>
+      <div className="absolute inset-0" style={dom ? { display: "grid", alignContent: "center" } : undefined}>
+        <Piece {...props} {...extra} className={dom ? undefined : "h-full w-full"} />
+      </div>
+      {label && <span className="absolute top-1 left-1 border border-line bg-stage/80 px-[6px] text-[12px] text-ink-2">{label}</span>}
+    </div>
+  );
+
+  return (
+    <div className="mt-4 grid gap-3 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
+      <div className="min-w-0">
+        {/* The play bar below has the Pause button, so the stage's own is hidden; under reduced motion it stays, as the stage's Play. */}
+        <div ref={stage} className={cn(!reduced && "piece-card-live", "flex border border-line bg-stage", full && "h-full items-center")}>
+          {compare && !dom ? <>{view({ preset: "mono", asciiStyle: undefined, palette: undefined, color: undefined }, "Mono")}{view({}, PRESETS[preset].name)}</> : view({})}
+        </div>
+        <div className="mt-1 flex flex-wrap items-center gap-1">
+          <button type="button" className={quiet(false)} onClick={() => { setPaused((v) => !v); setSeek(undefined); }}>{paused ? "Play" : "Pause"}</button>
+          <input ref={scrub} type="range" aria-label="Time" min={0} max={SCRUB_MAX} step={0.05} defaultValue={0} className="min-w-[120px] flex-1"
+            onPointerDown={() => (dragging.current = true)} onPointerUp={() => (dragging.current = false)}
+            onChange={(e) => { setPaused(true); setSeek(Number(e.target.value)); }} />
+          <span ref={clockEl} className="w-[56px] font-mono text-[13px] tabular-nums text-ink-2">0:00.0</span>
+          {!dom && <button type="button" aria-pressed={compare} className={quiet(compare)} onClick={() => setCompare((v) => !v)}>Compare</button>}
+          <button type="button" className={quiet(false)} onClick={() => stage.current?.requestFullscreen?.()}>Fullscreen</button>
+        </div>
+        {!dom && (
+          <div className="mt-3">
+            <h2 className="text-[15px] text-ink">Presets</h2>
+            <div className="mt-1 grid grid-cols-2 gap-1 sm:grid-cols-5">
+              {PRESET_NAMES.map((n) => <PresetTile key={n} name={n} on={n === preset} aspect={aspect} onPick={() => setSettings((o) => { const x = { ...o }; for (const k of ["asciiStyle", "palette", "color", "glow", "scanlines", "grain"]) delete x[k]; if (n === meta.defaultPreset) delete x.preset; else x.preset = n; return x; })}>
+                <Piece {...piece.defaults} {...tilePreview} {...media} preset={n} paused interactive={false} className="h-full w-full" />
+              </PresetTile>)}
+            </div>
+          </div>
+        )}
+        <div className="mt-3 border border-line">
+          <div role="tablist" aria-label="Get it" className="flex items-center gap-1 border-b border-line bg-panel p-1">
+            {(["prompt", "code", "usage"] as const).map((t) => <button key={t} role="tab" aria-selected={tab === t} type="button" className={quiet(tab === t)} onClick={() => setTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}
+            <span className="flex-1" />
+            {tab === "prompt" && <CopyButton variant="quiet" text={prompt} label="Copy prompt" announce="Prompt copied" dialogTitle="Copy this prompt" />}
+            {tab === "code" && <CopyButton variant="quiet" text={files[file].source} label={`Copy ${files[file].path.split("/").pop()}`} announce="File copied" dialogTitle="Copy this file" />}
+            {tab === "usage" && <CopyButton variant="quiet" text={snippet} label="Copy usage" announce="Usage copied" dialogTitle="Copy this usage" />}
+          </div>
+          {tab === "code" && files.length > 1 && (
+            <div className="flex gap-1 border-b border-line px-1 py-[6px]">{files.map((f, i) => <button key={f.path} type="button" aria-pressed={file === i} className={quiet(file === i, "h-[28px] font-mono text-[12px]")} onClick={() => setFile(i)}>{f.path.split("/").pop()}</button>)}</div>
+          )}
+          <pre className="max-h-[420px] overflow-auto bg-stage p-2 font-mono text-[12px] leading-[1.55] whitespace-pre text-ink [font-variant-ligatures:none]">
+            {tab === "prompt" ? prompt : tab === "code" ? files[file].source : snippet}
+          </pre>
+          {tab === "usage" && Object.keys(media).length > 0 && <p className="border-t border-line px-2 py-1 text-[13px] text-ink-2">Your file stays in this browser. Put it in your site&apos;s public/media folder, or point src at its address.</p>}
+        </div>
+        {!dom && (
+          <div className="mt-2 flex flex-wrap items-center gap-1">
+            <button type="button" className={quiet(false)} onClick={png}>Save frame (PNG)</button>
+            <button type="button" className={quiet(rec === "rec")} disabled={rec !== "idle"} onClick={webm}>{rec === "rec" ? "Recording 6 s…" : "Record 6 s video (WebM)"}</button>
+            <span className="text-[13px] text-ink-2">{rec === "none" ? "This browser can't record WebM." : "Both capture the stage only, not the labels."}</span>
+          </div>
+        )}
+      </div>
+      {/* On wide screens the panel sits on the right; on phones it is a sheet along the bottom. */}
+      <aside aria-label="Settings" className={cn("border border-line bg-panel max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:border-x-0 max-lg:border-b-0 lg:sticky lg:top-10", sheet ? "max-lg:max-h-[50svh] max-lg:overflow-y-auto" : "")}>
+        <button type="button" aria-expanded={sheet} onClick={() => setSheet((v) => !v)} className="flex h-[48px] w-full items-center justify-between px-2 text-[15px] lg:hidden">
+          Settings <span aria-hidden className="text-ink-2">{sheet ? "Close" : "Open"}</span>
+        </button>
+        <div className={cn(!sheet && "max-lg:hidden", "lg:max-h-[calc(100svh-104px)] lg:overflow-y-auto")}>{panel}</div>
+      </aside>
+      <div aria-hidden className="h-[56px] lg:hidden" />
+    </div>
+  );
+}
+
+/** One preset, drawn once (paused at the piece's poster time) and only when scrolled near. */
+function PresetTile({ name, on, aspect, onPick, children }: { name: PresetName; on: boolean; aspect: string; onPick: () => void; children: ReactNode }) {
+  const box = useRef<HTMLButtonElement>(null), [near, setNear] = useState(false);
+  useEffect(() => {
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "200px" });
+    if (box.current) io.observe(box.current);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <button ref={box} type="button" aria-pressed={on} onClick={onPick} className={cn("group flex flex-col border text-left transition-colors duration-150", on ? "border-ink" : "border-line hover:border-ink-2")}>
+      <div inert className="piece-card-live relative w-full overflow-hidden bg-stage" style={{ aspectRatio: aspect }}>{near && children}</div>
+      <span className={cn("px-1 py-[6px] text-[13px]", on ? "bg-ink text-stage" : "text-ink")}>{PRESETS[name].name}</span>
+    </button>
+  );
+}

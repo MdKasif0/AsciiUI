@@ -1,3 +1,4 @@
+// asciiui-media v1.0.0
 import type { FieldContext } from "./ascii-stage";
 
 /**

@@ -6,7 +6,8 @@ import { AsciiStage, pieceStage, type FieldContext, type PieceProps } from "../r
 export const meta = {
   slug: "fluid-hero",
   name: "Fluid hero",
-  job: "Hero background",
+  job: "Hero backgrounds",
+  use: "Live ink behind your headline",
   description: "A real fluid simulation drawn in glyphs, behind your headline. The cursor (or a finger) stirs ink through it, a tap makes a burst, and slow currents keep it moving when no one touches it.",
   tags: ["hero", "background", "interactive", "fluid", "physics"],
   aspect: "16 / 9",
@@ -212,7 +213,7 @@ export default function FluidHero(props: FluidHeroProps) {
   };
   const stage = pieceStage({ ...p, color: undefined }, meta.defaultPreset); // the colour goes into the gradient instead
   // Its own look unless a preset is chosen: a ramp with no dashes, so thin ink reads as smoke, not rules.
-  if (!p.preset) Object.assign(stage, { style: { style: "detailed", chars: " .:;+=xX%#@" }, outlines: 0.55, glow: 0.45 });
+  if (!p.preset) Object.assign(stage, { style: p.asciiStyle ?? { style: "detailed", chars: " .:;+=xX%#@" }, outlines: 0.55, glow: p.glow ?? 0.45 });
   const align = p.clearArea === "centre" ? "center" : "flex-start";
   return (
     <div
