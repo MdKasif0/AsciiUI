@@ -7,6 +7,8 @@ import { buildPrompt, sourcePath } from "../src/lib/build-prompt.ts";
 import { CONTROLS } from "../src/animations/controls.ts";
 import { pieceFiles } from "../src/lib/animation-files.ts";
 import { buildAnimationPrompt, parseUsage, usage } from "../src/lib/animation-prompt.ts";
+import { MOVED } from "../src/lib/moved.ts";
+import { existsSync } from "node:fs";
 
 const NOT_COMPONENTS = new Set(["registry.ts", "meta.ts"]);
 const failures: string[] = [];
@@ -63,9 +65,25 @@ for (const slug of pieces) {
   console.log(`ok  ${slug.padEnd(20)} ${files.map((f) => f.path.split("/").pop()).join(" + ")}`);
 }
 
+// The catalog's style labels (the grid ships them without the runtime) match the runtime's STYLES.
+const stylesIn = (file: string, re: RegExp, from: string) => [...readFileSync(join(process.cwd(), file), "utf8").split(from).pop()!.split("};")[0].matchAll(re)].map((m) => `${m[1]}=${m[2]}`).join(",");
+const runtimeStyles = stylesIn("src/animations/runtime/ascii-stage.tsx", /^  (\w+): \{ label: "([^"]+)"/gm, "export const STYLES");
+const catalogStyles = stylesIn("src/animations/catalog.ts", /(\w+): "([^"]+)"(?=[,\n])/g, "export const STYLE_LABELS");
+if (!runtimeStyles || runtimeStyles !== catalogStyles) failures.push(`style labels differ: runtime ${runtimeStyles}, catalog ${catalogStyles}`);
+
+// Moved pages: gone from the library, a piece where they point, a redirect page and a host redirect each.
+const hostRedirects = readFileSync(join(process.cwd(), "public", "_redirects"), "utf8");
+for (const [slug, to] of Object.entries(MOVED)) {
+  if (META.some((m) => m.slug === slug)) failures.push(`${slug}: moved, but still in src/ascii/meta.ts`);
+  const piece = /^\/animations\/([\w-]+)\/$/.exec(to)?.[1];
+  if (piece && !pieces.includes(piece)) failures.push(`${slug}: moves to ${to}, but there is no piece ${piece}`);
+  if (!existsSync(join(process.cwd(), "src", "app", "components", slug, "page.tsx"))) failures.push(`${slug}: no redirect page at src/app/components/${slug}/page.tsx`);
+  if (!hostRedirects.split("\n").some((l) => l.split(/\s+/).slice(0, 2).join(" ") === `/components/${slug} ${to}`)) failures.push(`${slug}: no line for it in public/_redirects`);
+}
+
 if (failures.length) {
   console.error(`\n${failures.length} problem(s):\n${failures.map((f) => `  - ${f}`).join("\n")}`);
   process.exit(1);
 }
 console.log(`\nAll ${META.length} component prompts contain their source file byte for byte.`);
-console.log(`All ${pieces.length} animation prompts carry their files byte for byte, and their usage matches the settings.`);
+console.log(`All ${pieces.length} animation prompts carry their files byte for byte, and their usage matches the settings. The grid's style labels match the runtime. ${Object.keys(MOVED).length} moved pages redirect.`);

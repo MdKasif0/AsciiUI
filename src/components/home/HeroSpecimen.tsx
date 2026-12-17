@@ -8,7 +8,7 @@ import { CropMarks, catalogueNo } from "@/components/editorial/Editorial";
 import { cn } from "@/lib/cn";
 
 /** A spread of shapes: loader, text, card, background, button-ish, frame. */
-const PICKS = ["orbiting-box", "scramble-reveal", "wave-bars", "ticket-stub", "starfield", "glitch-text", "terminal-window", "bouncing-ball"];
+const PICKS = ["orbiting-box", "scramble-reveal", "wave-bars", "ticket-stub", "typewriter", "glitch-text", "terminal-window", "bouncing-ball"];
 const EVERY_MS = 5000;
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
@@ -19,7 +19,7 @@ const subscribe = (cb: () => void) => {
 };
 
 const control =
-  "grid size-4 place-items-center border border-border text-muted transition-colors duration-150 hover:border-text hover:text-text active:bg-bg";
+  "grid size-4 place-items-center border border-line text-ink-2 transition-colors duration-150 hover:border-ink hover:text-ink active:bg-stage";
 
 /**
  * The hero's live specimen: real components on a framed stage, one at a time.
@@ -47,16 +47,16 @@ export function HeroSpecimen({ className }: { className?: string }) {
     <section
       aria-roledescription="carousel"
       aria-label="Live specimens"
-      className={cn("relative flex flex-col border border-border bg-surface", className)}
+      className={cn("relative flex flex-col border border-line bg-panel", className)}
       onPointerEnter={() => setHeld(true)}
       onPointerLeave={() => setHeld(false)}
       onFocus={() => setHeld(true)}
       onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setHeld(false)}
     >
       <CropMarks />
-      <div className="label flex h-5 items-center justify-between gap-2 px-2 text-muted">
+      <div className="label flex h-5 items-center justify-between gap-2 px-2 text-ink-2">
         <span className="flex items-center gap-1">
-          <span aria-hidden="true" className={cn("inline-block size-[6px]", auto ? "bg-accent" : "bg-muted")} />
+          <span aria-hidden="true" className={cn("inline-block size-[6px]", auto ? "bg-ink" : "bg-ink-2")} />
           Live specimen
         </span>
         <span className="nums">
@@ -66,17 +66,14 @@ export function HeroSpecimen({ className }: { className?: string }) {
 
       {/* The stage grows to fill the column, so the frame always matches the headline beside it. */}
       <div key={slug} className="fade-in flex flex-1 flex-col" aria-roledescription="slide" role="group" aria-label={`${meta.name}, ${i + 1} of ${PICKS.length}`}>
-        <ArtPreview slug={slug} maxFont={24} className="min-h-[260px] flex-1 border-y border-border bg-bg p-3 sm:min-h-[340px]" />
+        <ArtPreview slug={slug} maxFont={24} className="min-h-[260px] flex-1 border-y border-line bg-stage p-3 sm:min-h-[340px]" />
       </div>
 
       <div className="flex items-end justify-between gap-2 p-2">
         <div className="min-w-0">
-          <p className="label text-muted">{CATEGORIES[meta.category]}</p>
-          <Link href={`/components/${slug}/`} className="group/link mt-[4px] inline-flex items-baseline gap-1 text-[22px] leading-tight font-light tracking-tight">
+          <p className="label text-ink-2">{CATEGORIES[meta.category]}</p>
+          <Link href={`/components/${slug}/`} className="group/link mt-[4px] inline-flex items-baseline gap-1 text-[22px] leading-tight tracking-tight">
             <span className="truncate">{meta.name}</span>
-            <span aria-hidden="true" className="text-muted transition-transform duration-150 group-hover/link:translate-x-[4px]">
-              →
-            </span>
           </Link>
         </div>
         <div className="flex shrink-0 gap-[6px]">
@@ -104,7 +101,7 @@ export function HeroSpecimen({ className }: { className?: string }) {
               aria-current={n === i || undefined}
               className="group/seg flex h-2 flex-1 items-center"
             >
-              <span className={cn("block h-px w-full transition-colors duration-150", n === i ? "bg-text" : "bg-border-strong group-hover/seg:bg-muted")} />
+              <span className={cn("block h-px w-full transition-colors duration-150", n === i ? "bg-ink" : "bg-ink-2 group-hover/seg:bg-ink-2")} />
             </button>
           );
         })}

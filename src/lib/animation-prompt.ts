@@ -62,13 +62,18 @@ export function buildAnimationPrompt(p: AnimationPromptInput): string {
     ...runtime.map((f) => `   - ${f.path}${f.version ? ` (skip it if it already exists with the same first line, "// ${f.version}")` : ""}`),
     `   - ${piece.path}`,
   ].join("\n");
+  // A piece that shows media reads it from the public folder; the demo file is on asciiui.site.
+  const src = p.settings.src ?? p.defaults.src, local = typeof src === "string" && src.startsWith("/") ? src : "";
+  const media = !local ? "" : local === p.defaults.src
+    ? `\n   It shows ${local} from my public folder, which is AsciiUI's demo file: download https://asciiui.site${local} to public${local} so it works at once, or pass src (and alt) for my own file.`
+    : `\n   It shows ${local}: that is my own file, to put at public${local}.`;
   return `Add the animated ASCII piece "${p.name}" from AsciiUI (asciiui.site) to my project. Job: ${p.job}.
 
 1. Check my project first: framework, TypeScript or JavaScript, where components live, and whether it uses the App Router (then keep "use client").
 2. Create ${p.files.length === 1 ? "this file" : `these ${p.files.length} files`} in my components folder with exactly the code inside each <file> tag. Keep every character. Do not rewrite, reformat, "optimise" or merge them. Keep the folders, so the imports between them still work:
 ${steps}
-3. Load a monospace font. JetBrains Mono is recommended; otherwise the piece falls back to ui-monospace.
-4. Place it like this, with my settings (fix the import path to match where you put the files):
+3. Load a monospace font (JetBrains Mono is recommended) and point the piece at it with a CSS variable, for example :root { --ascii-font: "JetBrains Mono", ui-monospace, monospace; }. Without the variable the piece draws with the system monospace font, and looks different.
+4. Place it like this, with my settings (fix the import path to match where you put the files):${media}
 
 ${usage(p)}
 

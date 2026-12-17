@@ -17,7 +17,8 @@ type CopyButtonProps = Omit<ButtonProps, "onClick" | "children" | "active"> & {
 
 /**
  * Writes to the clipboard directly in the click handler (no fetch first: Safari
- * drops clipboard writes that happen after an await). Shows "Copied ✓" for 2s.
+ * drops clipboard writes that happen after an await). Shows "✓ Copied" for 2s:
+ * a check mark and a word, never a colour change.
  * If the write fails, opens a dialog with the text selected for a manual copy.
  */
 export function CopyButton({ text, getText, label = "Copy", announce = "Copied to clipboard", dialogTitle = "Copy this text", ...props }: CopyButtonProps) {
@@ -48,8 +49,8 @@ export function CopyButton({ text, getText, label = "Copy", announce = "Copied t
 
   return (
     <>
-      <Button {...props} active={copied} aria-busy={busy || undefined} onClick={copy}>
-        {copied ? "Copied ✓" : label}
+      <Button {...props} aria-busy={busy || undefined} onClick={copy}>
+        {copied ? "✓ Copied" : label}
       </Button>
       <span role="status" aria-live="polite" className="sr-only">
         {copied ? announce : ""}
@@ -79,10 +80,10 @@ function CopyDialog({ title, text, onClose }: { title: string; text: string; onC
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       aria-labelledby="copy-dialog-title"
-      className="m-auto w-[min(720px,calc(100vw-32px))] border border-border bg-surface p-0 text-text backdrop:bg-bg/80"
+      className="m-auto w-[min(720px,calc(100vw-32px))] border border-line bg-panel p-0 text-ink backdrop:bg-stage/80"
     >
-      <div className="flex items-center justify-between gap-2 border-b border-border px-2 py-1">
-        <h2 id="copy-dialog-title" className="label text-muted">
+      <div className="flex items-center justify-between gap-2 border-b border-line px-2 py-1">
+        <h2 id="copy-dialog-title" className="label text-ink-2">
           {title}
         </h2>
         <Button size="sm" variant="ghost" onClick={onClose}>
@@ -90,13 +91,13 @@ function CopyDialog({ title, text, onClose }: { title: string; text: string; onC
         </Button>
       </div>
       <div className="p-2">
-        <p className="mb-1 text-muted">Your browser blocked the clipboard. The text is selected: press Ctrl+C or ⌘C.</p>
+        <p className="mb-1 text-ink-2">Your browser blocked the clipboard. The text is selected: press Ctrl+C or ⌘C.</p>
         <textarea
           ref={area}
           readOnly
           value={text}
           spellCheck={false}
-          className="h-[50vh] w-full resize-none border border-border bg-bg p-1 font-mono text-[13px] leading-normal text-text outline-none focus-visible:border-text"
+          className="h-[50vh] w-full resize-none border border-line bg-stage p-1 font-mono text-[13px] leading-normal text-ink outline-none focus-visible:border-ink"
         />
       </div>
     </dialog>

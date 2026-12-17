@@ -1,0 +1,33 @@
+// What the posters of each piece should be, shared by `pnpm posters` (writes them) and `pnpm check:posters` (checks them).
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+export const root = process.cwd();
+export const postersDir = join(root, "public", "posters");
+export const manifestPath = join(postersDir, "manifest.json");
+const piecesDir = join(root, "src", "animations", "pieces");
+
+export type Manifest = { pieces: Record<string, { source: string; files: string[] }> };
+
+export const pieceSlugs = () => readdirSync(piecesDir).filter((f) => f.endsWith(".tsx")).map((f) => f.slice(0, -4)).sort();
+const source = (slug: string) => readFileSync(join(piecesDir, `${slug}.tsx`), "utf8");
+
+/** sha256 of the piece's source file (line endings normalised), so a checkout on any OS gives the same hash. */
+export const sourceHash = (slug: string) => createHash("sha256").update(source(slug).replace(/\r\n/g, "\n")).digest("hex").slice(0, 16);
+
+/** The glyph styles, read from the runtime: each canvas piece gets a poster per style for the grid's style row. */
+export const styleNames = () =>
+  [...(/export type StyleName = ([^;]+);/.exec(readFileSync(join(root, "src", "animations", "runtime", "ascii-stage.tsx"), "utf8"))?.[1] ?? "").matchAll(/"(\w+)"/g)].map((m) => m[1]);
+
+/** Pieces drawn in the DOM have no glyph style, so they get one poster. */
+export const isDomPiece = (slug: string) => !source(slug).includes("../runtime/ascii-stage");
+
+/** The aspect from the piece's meta: posters are 1200 wide at it, or 960 × 1200 for a 4 / 5 piece. */
+export const pieceAspect = (slug: string) => /aspect: "([\d. ]+\/[\d. ]+)"/.exec(source(slug))?.[1] ?? "16 / 9";
+
+export const posterFiles = (slug: string) => (isDomPiece(slug) ? [""] : ["", ...styleNames()]).map((s) => `${slug}${s ? `-${s}` : ""}.webp`);
+
+export function readManifest(): Manifest {
+  try { return JSON.parse(readFileSync(manifestPath, "utf8")) as Manifest; } catch { return { pieces: {} }; }
+}

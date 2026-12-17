@@ -1,19 +1,19 @@
 import type { ButtonHTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
-/** "quiet" follows the current design rules (Instrument Sans, sentence case, light on dark when on); the rest are the older system. */
+/** Every variant follows the design rules: Instrument Sans, sentence case, square, 1px borders; on/selected inverts to ink on stage. */
 type Variant = "primary" | "secondary" | "ghost" | "quiet";
 type Size = "sm" | "md" | "lg";
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: Variant;
   size?: Size;
-  /** Amber "success / active" state, e.g. right after "Copy prompt". */
+  /** On or selected: inverts to ink on stage. */
   active?: boolean;
 };
 
 const base =
-  "inline-flex items-center justify-center gap-1 border font-mono label whitespace-nowrap select-none " +
+  "inline-flex items-center justify-center gap-1 border font-ui text-[14px] leading-none whitespace-nowrap select-none " +
   "transition-colors duration-150 disabled:pointer-events-none disabled:opacity-40 aria-busy:cursor-progress aria-busy:opacity-70";
 
 const sizes: Record<Size, string> = {
@@ -23,13 +23,13 @@ const sizes: Record<Size, string> = {
 };
 
 const variants: Record<Variant, string> = {
-  primary: "border-text bg-text text-bg hover:bg-bg hover:text-text active:bg-surface active:text-text",
-  secondary: "border-border bg-surface text-text hover:border-text active:bg-bg",
-  ghost: "border-transparent bg-transparent text-muted hover:text-text active:text-text active:bg-surface",
+  primary: "border-ink bg-ink text-stage hover:bg-stage hover:text-ink active:bg-panel active:text-ink",
+  secondary: "border-line bg-panel text-ink hover:border-ink-2 active:bg-stage",
+  ghost: "border-transparent bg-transparent text-ink-2 hover:text-ink active:text-ink active:bg-panel",
   quiet: "",
 };
 
-const activeStyles = "border-accent bg-transparent text-accent hover:bg-transparent hover:text-accent";
+const activeStyles = "border-ink bg-ink text-stage hover:bg-ink hover:text-stage";
 
 export function buttonClasses({
   variant = "secondary",

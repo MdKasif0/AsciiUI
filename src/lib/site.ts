@@ -16,13 +16,17 @@ export const site = {
 /** Built from src/app/og/opengraph-image.tsx and copied to /og.png after the build. */
 export const ogImage = { url: "/og.png", width: 1200, height: 630, alt: "AsciiUI: ASCII art components for your website" };
 
-export function pageMeta({ title, description, path, absoluteTitle = false }: { title: string; description: string; path: string; absoluteTitle?: boolean }): Metadata {
+type OgImage = { url: string; width: number; height: number; alt: string };
+type OgVideo = { url: string; width: number; height: number; type: string };
+
+/** image replaces the site's card; video adds an og:video (a short muted loop). */
+export function pageMeta({ title, description, path, absoluteTitle = false, image = ogImage, video }: { title: string; description: string; path: string; absoluteTitle?: boolean; image?: OgImage; video?: OgVideo }): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} · ${site.name}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
     alternates: { canonical: path },
-    openGraph: { type: "website", siteName: site.name, locale: "en_US", url: path, title: fullTitle, description, images: [ogImage] },
-    twitter: { card: "summary_large_image", title: fullTitle, description, images: [ogImage.url] },
+    openGraph: { type: "website", siteName: site.name, locale: "en_US", url: path, title: fullTitle, description, images: [image], ...(video && { videos: [video] }) },
+    twitter: { card: "summary_large_image", title: fullTitle, description, images: [image.url] },
   };
 }

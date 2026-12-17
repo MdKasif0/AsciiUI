@@ -11,3 +11,9 @@
 
 /* 404 fallback for client-side routing */
 "/*" "/404"
+
+# Animated scenes that moved from Components to Animations (src/lib/moved.ts).
+/components/matrix-rain /animations/matrix-rain/ 301!
+/components/starfield /animations/starfield/ 301!
+/components/ripple-field /animations/ripple-field/ 301!
+/components/drifting-dunes /animations/drifting-dunes/ 301!

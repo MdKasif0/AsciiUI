@@ -2,10 +2,10 @@ import type { ButtonHTMLAttributes, HTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 const base =
-  "inline-flex h-3 items-center border px-1 label whitespace-nowrap transition-colors duration-150";
+  "inline-flex h-3 items-center border px-1 text-[13px] whitespace-nowrap transition-colors duration-150";
 
-const idle = "border-border text-muted";
-const selectedStyles = "border-accent text-accent";
+const idle = "border-line text-ink-2";
+const selectedStyles = "border-ink bg-ink text-stage";
 
 type StaticChipProps = HTMLAttributes<HTMLSpanElement> & {
   selected?: boolean;
@@ -20,8 +20,8 @@ type ToggleChipProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 export type ChipProps = StaticChipProps | ToggleChipProps;
 
 /**
- * Small uppercase tag. Pass `onClick` to make it a toggle button
- * (rendered as <button aria-pressed>); `selected` turns it amber.
+ * Small sentence-case tag. Pass `onClick` to make it a toggle button
+ * (rendered as <button aria-pressed>); `selected` inverts it to ink on stage.
  */
 export function Chip(props: ChipProps) {
   if (props.onClick) {
@@ -32,7 +32,7 @@ export function Chip(props: ChipProps) {
         aria-pressed={selected}
         className={cn(
           base,
-          selected ? selectedStyles : cn(idle, "hover:border-text hover:text-text active:bg-surface"),
+          selected ? selectedStyles : cn(idle, "hover:border-ink hover:text-ink active:bg-panel"),
           className,
         )}
         {...rest}

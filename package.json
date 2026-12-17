@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/postbuild.ts",
+    "build": "node scripts/check-posters.ts && next build && node scripts/postbuild.ts",
     "preview": "node scripts/preview.ts",
     "lint": "eslint",
     "check:prompts": "node scripts/check-prompts.ts",
+    "check:posters": "node scripts/check-posters.ts",
     "posters": "node scripts/posters.ts"
   },
   "dependencies": {
@@ -23,6 +24,7 @@
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.2",
+    "playwright": "^1.66.0",
     "tailwindcss": "4.3.5",
     "typescript": "^5"
   },

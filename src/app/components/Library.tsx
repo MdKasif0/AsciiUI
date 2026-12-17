@@ -70,7 +70,7 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
   return (
     <div className="mt-6 grid gap-3 md:grid-cols-[200px_minmax(0,1fr)] md:gap-4 sm:mt-8">
       <nav aria-label="Categories" className="min-w-0 md:sticky md:top-10 md:self-start">
-        <p className="label mb-1 hidden text-muted md:block">Categories</p>
+        <p className="label mb-1 hidden text-ink-2 md:block">Categories</p>
         <ul className="-mx-2 flex gap-1 overflow-x-auto px-2 pb-1 md:mx-0 md:flex-col md:gap-0 md:overflow-visible md:px-0 md:pb-0">
           {filters.map(([id, label], n) => {
             const on = category === id;
@@ -83,16 +83,16 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
                   className={cn(
                     "flex h-4 w-full items-center justify-between gap-2 whitespace-nowrap border px-1 text-left text-[13px] transition-colors duration-150",
                     "md:h-auto md:border-0 md:border-l md:py-[6px] md:pl-2",
-                    on ? "border-accent text-accent" : "border-border text-muted hover:border-text hover:text-text active:bg-surface",
+                    on ? "border-ink bg-ink text-stage" : "border-line text-ink-2 hover:border-ink hover:text-ink active:bg-panel",
                   )}
                 >
                   <span className="flex items-baseline gap-1">
-                    <span aria-hidden="true" className="label nums hidden w-3 text-muted md:inline">
+                    <span aria-hidden="true" className={cn("label nums hidden w-3 md:inline", on ? "text-stage" : "text-ink-2")}>
                       {n === 0 ? "∗" : String(n).padStart(2, "0")}
                     </span>
                     {label}
                   </span>
-                  <span className={cn("tabular-nums", on ? "text-accent" : "text-muted")}>{counts[id] ?? 0}</span>
+                  <span className={cn("tabular-nums", on ? "text-stage" : "text-ink-2")}>{counts[id] ?? 0}</span>
                 </button>
               </li>
             );
@@ -101,8 +101,8 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
       </nav>
 
       <div className="min-w-0">
-        <div className="flex h-6 items-center border border-border bg-surface transition-colors duration-150 focus-within:border-text hover:border-border-strong">
-          <label htmlFor="library-search" className="label pl-2 pr-1 text-muted">
+        <div className="flex h-6 items-center border border-line bg-panel transition-colors duration-150 focus-within:border-ink hover:border-ink-2">
+          <label htmlFor="library-search" className="label pl-2 pr-1 text-ink-2">
             Search
           </label>
           <input
@@ -116,13 +116,13 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
             autoComplete="off"
             spellCheck={false}
             aria-describedby="library-count"
-            className="h-full min-w-0 flex-1 bg-transparent px-1 text-text outline-none placeholder:text-muted focus-visible:outline-none"
+            className="h-full min-w-0 flex-1 bg-transparent px-1 text-ink outline-none placeholder:text-ink-2 focus-visible:outline-none"
           />
-          <kbd aria-hidden="true" className="mr-1 hidden h-3 items-center border border-border px-[6px] text-[12px] text-muted sm:inline-flex">
+          <kbd aria-hidden="true" className="mr-1 hidden h-3 items-center border border-line px-[6px] text-[12px] text-ink-2 sm:inline-flex">
             /
           </kbd>
         </div>
-        <p id="library-count" role="status" aria-live="polite" className="label mt-1 mb-2 text-muted">
+        <p id="library-count" role="status" aria-live="polite" className="label mt-1 mb-2 text-ink-2">
           {shown.length} {shown.length === 1 ? "component" : "components"}
           {category !== "all" && ` in ${CATEGORIES[category]}`}
           {words.length > 0 && ` matching “${query.trim()}”`}
@@ -137,7 +137,7 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
             ))}
           </ul>
         ) : (
-          <div className="flex justify-center border border-border bg-surface px-2 py-8">
+          <div className="flex justify-center border border-line bg-panel px-2 py-8">
             <EmptyInbox
               title="No components found"
               message={words.length ? `Nothing matches “${query.trim()}”.` : "Nothing in this category yet."}

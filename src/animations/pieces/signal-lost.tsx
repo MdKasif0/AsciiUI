@@ -9,7 +9,7 @@ export const meta = {
   job: "Interaction and states",
   use: "A 404 that locks on when you hover",
   description: "Your code or message on a screen that keeps losing its signal: torn rows, a rolling bar, static. Hover and it locks on. Your own link sits under it as real HTML. For 404s, error pages and empty states.",
-  tags: ["404", "error", "empty state", "glitch", "crt"],
+  tags: ["404", "error", "empty state", "glitch", "retro"],
   aspect: "16 / 9",
   defaultPreset: "signal",
   posterT: 1.3,
