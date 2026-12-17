@@ -14,6 +14,10 @@ import OrbitLoader, { defaults as loaderDefaults, meta as loaderMeta } from "./p
 import SignalLost, { defaults as lostDefaults, meta as lostMeta } from "./pieces/signal-lost";
 import Flashlight, { defaults as flashDefaults, meta as flashMeta } from "./pieces/flashlight";
 import WordmarkAssemble, { defaults as wordmarkDefaults, meta as wordmarkMeta } from "./pieces/wordmark-assemble";
+import MatrixRain, { defaults as rainDefaults, meta as rainMeta } from "./pieces/matrix-rain";
+import Starfield, { defaults as starDefaults, meta as starMeta } from "./pieces/starfield";
+import RippleField, { defaults as rippleDefaults, meta as rippleMeta } from "./pieces/ripple-field";
+import DriftingDunes, { defaults as dunesDefaults, meta as dunesMeta } from "./pieces/drifting-dunes";
 import TerrainWave, { defaults as terrainDefaults, meta as terrainMeta } from "./pieces/terrain-wave";
 import TorusKnot, { defaults as knotDefaults, meta as knotMeta } from "./pieces/torus-knot";
 import PulseWave, { defaults as pulseDefaults, meta as pulseMeta } from "./pieces/pulse-wave";
@@ -44,6 +48,10 @@ export const PIECES: Piece[] = [
   piece(loaderMeta, OrbitLoader, loaderDefaults),
   piece(lostMeta, SignalLost, lostDefaults),
   piece(flashMeta, Flashlight, flashDefaults),
+  piece(rainMeta, MatrixRain, rainDefaults),
+  piece(starMeta, Starfield, starDefaults),
+  piece(rippleMeta, RippleField, rippleDefaults),
+  piece(dunesMeta, DriftingDunes, dunesDefaults),
   piece(terrainMeta, TerrainWave, terrainDefaults, {
     children: h("div", { style: { fontFamily: "var(--font-ui, ui-sans-serif, system-ui, sans-serif)", color: "#F4F1EA" } },
       h("h2", { style: { fontSize: "clamp(28px, 4.5vw, 56px)", lineHeight: 1.04, letterSpacing: "-0.02em", fontWeight: 600, margin: 0 } }, "Built for scale."),
