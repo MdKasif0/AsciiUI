@@ -833,6 +833,781 @@
       }
     },
     {
+      "name": "ranked-bars",
+      "type": "registry:component",
+      "title": "Ranked bars",
+      "description": "A bar chart race: each period the bars ease to new values in eighth-blocks, and rows that change rank slide past each other.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/ranked-bars.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/ranked-bars.tsx"
+        }
+      ],
+      "docs": "Use it like this: <RankedBars title=\"Downloads by plugin (sample data)\" unit=\"k\" periods={[\"2024\", \"2025\", \"2026\"]} data={[{ label: \"quill\", values: [12, 30, 41] }, { label: \"tarn\", values: [25, 28, 33] }, { label: \"fennel\", values: [8, 19, 47] }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "ranked-bars",
+        "category": "Live data",
+        "tags": [
+          "chart",
+          "race",
+          "ranking",
+          "live"
+        ],
+        "usage": "<RankedBars title=\"Downloads by plugin (sample data)\" unit=\"k\" periods={[\"2024\", \"2025\", \"2026\"]} data={[{ label: \"quill\", values: [12, 30, 41] }, { label: \"tarn\", values: [25, 28, 33] }, { label: \"fennel\", values: [8, 19, 47] }]} />",
+        "page": "https://asciiui.site/components/ranked-bars/"
+      }
+    },
+    {
+      "name": "latency-spread",
+      "type": "registry:component",
+      "title": "Latency spread",
+      "description": "Response-time spread per service: p5–p95 whiskers, a p25–p75 box, the median and p99 against your limit. New samples land as dots and settle in.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/latency-spread.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/latency-spread.tsx"
+        }
+      ],
+      "docs": "Use it like this: <LatencySpread ref={latency} limit={300} services={[{ name: \"api\", samples: [38, 41, 44, 52, 61, 140] }, { name: \"search\", samples: [96, 110, 131, 180, 260, 420] }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "latency-spread",
+        "category": "Live data",
+        "tags": [
+          "latency",
+          "status",
+          "percentiles",
+          "live"
+        ],
+        "usage": "<LatencySpread ref={latency} limit={300} services={[{ name: \"api\", samples: [38, 41, 44, 52, 61, 140] }, { name: \"search\", samples: [96, 110, 131, 180, 260, 420] }]} />",
+        "page": "https://asciiui.site/components/latency-spread/"
+      }
+    },
+    {
+      "name": "candles",
+      "type": "registry:component",
+      "title": "Candles",
+      "description": "An OHLC price chart: │ wicks, █ rising and ▒ falling bodies, a price axis with round ticks, the last price as a dashed line and tag, and volume.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/candles.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/candles.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Candles symbol=\"ACME\" tick={livePrice} ohlc={[{ t: \"Mon\", o: 84.2, h: 86.1, l: 83.5, c: 85.7, v: 912000 }, { t: \"Tue\", o: 85.7, h: 86.4, l: 82.9, c: 83.4, v: 1204000 }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "candles",
+        "category": "Live data",
+        "tags": [
+          "finance",
+          "price",
+          "chart",
+          "live"
+        ],
+        "usage": "<Candles symbol=\"ACME\" tick={livePrice} ohlc={[{ t: \"Mon\", o: 84.2, h: 86.1, l: 83.5, c: 85.7, v: 912000 }, { t: \"Tue\", o: 85.7, h: 86.4, l: 82.9, c: 83.4, v: 1204000 }]} />",
+        "page": "https://asciiui.site/components/candles/"
+      }
+    },
+    {
+      "name": "process-monitor",
+      "type": "registry:component",
+      "title": "Process monitor",
+      "description": "A system monitor panel: CPU, memory and swap meters in low, mid and high bands, and a process table you sort by clicking a header. Comes with a seeded demo hook.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/process-monitor.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/process-monitor.tsx"
+        }
+      ],
+      "docs": "Use it like this: <ProcessMonitor sortBy=\"cpu\" rows={8} {...useDemoSystem(7)} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "process-monitor",
+        "category": "Live data",
+        "tags": [
+          "system",
+          "monitor",
+          "devtools",
+          "live"
+        ],
+        "usage": "<ProcessMonitor sortBy=\"cpu\" rows={8} {...useDemoSystem(7)} />",
+        "page": "https://asciiui.site/components/process-monitor/"
+      }
+    },
+    {
+      "name": "log-stream",
+      "type": "registry:component",
+      "title": "Log stream",
+      "description": "A live tail: aligned times, levels in their colours, your filter shown inverted. New lines slide in at the bottom; hover or focus holds the view and counts what arrives.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/log-stream.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/log-stream.tsx"
+        }
+      ],
+      "docs": "Use it like this: <LogStream ref={log} filter=\"timeout\" lines={[{ t: 1765532467120, level: \"info\", source: \"api\", msg: \"GET /v1/orders 200 in 42 ms\" }, { t: 1765532468410, level: \"error\", source: \"billing\", msg: \"card processor timeout after 10 s\" }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "log-stream",
+        "category": "Live data",
+        "tags": [
+          "logs",
+          "status",
+          "terminal",
+          "live"
+        ],
+        "usage": "<LogStream ref={log} filter=\"timeout\" lines={[{ t: 1765532467120, level: \"info\", source: \"api\", msg: \"GET /v1/orders 200 in 42 ms\" }, { t: 1765532468410, level: \"error\", source: \"billing\", msg: \"card processor timeout after 10 s\" }]} />",
+        "page": "https://asciiui.site/components/log-stream/"
+      }
+    },
+    {
+      "name": "bullet-meter",
+      "type": "registry:component",
+      "title": "Bullet meter",
+      "description": "KPIs against their targets: ░ ▒ ▓ bands for poor, ok and good, the value as a solid bar that fills on first view, the target as a tall ┃ mark.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/bullet-meter.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/bullet-meter.tsx"
+        }
+      ],
+      "docs": "Use it like this: <BulletMeter title=\"This month (sample data)\" items={[{ label: \"API calls\", value: 81200, target: 100000, ranges: [50000, 90000, 120000] }, { label: \"Storage\", value: 41.5, target: 50, ranges: [20, 45, 60], unit: \"GB\" }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "bullet-meter",
+        "category": "Live data",
+        "tags": [
+          "kpi",
+          "target",
+          "progress",
+          "dashboard"
+        ],
+        "usage": "<BulletMeter title=\"This month (sample data)\" items={[{ label: \"API calls\", value: 81200, target: 100000, ranges: [50000, 90000, 120000] }, { label: \"Storage\", value: 41.5, target: 50, ranges: [20, 45, 60], unit: \"GB\" }]} />",
+        "page": "https://asciiui.site/components/bullet-meter/"
+      }
+    },
+    {
+      "name": "stat-strip",
+      "type": "registry:component",
+      "title": "Stat strip",
+      "description": "A row of KPI tiles: each value three rows tall and counting up once, its change as ▲ or ▼ in its sign's colour, and a sparkline of its history. Wraps to two columns, then one.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/stat-strip.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/stat-strip.tsx"
+        }
+      ],
+      "docs": "Use it like this: <StatStrip title=\"Last 30 days (sample data)\" metrics={[{ label: \"Revenue\", value: 48200, unit: \"USD\", delta: 12.4, series: [31, 33, 36, 35, 40, 44, 48] }, { label: \"Churn\", value: 2.4, unit: \"%\", delta: -0.3, lowerIsBetter: true }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "stat-strip",
+        "category": "Live data",
+        "tags": [
+          "kpi",
+          "stats",
+          "numbers",
+          "dashboard"
+        ],
+        "usage": "<StatStrip title=\"Last 30 days (sample data)\" metrics={[{ label: \"Revenue\", value: 48200, unit: \"USD\", delta: 12.4, series: [31, 33, 36, 35, 40, 44, 48] }, { label: \"Churn\", value: 2.4, unit: \"%\", delta: -0.3, lowerIsBetter: true }]} />",
+        "page": "https://asciiui.site/components/stat-strip/"
+      }
+    },
+    {
+      "name": "funnel",
+      "type": "registry:component",
+      "title": "Funnel",
+      "description": "Conversion stages as centred bars that narrow by count, the drop between each pair, and the biggest drop marked. Bars fill top to bottom on first view.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/funnel.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/funnel.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Funnel title=\"Signup funnel (sample data)\" stages={[{ label: \"Visited\", count: 48210 }, { label: \"Viewed pricing\", count: 14630 }, { label: \"Started signup\", count: 5120 }, { label: \"Paid\", count: 1180 }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "funnel",
+        "category": "Live data",
+        "tags": [
+          "funnel",
+          "conversion",
+          "growth",
+          "chart"
+        ],
+        "usage": "<Funnel title=\"Signup funnel (sample data)\" stages={[{ label: \"Visited\", count: 48210 }, { label: \"Viewed pricing\", count: 14630 }, { label: \"Started signup\", count: 5120 }, { label: \"Paid\", count: 1180 }]} />",
+        "page": "https://asciiui.site/components/funnel/"
+      }
+    },
+    {
+      "name": "bubble-plot",
+      "type": "registry:component",
+      "title": "Bubble plot",
+      "description": "Points on two axes as bubbles of · • ● sized by value and coloured by group, labels that step aside for each other, log axes and frames that move between years.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/bubble-plot.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/bubble-plot.tsx"
+        }
+      ],
+      "docs": "Use it like this: <BubblePlot title=\"Teams by size and speed (sample data)\" xLabel=\"engineers\" yLabel=\"deploys per week\" xLog points={[{ x: 12, y: 9, size: 3, group: \"startups\", label: \"Pollen\" }, { x: 840, y: 31, size: 40, group: \"enterprise\", label: \"Granary\" }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "bubble-plot",
+        "category": "Live data",
+        "tags": [
+          "scatter",
+          "bubble",
+          "chart",
+          "comparison"
+        ],
+        "usage": "<BubblePlot title=\"Teams by size and speed (sample data)\" xLabel=\"engineers\" yLabel=\"deploys per week\" xLog points={[{ x: 12, y: 9, size: 3, group: \"startups\", label: \"Pollen\" }, { x: 840, y: 31, size: 40, group: \"enterprise\", label: \"Granary\" }]} />",
+        "page": "https://asciiui.site/components/bubble-plot/"
+      }
+    },
+    {
+      "name": "dot-map",
+      "type": "registry:component",
+      "title": "Dot map",
+      "description": "A world map in dots with your places marked by weight, a ping ring from each in turn, and great-circle paths with a dot travelling along them.",
+      "categories": [
+        "component",
+        "live-data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/dot-map.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/dot-map.tsx"
+        }
+      ],
+      "docs": "Use it like this: <DotMap title=\"Our regions (sample data)\" points={[{ lat: 50.1, lon: 8.7, label: \"Frankfurt\", weight: 9 }, { lat: 39.0, lon: -77.5, label: \"Virginia\", weight: 12 }, { lat: 1.35, lon: 103.8, label: \"Singapore\", weight: 6 }]} arcs={[{ from: 1, to: 0 }, { from: 0, to: 2 }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "dot-map",
+        "category": "Live data",
+        "tags": [
+          "map",
+          "world",
+          "locations",
+          "servers"
+        ],
+        "usage": "<DotMap title=\"Our regions (sample data)\" points={[{ lat: 50.1, lon: 8.7, label: \"Frankfurt\", weight: 9 }, { lat: 39.0, lon: -77.5, label: \"Virginia\", weight: 12 }, { lat: 1.35, lon: 103.8, label: \"Singapore\", weight: 6 }]} arcs={[{ from: 1, to: 0 }, { from: 0, to: 2 }]} />",
+        "page": "https://asciiui.site/components/dot-map/"
+      }
+    },
+    {
+      "name": "flow-map",
+      "type": "registry:component",
+      "title": "Flow map",
+      "description": "Your architecture in columns: boxes with a status dot, routed edges that never cross a box, packets at each edge's traffic, and a path that lights up when you click or focus a node.",
+      "categories": [
+        "component",
+        "explainers"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/flow-map.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/flow-map.tsx"
+        }
+      ],
+      "docs": "Use it like this: <FlowMap title=\"How a checkout request flows (sample data)\" nodes={[{ id: \"web\", label: \"Browser\" }, { id: \"api\", label: \"API\", sub: \"3 pods\" }, { id: \"db\", label: \"Postgres\", status: \"warn\" }]} edges={[{ from: \"web\", to: \"api\", rps: 420 }, { from: \"api\", to: \"db\", rps: 260 }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "flow-map",
+        "category": "Explainers",
+        "tags": [
+          "architecture",
+          "diagram",
+          "how it works",
+          "status"
+        ],
+        "usage": "<FlowMap title=\"How a checkout request flows (sample data)\" nodes={[{ id: \"web\", label: \"Browser\" }, { id: \"api\", label: \"API\", sub: \"3 pods\" }, { id: \"db\", label: \"Postgres\", status: \"warn\" }]} edges={[{ from: \"web\", to: \"api\", rps: 420 }, { from: \"api\", to: \"db\", rps: 260 }]} />",
+        "page": "https://asciiui.site/components/flow-map/"
+      }
+    },
+    {
+      "name": "rollout-gates",
+      "type": "registry:component",
+      "title": "Rollout gates",
+      "description": "A staged release: the traffic split, a step ladder, a chart per gate against its limit, and checks that tick one by one, or roll the release back.",
+      "categories": [
+        "component",
+        "explainers"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/rollout-gates.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/rollout-gates.tsx"
+        }
+      ],
+      "docs": "Use it like this: <RolloutGates title=\"Checkout v2 (sample data)\" steps={[1, 5, 25, 50, 100]} gates={[{ name: \"Error rate\", unit: \"%\", limit: 1, series: [0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 1.4, 1.6] }, { name: \"p95 latency\", unit: \" ms\", limit: 300, series: [182, 190, 188, 201, 214, 236, 240, 251] }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "rollout-gates",
+        "category": "Explainers",
+        "tags": [
+          "deploy",
+          "canary",
+          "release",
+          "ci"
+        ],
+        "usage": "<RolloutGates title=\"Checkout v2 (sample data)\" steps={[1, 5, 25, 50, 100]} gates={[{ name: \"Error rate\", unit: \"%\", limit: 1, series: [0.2, 0.3, 0.3, 0.4, 0.5, 0.6, 1.4, 1.6] }, { name: \"p95 latency\", unit: \" ms\", limit: 300, series: [182, 190, 188, 201, 214, 236, 240, 251] }]} />",
+        "page": "https://asciiui.site/components/rollout-gates/"
+      }
+    },
+    {
+      "name": "cache-path",
+      "type": "registry:component",
+      "title": "Cache path",
+      "description": "Requests from regions to an edge cache: hits answer from the edge, misses go on to origin and back; per-path freshness, TTLs draining and the hit ratio from the run.",
+      "categories": [
+        "component",
+        "explainers"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/cache-path.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/cache-path.tsx"
+        }
+      ],
+      "docs": "Use it like this: <CachePath title=\"Edge cache (sample data)\" regions={[\"us-east\", \"eu-west\", \"ap-south\"]} paths={[{ path: \"/\", ttl: 60 }, { path: \"/pricing\", ttl: 120 }, { path: \"/api/plans\", ttl: 10 }]} originMs={180} edgeMs={12} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "cache-path",
+        "category": "Explainers",
+        "tags": [
+          "cdn",
+          "cache",
+          "performance",
+          "edge"
+        ],
+        "usage": "<CachePath title=\"Edge cache (sample data)\" regions={[\"us-east\", \"eu-west\", \"ap-south\"]} paths={[{ path: \"/\", ttl: 60 }, { path: \"/pricing\", ttl: 120 }, { path: \"/api/plans\", ttl: 10 }]} originMs={180} edgeMs={12} />",
+        "page": "https://asciiui.site/components/cache-path/"
+      }
+    },
+    {
+      "name": "job-queue",
+      "type": "registry:component",
+      "title": "Job queue",
+      "description": "Background jobs: a queue of slots, workers with progress bars, failures that back off 2 s, 4 s, 8 s in a retry lane and a dead-letter box, with live counters.",
+      "categories": [
+        "component",
+        "explainers"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/job-queue.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/job-queue.tsx"
+        }
+      ],
+      "docs": "Use it like this: <JobQueue title=\"Image pipeline (sample data)\" workers={3} rate={1.2} failRate={0.2} maxRetries={3} labels={[\"resize image\", \"send email\", \"export csv\"]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "job-queue",
+        "category": "Explainers",
+        "tags": [
+          "queue",
+          "jobs",
+          "workers",
+          "retries"
+        ],
+        "usage": "<JobQueue title=\"Image pipeline (sample data)\" workers={3} rate={1.2} failRate={0.2} maxRetries={3} labels={[\"resize image\", \"send email\", \"export csv\"]} />",
+        "page": "https://asciiui.site/components/job-queue/"
+      }
+    },
+    {
+      "name": "git-graph",
+      "type": "registry:component",
+      "title": "Git graph",
+      "description": "Commit history as lanes, one colour per branch, merges curving in and out, short ids, authors and [tags]; new commits drop in at the top.",
+      "categories": [
+        "component",
+        "explainers"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/git-graph.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/git-graph.tsx"
+        }
+      ],
+      "docs": "Use it like this: <GitGraph title=\"Release history (sample data)\" commits={[{ id: \"9f3c2a1\", parents: [\"4be81d0\", \"c71a9e2\"], branch: \"main\", message: \"Merge search\", tag: \"v1.4.0\" }, { id: \"c71a9e2\", parents: [\"4be81d0\"], branch: \"feat/search\", message: \"Add search\" }, { id: \"4be81d0\", parents: [], branch: \"main\", message: \"First release\" }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "git-graph",
+        "category": "Explainers",
+        "tags": [
+          "git",
+          "changelog",
+          "history",
+          "release notes"
+        ],
+        "usage": "<GitGraph title=\"Release history (sample data)\" commits={[{ id: \"9f3c2a1\", parents: [\"4be81d0\", \"c71a9e2\"], branch: \"main\", message: \"Merge search\", tag: \"v1.4.0\" }, { id: \"c71a9e2\", parents: [\"4be81d0\"], branch: \"feat/search\", message: \"Add search\" }, { id: \"4be81d0\", parents: [], branch: \"main\", message: \"First release\" }]} />",
+        "page": "https://asciiui.site/components/git-graph/"
+      }
+    },
+    {
+      "name": "display-title",
+      "type": "registry:component",
+      "title": "Display title",
+      "description": "A headline in an original 5×7 pixel font, as dots, solid blocks or a box-line stroke, scaled to fit and revealed once: decode, print, burn or rise.",
+      "categories": [
+        "component",
+        "lettering"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/display-title.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/display-title.tsx"
+        }
+      ],
+      "docs": "Use it like this: <DisplayTitle text=\"Launch day\" face=\"block\" reveal=\"burn\" align=\"center\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "display-title",
+        "category": "Lettering",
+        "tags": [
+          "headline",
+          "hero",
+          "launch",
+          "letters"
+        ],
+        "usage": "<DisplayTitle text=\"Launch day\" face=\"block\" reveal=\"burn\" align=\"center\" />",
+        "page": "https://asciiui.site/components/display-title/"
+      }
+    },
+    {
+      "name": "split-flap",
+      "type": "registry:component",
+      "title": "Split-flap board",
+      "description": "A departure-board sign: every cell flips through its charset in order to the next message, one column after another, then holds.",
+      "categories": [
+        "component",
+        "lettering"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/split-flap.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/split-flap.tsx"
+        }
+      ],
+      "docs": "Use it like this: <SplitFlap cols={14} messages={[\"Doors 6 pm\", \"Talks 7 pm\", [\"Gate 4\", \"On time\"]]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "split-flap",
+        "category": "Lettering",
+        "tags": [
+          "announcement",
+          "event",
+          "board",
+          "sign"
+        ],
+        "usage": "<SplitFlap cols={14} messages={[\"Doors 6 pm\", \"Talks 7 pm\", [\"Gate 4\", \"On time\"]]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/split-flap/"
+      }
+    },
+    {
+      "name": "status-ticker",
+      "type": "registry:component",
+      "title": "Status ticker",
+      "description": "A strip of news or status that loops without a seam, labels in their tone's colour, ◆ between items; it eases to a stop on hover or focus.",
+      "categories": [
+        "component",
+        "lettering"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/status-ticker.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/status-ticker.tsx"
+        }
+      ],
+      "docs": "Use it like this: <StatusTicker live items={[{ label: \"Status\", text: \"All systems normal\", tone: \"good\" }, { label: \"New\", text: \"Dark mode is here\", href: \"/changelog\" }, { label: \"Maintenance\", text: \"Sunday 02:00–03:00 UTC\", tone: \"warn\" }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "status-ticker",
+        "category": "Lettering",
+        "tags": [
+          "news",
+          "status",
+          "marquee",
+          "promo"
+        ],
+        "usage": "<StatusTicker live items={[{ label: \"Status\", text: \"All systems normal\", tone: \"good\" }, { label: \"New\", text: \"Dark mode is here\", href: \"/changelog\" }, { label: \"Maintenance\", text: \"Sunday 02:00–03:00 UTC\", tone: \"warn\" }]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/status-ticker/"
+      }
+    },
+    {
+      "name": "countdown",
+      "type": "registry:component",
+      "title": "Countdown",
+      "description": "Days, hours, minutes and seconds to a launch in big block digits; each changing digit rolls up, and at zero the done text burns in.",
+      "categories": [
+        "component",
+        "lettering"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/countdown.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/countdown.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Countdown to=\"2027-03-01T17:00:00Z\" doneText=\"We are live\" /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "countdown",
+        "category": "Lettering",
+        "tags": [
+          "launch",
+          "event",
+          "timer",
+          "countdown"
+        ],
+        "usage": "<Countdown to=\"2027-03-01T17:00:00Z\" doneText=\"We are live\" /> {/* sample data */}",
+        "page": "https://asciiui.site/components/countdown/"
+      }
+    },
+    {
+      "name": "credits-roll",
+      "type": "registry:component",
+      "title": "Credits roll",
+      "description": "Credits that scroll up under a fade: roles right-aligned in dim against a centre gutter, names to the left, a short rule between sections.",
+      "categories": [
+        "component",
+        "lettering"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/credits-roll.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/credits-roll.tsx"
+        }
+      ],
+      "docs": "Use it like this: <CreditsRoll title=\"Thank you\" sections={[{ role: \"Design\", names: [\"Ada Moreno\", \"Kenji Sato\"] }, { role: \"Engineering\", names: [\"Lena Brandt\", \"Omar Haddad\", \"Priya Rao\"] }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "credits-roll",
+        "category": "Lettering",
+        "tags": [
+          "credits",
+          "contributors",
+          "sponsors",
+          "thanks"
+        ],
+        "usage": "<CreditsRoll title=\"Thank you\" sections={[{ role: \"Design\", names: [\"Ada Moreno\", \"Kenji Sato\"] }, { role: \"Engineering\", names: [\"Lena Brandt\", \"Omar Haddad\", \"Priya Rao\"] }]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/credits-roll/"
+      }
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:component",
+      "title": "File tree",
+      "description": "A project's structure with ├── └── branch lines, folders that open and close from the keyboard, notes in a dim column and a highlighted path.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/file-tree.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/file-tree.tsx"
+        }
+      ],
+      "docs": "Use it like this: <FileTree defaultOpen={2} tree={[{ name: \"my-site\", children: [{ name: \"app\", note: \"your routes live here\", children: [{ name: \"page.tsx\", highlight: true }] }, { name: \"package.json\" }] }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "file-tree",
+        "category": "Interface",
+        "tags": [
+          "files",
+          "docs",
+          "readme",
+          "tree"
+        ],
+        "usage": "<FileTree defaultOpen={2} tree={[{ name: \"my-site\", children: [{ name: \"app\", note: \"your routes live here\", children: [{ name: \"page.tsx\", highlight: true }] }, { name: \"package.json\" }] }]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/file-tree/"
+      }
+    },
+    {
+      "name": "diff-view",
+      "type": "registry:component",
+      "title": "Diff view",
+      "description": "A line diff with old and new line numbers, removed lines in --ascii-4, added in --ascii-2, changed words inverted, a Copy button and an optional replay of the edit.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/diff-view.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/diff-view.tsx"
+        }
+      ],
+      "docs": "Use it like this: <DiffView language=\"ts\" play before={\"const total = price * qty;\nreturn total;\"} after={\"const total = price * qty * (1 + tax);\nreturn round(total);\"} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "diff-view",
+        "category": "Interface",
+        "tags": [
+          "diff",
+          "code",
+          "changelog",
+          "review"
+        ],
+        "usage": "<DiffView language=\"ts\" play before={\"const total = price * qty;\nreturn total;\"} after={\"const total = price * qty * (1 + tax);\nreturn round(total);\"} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/diff-view/"
+      }
+    },
+    {
+      "name": "keycaps",
+      "type": "registry:component",
+      "title": "Keycaps",
+      "description": "Keyboard shortcuts as drawn keycaps sized to their labels, ⌘ or Ctrl by platform; press one and its keys press down and flash.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/keycaps.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/keycaps.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Keycaps shortcuts={[{ keys: [\"Mod\", \"K\"], label: \"Open search\" }, { keys: [\"Mod\", \"Shift\", \"P\"], label: \"Command palette\" }, { keys: [\"?\"], label: \"Show all shortcuts\" }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "keycaps",
+        "category": "Interface",
+        "tags": [
+          "shortcuts",
+          "keyboard",
+          "docs",
+          "onboarding"
+        ],
+        "usage": "<Keycaps shortcuts={[{ keys: [\"Mod\", \"K\"], label: \"Open search\" }, { keys: [\"Mod\", \"Shift\", \"P\"], label: \"Command palette\" }, { keys: [\"?\"], label: \"Show all shortcuts\" }]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/keycaps/"
+      }
+    },
+    {
+      "name": "stepper",
+      "type": "registry:component",
+      "title": "Stepper",
+      "description": "Steps joined by a line that fills with ━ as you move on, ✓ on done steps and the current one marked ◉; across, or down on narrow screens.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/stepper.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/stepper.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Stepper steps={[{ label: \"Account\", status: \"done\" }, { label: \"Workspace\", status: \"done\" }, { label: \"Invite team\", status: \"current\", note: \"2 of 5 sent\" }, { label: \"Billing\", status: \"todo\" }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "stepper",
+        "category": "Interface",
+        "tags": [
+          "steps",
+          "onboarding",
+          "checkout",
+          "progress"
+        ],
+        "usage": "<Stepper steps={[{ label: \"Account\", status: \"done\" }, { label: \"Workspace\", status: \"done\" }, { label: \"Invite team\", status: \"current\", note: \"2 of 5 sent\" }, { label: \"Billing\", status: \"todo\" }]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/stepper/"
+      }
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:component",
+      "title": "Toast stack",
+      "description": "Notifications as character boxes: the title in the top border, the body inside, and a bar in the bottom border that drains as time runs out.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/toast-stack.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/toast-stack.tsx"
+        }
+      ],
+      "docs": "Use it like this: // Render the stack once, then call toast() from anywhere:\n<ToastStack position=\"bottom-right\" />\nconst { toast } = useToast();\ntoast({ title: \"Saved\", body: \"Your changes are live.\", tone: \"success\" }); // sample data\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "toast-stack",
+        "category": "Interface",
+        "tags": [
+          "toast",
+          "notification",
+          "alert",
+          "feedback"
+        ],
+        "usage": "// Render the stack once, then call toast() from anywhere:\n<ToastStack position=\"bottom-right\" />\nconst { toast } = useToast();\ntoast({ title: \"Saved\", body: \"Your changes are live.\", tone: \"success\" }); // sample data",
+        "page": "https://asciiui.site/components/toast-stack/"
+      }
+    },
+    {
       "name": "fluid-hero",
       "type": "registry:component",
       "title": "Fluid hero",
