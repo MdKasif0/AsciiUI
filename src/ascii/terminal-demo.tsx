@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Terminal install demo · https://asciiui.site/components/terminal-demo
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 

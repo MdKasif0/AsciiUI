@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Scramble reveal · https://asciiui.site/animations/scramble-reveal
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AsciiStage, ease, pieceStage, type FieldContext, type PieceProps } from "../runtime/ascii-stage";

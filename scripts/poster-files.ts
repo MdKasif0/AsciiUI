@@ -2,6 +2,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { stripHeader } from "../src/lib/license.ts";
 
 export const root = process.cwd();
 export const postersDir = join(root, "public", "posters");
@@ -13,8 +14,11 @@ export type Manifest = { pieces: Record<string, { source: string; files: string[
 export const pieceSlugs = () => readdirSync(piecesDir).filter((f) => f.endsWith(".tsx")).map((f) => f.slice(0, -4)).sort();
 const source = (slug: string) => readFileSync(join(piecesDir, `${slug}.tsx`), "utf8");
 
-/** sha256 of the piece's source file (line endings normalised), so a checkout on any OS gives the same hash. */
-export const sourceHash = (slug: string) => createHash("sha256").update(source(slug).replace(/\r\n/g, "\n")).digest("hex").slice(0, 16);
+/**
+ * sha256 of the piece's source file (line endings normalised, so a checkout on any OS gives the same hash), without its
+ * licence header: the header never changes a frame.
+ */
+export const sourceHash = (slug: string) => createHash("sha256").update(stripHeader(source(slug).replace(/\r\n/g, "\n"))).digest("hex").slice(0, 16);
 
 /** The glyph styles, read from the runtime: each canvas piece gets a poster per style for the grid's style row. */
 export const styleNames = () =>
@@ -32,3 +36,15 @@ export const posterFiles = (slug: string) => [...(isDomPiece(slug) ? [""] : ["",
 export function readManifest(): Manifest {
   try { return JSON.parse(readFileSync(manifestPath, "utf8")) as Manifest; } catch { return { pieces: {} }; }
 }
+
+/**
+ * A short hash of each piece's poster images, which the site adds to their URLs (?v=…). Posters keep their file names
+ * when they are made again, and the host caches /posters for a year, so a new image needs a new URL.
+ */
+export const versionsPath = join(root, "src", "animations", "poster-versions.json");
+export const posterVersions = () => Object.fromEntries(pieceSlugs().map((slug) => {
+  const h = createHash("sha256");
+  for (const f of posterFiles(slug)) h.update(readFileSync(join(postersDir, f)));
+  return [slug, h.digest("hex").slice(0, 8)];
+}));
+export const versionsText = () => JSON.stringify(posterVersions(), null, 2) + "\n";

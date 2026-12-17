@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+// AsciiUI · Sparkline · https://asciiui.site/components/sparkline
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 const TICKS = "▁▂▃▄▅▆▇█";
 

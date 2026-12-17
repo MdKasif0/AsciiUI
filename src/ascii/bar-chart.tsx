@@ -1,4 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
+// AsciiUI · Bar chart · https://asciiui.site/components/bar-chart
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 /** Left-aligned eighths of a cell, ▏ (1/8) to ▉ (7/8): the end of a bar lands within an eighth of its value. */
 const EIGHTHS = "▏▎▍▌▋▊▉";

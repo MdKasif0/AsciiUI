@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Block progress bar · https://asciiui.site/components/block-progress-bar
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 

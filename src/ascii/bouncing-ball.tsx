@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Bouncing ball · https://asciiui.site/components/bouncing-ball
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 

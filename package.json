@@ -6,12 +6,18 @@
   "scripts": {
     "predev": "node scripts/llms.ts",
     "dev": "next dev",
-    "prebuild": "node scripts/check-posters.ts && node scripts/registry.ts && pnpm registry:build && node scripts/registry.ts --built && node scripts/llms.ts && node scripts/embed.ts",
+    "prebuild": "node scripts/check-posters.ts && node scripts/registry.ts && pnpm registry:build && node scripts/registry.ts --built && node scripts/llms.ts && node scripts/embed.ts && node scripts/check-prompts.ts",
     "build": "next build && node scripts/postbuild.ts",
     "preview": "node scripts/preview.ts",
+    "deploy": "pnpm build && wrangler deploy",
+    "preview:cf": "wrangler dev",
     "lint": "eslint",
     "check:prompts": "node scripts/check-prompts.ts",
     "check:posters": "node scripts/check-posters.ts",
+    "posters:versions": "node scripts/check-posters.ts --write-versions",
+    "license:headers": "node scripts/license-headers.ts",
+    "stats": "node scripts/stats.ts",
+    "test:visual": "node scripts/test-visual.ts",
     "posters": "node scripts/posters.ts",
     "registry": "node scripts/registry.ts",
     "registry:build": "shadcn build",
@@ -25,6 +31,7 @@
     "react-dom": "19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.0",
     "@tailwindcss/turbopack": "4.3.5",
     "@types/node": "^24.19.5",
     "@types/react": "^19",
@@ -36,7 +43,8 @@
     "shadcn": "^4.24.1",
     "tailwindcss": "4.3.5",
     "typescript": "^5",
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "wrangler": "^4.174.0"
   },
   "packageManager": "pnpm@11.29.1"
 }

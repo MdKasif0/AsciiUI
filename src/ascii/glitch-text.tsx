@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Glitch text · https://asciiui.site/components/glitch-text
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 

@@ -12,7 +12,8 @@ import { join } from "node:path";
 import { build, type InlineConfig } from "vite";
 import { pieceSlugs, readPieceMeta } from "../src/lib/animation-meta.ts";
 import { META } from "../src/ascii/meta.ts";
-import { componentScriptName } from "../src/lib/install.ts";
+import { SITE, componentScriptName } from "../src/lib/install.ts";
+import { licenseHeader } from "../src/lib/license.ts";
 
 const root = process.cwd(), out = join(root, "public", "v1"), tmp = join(root, "node_modules", ".cache", "asciiui-embed");
 const slugs = pieceSlugs();
@@ -37,6 +38,16 @@ const shared: InlineConfig = {
 // "use client" means nothing outside Next: drop the warning about it.
 const quiet = (level: string, log: { code?: string }, next: (level: string, log: unknown) => void) => { if (log.code !== "MODULE_LEVEL_DIRECTIVE") next(level, log); };
 
+// The licence header on every file the script tag serves (minifying drops the source's own comments). Shared chunks
+// hold the engine and Preact (MIT, https://preactjs.com), which stands in for React.
+const componentOf = (name: string) => META.find((m) => componentScriptName(m.slug, slugs) === name);
+const banner = (chunk: { name: string; isEntry: boolean }) => {
+  const c = chunk.isEntry ? componentOf(chunk.name) : undefined;
+  return (chunk.isEntry && slugs.includes(chunk.name) ? licenseHeader(readPieceMeta(chunk.name).name, `${SITE}/animations/${chunk.name}`)
+    : c ? licenseHeader(c.name, `${SITE}/components/${c.slug}`)
+    : licenseHeader("Script tag runtime (includes Preact, MIT)", `${SITE}/install`)).trimEnd();
+};
+
 // One small entry per piece: the piece's file and its defaults, handed to the shared mount().
 for (const slug of slugs) writeFileSync(join(tmp, `${slug}.ts`), [
   `import Piece, { defaults } from ${JSON.stringify(join(root, "src", "animations", "pieces", `${slug}.tsx`))};`,
@@ -55,7 +66,7 @@ await build({
   build: {
     outDir: out, emptyOutDir: false, minify: true, target: "es2022", copyPublicDir: false,
     lib: { entry: Object.fromEntries(entries.map((s) => [s, join(tmp, `${s}.ts`)])), formats: ["es"], fileName: (_f, name) => `pieces/${name}.js` },
-    rolldownOptions: { onLog: quiet as never, output: { chunkFileNames: "chunks/[name]-[hash].js" } },
+    rolldownOptions: { onLog: quiet as never, output: { chunkFileNames: "chunks/[name]-[hash].js", banner } },
   },
 });
 
@@ -66,6 +77,7 @@ await build({
   build: {
     outDir: out, emptyOutDir: false, minify: true, target: "es2022", copyPublicDir: false,
     lib: { entry: join(root, "src", "embed", "asciiui.ts"), formats: ["es"], fileName: () => "asciiui.js" },
+    rolldownOptions: { output: { banner: licenseHeader("Script tag loader", `${SITE}/install`).trimEnd() } },
   },
 });
 
@@ -87,4 +99,7 @@ const sized = (prefix: string) => chunks.filter((c) => c.f.startsWith(prefix)).r
 const core = loader + sized("ascii-stage");
 console.log(`embed: public/v1, gzipped: core ${kb(core)} (loader asciiui.js ${kb(loader)} + engine ${kb(sized("ascii-stage"))}), React stand-in preact/compat ${kb(sized("mount"))}, media field ${kb(sized("media-field"))} (only for media pieces); all shared chunks ${kb(engine)}`);
 console.log(`embed: each piece on top: ${slugs.map((s) => `${s} ${kb(report.pieces[s])}`).join(", ")}`);
-if (core > 15 * 1024) { console.error(`embed: the core is ${kb(core)} gzipped, over the 15 KB budget`); process.exit(1); }
+// The budget is for code: the licence header each file starts with (required, about 0.2 KB) is not counted.
+const code = (p: string) => gzipSync(readFileSync(p, "utf8").replace(/^(\/\/[^\n]*\n)+/, ""), { level: 9 }).length;
+const coreCode = code(join(out, "asciiui.js")) + chunks.filter((c) => c.f.startsWith("ascii-stage")).reduce((s, c) => s + code(join(out, "chunks", c.f)), 0);
+if (coreCode > 15 * 1024) { console.error(`embed: the core's code is ${kb(coreCode)} gzipped (without the licence headers), over the 15 KB budget`); process.exit(1); }

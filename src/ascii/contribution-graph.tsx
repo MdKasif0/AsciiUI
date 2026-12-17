@@ -1,4 +1,6 @@
 import { Fragment, type CSSProperties } from "react";
+// AsciiUI · Contribution graph · https://asciiui.site/components/contribution-graph
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 /** Nothing recorded, then four levels of activity. A day with no entry at all is left blank. */
 const LEVELS = ["·", "░", "▒", "▓", "█"];

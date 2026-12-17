@@ -6,6 +6,7 @@ import { lazyPiece, posterSrc, STYLE_LABELS, STYLE_NAMES, type PieceMeta } from 
 import { PALETTES, PRESETS, type PaletteName, type PresetName, type StyleName } from "@/animations/runtime/ascii-stage";
 import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
+import { track } from "@/lib/analytics";
 import { buttonClasses } from "@/components/ui/Button";
 import { CHILDREN, buildAnimationPrompt, usage, type PromptFile } from "@/lib/animation-prompt";
 import { PACKAGE_MANAGERS, installCommand, registryName, scriptTag, type PackageManager } from "@/lib/install";
@@ -118,7 +119,9 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
   const canvas = () => [...(stage.current?.querySelectorAll("canvas") ?? [])].pop();
   const save = (blob: Blob, name: string) => { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
   const base = convert ? `ascii-${(picked?.name ?? "art").replace(/\.[^.]+$/, "")}` : slug;
-  const png = () => canvas()?.toBlob((b) => b && save(b, `${base}.png`), "image/png");
+  // Events carry the slug; Scramble reveal is also a component, so the piece sends its registry name (scripts/stats.ts).
+  const eventSlug = registryName("animation", slug);
+  const png = () => canvas()?.toBlob((b) => { if (!b) return; save(b, `${base}.png`); track("export_png", eventSlug); }, "image/png");
   // A dropped file plays under its own name; a sample keeps its address on this site.
   const pick = (p: Picked) => {
     setPicked(p); setPaused(false); setSeek(undefined);
@@ -131,7 +134,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
     if (!c || rec !== "idle" || !format) return;
     const r = new MediaRecorder(c.captureStream(60), { mimeType: format.type, videoBitsPerSecond: 8e6 }), parts: Blob[] = [];
     r.ondataavailable = (e) => e.data.size && parts.push(e.data);
-    r.onstop = () => { setRec("idle"); save(new Blob(parts, { type: format.type.split(";")[0] }), `${base}.${format.ext}`); };
+    r.onstop = () => { setRec("idle"); save(new Blob(parts, { type: format.type.split(";")[0] }), `${base}.${format.ext}`); track("export_webm", eventSlug); };
     // The stage only draws while it is on screen, so bring it into view first.
     stage.current?.scrollIntoView({ block: "nearest", behavior: "instant" });
     setPaused(false); setSeek(undefined); setRec("rec"); r.start(); setTimeout(() => r.stop(), 6000);
@@ -158,7 +161,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
     if (c.kind === "text") return <Row key={c.key} label={c.label}><input data-control={c.key} aria-label={c.label} className={input} value={String(v ?? "")} onChange={(e) => set(c.key, e.target.value)} /></Row>;
     if (c.kind === "media" && convert) return null; // the drop zone above the stage takes the file
     if (c.kind === "media") {
-      const take = (f?: File) => { if (!f) return; setMedia((m) => ({ ...m, [c.key]: f })); set(c.key, `/media/${f.name}`); };
+      const take = (f?: File) => { if (!f) return; setMedia((m) => ({ ...m, [c.key]: f })); set(c.key, `/media/${f.name}`); track("convert_used", eventSlug); };
       return (
         <Row key={c.key} label={c.label} value={media[c.key]?.name}>
           <label onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); take(e.dataTransfer.files[0]); }}
@@ -261,9 +264,9 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
             {TABS.map(([t, label]) => <button key={t} role="tab" aria-selected={tab === t} type="button" className={quiet(tab === t)} onClick={() => setTab(t)}>{label}</button>)}
             {/* ml-auto: the copy button sits at the end, and on its own line when the tabs fill a phone's width */}
             <span className="ml-auto flex">
-              {tab === "install" && <CopyButton variant="quiet" text={install} label="Copy command" announce="Install command copied" dialogTitle="Copy this command" />}
-              {tab === "html" && <CopyButton variant="quiet" text={html} label="Copy HTML" announce="HTML copied" dialogTitle="Copy this HTML" />}
-              {tab === "prompt" && <CopyButton variant="quiet" text={prompt} label="Copy prompt" announce="Prompt copied" dialogTitle="Copy this prompt" />}
+              {tab === "install" && <CopyButton variant="quiet" text={install} label="Copy command" announce="Install command copied" dialogTitle="Copy this command" event={{ name: "copy_install", slug: eventSlug }} />}
+              {tab === "html" && <CopyButton variant="quiet" text={html} label="Copy HTML" announce="HTML copied" dialogTitle="Copy this HTML" event={{ name: "copy_html", slug: eventSlug }} />}
+              {tab === "prompt" && <CopyButton variant="quiet" text={prompt} label="Copy prompt" announce="Prompt copied" dialogTitle="Copy this prompt" event={{ name: "copy_prompt", slug: eventSlug }} />}
               {tab === "code" && <CopyButton variant="quiet" text={files[file].source} label={`Copy ${files[file].path.split("/").pop()}`} announce="File copied" dialogTitle="Copy this file" />}
               {tab === "usage" && <CopyButton variant="quiet" text={snippet} label="Copy usage" announce="Usage copied" dialogTitle="Copy this usage" />}
             </span>

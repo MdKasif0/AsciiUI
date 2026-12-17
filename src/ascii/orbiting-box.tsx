@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Orbiting box · https://asciiui.site/components/orbiting-box
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 

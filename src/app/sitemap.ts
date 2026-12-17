@@ -16,6 +16,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...pieceSlugs().map((slug) => ({ url: `${site.url}/animations/${slug}/`, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${site.url}/install/`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site.url}/convert/`, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${site.url}/license/`, changeFrequency: "yearly", priority: 0.3 },
+    { url: `${site.url}/privacy/`, changeFrequency: "yearly", priority: 0.3 },
     ...(CHANNELS.mcp ? [{ url: `${site.url}/mcp/`, changeFrequency: "monthly" as const, priority: 0.6 }] : []),
   ];
 }

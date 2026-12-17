@@ -1,4 +1,6 @@
 import { Fragment, type CSSProperties, type ReactNode } from "react";
+// AsciiUI · Terminal window · https://asciiui.site/components/terminal-window
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 type Cell = [text: string, opacity: number];
 

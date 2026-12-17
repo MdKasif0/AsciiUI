@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Koi pond · https://asciiui.site/animations/koi-pond
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useMemo, useRef } from "react";
 import { AsciiStage, pieceStage, type FieldContext, type PieceProps } from "../runtime/ascii-stage";

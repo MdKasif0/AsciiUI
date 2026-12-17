@@ -1,4 +1,6 @@
 import type { CSSProperties } from "react";
+// AsciiUI · Uptime bars · https://asciiui.site/components/uptime-bars
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 export type UptimeStatus = "up" | "degraded" | "down";
 export type UptimeDay = { date: string; status: UptimeStatus };

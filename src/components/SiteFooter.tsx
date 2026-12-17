@@ -50,9 +50,14 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
-                <a href={`${site.github}/blob/main/LICENSE`} target="_blank" rel="noopener noreferrer" className={`${link} inline-block py-[4px]`}>
-                  MIT licence ↗
-                </a>
+                <Link href="/license/" className={`${link} inline-block py-[4px]`}>
+                  Licence
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy/" className={`${link} inline-block py-[4px]`}>
+                  Privacy
+                </Link>
               </li>
             </ul>
           </nav>
@@ -60,7 +65,7 @@ export function SiteFooter() {
           <div className="lg:col-span-2">
             <h2 className="label mb-1 text-ink">Colophon</h2>
             <p className="text-small text-ink-2">
-              Set in Instrument Sans, with the art in JetBrains Mono. A static site: no sign-up, no cookies, no tracking.
+              Set in Instrument Sans, with the art in JetBrains Mono. A static site: no sign-up and no cookies. It counts page views and copies, nothing about you.
             </p>
           </div>
         </div>

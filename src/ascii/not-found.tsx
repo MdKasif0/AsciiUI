@@ -1,4 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
+// AsciiUI · 404 screen · https://asciiui.site/components/not-found
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 // Original block numerals. Shadow and the dithered hole are added in code.
 const ART = String.raw`

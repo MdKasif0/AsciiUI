@@ -24,7 +24,23 @@ line of the files the copy prompt carries.
 - **Runtime.** `asciiui-core v1.2.0` (light backdrops, `blend`, `transparent`, the Printed
   page preset, `stageOf(canvas).text()`), `asciiui-media v1.2.0` (inverts brightness on
   paper; a `.mov` file with no type plays as video; no error after dispose).
-  `asciiui-stage` stays v1.1.0. Frames on dark backgrounds are unchanged.
+  Both keep the licence header from v1.1.1, and `asciiui-stage` stays v1.1.1. Frames on dark
+  backgrounds are unchanged.
+
+## 2026-12-17 — Licence, Cloudflare, screenshot tests, privacy-friendly analytics
+
+- **Licence on every piece.** Every file you copy or install carries a two-line MIT
+  header, and every detail page says the same under its title, linking to a new
+  plain-English `/license` page with the third-party licences. Runtime v1.1.1
+  (`asciiui-core`, `asciiui-stage`, `asciiui-media`): the header is the only change.
+- **Hosting moves to Cloudflare** (Workers Static Assets), with long caching for hashed
+  files, short caching for HTML, registry JSON and llms.txt, and CORS for `/r`, `/v1`
+  and llms files. Poster URLs now carry a content hash.
+- **Screenshot tests.** Playwright checks every detail page, the copy prompt, the
+  registry, the script tag and the reduced-motion poster on every pull request.
+- **Analytics without cookies.** Umami counts page views and copies, nothing about
+  you (`/privacy`). A "Most copied" order and "Popular" tags appear once there are
+  enough copies.
 
 ## 2026-12-17 — Four install channels
 

@@ -12,6 +12,10 @@ their AI coding tool, and gets that exact component in their own website.
   `pnpm preview` serves it (`next start` does not work with a static export).
 - No database, no auth, no server code (route handlers, server actions,
   middleware/proxy, ISR), no UI kit.
+- Hosting: Cloudflare Workers Static Assets serving `out/` (`wrangler.jsonc`, no Worker
+  script). Headers in `public/_headers`, redirects in `public/_redirects` (Cloudflare
+  syntax: no trailing `!`). `pnpm run deploy` builds and deploys; `.github/workflows/
+  deploy.yml` deploys every push to main. `DEPLOY.md` has the one-time manual steps.
 - Fonts: JetBrains Mono variable (ASCII art and code) and Instrument Sans
   variable (everything else), both self-hosted via `next/font/local` from
   `src/fonts/`, each with its `OFL.txt`. Never switch JetBrains Mono to the
@@ -30,6 +34,22 @@ their AI coding tool, and gets that exact component in their own website.
    stays in Components; a scene or background goes to Animations. When one
    moves, list it in `src/lib/moved.ts`, keep a redirect page at its old URL and
    a line in `public/_redirects` (check:prompts checks all three).
+5. Every file a user receives (components, pieces, runtime) carries the two-line
+   licence header from `src/lib/license.ts`, right after its first statement (and
+   after a runtime file's version line): the shadcn CLI deletes comments above the
+   first statement. `pnpm license:headers` writes it; check:prompts checks it in the
+   sources, every prompt, every registry item and every script-tag file. Posters'
+   source hashes ignore it.
+6. Analytics are Umami, with no cookies and no personal data: page views and only the
+   events in `src/lib/analytics.ts`, each with a slug. A new event needs a line on
+   `/privacy` (the page's types fail without one). Never show raw counts: `pnpm stats`
+   (local only, key in `.env.local`) writes `src/data/popularity.json` with an order
+   and the top 10%, and the site hides "Most copied" and "Popular" under 200 copies.
+7. `pnpm test:visual` (Playwright) compares every detail page with its baseline in
+   `tests/__screenshots__/<platform>/` and tests the prompt, registry, script tag and
+   reduced-motion poster. It runs on pull requests (`visual.yml`), never in the
+   deploy. After an approved visual change: `pnpm test:visual --update` locally (darwin)
+   and the "update baselines" label on the pull request (linux), then re-run Visual tests.
 
 ## Design rules
 
@@ -102,7 +122,7 @@ interface text, no uppercase labels).
   `export *` in a "use client" file), so pieces import only `../runtime/ascii-stage`.
   Each file's version line comes second, after its first statement (the shadcn CLI
   strips comments above a file's first statement): `// asciiui-core v1.2.0`,
-  `// asciiui-stage v1.1.0`, `// asciiui-media v1.2.0`. It lets a prompt say to skip a
+  `// asciiui-stage v1.1.1`, `// asciiui-media v1.2.0`. It lets a prompt say to skip a
   file the user already has: bump it whenever the file changes. The core holds the 10 styles
   (Classic, Detailed, Blocks, Braille, Round dots, Dither, Tiles, Bricks, Phosphor,
   Sparse), the palettes, the 10 presets (`PRESETS`), callouts, `createRenderer` (the
@@ -208,8 +228,11 @@ so they cannot drift. `src/lib/install.ts` holds their names, URLs and commands
   `asciiui.js` (`src/embed/asciiui.ts`, the `<ascii-piece>` element and loader, no
   engine), `pieces/<slug>.js` (the piece's own file, unchanged, through
   `src/embed/mount.ts`; components too, under their own slug) and shared `chunks/`. React is aliased to preact/compat there,
-  so no piece is rewritten for it. Never a breaking change under `/v1/`. CORS for it
-  is in `public/_headers`. Guides: `/install/`. Every animation page has an HTML tab.
+  so no piece is rewritten for it. Never a breaking change under `/v1/`. CORS and
+  cache rules for it are in `public/_headers`: a year for hashed files (`/_next/static`,
+  `/v1/chunks`, `/posters`, whose URLs carry `?v=` from `src/animations/
+  poster-versions.json`), a day for `/v1/asciiui.js` and `/v1/pieces/*` (they keep
+  their names), five minutes for `/r/*` and `llms*.txt`. Guides: `/install/`. Every animation page has an HTML tab.
 - MCP server: `packages/mcp` (npm `asciiui-mcp`, stdio, MCP TypeScript SDK v2). It reads
   `llms-full.txt` and `/r/*.json` at run time, so it needs no release when pieces
   change. Setup page: `/mcp/`.

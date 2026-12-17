@@ -6,6 +6,7 @@ import { JOBS, lazyPiece, STYLE_LABELS, STYLE_NAMES, type Job, type Piece, type 
 import type { StyleName } from "@/animations/runtime/ascii-stage";
 import { PieceCard } from "@/components/animations/PieceCard";
 import { cn } from "@/lib/cn";
+import { POPULARITY_READY, byCopies } from "@/lib/popularity";
 
 /** Short ids for the URL: ?j=hero. */
 export const JOB_IDS: Record<Job, string> = { "Hero backgrounds": "hero", "Brand and content": "brand", "Transitions and loaders": "transitions", "Interaction and states": "interaction" };
@@ -16,7 +17,7 @@ export type CatalogEntry = { meta: PieceMeta; defaults: Record<string, unknown> 
 
 export function Gallery({ catalog }: { catalog: CatalogEntry[] }) {
   const params = useSearchParams(), s = params.get("s") ?? "";
-  return <GalleryView catalog={catalog} initialQuery={params.get("q") ?? ""} initialJob={jobFromId(params.get("j")) ?? "all"} initialStyle={STYLE_NAMES.includes(s as StyleName) ? s : ""} />;
+  return <GalleryView catalog={catalog} initialQuery={params.get("q") ?? ""} initialJob={jobFromId(params.get("j")) ?? "all"} initialStyle={STYLE_NAMES.includes(s as StyleName) ? s : ""} initialSort={POPULARITY_READY && params.get("sort") === "copied"} />;
 }
 
 function matches(p: Piece, words: string[]) {
@@ -36,15 +37,16 @@ function Chip({ on, onClick, children, count }: { on: boolean; onClick: () => vo
   );
 }
 
-export function GalleryView({ catalog, initialQuery, initialJob, initialStyle }: { catalog: CatalogEntry[]; initialQuery: string; initialJob: Job | "all"; initialStyle: string }) {
+export function GalleryView({ catalog, initialQuery, initialJob, initialStyle, initialSort = false }: { catalog: CatalogEntry[]; initialQuery: string; initialJob: Job | "all"; initialStyle: string; initialSort?: boolean }) {
+  const [copied, setCopied] = useState(initialSort);
   const pieces = useMemo(() => catalog.map(lazyPiece), [catalog]);
   const [query, setQuery] = useState(initialQuery), [job, setJob] = useState<Job | "all">(initialJob), [style, setStyle] = useState(initialStyle);
   const search = useRef<HTMLInputElement>(null);
 
   // All three in the URL, replaced in place: no history entry per keystroke.
-  const sync = (q: string, j: Job | "all", s: string) => {
+  const sync = (q: string, j: Job | "all", s: string, c = copied) => {
     const url = new URL(window.location.href);
-    for (const [k, v] of [["q", q.trim() ? q : ""], ["j", j === "all" ? "" : JOB_IDS[j]], ["s", s]] as const) {
+    for (const [k, v] of [["q", q.trim() ? q : ""], ["j", j === "all" ? "" : JOB_IDS[j]], ["s", s], ["sort", c ? "copied" : ""]] as const) {
       if (v) url.searchParams.set(k, v);
       else url.searchParams.delete(k);
     }
@@ -66,7 +68,8 @@ export function GalleryView({ catalog, initialQuery, initialJob, initialStyle }:
 
   const words = useMemo(() => query.toLowerCase().split(/\s+/).filter(Boolean), [query]);
   const found = useMemo(() => pieces.filter((p) => matches(p, words)), [pieces, words]);
-  const shown = job === "all" ? found : found.filter((p) => p.meta.job === job);
+  const inJob = job === "all" ? found : found.filter((p) => p.meta.job === job);
+  const shown = copied ? byCopies(inJob, "animation", (p) => p.meta.slug) : inJob;
   const count = (j: Job) => found.filter((p) => p.meta.job === j).length;
 
   return (
@@ -86,6 +89,7 @@ export function GalleryView({ catalog, initialQuery, initialJob, initialStyle }:
           </label>
         </div>
         <div role="group" aria-label="Show every piece in a style" className="-mx-2 flex gap-1 overflow-x-auto px-2 sm:mx-0 sm:flex-wrap sm:px-0">
+          {POPULARITY_READY && <Chip on={copied} onClick={() => (setCopied(!copied), sync(query, job, style, !copied))}>Most copied</Chip>}
           <Chip on={!style} onClick={() => (setStyle(""), sync(query, job, ""))}>Each piece&apos;s own look</Chip>
           {STYLE_NAMES.map((s) => <Chip key={s} on={style === s} onClick={() => (setStyle(s), sync(query, job, s))}>{STYLE_LABELS[s]}</Chip>)}
         </div>

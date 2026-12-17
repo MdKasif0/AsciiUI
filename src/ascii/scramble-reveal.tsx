@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Scramble reveal · https://asciiui.site/components/scramble-reveal
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 

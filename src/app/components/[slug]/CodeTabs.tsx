@@ -2,10 +2,11 @@
 
 import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { CopyButton } from "@/components/CopyButton";
+import type { EventName } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 
 /** A tab's text, or several (one per package manager) with a switch between them. */
-export type Tab = { id: string; label: string; text: string; hint: string; variants?: { id: string; text: string }[] };
+export type Tab = { id: string; label: string; text: string; hint: string; variants?: { id: string; text: string }[]; event?: { name: EventName; slug: string } };
 
 /** Install / Prompt / Code / Usage. Arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern). */
 export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string; className?: string }) {
@@ -51,7 +52,7 @@ export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string;
             </button>
           ))}
         </div>
-        <CopyButton key={`${tab.id}-${variant}`} size="sm" text={textOf(tab)} label={`Copy ${tab.label.toLowerCase()}`} announce={`${tab.label} copied`} dialogTitle={`${name}: ${tab.label}`} />
+        <CopyButton key={`${tab.id}-${variant}`} size="sm" text={textOf(tab)} label={`Copy ${tab.label.toLowerCase()}`} announce={`${tab.label} copied`} dialogTitle={`${name}: ${tab.label}`} event={tab.event} />
       </div>
       {tabs.map((t, i) => (
         <div key={t.id} role="tabpanel" id={`${base}-panel-${t.id}`} aria-labelledby={`${base}-tab-${t.id}`} hidden={i !== active}>

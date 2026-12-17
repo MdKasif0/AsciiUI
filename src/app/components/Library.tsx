@@ -6,6 +6,7 @@ import { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "@/ascii/me
 import EmptyInbox from "@/ascii/empty-inbox";
 import { ComponentCard, hairlineGrid } from "@/components/library/ComponentCard";
 import { cn } from "@/lib/cn";
+import { POPULARITY_READY, byCopies } from "@/lib/popularity";
 
 type Category = AsciiCategory | "all";
 type LibraryProps = { prompts: Record<string, string> };
@@ -16,7 +17,7 @@ const isCategory = (c: string | null): c is AsciiCategory => !!c && c in CATEGOR
 export function Library({ prompts }: LibraryProps) {
   const params = useSearchParams();
   const c = params.get("c");
-  return <LibraryView prompts={prompts} initialQuery={params.get("q") ?? ""} initialCategory={isCategory(c) ? c : "all"} />;
+  return <LibraryView prompts={prompts} initialQuery={params.get("q") ?? ""} initialCategory={isCategory(c) ? c : "all"} initialSort={POPULARITY_READY && params.get("sort") === "copied" ? "copied" : "library"} />;
 }
 
 /** Every word must appear in the name, description, category or tags. */
@@ -25,8 +26,9 @@ function matches(meta: AsciiMeta, words: string[]) {
   return words.every((w) => hay.includes(w));
 }
 
-export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryProps & { initialQuery: string; initialCategory: Category }) {
+export function LibraryView({ prompts, initialQuery, initialCategory, initialSort = "library" }: LibraryProps & { initialQuery: string; initialCategory: Category; initialSort?: "library" | "copied" }) {
   const [query, setQuery] = useState(initialQuery);
+  const [sort, setSort] = useState(initialSort);
   const [category, setCategory] = useState<Category>(initialCategory);
   const search = useRef<HTMLInputElement>(null);
 
@@ -37,10 +39,19 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
     else url.searchParams.delete("q");
     if (c !== "all") url.searchParams.set("c", c);
     else url.searchParams.delete("c");
+    if (sort === "copied") url.searchParams.set("sort", "copied");
+    else url.searchParams.delete("sort");
     window.history.replaceState(null, "", url.pathname + url.search);
   };
   const changeQuery = (q: string) => (setQuery(q), sync(q, category));
   const changeCategory = (c: Category) => (setCategory(c), sync(query, c));
+  const changeSort = (s: "library" | "copied") => {
+    setSort(s);
+    const url = new URL(window.location.href);
+    if (s === "copied") url.searchParams.set("sort", "copied");
+    else url.searchParams.delete("sort");
+    window.history.replaceState(null, "", url.pathname + url.search);
+  };
 
   // "/" focuses search unless the visitor is already typing somewhere.
   useEffect(() => {
@@ -58,7 +69,8 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
 
   const words = useMemo(() => query.toLowerCase().split(/\s+/).filter(Boolean), [query]);
   const found = useMemo(() => META.filter((m) => matches(m, words)), [words]);
-  const shown = category === "all" ? found : found.filter((m) => m.category === category);
+  const filtered = category === "all" ? found : found.filter((m) => m.category === category);
+  const shown = sort === "copied" ? byCopies(filtered, "component", (m) => m.slug) : filtered;
   const counts = useMemo(() => {
     const n: Record<string, number> = { all: found.length };
     for (const m of found) n[m.category] = (n[m.category] ?? 0) + 1;
@@ -122,11 +134,19 @@ export function LibraryView({ prompts, initialQuery, initialCategory }: LibraryP
             /
           </kbd>
         </div>
-        <p id="library-count" role="status" aria-live="polite" className="label mt-1 mb-2 text-ink-2">
-          {shown.length} {shown.length === 1 ? "component" : "components"}
-          {category !== "all" && ` in ${CATEGORIES[category]}`}
-          {words.length > 0 && ` matching “${query.trim()}”`}
-        </p>
+        <div className="mt-1 mb-2 flex items-center justify-between gap-2">
+          <p id="library-count" role="status" aria-live="polite" className="label text-ink-2">
+            {shown.length} {shown.length === 1 ? "component" : "components"}
+            {category !== "all" && ` in ${CATEGORIES[category]}`}
+            {words.length > 0 && ` matching “${query.trim()}”`}
+          </p>
+          {POPULARITY_READY && (
+            <button type="button" aria-pressed={sort === "copied"} onClick={() => changeSort(sort === "copied" ? "library" : "copied")}
+              className={cn("h-3 border px-1 text-[13px] transition-colors duration-150", sort === "copied" ? "border-ink bg-ink text-stage" : "border-line text-ink-2 hover:border-ink hover:text-ink")}>
+              Most copied
+            </button>
+          )}
+        </div>
 
         {shown.length > 0 ? (
           <ul className={hairlineGrid("grid-cols-1 sm:grid-cols-2 lg:grid-cols-3")}>

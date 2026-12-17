@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · 3D logo · https://asciiui.site/animations/logo-3d
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AsciiStage, pieceStage, type FieldContext, type PieceProps } from "../runtime/ascii-stage";

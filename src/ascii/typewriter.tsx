@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Typewriter · https://asciiui.site/components/typewriter
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
 

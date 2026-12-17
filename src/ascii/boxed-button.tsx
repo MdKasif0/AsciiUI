@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Boxed button · https://asciiui.site/components/boxed-button
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useState, type ButtonHTMLAttributes, type CSSProperties, type ReactNode } from "react";
 

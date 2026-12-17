@@ -1,0 +1,35 @@
+# Screenshot and content tests on every pull request (never in the deploy). They run in Playwright's own Linux image
+# so fonts render the same every time, against the baselines in tests/__screenshots__/linux. When a change is meant
+# to look different, run "Visual baselines" on the branch to refresh them, look at the new images, and commit.
+name: Visual tests
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  visual:
+    name: Visual tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:visual
+      # The report shows each failed screenshot as expected, actual and diff images.
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14

@@ -1,4 +1,6 @@
 "use client";
+// AsciiUI · Horizon grid · https://asciiui.site/animations/horizon-grid
+// MIT licence. Free for personal and commercial use. No credit needed.
 
 import { useEffect, useMemo, useRef, type ReactNode } from "react";
 import { AsciiStage, pieceStage, type FieldContext, type PieceProps } from "../runtime/ascii-stage";

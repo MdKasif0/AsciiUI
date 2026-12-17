@@ -47,13 +47,18 @@ pnpm build          # writes out/ (and out/og.png, the social image)
 pnpm preview        # serves out/ on http://localhost:3000, like a static host
 ```
 
-Deploy `out/` to any static host. Checks:
+It's hosted on Cloudflare (Workers Static Assets): `pnpm run deploy` builds and
+uploads, and every push to `main` deploys through GitHub Actions. The first setup
+is in [DEPLOY.md](DEPLOY.md). Checks:
 
 ```bash
 pnpm lint
 pnpm exec tsc --noEmit
-pnpm check:prompts  # every copy prompt contains its files byte for byte
-pnpm check:posters  # every animated piece has posters made from its current source
+pnpm check:prompts   # every copy prompt contains its files byte for byte, with the licence header
+pnpm check:posters   # every animated piece has posters made from its current source
+pnpm test:visual     # builds, then screenshot and content tests (Playwright, your installed Chrome)
+pnpm test:visual --update   # refresh the screenshot baselines after you approve a change
+pnpm stats           # before a deploy: "Most copied" order from Umami (needs .env.local)
 ```
 
 `pnpm build` runs `check:posters` first and stops if a poster is missing or out
@@ -123,7 +128,7 @@ copied into the visitor's project with every piece, so it stays readable.
   keeping its hue, and leaves out glow, scanlines and grain. A piece that draws the
   picture's own colours (true colour) keeps them.
 - Each runtime file's second line is its version (`// asciiui-core v1.2.0`,
-  `// asciiui-stage v1.1.0`, `// asciiui-media v1.2.0`): the copy prompt tells the AI to
+  `// asciiui-stage v1.1.1`, `// asciiui-media v1.2.0`): the copy prompt tells the AI to
   keep an existing copy with the same line. Bump it whenever the file changes.
 - Where a browser lacks a feature it degrades quietly: no `ctx.filter`
   (older Safari) means a softer glow from two smoothed scalings; no WebM
@@ -193,4 +198,12 @@ Type: JetBrains Mono, self-hosted from the official release
 ## Licence
 
 Code and components: [MIT](LICENSE). Use the components in any project,
-commercial or not. The JetBrains Mono font files keep their own licence (OFL 1.1).
+commercial or not, with no credit needed; keep the two-line header in each file.
+The fonts keep their own licence (OFL 1.1). The plain-English version, with every
+third-party licence, is at [asciiui.site/license](https://asciiui.site/license/).
+
+## Privacy
+
+The site counts page views and a few clicks (copy, install, export) with Umami: no
+cookies, no personal data. Exactly what is sent is at
+[asciiui.site/privacy](https://asciiui.site/privacy/).

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Button, type ButtonProps } from "@/components/ui/Button";
+import { track, type EventName } from "@/lib/analytics";
 
 type CopyButtonProps = Omit<ButtonProps, "onClick" | "children" | "active"> & {
   /** The finished text, passed in ready-made so the clipboard write happens inside the click itself. */
@@ -13,6 +14,8 @@ type CopyButtonProps = Omit<ButtonProps, "onClick" | "children" | "active"> & {
   announce?: string;
   /** Title of the fallback dialog. */
   dialogTitle?: string;
+  /** Counted on click (src/lib/analytics.ts): the copy then works, or the fallback dialog opens. */
+  event?: { name: EventName; slug: string };
 };
 
 /**
@@ -21,7 +24,7 @@ type CopyButtonProps = Omit<ButtonProps, "onClick" | "children" | "active"> & {
  * a check mark and a word, never a colour change.
  * If the write fails, opens a dialog with the text selected for a manual copy.
  */
-export function CopyButton({ text, getText, label = "Copy", announce = "Copied to clipboard", dialogTitle = "Copy this text", ...props }: CopyButtonProps) {
+export function CopyButton({ text, getText, label = "Copy", announce = "Copied to clipboard", dialogTitle = "Copy this text", event, ...props }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
   const [fallback, setFallback] = useState<string | null>(null);
@@ -34,6 +37,7 @@ export function CopyButton({ text, getText, label = "Copy", announce = "Copied t
 
   const copy = () => {
     const value = getText ? getText() : (text ?? "");
+    if (event) track(event.name, event.slug);
     const fail = () => setFallback(value);
     try {
       if (!navigator.clipboard?.writeText) return fail();

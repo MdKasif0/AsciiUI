@@ -1,8 +1,8 @@
-# AsciiUI: host redirects, read by Netlify and Cloudflare Pages. One rule per line: from, to, status; # starts a comment.
+# AsciiUI: host redirects, read by Cloudflare Workers Static Assets (and Netlify). One rule per line: from, to, status; # starts a comment.
 # Missing paths need no rule: the host serves 404.html (the static export writes it) with a 404 status.
 
 # Animated scenes that moved from Components to Animations (src/lib/moved.ts).
-/components/matrix-rain /animations/matrix-rain/ 301!
-/components/starfield /animations/starfield/ 301!
-/components/ripple-field /animations/ripple-field/ 301!
-/components/drifting-dunes /animations/drifting-dunes/ 301!
+/components/matrix-rain /animations/matrix-rain/ 301
+/components/starfield /animations/starfield/ 301
+/components/ripple-field /animations/ripple-field/ 301
+/components/drifting-dunes /animations/drifting-dunes/ 301

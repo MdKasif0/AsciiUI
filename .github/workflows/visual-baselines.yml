@@ -1,0 +1,53 @@
+# Refreshes the Linux screenshot baselines on a branch, after you've approved a visual change. Either add the label
+# "update baselines" to the pull request, or run it from the Actions tab ("Run workflow", pick the branch). It commits
+# tests/__screenshots__/linux to the branch and takes the label off; review the images in the pull request, then
+# re-run "Visual tests" (a commit made by this workflow doesn't start other workflows). It never runs on main.
+name: Visual baselines
+
+on:
+  workflow_dispatch:
+  pull_request:
+    types: [labeled]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  baselines:
+    # Same-repository pull requests only: a fork's pull request gets no write access.
+    if: >-
+      (github.event_name == 'workflow_dispatch' && github.ref != 'refs/heads/main') ||
+      (github.event.label.name == 'update baselines' && github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    container:
+      image: mcr.microsoft.com/playwright:v1.66.0-noble
+      options: --user 1001
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test:visual --update
+      - name: Commit the new baselines
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add tests/__screenshots__/linux
+          git diff --cached --quiet && echo "Baselines unchanged." && exit 0
+          git commit -m "Refresh the Linux screenshot baselines"
+          git push
+      - name: Take the label off
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >-
+          curl -sS -X DELETE -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json"
+          "https://api.github.com/repos/${{ github.repository }}/issues/${{ github.event.pull_request.number }}/labels/update%20baselines"
