@@ -46,6 +46,9 @@ export const CONTROLS: Record<string, Control[]> = {
     { key: "ink", kind: "range", min: 0, max: 2, step: 0.05, label: "Ink" },
     { key: "swirl", kind: "range", min: 0, max: 2, step: 0.05, label: "Swirl" },
     { key: "idle", kind: "range", min: 0, max: 2, step: 0.05, label: "Idle currents" },
+    { key: "fade", kind: "range", min: 0, max: 2, step: 0.05, label: "Trail fade" },
+    { key: "viscosity", kind: "range", min: 0, max: 2, step: 0.05, label: "Viscosity" },
+    { key: "autopilot", kind: "toggle", label: "Autopilot pen" },
   ],
   medusa: [
     { key: "tentacles", kind: "range", min: 4, max: 24, step: 1, label: "Tentacles" },
@@ -275,5 +278,20 @@ export const CONTROLS: Record<string, Control[]> = {
   "reaction-diffusion": [
     { key: "text", kind: "text", label: "Text" },
     { key: "pattern", kind: "select", options: ["coral", "spots", "maze", "worms"], label: "Pattern" },
+  ],
+  "ignite-title": [
+    { key: "text", kind: "text", label: "Text" },
+    { key: "replay", kind: "select", options: ["hover", "never", "loop"], label: "Replay" },
+    { key: "weight", kind: "range", min: 400, max: 900, step: 100, label: "Weight" },
+  ],
+  "image-dissolve": [
+    { key: "holdSeconds", kind: "range", min: 1, max: 10, step: 0.5, label: "Hold (seconds)" },
+    { key: "direction", kind: "select", options: ["radial", "left", "up"], label: "Sweep" },
+    { key: "crop", kind: "select", options: ["cover", "contain"], label: "Crop" },
+  ],
+  "scroll-morph": [
+    { key: "progressSource", kind: "select", options: ["time", "scroll"], label: "Progress" },
+    { key: "scrollLength", kind: "range", min: 0.5, max: 2, step: 0.25, label: "Scroll per stage (screens)" },
+    { key: "ink", kind: "colour", label: "Word colour" },
   ],
 };

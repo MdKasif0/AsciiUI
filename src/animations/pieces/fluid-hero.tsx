@@ -31,13 +31,21 @@ export type FluidHeroProps = PieceProps & {
   swirl?: number;
   /** Strength of the slow currents that run when no one is stirring, 0 to 2. 0: still until touched. */
   idle?: number;
+  /** How fast the ink trail cools, 0 (lingers) to 2 (gone quickly). */
+  fade?: number;
+  /** How thick the fluid is, 0 (runny, keeps swirling) to 2 (syrupy, settles fast). */
+  viscosity?: number;
+  /** A pen that draws slow loops through the fluid while no one is touching it. */
+  autopilot?: boolean;
+  /** A box in % of the stage ({ x, y, w, h }) where ink fades faster, so text over it stays readable. */
+  safeArea?: { x: number; y: number; w: number; h: number };
   /** For screen readers: the stage is decorative, your children carry the content. */
   ariaLabel?: string;
 };
 
-export const defaults = { clearArea: "left", colors: ["#141A4A", "#4B5BFF", "#B98CFF", "#FFF0FA"], ink: 1, swirl: 1, idle: 1 } as const;
+export const defaults = { clearArea: "left", colors: ["#141A4A", "#4B5BFF", "#B98CFF", "#FFF0FA"], ink: 1, swirl: 1, idle: 1, fade: 1, viscosity: 1, autopilot: true } as const;
 
-type Live = Required<Pick<FluidHeroProps, "clearArea" | "colors" | "ink" | "swirl" | "idle">> & { color?: string };
+type Live = Required<Pick<FluidHeroProps, "clearArea" | "colors" | "ink" | "swirl" | "idle" | "fade" | "viscosity" | "autopilot">> & { color?: string; safeArea?: FluidHeroProps["safeArea"] };
 /** The children's box as fractions of the hero: left, top, right, bottom. */
 type Box = readonly [number, number, number, number];
 type Touch = { x: number; y: number; inside: boolean; down: boolean };
@@ -51,8 +59,8 @@ const mixHex = (a: number[], b: number[], k: number) => a.map((v, i) => v + (b[i
  * then slowly relaxes back. Strokes also leave a hot trail that cools.
  */
 function createFluid() {
-  let W = 0, H = 0, u = new Float32Array(0), v = u, u0 = u, v0 = u, mx = u, my = u, m0 = u, heat = u, h0 = u, p = u, div = u, curl = u, calm = u;
-  let N = new Float32Array(0), simT = 0, shape = 0, area = "", last: Touch | null = null, wasDown = false;
+  let W = 0, H = 0, u = new Float32Array(0), v = u, u0 = u, v0 = u, mx = u, my = u, m0 = u, heat = u, h0 = u, p = u, div = u, curl = u, calm = u, safe = u;
+  let N = new Float32Array(0), simT = 0, shape = 0, area = "", safeKey = "", last: Touch | null = null, wasDown = false, away = 0;
   const at = (x: number, y: number) => y * W + x;
   const smooth = (a: number, b: number, x: number) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
 
@@ -66,13 +74,22 @@ function createFluid() {
     }
     area = box ? box.join() : "";
   }
+  /** 1 inside the safe area (feathered), where ink cools fast; 0 elsewhere. */
+  function safeIn(sa: Live["safeArea"]) {
+    safeKey = sa ? `${sa.x},${sa.y},${sa.w},${sa.h}` : "";
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (!sa) { safe[at(x, y)] = 0; continue; }
+      const fx = (x / W) * 100, fy = (y / H) * 100, dx = Math.max(sa.x - fx, 0, fx - sa.x - sa.w), dy = Math.max(sa.y - fy, 0, fy - sa.y - sa.h);
+      safe[at(x, y)] = 1 - smooth(0, 6, Math.hypot(dx, dy));
+    }
+  }
   function init(ratio: number) {
     const scale = Math.sqrt(12000 / ratio);
     W = Math.max(48, Math.round(scale)); H = Math.max(32, Math.round(scale * ratio));
     const n = W * H, f = () => new Float32Array(n);
-    u = f(); v = f(); u0 = f(); v0 = f(); mx = f(); my = f(); m0 = f(); heat = f(); h0 = f(); p = f(); div = f(); curl = f(); calm = f();
+    u = f(); v = f(); u0 = f(); v0 = f(); mx = f(); my = f(); m0 = f(); heat = f(); h0 = f(); p = f(); div = f(); curl = f(); calm = f(); safe = f();
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { mx[at(x, y)] = x; my[at(x, y)] = y; }
-    simT = 0; area = "?";
+    simT = 0; area = "?"; safeKey = "?";
   }
   function splat(cx: number, cy: number, fx: number, fy: number, r: number, hot: number) {
     const r2 = r * r, x0 = Math.max(1, Math.floor(cx - 3 * r)), x1 = Math.min(W - 2, Math.ceil(cx + 3 * r));
@@ -108,6 +125,14 @@ function createFluid() {
       splat(touch.x * W + Math.cos(a) * 3, touch.y * H + Math.sin(a) * 3, Math.cos(a) * 220 * o.ink, Math.sin(a) * 220 * o.ink, W * 0.02, 0.8);
     }
     wasDown = touch.down; last = { ...touch };
+    // Autopilot: after a second and a half with no one in, a pen draws a slow figure of eight, away from the text.
+    away = touch.inside ? 0 : away + dt;
+    if (o.autopilot && away > 1.5) {
+      const w = (Math.PI * 2) / 14, cx = o.clearArea === "left" ? 0.7 : 0.5, rx = o.clearArea === "left" ? 0.2 : 0.32;
+      const pen = (s: number) => [(cx + rx * Math.sin(w * s)) * W, (0.5 + 0.28 * Math.sin(2 * w * s) * 0.9) * H];
+      const [x1, y1] = pen(t), [x0, y0] = pen(t - dt), ramp = Math.min(1, (away - 1.5) / 2);
+      splat(x1, y1, (x1 - x0) * 22 * o.ink * ramp, (y1 - y0) * 22 * o.ink * ramp, W * 0.02, 0.11 * o.ink * ramp);
+    }
 
     // Vorticity confinement: keeps the curls that make it read as liquid.
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = at(x, y); curl[i] = (v[i + 1] - v[i - 1] - u[i + W] + u[i - W]) * 0.5; }
@@ -118,14 +143,16 @@ function createFluid() {
     }
     // Advect velocity, then make it divergence free (Jacobi pressure solve).
     u0.set(u); v0.set(v);
-    advect(u, u0, dt, 0.995); advect(v, v0, dt, 0.995);
+    const keep = 1 - 0.005 * Math.max(0, o.viscosity);
+    advect(u, u0, dt, keep); advect(v, v0, dt, keep);
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = at(x, y); div[i] = -0.5 * (u[i + 1] - u[i - 1] + v[i + W] - v[i - W]); p[i] = 0; }
     for (let it = 0; it < 14; it++) for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = at(x, y); p[i] = (div[i] + p[i - 1] + p[i + 1] + p[i - W] + p[i + W]) * 0.25; }
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = at(x, y); u[i] -= 0.5 * (p[i + 1] - p[i - 1]); v[i] -= 0.5 * (p[i + W] - p[i - W]); }
     // Carry the smoke's coordinates and the trail on the flow; the coordinates ease home over ten seconds or so.
     u0.set(u); v0.set(v);
     m0.set(mx); advect(mx, m0, dt, 1); m0.set(my); advect(my, m0, dt, 1);
-    h0.set(heat); advect(heat, h0, dt, 0.97);
+    h0.set(heat); advect(heat, h0, dt, 1 - 0.03 * Math.max(0, o.fade));
+    if (safeKey) for (let i = 0; i < heat.length; i++) heat[i] *= 1 - 0.12 * safe[i];
     const home = 1 - Math.exp(-dt / 9);
     for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) { const i = at(x, y); mx[i] += (x - mx[i]) * home; my[i] += (y - my[i]) * home; }
   }
@@ -136,6 +163,8 @@ function createFluid() {
       const { cols, rows, aspect, lum, r, g, b, depth, layer, t, fbm } = c, ratio = rows / aspect / cols;
       if (!W || Math.abs(ratio - shape) / shape > 0.06) { shape = ratio; init(ratio); }
       if (area !== (box ? box.join() : "")) clearBehind(box);
+      const sa = o.safeArea;
+      if (safeKey !== (sa ? `${sa.x},${sa.y},${sa.w},${sa.h}` : "")) safeIn(sa);
       const target = Math.max(simT, t);
       for (let k = 0; k < 2 && simT + 1 / 60 <= target; k++) { simT += 1 / 60; step(1 / 60, o, touch, simT); }
       if (target - simT > 0.2) simT = target - 0.2; // after a pause, don't try to catch up
@@ -157,7 +186,7 @@ function createFluid() {
         for (let x = 0; x < cols; x++, i++) {
           const n = N[i], g = Math.sin(n * 4.6), nb = (dx: number, dy: number) => Math.sin(N[Math.min(rows - 1, Math.max(0, y + dy)) * cols + Math.min(cols - 1, Math.max(0, x + dx))] * 4.6);
           const slope = Math.hypot(nb(1, 0) - nb(-1, 0), (nb(0, 1) - nb(0, -1)) * 1.6) * 0.5, dist = Math.abs(g) / Math.max(slope, 0.02);
-          const sx = ((x + 0.5) / cols) * W, q = sample(calm, sx, sy), hot = Math.min(1, sample(heat, sx, sy));
+          const sx = ((x + 0.5) / cols) * W, q = Math.max(sample(calm, sx, sy), safeKey ? sample(safe, sx, sy) * 0.6 : 0), hot = Math.min(1, sample(heat, sx, sy));
           const vein = (1 - smooth(0.2, 0.85, dist)) * (0.45 + 0.55 * smooth(-0.25, 0.35, n)), body = smooth(0.15, 0.6, n) * 0.13;
           const base = Math.max(vein * 0.92, body) * (1 - 0.82 * q);
           const l = Math.min(1, base + hot * (0.2 + 0.6 * base) * (1 - 0.5 * q));

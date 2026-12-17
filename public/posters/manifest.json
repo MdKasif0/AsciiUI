@@ -205,7 +205,7 @@
       ]
     },
     "fluid-hero": {
-      "source": "106509cfbf9ba6ce",
+      "source": "8090d913c326d4f4",
       "files": [
         "fluid-hero.webp",
         "fluid-hero-classic.webp",
@@ -270,6 +270,40 @@
         "horizon-grid-phosphor.webp",
         "horizon-grid-sparse.webp",
         "horizon-grid-light.webp"
+      ]
+    },
+    "ignite-title": {
+      "source": "9b79159730a4c34f",
+      "files": [
+        "ignite-title.webp",
+        "ignite-title-classic.webp",
+        "ignite-title-detailed.webp",
+        "ignite-title-blocks.webp",
+        "ignite-title-braille.webp",
+        "ignite-title-dots.webp",
+        "ignite-title-dither.webp",
+        "ignite-title-tiles.webp",
+        "ignite-title-bricks.webp",
+        "ignite-title-phosphor.webp",
+        "ignite-title-sparse.webp",
+        "ignite-title-light.webp"
+      ]
+    },
+    "image-dissolve": {
+      "source": "d945b875a710a492",
+      "files": [
+        "image-dissolve.webp",
+        "image-dissolve-classic.webp",
+        "image-dissolve-detailed.webp",
+        "image-dissolve-blocks.webp",
+        "image-dissolve-braille.webp",
+        "image-dissolve-dots.webp",
+        "image-dissolve-dither.webp",
+        "image-dissolve-tiles.webp",
+        "image-dissolve-bricks.webp",
+        "image-dissolve-phosphor.webp",
+        "image-dissolve-sparse.webp",
+        "image-dissolve-light.webp"
       ]
     },
     "koi-pond": {
@@ -542,6 +576,23 @@
         "scramble-reveal-phosphor.webp",
         "scramble-reveal-sparse.webp",
         "scramble-reveal-light.webp"
+      ]
+    },
+    "scroll-morph": {
+      "source": "964fa5dbd95adf9b",
+      "files": [
+        "scroll-morph.webp",
+        "scroll-morph-classic.webp",
+        "scroll-morph-detailed.webp",
+        "scroll-morph-blocks.webp",
+        "scroll-morph-braille.webp",
+        "scroll-morph-dots.webp",
+        "scroll-morph-dither.webp",
+        "scroll-morph-tiles.webp",
+        "scroll-morph-bricks.webp",
+        "scroll-morph-phosphor.webp",
+        "scroll-morph-sparse.webp",
+        "scroll-morph-light.webp"
       ]
     },
     "signal-lost": {

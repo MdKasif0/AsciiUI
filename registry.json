@@ -2395,6 +2395,131 @@
         "page": "https://asciiui.site/animations/reaction-diffusion/",
         "poster": "https://asciiui.site/posters/reaction-diffusion.webp"
       }
+    },
+    {
+      "name": "ignite-title",
+      "type": "registry:component",
+      "title": "Ignite title",
+      "description": "Your headline in large block letters, cut from your site's own font. Heat starts at the base of the letters and burns upward through a fire field, then dies down to embers glowing along the outlines, and the title stays readable, brightest at its edges. Replays on hover or focus, loops, or plays once. The real text stays in the page for screen readers and search.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/ignite-title.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/ignite-title.tsx"
+        }
+      ],
+      "docs": "Import IgniteTitle from your components folder (ascii/pieces/ignite-title) and place <IgniteTitle />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "ignite-title",
+        "job": "Brand and content",
+        "use": "A launch headline that catches fire, then settles",
+        "tags": [
+          "text",
+          "headline",
+          "fire",
+          "launch",
+          "brand",
+          "hover",
+          "title"
+        ],
+        "aspect": "16 / 9",
+        "component": "IgniteTitle",
+        "page": "https://asciiui.site/animations/ignite-title/",
+        "poster": "https://asciiui.site/posters/ignite-title.webp"
+      }
+    },
+    {
+      "name": "image-dissolve",
+      "type": "registry:component",
+      "title": "Image dissolve",
+      "description": "A gallery or portfolio hero from your own images. Each one holds in glyphs, then the next grows in dot by dot through an ordered-dither sweep that runs left, up or out from the pointer. Captions fade with the change; arrow keys and swipes move between images. Images are read in the browser and never uploaded.",
+      "categories": [
+        "animation",
+        "transitions-and-loaders"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-media.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/image-dissolve.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/image-dissolve.tsx"
+        }
+      ],
+      "docs": "Import ImageDissolve from your components folder (ascii/pieces/image-dissolve) and place <ImageDissolve />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "image-dissolve",
+        "job": "Transitions and loaders",
+        "use": "Your images, dissolving dot by dot",
+        "tags": [
+          "image",
+          "gallery",
+          "portfolio",
+          "transition",
+          "dither",
+          "carousel",
+          "media"
+        ],
+        "aspect": "16 / 9",
+        "component": "ImageDissolve",
+        "page": "https://asciiui.site/animations/image-dissolve/",
+        "poster": "https://asciiui.site/posters/image-dissolve.webp"
+      }
+    },
+    {
+      "name": "scroll-morph",
+      "type": "registry:component",
+      "title": "Scroll morph",
+      "description": "A storytelling section of two to four stages, each a word or an image of your own. The stage stays put while the page scrolls past it; between stages its glyphs scramble, then resolve cell by cell from the centre out, tied to the scroll position, so scrolling back runs it in reverse. Captions and a progress row follow along, and keyboard scrolling works as well as a wheel or a thumb.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-media.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/scroll-morph.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/scroll-morph.tsx"
+        }
+      ],
+      "docs": "Import ScrollMorph from your components folder (ascii/pieces/scroll-morph) and place <ScrollMorph />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "scroll-morph",
+        "job": "Brand and content",
+        "use": "A story that changes under your thumb as you scroll",
+        "tags": [
+          "scroll",
+          "story",
+          "sticky",
+          "morph",
+          "scramble",
+          "brand",
+          "sections"
+        ],
+        "aspect": "16 / 9",
+        "component": "ScrollMorph",
+        "page": "https://asciiui.site/animations/scroll-morph/",
+        "poster": "https://asciiui.site/posters/scroll-morph.webp"
+      }
     }
   ]
 }
