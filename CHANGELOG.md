@@ -3,6 +3,21 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Four hero landscapes
+
+- **Aurora range.** Northern lights fold over four ridges of mountains, lit from
+  above, and a still lake mirrors them. `aurora`, `scheme` ("aurora" or "dawn"), `lake`.
+- **Lighthouse coast.** A beam turns every 8 seconds and shows only where it meets
+  mist and wave crests; a ship's light crosses the horizon once a loop. `beamSeconds`, `mist`.
+- **Night city.** Three layers of skyline, windows on their own schedule, your words in
+  flickering neon boxes, rain and a wet street that smears every light. `signs`, `rain`, `density`.
+- **Desert highway.** A road through the dunes to a low sun, its centre line rushing
+  towards you, from noon through dusk to night. `timeOfDay`, or `followScroll` to let the
+  page's scroll set it; `tailLights`.
+- All four take `safeArea` (in % of the stage): glyphs there thin out and dim, so a
+  headline over them stays readable. All four loop seamlessly; piece meta now says how
+  long (`loopSeconds`) and at what frame rate (`fps`). No runtime change.
+
 ## 2026-12-17 — Interface
 
 - **A new Interface category**: five keyboard-first parts for docs, onboarding and app screens,

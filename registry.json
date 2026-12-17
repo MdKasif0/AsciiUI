@@ -2628,6 +2628,170 @@
         "page": "https://asciiui.site/animations/firefly-swarm/",
         "poster": "https://asciiui.site/posters/firefly-swarm.webp"
       }
+    },
+    {
+      "name": "aurora-range",
+      "type": "registry:component",
+      "title": "Aurora range",
+      "description": "Curtains of aurora fold slowly over four ridges of mountains, lit from above, and a still lake mirrors them with a small ripple. A calm night for focus apps, wellness and night-mode launches.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/aurora-range.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/aurora-range.tsx"
+        }
+      ],
+      "docs": "Import AuroraRange from your components folder (ascii/pieces/aurora-range) and place <AuroraRange />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "aurora-range",
+        "job": "Hero backgrounds",
+        "use": "Northern lights over a mountain range and a still lake",
+        "tags": [
+          "landscape",
+          "aurora",
+          "night",
+          "mountains",
+          "lake",
+          "calm",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "AuroraRange",
+        "page": "https://asciiui.site/animations/aurora-range/",
+        "poster": "https://asciiui.site/posters/aurora-range.webp"
+      }
+    },
+    {
+      "name": "lighthouse-coast",
+      "type": "registry:component",
+      "title": "Lighthouse coast",
+      "description": "A lighthouse on a cliff turns its beam every 8 seconds. The light shows only where it meets mist and wave crests, and fades with distance; a ship's light crosses the horizon once a loop. For security, support and pages that guide.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/lighthouse-coast.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/lighthouse-coast.tsx"
+        }
+      ],
+      "docs": "Import LighthouseCoast from your components folder (ascii/pieces/lighthouse-coast) and place <LighthouseCoast />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "lighthouse-coast",
+        "job": "Hero backgrounds",
+        "use": "A lighthouse beam sweeping mist over a night sea",
+        "tags": [
+          "landscape",
+          "lighthouse",
+          "sea",
+          "night",
+          "mist",
+          "calm",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "LighthouseCoast",
+        "page": "https://asciiui.site/animations/lighthouse-coast/",
+        "poster": "https://asciiui.site/posters/lighthouse-coast.webp"
+      }
+    },
+    {
+      "name": "night-city",
+      "type": "registry:component",
+      "title": "Night city",
+      "description": "Three layers of skyline under a hazy sky. Windows switch on and off on their own schedule, your words hang in neon boxes that flicker now and then, and rain smears every light across the wet street. For devtools, nightlife and late-night brands.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/night-city.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/night-city.tsx"
+        }
+      ],
+      "docs": "Import NightCity from your components folder (ascii/pieces/night-city) and place <NightCity />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "night-city",
+        "job": "Hero backgrounds",
+        "use": "A late-night skyline with your words in neon",
+        "tags": [
+          "landscape",
+          "city",
+          "night",
+          "neon",
+          "rain",
+          "skyline",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "NightCity",
+        "page": "https://asciiui.site/animations/night-city/",
+        "poster": "https://asciiui.site/posters/night-city.webp"
+      }
+    },
+    {
+      "name": "desert-highway",
+      "type": "registry:component",
+      "title": "Desert highway",
+      "description": "A straight road runs through the dunes to a low sun, its centre line rushing towards you and heat shimmering on the horizon. Time of day runs from noon through dusk to a starry night, and can follow the page's scroll. For journeys, onboarding and roadmaps.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/desert-highway.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/desert-highway.tsx"
+        }
+      ],
+      "docs": "Import DesertHighway from your components folder (ascii/pieces/desert-highway) and place <DesertHighway />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "desert-highway",
+        "job": "Hero backgrounds",
+        "use": "A road to the horizon, from noon to night",
+        "tags": [
+          "landscape",
+          "desert",
+          "road",
+          "journey",
+          "sunset",
+          "perspective",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "DesertHighway",
+        "page": "https://asciiui.site/animations/desert-highway/",
+        "poster": "https://asciiui.site/posters/desert-highway.webp"
+      }
     }
   ]
 }

@@ -7,7 +7,7 @@ import type { PieceMeta } from "@/animations/catalog";
 
 export type ServerPieceMeta = PieceMeta;
 /** Library order: the grid, previous and next. A piece missing here goes last. */
-export const ORDER = ["fluid-hero", "medusa", "globe", "starfield", "ripple-field", "drifting-dunes", "matrix-rain", "terrain-wave", "aurora-ribbon", "horizon-grid", "koi-pond", "ascii-video", "ascii-image", "logo-3d", "wordmark-assemble", "scramble-reveal", "orbit-loader", "pulse-wave", "torus-knot", "solar-eclipse", "pagoda-dusk", "text-effect", "signal-lost", "flashlight", "magnetic-field", "firefly-swarm"];
+export const ORDER = ["fluid-hero", "medusa", "globe", "starfield", "ripple-field", "drifting-dunes", "matrix-rain", "terrain-wave", "aurora-ribbon", "horizon-grid", "koi-pond", "ascii-video", "ascii-image", "logo-3d", "wordmark-assemble", "scramble-reveal", "orbit-loader", "pulse-wave", "torus-knot", "solar-eclipse", "pagoda-dusk", "text-effect", "signal-lost", "flashlight", "magnetic-field", "firefly-swarm", "aurora-range", "lighthouse-coast", "night-city", "desert-highway"];
 
 const dir = () => join(process.cwd(), "src", "animations", "pieces");
 

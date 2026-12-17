@@ -28,6 +28,10 @@ import HorizonGrid, { defaults as horizonDefaults, meta as horizonMeta } from ".
 import FireflySwarm, { defaults as fireflyDefaults, meta as fireflyMeta } from "./pieces/firefly-swarm";
 import PagodaDusk, { defaults as pagodaDefaults, meta as pagodaMeta } from "./pieces/pagoda-dusk";
 import KoiPond, { defaults as koiDefaults, meta as koiMeta } from "./pieces/koi-pond";
+import AuroraRange, { defaults as auroraRangeDefaults, meta as auroraRangeMeta } from "./pieces/aurora-range";
+import LighthouseCoast, { defaults as lighthouseCoastDefaults, meta as lighthouseCoastMeta } from "./pieces/lighthouse-coast";
+import NightCity, { defaults as nightCityDefaults, meta as nightCityMeta } from "./pieces/night-city";
+import DesertHighway, { defaults as desertHighwayDefaults, meta as desertHighwayMeta } from "./pieces/desert-highway";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
@@ -70,6 +74,10 @@ export const PIECES: Piece[] = [
   piece(fireflyMeta, FireflySwarm, fireflyDefaults),
   piece(pagodaMeta, PagodaDusk, pagodaDefaults),
   piece(koiMeta, KoiPond, koiDefaults),
+  piece(auroraRangeMeta, AuroraRange, auroraRangeDefaults),
+  piece(lighthouseCoastMeta, LighthouseCoast, lighthouseCoastDefaults),
+  piece(nightCityMeta, NightCity, nightCityDefaults),
+  piece(desertHighwayMeta, DesertHighway, desertHighwayDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);

@@ -16,6 +16,10 @@ export type PieceMeta = {
   slug: string; name: string; job: Job; use: string; description: string; tags: readonly string[];
   /** CSS aspect-ratio the piece keeps when no className sizes it. */
   aspect: string; defaultPreset: PresetName; posterT: number; layers: readonly string[];
+  /** Seconds after which the piece repeats exactly, or null when it evolves without a visible repeat. */
+  loopSeconds?: number | null;
+  /** The frame rate it is built for. */
+  fps?: number;
 };
 export type PieceComponent = ComponentType<PieceProps & Record<string, unknown>>;
 /** preview: props for cards and the lab, on top of the defaults (a wipe that loops, say). */
@@ -76,6 +80,10 @@ export const LOADERS: Record<string, PieceComponent> = {
   "firefly-swarm": lazy(() => import("./pieces/firefly-swarm")),
   "pagoda-dusk": lazy(() => import("./pieces/pagoda-dusk")),
   "koi-pond": lazy(() => import("./pieces/koi-pond")),
+  "aurora-range": lazy(() => import("./pieces/aurora-range")),
+  "lighthouse-coast": lazy(() => import("./pieces/lighthouse-coast")),
+  "night-city": lazy(() => import("./pieces/night-city")),
+  "desert-highway": lazy(() => import("./pieces/desert-highway")),
 };
 
 /** A piece from the meta and defaults the server read from its file, with its loader. */
