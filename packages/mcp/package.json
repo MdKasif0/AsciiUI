@@ -1,0 +1,46 @@
+{
+  "name": "asciiui-mcp",
+  "version": "1.0.0",
+  "description": "MCP server for AsciiUI: lets your AI coding tool search, read and install ASCII art components and animations from asciiui.site.",
+  "type": "module",
+  "bin": {
+    "asciiui-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepublishOnly": "tsc -p tsconfig.json"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "keywords": [
+    "mcp",
+    "ascii",
+    "ascii-art",
+    "react",
+    "shadcn",
+    "animation",
+    "asciiui"
+  ],
+  "homepage": "https://asciiui.site/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MdKasif0/AsciiUI.git",
+    "directory": "packages/mcp"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/server": "^2.5.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
+  }
+}

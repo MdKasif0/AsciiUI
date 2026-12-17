@@ -1,0 +1,18 @@
+import { CopyButton } from "@/components/CopyButton";
+import { cn } from "@/lib/cn";
+
+/** A titled code block with a Copy button: setup snippets on /install and /mcp. */
+export function Snippet({ title, text, className }: { title: string; text: string; className?: string }) {
+  return (
+    <section aria-label={title} className={cn("border border-line bg-panel", className)}>
+      <header className="flex min-h-5 items-center justify-between gap-2 border-b border-line pr-1 pl-2">
+        <h3 className="label text-ink-2">{title}</h3>
+        <CopyButton size="sm" text={text} label="Copy" announce={`${title} copied`} dialogTitle={title} />
+      </header>
+      {/* tabIndex lets keyboard users scroll long code. */}
+      <pre tabIndex={0} className="overflow-auto bg-stage p-2 font-mono text-[12px] leading-[1.6] whitespace-pre text-ink [font-variant-ligatures:none] focus-visible:outline-offset-[-2px]">
+        <code>{text}</code>
+      </pre>
+    </section>
+  );
+}

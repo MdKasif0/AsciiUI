@@ -4,17 +4,20 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { CONTROLS, type Control } from "@/animations/controls";
 import { lazyPiece, posterSrc, STYLE_LABELS, STYLE_NAMES, type PieceMeta } from "@/animations/catalog";
 import { PALETTES, PRESETS, type PaletteName, type PresetName, type StyleName } from "@/animations/runtime/ascii-stage";
+import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
 import { buttonClasses } from "@/components/ui/Button";
-import { buildAnimationPrompt, usage, type PromptFile } from "@/lib/animation-prompt";
+import { CHILDREN, buildAnimationPrompt, usage, type PromptFile } from "@/lib/animation-prompt";
+import { PACKAGE_MANAGERS, installCommand, registryName, scriptTag, type PackageManager } from "@/lib/install";
 import { cn } from "@/lib/cn";
 
 const PRESET_NAMES = Object.keys(PRESETS) as PresetName[];
 const PALETTE_NAMES = (Object.keys(PALETTES) as PaletteName[]).filter((p) => p !== "source");
 const FONTS: [string, string][] = [["", "JetBrains Mono"], ["ui-monospace, monospace", "System mono"], ["Menlo, monospace", "Menlo"], ["'Courier New', monospace", "Courier New"]];
 /** What a piece that wraps your content gets between its tags in the usage. */
-const CHILDREN: Record<string, string> = { "fluid-hero": "{/* your headline, text and buttons */}", "signal-lost": '<a href="/">Back to home</a>' };
 const SCRUB_MAX = 30;
+type Tab = "install" | "html" | "prompt" | "code" | "usage";
+const TABS: [Tab, string][] = [["install", "Install"], ["html", "HTML"], ["prompt", "Prompt"], ["code", "Code"], ["usage", "Usage"]];
 type VideoFormat = { type: string; ext: string; label: string };
 /** WebM where the browser records it (Chrome, Firefox), else MP4 (Safari), else none. */
 function videoFormat(): VideoFormat | null {
@@ -47,7 +50,7 @@ export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; 
   const [settings, setSettings] = useState<Record<string, unknown>>({});
   const [media, setMedia] = useState<Record<string, File>>({});
   const [paused, setPaused] = useState(false), [seek, setSeek] = useState<number | undefined>(undefined), [compare, setCompare] = useState(false);
-  const [tab, setTab] = useState<"prompt" | "code" | "usage">("prompt"), [file, setFile] = useState(files.length - 1);
+  const [tab, setTab] = useState<Tab>("install"), [file, setFile] = useState(files.length - 1), [pm, setPm] = useState<PackageManager>("npm");
   const [reduced, setReduced] = useState(false), [sheet, setSheet] = useState(false), [full, setFull] = useState(false), [rec, setRec] = useState<"idle" | "rec" | "none">("idle"), [format, setFormat] = useState<VideoFormat | null>(null);
   const stage = useRef<HTMLDivElement>(null), clockEl = useRef<HTMLSpanElement>(null), scrub = useRef<HTMLInputElement>(null), dragging = useRef(false);
 
@@ -87,6 +90,8 @@ export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; 
   const children = CHILDREN[slug];
   const prompt = useMemo(() => buildAnimationPrompt({ slug, name: meta.name, job: meta.job, component, files, settings, defaults, children }), [slug, meta, component, files, settings, defaults, children]);
   const snippet = useMemo(() => usage({ slug, component, settings, defaults, children }), [slug, component, settings, defaults, children]);
+  const install = installCommand(registryName("animation", slug), pm);
+  const html = useMemo(() => scriptTag(slug, settings, defaults, children), [slug, settings, defaults, children]);
 
   const canvas = () => [...(stage.current?.querySelectorAll("canvas") ?? [])].pop();
   const save = (blob: Blob, name: string) => { const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: name }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
@@ -217,20 +222,37 @@ export function Studio({ entry, component, files }: { entry: { meta: PieceMeta; 
           </div>
         )}
         <div className="mt-3 border border-line">
-          <div role="tablist" aria-label="Get it" className="flex items-center gap-1 border-b border-line bg-panel p-1">
-            {(["prompt", "code", "usage"] as const).map((t) => <button key={t} role="tab" aria-selected={tab === t} type="button" className={quiet(tab === t)} onClick={() => setTab(t)}>{t[0].toUpperCase() + t.slice(1)}</button>)}
-            <span className="flex-1" />
-            {tab === "prompt" && <CopyButton variant="quiet" text={prompt} label="Copy prompt" announce="Prompt copied" dialogTitle="Copy this prompt" />}
-            {tab === "code" && <CopyButton variant="quiet" text={files[file].source} label={`Copy ${files[file].path.split("/").pop()}`} announce="File copied" dialogTitle="Copy this file" />}
-            {tab === "usage" && <CopyButton variant="quiet" text={snippet} label="Copy usage" announce="Usage copied" dialogTitle="Copy this usage" />}
+          <div role="tablist" aria-label="Get it" className="flex flex-wrap items-center gap-1 border-b border-line bg-panel p-1">
+            {TABS.map(([t, label]) => <button key={t} role="tab" aria-selected={tab === t} type="button" className={quiet(tab === t)} onClick={() => setTab(t)}>{label}</button>)}
+            {/* ml-auto: the copy button sits at the end, and on its own line when the tabs fill a phone's width */}
+            <span className="ml-auto flex">
+              {tab === "install" && <CopyButton variant="quiet" text={install} label="Copy command" announce="Install command copied" dialogTitle="Copy this command" />}
+              {tab === "html" && <CopyButton variant="quiet" text={html} label="Copy HTML" announce="HTML copied" dialogTitle="Copy this HTML" />}
+              {tab === "prompt" && <CopyButton variant="quiet" text={prompt} label="Copy prompt" announce="Prompt copied" dialogTitle="Copy this prompt" />}
+              {tab === "code" && <CopyButton variant="quiet" text={files[file].source} label={`Copy ${files[file].path.split("/").pop()}`} announce="File copied" dialogTitle="Copy this file" />}
+              {tab === "usage" && <CopyButton variant="quiet" text={snippet} label="Copy usage" announce="Usage copied" dialogTitle="Copy this usage" />}
+            </span>
           </div>
+          {tab === "install" && (
+            <div className="flex flex-wrap items-center justify-between gap-1 border-b border-line px-2 py-1">
+              <p className="text-[13px] text-ink-2">Adds the piece and its runtime to your components folder with the shadcn CLI. Your settings are in Usage.</p>
+              <div role="group" aria-label="Package manager" className="flex">
+                {PACKAGE_MANAGERS.map((p) => <button key={p.id} type="button" aria-pressed={pm === p.id} className={quiet(pm === p.id, "h-[28px]")} onClick={() => setPm(p.id)}>{p.id}</button>)}
+              </div>
+            </div>
+          )}
+          {tab === "html" && (
+            <p className="border-b border-line px-2 py-1 text-[13px] text-ink-2">
+              For any website, with no build step: paste it into an embed or custom HTML block. Your settings are in it. <Link href="/install/" className="text-ink underline underline-offset-2">Webflow, Framer and WordPress</Link>
+            </p>
+          )}
           {tab === "code" && files.length > 1 && (
             <div className="flex gap-1 border-b border-line px-1 py-[6px]">{files.map((f, i) => <button key={f.path} type="button" aria-pressed={file === i} className={quiet(file === i, "h-[28px] font-mono text-[12px]")} onClick={() => setFile(i)}>{f.path.split("/").pop()}</button>)}</div>
           )}
           <pre className="max-h-[420px] overflow-auto bg-stage p-2 font-mono text-[12px] leading-[1.55] whitespace-pre text-ink [font-variant-ligatures:none]">
-            {tab === "prompt" ? prompt : tab === "code" ? files[file].source : snippet}
+            {tab === "install" ? install : tab === "html" ? html : tab === "prompt" ? prompt : tab === "code" ? files[file].source : snippet}
           </pre>
-          {tab === "usage" && Object.keys(media).length > 0 && <p className="border-t border-line px-2 py-1 text-[13px] text-ink-2">Your file stays in this browser. Put it in your site&apos;s public/media folder, or point src at its address.</p>}
+          {(tab === "usage" || tab === "html") && Object.keys(media).length > 0 && <p className="border-t border-line px-2 py-1 text-[13px] text-ink-2">Your file stays in this browser. Put it in your site&apos;s public/media folder, or point src at its address.</p>}
         </div>
         {!dom && (
           <div className="mt-2 flex flex-wrap items-center gap-1">

@@ -1,0 +1,1305 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "asciiui",
+  "homepage": "https://asciiui.site",
+  "items": [
+    {
+      "name": "ascii-core",
+      "type": "registry:lib",
+      "title": "AsciiUI engine",
+      "description": "The canvas engine every AsciiUI animation draws through, with no framework: glyph atlas, styles, palettes, presets, the loop, pauses and reduced motion (createStage).",
+      "categories": [
+        "runtime"
+      ],
+      "files": [
+        {
+          "path": "src/animations/runtime/core.ts",
+          "type": "registry:lib",
+          "target": "@components/ascii/runtime/core.ts"
+        }
+      ]
+    },
+    {
+      "name": "ascii-stage",
+      "type": "registry:lib",
+      "title": "AsciiStage runtime",
+      "description": "AsciiStage, the React wrapper around the AsciiUI engine (core.ts). React only.",
+      "categories": [
+        "runtime"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/runtime/ascii-stage.tsx",
+          "type": "registry:lib",
+          "target": "@components/ascii/runtime/ascii-stage.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ascii-media",
+      "type": "registry:lib",
+      "title": "AsciiUI media field",
+      "description": "Turns your own image or video into a field for AsciiStage, read in the browser and never uploaded.",
+      "categories": [
+        "runtime"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/runtime/media-field.ts",
+          "type": "registry:lib",
+          "target": "@components/ascii/runtime/media-field.ts"
+        }
+      ]
+    },
+    {
+      "name": "line-spinner",
+      "type": "registry:component",
+      "title": "Line spinner",
+      "description": "A wheel of slash-drawn spokes in a dotted ring. The lit spoke sweeps round and leaves a fading trail.",
+      "categories": [
+        "component",
+        "loaders"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/line-spinner.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/line-spinner.tsx"
+        }
+      ],
+      "docs": "Use it like this: <LineSpinner label=\"Loading\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "line-spinner",
+        "category": "Loaders",
+        "tags": [
+          "spinner",
+          "loading",
+          "status",
+          "inline"
+        ],
+        "usage": "<LineSpinner label=\"Loading\" />",
+        "page": "https://asciiui.site/components/line-spinner/"
+      }
+    },
+    {
+      "name": "block-progress-bar",
+      "type": "registry:component",
+      "title": "Block progress bar",
+      "description": "Solid block fill with a 1/8-cell leading edge, a travelling sheen, a dithered track and a quarter ruler.",
+      "categories": [
+        "component",
+        "loaders"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/block-progress-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/block-progress-bar.tsx"
+        }
+      ],
+      "docs": "Use it like this: <BlockProgressBar value={62} label=\"Uploading\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "block-progress-bar",
+        "category": "Loaders",
+        "tags": [
+          "progress",
+          "loading",
+          "bar",
+          "upload"
+        ],
+        "usage": "<BlockProgressBar value={62} label=\"Uploading\" />",
+        "page": "https://asciiui.site/components/block-progress-bar/"
+      }
+    },
+    {
+      "name": "bouncing-ball",
+      "type": "registry:component",
+      "title": "Bouncing ball",
+      "description": "A lit, dithered sphere that bounces, squashes on landing and casts a shadow that tightens as it drops.",
+      "categories": [
+        "component",
+        "loaders"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/bouncing-ball.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/bouncing-ball.tsx"
+        }
+      ],
+      "docs": "Use it like this: <BouncingBall label=\"Loading\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "bouncing-ball",
+        "category": "Loaders",
+        "tags": [
+          "ball",
+          "loading",
+          "3d",
+          "playful"
+        ],
+        "usage": "<BouncingBall label=\"Loading\" />",
+        "page": "https://asciiui.site/components/bouncing-ball/"
+      }
+    },
+    {
+      "name": "wave-bars",
+      "type": "registry:component",
+      "title": "Wave bars",
+      "description": "Equaliser bars with eighth-block tops that rise and fall in a travelling wave, over a dithered reflection.",
+      "categories": [
+        "component",
+        "loaders"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/wave-bars.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/wave-bars.tsx"
+        }
+      ],
+      "docs": "Use it like this: <WaveBars bars={11} rows={6} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "wave-bars",
+        "category": "Loaders",
+        "tags": [
+          "equaliser",
+          "audio",
+          "loading",
+          "bars"
+        ],
+        "usage": "<WaveBars bars={11} rows={6} />",
+        "page": "https://asciiui.site/components/wave-bars/"
+      }
+    },
+    {
+      "name": "orbiting-box",
+      "type": "registry:component",
+      "title": "Orbiting box",
+      "description": "A wireframe cube turning in 3D, shaded by depth, with a satellite that slips behind it on a dotted orbit.",
+      "categories": [
+        "component",
+        "loaders"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/orbiting-box.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/orbiting-box.tsx"
+        }
+      ],
+      "docs": "Use it like this: <OrbitingBox label=\"Loading\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "orbiting-box",
+        "category": "Loaders",
+        "tags": [
+          "cube",
+          "3d",
+          "loading",
+          "wireframe"
+        ],
+        "usage": "<OrbitingBox label=\"Loading\" />",
+        "page": "https://asciiui.site/components/orbiting-box/"
+      }
+    },
+    {
+      "name": "typing-dots",
+      "type": "registry:component",
+      "title": "Typing dots",
+      "description": "A rounded chat bubble whose three half-block dots hop in turn, with a caption by the tail.",
+      "categories": [
+        "component",
+        "loaders"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/typing-dots.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/typing-dots.tsx"
+        }
+      ],
+      "docs": "Use it like this: <TypingDots label=\"Ada is typing\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "typing-dots",
+        "category": "Loaders",
+        "tags": [
+          "chat",
+          "typing",
+          "bubble",
+          "presence"
+        ],
+        "usage": "<TypingDots label=\"Ada is typing\" />",
+        "page": "https://asciiui.site/components/typing-dots/"
+      }
+    },
+    {
+      "name": "block-banner",
+      "type": "registry:component",
+      "title": "Block-letter banner",
+      "description": "Extruded block letters from an original bitmap font: solid face, dithered side, dotted ground.",
+      "categories": [
+        "component",
+        "text-effects"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/block-banner.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/block-banner.tsx"
+        }
+      ],
+      "docs": "Use it like this: <BlockBanner text=\"ASCII\" depth={1} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "block-banner",
+        "category": "Text effects",
+        "tags": [
+          "banner",
+          "heading",
+          "logo",
+          "letters"
+        ],
+        "usage": "<BlockBanner text=\"ASCII\" depth={1} />",
+        "page": "https://asciiui.site/components/block-banner/"
+      }
+    },
+    {
+      "name": "typewriter",
+      "type": "registry:component",
+      "title": "Typewriter",
+      "description": "Types with a human rhythm, holds, erases and moves on, with a faint ghost of the text still to come.",
+      "categories": [
+        "component",
+        "text-effects"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/typewriter.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/typewriter.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Typewriter text={[\"Build it in ASCII.\", \"Ship it tonight.\"]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "typewriter",
+        "category": "Text effects",
+        "tags": [
+          "typing",
+          "headline",
+          "cursor",
+          "rotate"
+        ],
+        "usage": "<Typewriter text={[\"Build it in ASCII.\", \"Ship it tonight.\"]} />",
+        "page": "https://asciiui.site/components/typewriter/"
+      }
+    },
+    {
+      "name": "glitch-text",
+      "type": "registry:component",
+      "title": "Glitch text",
+      "description": "Clean text that breaks up in short bursts: characters flip to noise while sliced copies tear sideways.",
+      "categories": [
+        "component",
+        "text-effects"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/glitch-text.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/glitch-text.tsx"
+        }
+      ],
+      "docs": "Use it like this: <GlitchText text=\"SIGNAL LOST\" intensity={0.6} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "glitch-text",
+        "category": "Text effects",
+        "tags": [
+          "glitch",
+          "headline",
+          "error",
+          "cyber"
+        ],
+        "usage": "<GlitchText text=\"SIGNAL LOST\" intensity={0.6} />",
+        "page": "https://asciiui.site/components/glitch-text/"
+      }
+    },
+    {
+      "name": "scramble-reveal",
+      "type": "registry:component",
+      "title": "Scramble reveal",
+      "description": "Letters spin through noise and lock in from left to right over a decoder strip and a lock counter.",
+      "categories": [
+        "component",
+        "text-effects"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/scramble-reveal.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/scramble-reveal.tsx"
+        }
+      ],
+      "docs": "Use it like this: <ScrambleReveal text=\"ACCESS GRANTED\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "scramble-reveal",
+        "category": "Text effects",
+        "tags": [
+          "decode",
+          "headline",
+          "reveal",
+          "hacker"
+        ],
+        "usage": "<ScrambleReveal text=\"ACCESS GRANTED\" />",
+        "page": "https://asciiui.site/components/scramble-reveal/"
+      }
+    },
+    {
+      "name": "bracket-button",
+      "type": "registry:component",
+      "title": "Bracket button",
+      "description": "A real button in tall block brackets. Shaded ramps point at the label and ripple on hover and focus.",
+      "categories": [
+        "component",
+        "buttons"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/bracket-button.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/bracket-button.tsx"
+        }
+      ],
+      "docs": "Use it like this: <BracketButton label=\"Continue\" onClick={() => {}} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "bracket-button",
+        "category": "Buttons",
+        "tags": [
+          "button",
+          "cta",
+          "link",
+          "keyboard"
+        ],
+        "usage": "<BracketButton label=\"Continue\" onClick={() => {}} />",
+        "page": "https://asciiui.site/components/bracket-button/"
+      }
+    },
+    {
+      "name": "boxed-button",
+      "type": "registry:component",
+      "title": "Boxed button",
+      "description": "A real button drawn as a box on a dithered offset shadow. Hover thickens the frame; pressing pushes it down.",
+      "categories": [
+        "component",
+        "buttons"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/boxed-button.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/boxed-button.tsx"
+        }
+      ],
+      "docs": "Use it like this: <BoxedButton label=\"Get started\" onClick={() => {}} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "boxed-button",
+        "category": "Buttons",
+        "tags": [
+          "button",
+          "cta",
+          "3d",
+          "press"
+        ],
+        "usage": "<BoxedButton label=\"Get started\" onClick={() => {}} />",
+        "page": "https://asciiui.site/components/boxed-button/"
+      }
+    },
+    {
+      "name": "loading-button",
+      "type": "registry:component",
+      "title": "Loading button",
+      "description": "A real button in a rounded frame that becomes a spinner and block progress bar, then confirms.",
+      "categories": [
+        "component",
+        "buttons"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/loading-button.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/loading-button.tsx"
+        }
+      ],
+      "docs": "Use it like this: <LoadingButton label=\"Deploy\" loading={isSaving} progress={0.4} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "loading-button",
+        "category": "Buttons",
+        "tags": [
+          "button",
+          "async",
+          "progress",
+          "submit"
+        ],
+        "usage": "<LoadingButton label=\"Deploy\" loading={isSaving} progress={0.4} />",
+        "page": "https://asciiui.site/components/loading-button/"
+      }
+    },
+    {
+      "name": "terminal-window",
+      "type": "registry:component",
+      "title": "Terminal window",
+      "description": "A double-ruled terminal with a shaded title bar, dim output, a scroll track and a dithered shadow.",
+      "categories": [
+        "component",
+        "cards-and-frames"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/terminal-window.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/terminal-window.tsx"
+        }
+      ],
+      "docs": "Use it like this: <TerminalWindow title=\"~/asciiui\" lines={[\"$ pnpm build\", \"  done\"]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "terminal-window",
+        "category": "Cards and frames",
+        "tags": [
+          "terminal",
+          "window",
+          "code",
+          "frame"
+        ],
+        "usage": "<TerminalWindow title=\"~/asciiui\" lines={[\"$ pnpm build\", \"  done\"]} />",
+        "page": "https://asciiui.site/components/terminal-window/"
+      }
+    },
+    {
+      "name": "box-card",
+      "type": "registry:component",
+      "title": "Box card",
+      "description": "A box-drawn card with a dithered dusk illustration, a title row, wrapped body text and a footer.",
+      "categories": [
+        "component",
+        "cards-and-frames"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/box-card.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/box-card.tsx"
+        }
+      ],
+      "docs": "Use it like this: <BoxCard title=\"Field notes\" body=\"Every pixel is a character.\" meta=\"v1.0\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "box-card",
+        "category": "Cards and frames",
+        "tags": [
+          "card",
+          "article",
+          "illustration",
+          "frame"
+        ],
+        "usage": "<BoxCard title=\"Field notes\" body=\"Every pixel is a character.\" meta=\"v1.0\" />",
+        "page": "https://asciiui.site/components/box-card/"
+      }
+    },
+    {
+      "name": "ticket-stub",
+      "type": "registry:component",
+      "title": "Ticket stub",
+      "description": "An admission ticket with event details, a seeded barcode and a perforated tear-off stub.",
+      "categories": [
+        "component",
+        "cards-and-frames"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/ticket-stub.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/ticket-stub.tsx"
+        }
+      ],
+      "docs": "Use it like this: <TicketStub title=\"ASCII Nights\" date=\"12.31.26\" seat=\"A-14\" number=\"0042\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "ticket-stub",
+        "category": "Cards and frames",
+        "tags": [
+          "ticket",
+          "event",
+          "pass",
+          "barcode"
+        ],
+        "usage": "<TicketStub title=\"ASCII Nights\" date=\"12.31.26\" seat=\"A-14\" number=\"0042\" />",
+        "page": "https://asciiui.site/components/ticket-stub/"
+      }
+    },
+    {
+      "name": "wave-divider",
+      "type": "registry:component",
+      "title": "Wave divider",
+      "description": "A band of rolling swell: a clean crest line over a dithered body, three wave trains at different speeds.",
+      "categories": [
+        "component",
+        "dividers"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/wave-divider.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/wave-divider.tsx"
+        }
+      ],
+      "docs": "Use it like this: <WaveDivider cols={72} rows={6} label=\"Section\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "wave-divider",
+        "category": "Dividers",
+        "tags": [
+          "divider",
+          "separator",
+          "wave",
+          "section"
+        ],
+        "usage": "<WaveDivider cols={72} rows={6} label=\"Section\" />",
+        "page": "https://asciiui.site/components/wave-divider/"
+      }
+    },
+    {
+      "name": "scissors-cut-line",
+      "type": "registry:component",
+      "title": "Scissors cut line",
+      "description": "A dashed tear line that scissors snip along, leaving the two parted edges of the cut behind them.",
+      "categories": [
+        "component",
+        "dividers"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/scissors-cut-line.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/scissors-cut-line.tsx"
+        }
+      ],
+      "docs": "Use it like this: <ScissorsCutLine cols={64} label=\"cut here\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "scissors-cut-line",
+        "category": "Dividers",
+        "tags": [
+          "divider",
+          "coupon",
+          "cut",
+          "dashed"
+        ],
+        "usage": "<ScissorsCutLine cols={64} label=\"cut here\" />",
+        "page": "https://asciiui.site/components/scissors-cut-line/"
+      }
+    },
+    {
+      "name": "not-found",
+      "type": "registry:component",
+      "title": "404 screen",
+      "description": "Extruded block numerals with a dithered hole in the zero, a horizon rule, a message and a link home.",
+      "categories": [
+        "component",
+        "empty-states"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/not-found.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/not-found.tsx"
+        }
+      ],
+      "docs": "Use it like this: <NotFound title=\"Page not found\" href=\"/\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "not-found",
+        "category": "Empty states",
+        "tags": [
+          "404",
+          "error",
+          "not found",
+          "page"
+        ],
+        "usage": "<NotFound title=\"Page not found\" href=\"/\" />",
+        "page": "https://asciiui.site/components/not-found/"
+      }
+    },
+    {
+      "name": "empty-inbox",
+      "type": "registry:component",
+      "title": "Empty inbox",
+      "description": "An empty tray with z's drifting up out of it, a title, a message and an optional action.",
+      "categories": [
+        "component",
+        "empty-states"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/empty-inbox.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/empty-inbox.tsx"
+        }
+      ],
+      "docs": "Use it like this: <EmptyInbox title=\"Inbox zero\" actionLabel=\"Refresh\" onAction={refresh} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "empty-inbox",
+        "category": "Empty states",
+        "tags": [
+          "empty",
+          "inbox",
+          "zero",
+          "mail"
+        ],
+        "usage": "<EmptyInbox title=\"Inbox zero\" actionLabel=\"Refresh\" onAction={refresh} />",
+        "page": "https://asciiui.site/components/empty-inbox/"
+      }
+    },
+    {
+      "name": "fluid-hero",
+      "type": "registry:component",
+      "title": "Fluid hero",
+      "description": "A real fluid simulation drawn in glyphs, behind your headline. The cursor (or a finger) stirs ink through it, a tap makes a burst, and slow currents keep it moving when no one touches it.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/fluid-hero.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/fluid-hero.tsx"
+        }
+      ],
+      "docs": "Import FluidHero from your components folder (ascii/pieces/fluid-hero) and place <FluidHero />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "fluid-hero",
+        "job": "Hero backgrounds",
+        "use": "Live ink behind your headline",
+        "tags": [
+          "hero",
+          "background",
+          "interactive",
+          "fluid",
+          "physics"
+        ],
+        "aspect": "16 / 9",
+        "component": "FluidHero",
+        "page": "https://asciiui.site/animations/fluid-hero/",
+        "poster": "https://asciiui.site/posters/fluid-hero.webp"
+      }
+    },
+    {
+      "name": "medusa",
+      "type": "registry:component",
+      "title": "Medusa",
+      "description": "A jellyfish drawn in glyphs that pulses, swims and trails its tentacles, labelled like a specimen plate. It follows the pointer slowly.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/medusa.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/medusa.tsx"
+        }
+      ],
+      "docs": "Import Medusa from your components folder (ascii/pieces/medusa) and place <Medusa />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "medusa",
+        "job": "Hero backgrounds",
+        "use": "A slow, glowing hero centrepiece",
+        "tags": [
+          "hero",
+          "3d",
+          "organic",
+          "physics",
+          "labels"
+        ],
+        "aspect": "16 / 9",
+        "component": "Medusa",
+        "page": "https://asciiui.site/animations/medusa/",
+        "poster": "https://asciiui.site/posters/medusa.webp"
+      }
+    },
+    {
+      "name": "globe",
+      "type": "registry:component",
+      "title": "Network globe",
+      "description": "A glass globe of latitude and longitude lines with your own places on it, joined by arcs that carry pulses. Drag to spin it. For pages about reach: offices, regions, customers, a network.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/globe.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/globe.tsx"
+        }
+      ],
+      "docs": "Import Globe from your components folder (ascii/pieces/globe) and place <Globe />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "globe",
+        "job": "Hero backgrounds",
+        "use": "Your places and the arcs between them",
+        "tags": [
+          "hero",
+          "3d",
+          "map",
+          "network",
+          "labels",
+          "drag"
+        ],
+        "aspect": "16 / 9",
+        "component": "Globe",
+        "page": "https://asciiui.site/animations/globe/",
+        "poster": "https://asciiui.site/posters/globe.webp"
+      }
+    },
+    {
+      "name": "starfield",
+      "type": "registry:component",
+      "title": "Starfield",
+      "description": "Stars stream out of a vanishing point, growing from specks to bright glyphs, the nearest drawing streaks, over a still layer of dust. The vanishing point leans toward the pointer. For launches, space and anything about speed.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/starfield.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/starfield.tsx"
+        }
+      ],
+      "docs": "Import Starfield from your components folder (ascii/pieces/starfield) and place <Starfield />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "starfield",
+        "job": "Hero backgrounds",
+        "use": "Flying through stars behind a launch",
+        "tags": [
+          "space",
+          "stars",
+          "background",
+          "warp",
+          "loop"
+        ],
+        "aspect": "16 / 9",
+        "component": "Starfield",
+        "page": "https://asciiui.site/animations/starfield/",
+        "poster": "https://asciiui.site/posters/starfield.webp"
+      }
+    },
+    {
+      "name": "ripple-field",
+      "type": "registry:component",
+      "title": "Ripple field",
+      "description": "A few drifting drops whose rings overlap into an interference pattern that fades toward the edges. The pointer drops one more. Quiet enough to sit behind text. For calm landing pages, audio and wellness.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/ripple-field.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/ripple-field.tsx"
+        }
+      ],
+      "docs": "Import RippleField from your components folder (ascii/pieces/ripple-field) and place <RippleField />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "ripple-field",
+        "job": "Hero backgrounds",
+        "use": "Calm rings behind a headline",
+        "tags": [
+          "water",
+          "waves",
+          "background",
+          "calm",
+          "cursor"
+        ],
+        "aspect": "16 / 9",
+        "component": "RippleField",
+        "page": "https://asciiui.site/animations/ripple-field/",
+        "poster": "https://asciiui.site/posters/ripple-field.webp"
+      }
+    },
+    {
+      "name": "drifting-dunes",
+      "type": "registry:component",
+      "title": "Drifting dunes",
+      "description": "Four ridges of dunes slide past at different speeds under a starry sky. Slopes that face the light are brighter, and the sand is combed by wind. For travel, outdoor brands and slow, calm pages.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/drifting-dunes.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/drifting-dunes.tsx"
+        }
+      ],
+      "docs": "Import DriftingDunes from your components folder (ascii/pieces/drifting-dunes) and place <DriftingDunes />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "drifting-dunes",
+        "job": "Hero backgrounds",
+        "use": "A slow desert at night for a calm hero",
+        "tags": [
+          "landscape",
+          "desert",
+          "parallax",
+          "background",
+          "calm"
+        ],
+        "aspect": "16 / 9",
+        "component": "DriftingDunes",
+        "page": "https://asciiui.site/animations/drifting-dunes/",
+        "poster": "https://asciiui.site/posters/drifting-dunes.webp"
+      }
+    },
+    {
+      "name": "matrix-rain",
+      "type": "registry:component",
+      "title": "Matrix rain",
+      "description": "Columns of glyphs fall at two depths, each with a bright head and a trail that fades to dots, over a faint dot mesh. For developer tools, security products and anything about code.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/matrix-rain.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/matrix-rain.tsx"
+        }
+      ],
+      "docs": "Import MatrixRain from your components folder (ascii/pieces/matrix-rain) and place <MatrixRain />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "matrix-rain",
+        "job": "Hero backgrounds",
+        "use": "Falling code behind a technical hero",
+        "tags": [
+          "code",
+          "rain",
+          "background",
+          "technical",
+          "loop"
+        ],
+        "aspect": "16 / 9",
+        "component": "MatrixRain",
+        "page": "https://asciiui.site/animations/matrix-rain/",
+        "poster": "https://asciiui.site/posters/matrix-rain.webp"
+      }
+    },
+    {
+      "name": "ascii-video",
+      "type": "registry:component",
+      "title": "ASCII video",
+      "description": "Your own video or image, drawn live in glyphs in any preset, with optional labels and a timer. Your product clip becomes an ASCII hero. Read in the visitor's browser, never uploaded.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-media.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/ascii-video.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/ascii-video.tsx"
+        }
+      ],
+      "docs": "Import AsciiVideo from your components folder (ascii/pieces/ascii-video) and place <AsciiVideo />.\nIt shows /media/ascii-video-demo.mp4 by default, AsciiUI's demo file: download https://asciiui.site/media/ascii-video-demo.mp4 to public/media/ascii-video-demo.mp4, or pass src for your own file.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "ascii-video",
+        "job": "Brand and content",
+        "use": "Your own video, drawn in glyphs",
+        "tags": [
+          "video",
+          "image",
+          "media",
+          "hero",
+          "labels"
+        ],
+        "aspect": "16 / 9",
+        "component": "AsciiVideo",
+        "page": "https://asciiui.site/animations/ascii-video/",
+        "poster": "https://asciiui.site/posters/ascii-video.webp"
+      }
+    },
+    {
+      "name": "ascii-image",
+      "type": "registry:component",
+      "title": "ASCII image",
+      "description": "Any image on your site drawn in coloured glyphs: portfolio thumbnails, team photos, product shots. Hover and the real photo opens out from the cursor through a ring of scrambling glyphs; or carry a lens that shows the photo under it.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-media.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/ascii-image.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/ascii-image.tsx"
+        }
+      ],
+      "docs": "Import AsciiImage from your components folder (ascii/pieces/ascii-image) and place <AsciiImage />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "ascii-image",
+        "job": "Brand and content",
+        "use": "Image cards that open to the photo",
+        "tags": [
+          "image",
+          "card",
+          "hover",
+          "portfolio",
+          "reveal"
+        ],
+        "aspect": "4 / 5",
+        "component": "AsciiImage",
+        "page": "https://asciiui.site/animations/ascii-image/",
+        "poster": "https://asciiui.site/posters/ascii-image.webp"
+      }
+    },
+    {
+      "name": "logo-3d",
+      "type": "registry:component",
+      "title": "3D logo",
+      "description": "Your logo (an SVG or PNG with transparency) or your brand name, extruded into a lit, bevelled solid and drawn in glyphs. It sways slowly and turns toward the cursor, with weight.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/logo-3d.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/logo-3d.tsx"
+        }
+      ],
+      "docs": "Import Logo3D from your components folder (ascii/pieces/logo-3d) and place <Logo3D />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "logo-3d",
+        "job": "Brand and content",
+        "use": "Your logo as a lit, turning solid",
+        "tags": [
+          "logo",
+          "brand",
+          "3d",
+          "hero",
+          "interactive"
+        ],
+        "aspect": "16 / 9",
+        "component": "Logo3D",
+        "page": "https://asciiui.site/animations/logo-3d/",
+        "poster": "https://asciiui.site/posters/logo-3d.webp"
+      }
+    },
+    {
+      "name": "wordmark-assemble",
+      "type": "registry:component",
+      "title": "Wordmark assemble",
+      "description": "Your brand name built from glyphs: they drift as a quiet cloud, then fly in and settle on load, on scroll, on hover or when you say.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/wordmark-assemble.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/wordmark-assemble.tsx"
+        }
+      ],
+      "docs": "Import WordmarkAssemble from your components folder (ascii/pieces/wordmark-assemble) and place <WordmarkAssemble />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "wordmark-assemble",
+        "job": "Brand and content",
+        "use": "Your name, assembled from glyphs",
+        "tags": [
+          "brand",
+          "text",
+          "hero",
+          "intro",
+          "particles"
+        ],
+        "aspect": "16 / 9",
+        "component": "WordmarkAssemble",
+        "page": "https://asciiui.site/animations/wordmark-assemble/",
+        "poster": "https://asciiui.site/posters/wordmark-assemble.webp"
+      }
+    },
+    {
+      "name": "scramble-reveal-animation",
+      "type": "registry:component",
+      "title": "Scramble reveal",
+      "description": "A wipe of scrambling glyphs that resolves into your image or a solid colour. Drive it with progress, or give it a duration. For route changes and image loading.",
+      "categories": [
+        "animation",
+        "transitions-and-loaders"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-media.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/scramble-reveal.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/scramble-reveal.tsx"
+        }
+      ],
+      "docs": "Import ScrambleReveal from your components folder (ascii/pieces/scramble-reveal) and place <ScrambleReveal />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "scramble-reveal",
+        "job": "Transitions and loaders",
+        "use": "A wipe for route changes and images",
+        "tags": [
+          "transition",
+          "image",
+          "loading",
+          "wipe",
+          "overlay"
+        ],
+        "aspect": "16 / 9",
+        "component": "ScrambleReveal",
+        "page": "https://asciiui.site/animations/scramble-reveal/",
+        "poster": "https://asciiui.site/posters/scramble-reveal.webp"
+      }
+    },
+    {
+      "name": "orbit-loader",
+      "type": "registry:component",
+      "title": "Orbit loader",
+      "description": "A tilted ring of glyphs that fills clockwise as your real progress rises, with the number in the middle. Give it progress from 0 to 1, or let it play over a duration. For boot screens, uploads and slow first loads.",
+      "categories": [
+        "animation",
+        "transitions-and-loaders"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/orbit-loader.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/orbit-loader.tsx"
+        }
+      ],
+      "docs": "Import OrbitLoader from your components folder (ascii/pieces/orbit-loader) and place <OrbitLoader />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "orbit-loader",
+        "job": "Transitions and loaders",
+        "use": "A loader that shows real progress",
+        "tags": [
+          "loader",
+          "progress",
+          "3d",
+          "boot"
+        ],
+        "aspect": "16 / 9",
+        "component": "OrbitLoader",
+        "page": "https://asciiui.site/animations/orbit-loader/",
+        "poster": "https://asciiui.site/posters/orbit-loader.webp"
+      }
+    },
+    {
+      "name": "text-effect",
+      "type": "registry:component",
+      "title": "Text effects",
+      "description": "Real text that decodes from scrambling glyphs as it scrolls into view, glitches on hover, or types itself out. The words stay in the page for search engines, screen readers and copy and paste, and the layout never shifts.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "src/animations/pieces/text-effect.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/text-effect.tsx"
+        }
+      ],
+      "docs": "Import TextEffect from your components folder (ascii/pieces/text-effect) and place <TextEffect />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "text-effect",
+        "job": "Interaction and states",
+        "use": "Headlines and links that decode",
+        "tags": [
+          "text",
+          "headline",
+          "link",
+          "hover",
+          "scroll"
+        ],
+        "aspect": "16 / 9",
+        "component": "TextEffect",
+        "page": "https://asciiui.site/animations/text-effect/",
+        "poster": "https://asciiui.site/posters/text-effect.webp"
+      }
+    },
+    {
+      "name": "signal-lost",
+      "type": "registry:component",
+      "title": "Signal lost",
+      "description": "Your code or message on a screen that keeps losing its signal: torn rows, a rolling bar, static. Hover and it locks on. Your own link sits under it as real HTML. For 404s, error pages and empty states.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/signal-lost.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/signal-lost.tsx"
+        }
+      ],
+      "docs": "Import SignalLost from your components folder (ascii/pieces/signal-lost) and place <SignalLost />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "signal-lost",
+        "job": "Interaction and states",
+        "use": "A 404 that locks on when you hover",
+        "tags": [
+          "404",
+          "error",
+          "empty state",
+          "glitch",
+          "retro"
+        ],
+        "aspect": "16 / 9",
+        "component": "SignalLost",
+        "page": "https://asciiui.site/animations/signal-lost/",
+        "poster": "https://asciiui.site/posters/signal-lost.webp"
+      }
+    },
+    {
+      "name": "flashlight",
+      "type": "registry:component",
+      "title": "Flashlight",
+      "description": "A dark stage with your message hidden in an engraved pattern. The cursor (or a finger) is a torch that lights what it passes over; left alone, the light wanders. For teasers, launch pages and easter eggs.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/flashlight.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/flashlight.tsx"
+        }
+      ],
+      "docs": "Import Flashlight from your components folder (ascii/pieces/flashlight) and place <Flashlight />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "flashlight",
+        "job": "Interaction and states",
+        "use": "A torch that finds a hidden message",
+        "tags": [
+          "cursor",
+          "reveal",
+          "teaser",
+          "dark",
+          "touch"
+        ],
+        "aspect": "16 / 9",
+        "component": "Flashlight",
+        "page": "https://asciiui.site/animations/flashlight/",
+        "poster": "https://asciiui.site/posters/flashlight.webp"
+      }
+    }
+  ]
+}

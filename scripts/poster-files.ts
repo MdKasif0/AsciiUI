@@ -18,7 +18,7 @@ export const sourceHash = (slug: string) => createHash("sha256").update(source(s
 
 /** The glyph styles, read from the runtime: each canvas piece gets a poster per style for the grid's style row. */
 export const styleNames = () =>
-  [...(/export type StyleName = ([^;]+);/.exec(readFileSync(join(root, "src", "animations", "runtime", "ascii-stage.tsx"), "utf8"))?.[1] ?? "").matchAll(/"(\w+)"/g)].map((m) => m[1]);
+  [...(/export type StyleName = ([^;]+);/.exec(readFileSync(join(root, "src", "animations", "runtime", "core.ts"), "utf8"))?.[1] ?? "").matchAll(/"(\w+)"/g)].map((m) => m[1]);
 
 /** Pieces drawn in the DOM have no glyph style, so they get one poster. */
 export const isDomPiece = (slug: string) => !source(slug).includes("../runtime/ascii-stage");

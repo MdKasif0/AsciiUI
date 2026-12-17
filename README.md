@@ -104,9 +104,12 @@ copied into the visitor's project with every piece, so it stays readable.
   own quality (glow first, then columns) if frames get slow.
 - `paused` with `seek={t}` draws the frame at time `t`, the same frame on
   every machine: pieces use `ctx.t` and `ctx.hash`, never `Math.random()`.
-- The first line, `// asciiui-stage v1.0.1`, is its version: the copy prompt
-  tells the AI to keep an existing copy with the same line. Bump it whenever
-  the file changes. `media-field.ts` (images and video) has its own.
+- The engine is `core.ts`, with no framework: `createStage(canvas, field, options)`
+  returns `{ update, pause, play, seek, destroy }`. `ascii-stage.tsx` is the React
+  wrapper (`<AsciiStage>`), and the `<ascii-piece>` script tag runs the same files.
+- Each runtime file's second line is its version (`// asciiui-core v1.1.0`,
+  `// asciiui-stage v1.1.0`, `// asciiui-media v1.1.0`): the copy prompt tells the AI to
+  keep an existing copy with the same line. Bump it whenever the file changes.
 - Where a browser lacks a feature it degrades quietly: no `ctx.filter`
   (older Safari) means a softer glow from two smoothed scalings; no WebM
   recording means MP4, or only the PNG export, and the export row says so.
@@ -148,6 +151,18 @@ copied into the visitor's project with every piece, so it stays readable.
    whenever the piece's file changes, with a message such as "Poster for medusa
    is out of date. Run pnpm posters on your machine and commit public/posters."
    Playwright is a dev dependency only and never runs in CI or on the host.
+
+## Install channels
+
+Every item installs four ways, all from the same source files as the preview:
+
+- **shadcn registry**: `npx shadcn@latest add https://asciiui.site/r/<name>.json`
+  (`pnpm registry` regenerates `registry.json`; `pnpm build` runs `shadcn build`).
+- **Script tag**, for any website: `<script type="module" src="https://asciiui.site/v1/asciiui.js"></script>`
+  then `<ascii-piece name="medusa"></ascii-piece>` (`pnpm embed` builds `public/v1`).
+- **MCP server**: `claude mcp add asciiui -- npx -y asciiui-mcp` (`packages/mcp`).
+- **Copy prompt** on every page, and `llms.txt` / `llms-full.txt` / `<page>.md` for AI tools
+  (`pnpm llms`).
 
 ## Stack
 

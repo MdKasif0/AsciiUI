@@ -9,6 +9,7 @@ import { ComponentCard, hairlineGrid } from "@/components/library/ComponentCard"
 import { SectionRail, catalogueNo } from "@/components/editorial/Editorial";
 import { Playground } from "./Playground";
 import { CodeTabs } from "./CodeTabs";
+import { PACKAGE_MANAGERS, installCommand, registryName } from "@/lib/install";
 
 export const dynamicParams = false;
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: PageProps<"/components/[slug]
   const { slug } = await params;
   const meta = META.find((m) => m.slug === slug);
   return meta
-    ? pageMeta({ title: `${meta.name} · ASCII ${CATEGORIES[meta.category].toLowerCase()}`, description: `${meta.description} Live preview, source and a copy-ready prompt.`, path: `/components/${meta.slug}/` })
+    ? pageMeta({ title: `${meta.name} · ASCII ${CATEGORIES[meta.category].toLowerCase()}`, description: `${meta.description} Live preview, source and a copy-ready prompt.`, path: `/components/${meta.slug}/`, markdown: `/components/${meta.slug}.md` })
     : {};
 }
 
@@ -100,6 +101,11 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
         className="mt-3"
         name={meta.name}
         tabs={[
+          {
+            id: "install", label: "Install", text: installCommand(registryName("component", slug)),
+            hint: "Adds this file to your components folder with the shadcn CLI (run shadcn init first if the project has no components.json).",
+            variants: PACKAGE_MANAGERS.map((p) => ({ id: p.id, text: installCommand(registryName("component", slug), p.id) })),
+          },
           { id: "prompt", label: "Prompt", text: prompt, hint: "Paste into your AI coding tool. It adds this exact file to your project." },
           { id: "code", label: "Code", text: source, hint: `src/ascii/${slug}.tsx · React only, no other dependencies` },
           { id: "usage", label: "Usage", text: meta.usage, hint: "Props shown with their example values" },

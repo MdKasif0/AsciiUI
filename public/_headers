@@ -1,26 +1,44 @@
-/*!
- * AsciiUI - Static site headers for Netlify
- * https://asciiui.site
- */
+# AsciiUI: static site headers, read by Netlify and Cloudflare Pages (other hosts: set the same headers there).
+# https://asciiui.site
+# Syntax: a path on its own line, then indented "Name: value" lines. Comments start with #.
 
-/* Cache HTML files */
-"/*.html":
+# Cache HTML files
+/*.html
   Cache-Control: public, max-age=0, must-revalidate
 
-/* Cache web feeds (XML, RSS, sitemap) */
-"/sitemap*.xml":
+# Cache web feeds (XML, RSS, sitemap)
+/sitemap*.xml
   Cache-Control: public, max-age=86400
 
-/* Prevent framing */
-"/":
+# Prevent framing
+/
   X-Frame-Options: DENY
 
-/* Prevent MIME-type sniffing */
-"/*.js":
+# Prevent MIME-type sniffing
+/*.js
   X-Content-Type-Options: nosniff
-"/*.css":
+/*.css
   X-Content-Type-Options: nosniff
 
-/* Referrer policy */
-"/":
+# Referrer policy
+/
   Referrer-Policy: strict-origin-when-downgrade
+
+# The <ascii-piece> script tag runs on other people's sites: its modules and font load cross-origin, and pieces read
+# the pixels of AsciiUI's demo media, so these paths allow any origin. Nothing here is private.
+/v1/asciiui.js
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+/v1/pieces/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600
+/v1/chunks/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable
+/v1/fonts/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+/media/*
+  Access-Control-Allow-Origin: *
+/r/*
+  Access-Control-Allow-Origin: *

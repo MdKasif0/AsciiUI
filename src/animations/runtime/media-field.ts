@@ -1,5 +1,5 @@
-// asciiui-media v1.0.1
-import type { FieldContext } from "./ascii-stage";
+import type { FieldContext } from "./core";
+// asciiui-media v1.1.0
 
 /**
  * mediaField: turns the user's own image or video into a field for AsciiStage.

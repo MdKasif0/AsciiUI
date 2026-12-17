@@ -84,15 +84,24 @@ interface text, no uppercase labels).
   `src/lib/site.ts` points every page at.
 - `src/lib/animation-budget.ts` — at most 7 ASCII animations run at once (8 with the
   header cursor); route new animated previews through `useAnimationSlot`
-- `src/animations/runtime/ascii-stage.tsx` — the canvas engine for `/animations`
-  pieces. One self-contained file (React only, about 860 lines) that is copied into
-  users' projects next to every piece, so keep it readable. Its first line,
-  `// asciiui-stage v1.0.1`, lets a prompt say to skip it when the user already has
-  it: bump it whenever the file changes (`media-field.ts` has `asciiui-media`). It holds the 10 styles
+- `src/animations/runtime/core.ts` — the canvas engine for `/animations` pieces, with
+  no framework (about 920 lines). `ascii-stage.tsx` is its thin React wrapper (about
+  40 lines): `AsciiStage` renders the box and the canvas and hands its props to
+  `createStage(canvas, field, options)`, which returns `{ update, pause, play, seek,
+  destroy }` and runs the loop, sizing, pointer, callouts, clock, Pause button,
+  reduced motion and adaptive quality. Both files are copied into users' projects next
+  to every piece, so keep them readable. The wrapper re-exports the core by name (no
+  `export *` in a "use client" file), so pieces import only `../runtime/ascii-stage`.
+  Each file's version line comes second, after its first statement (the shadcn CLI
+  strips comments above a file's first statement): `// asciiui-core v1.1.0`,
+  `// asciiui-stage v1.1.0`, `// asciiui-media v1.1.0`. It lets a prompt say to skip a
+  file the user already has: bump it whenever the file changes. The core holds the 10 styles
   (Classic, Detailed, Blocks, Braille, Round dots, Dither, Tiles, Bricks, Phosphor,
   Sparse), the palettes, the 10 presets (`PRESETS`), callouts, `createRenderer` (the
-  core without React, for still frames) and the piece helpers `pieceStage` and
-  `ease`. Pixel styles snap cells to whole device pixels: keep them sharp.
+  drawing core without a loop, for still frames) and the piece helpers `pieceStage` and
+  `ease`. Pixel styles snap cells to whole device pixels: keep them sharp. A change to
+  either file must leave every frame the same: compare canvas pixels before and after
+  on `/lab/poster` (paused at a seek, every piece, a few styles, reduced motion too).
   `media-field.ts` — `mediaField(src)`, a field from the user's own image or video,
   read in the browser and never uploaded.
 - `src/animations/pieces/<slug>.tsx` — one animated piece per file, importing only
@@ -164,6 +173,33 @@ interface text, no uppercase labels).
   these rules. Code is MIT (`LICENSE`); the font keeps its OFL licence.
 - `src/components/CopyButton.tsx` — clipboard write inside the click handler,
   falling back to a dialog with the text selected.
+
+## Install channels
+
+Four ways in, all built from the same source files as the preview and the Copy prompt,
+so they cannot drift. `src/lib/install.ts` holds their names, URLs and commands
+(`CHANNELS` says which are live; the MCP server is listed once it is on npm).
+
+- shadcn registry: `scripts/registry.ts` writes `registry.json` from the sources (never
+  edit it by hand; check:prompts fails when it is stale) and validates every item with
+  shadcn's schema; prebuild runs `shadcn build` into `public/r/` and checks each built
+  file carries its source byte for byte. Runtime items: `ascii-core`, `ascii-stage`,
+  `ascii-media`; pieces list them as registryDependencies. Files land under the user's
+  components folder in `ascii/`, `ascii/pieces/` and `ascii/runtime/`.
+- llms.txt: `scripts/llms.ts` (prebuild, predev) writes `public/llms.txt`,
+  `public/llms-full.txt` and a `.md` twin of every detail page
+  (`/components/<slug>.md`, `/animations/<slug>.md`) from `src/lib/docs.ts`, which
+  reads props, doc comments and defaults from each file. Generated, not committed.
+- Script tag: `scripts/embed.ts` (prebuild) builds `public/v1/` with Vite library mode:
+  `asciiui.js` (`src/embed/asciiui.ts`, the `<ascii-piece>` element and loader, no
+  engine), `pieces/<slug>.js` (the piece's own file, unchanged, through
+  `src/embed/mount.ts`) and shared `chunks/`. React is aliased to preact/compat there,
+  so no piece is rewritten for it. Never a breaking change under `/v1/`. CORS for it
+  is in `public/_headers`. Guides: `/install/`. Every animation page has an HTML tab.
+- MCP server: `packages/mcp` (npm `asciiui-mcp`, stdio, MCP TypeScript SDK v2). It reads
+  `llms-full.txt` and `/r/*.json` at run time, so it needs no release when pieces
+  change. Setup page: `/mcp/`.
+- Copy prompt: the fallback. For a project with no React it says to use the script tag.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

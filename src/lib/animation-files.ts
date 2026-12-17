@@ -10,8 +10,10 @@ const read = (...parts: string[]) => readFileSync(join(process.cwd(), "src", "an
 export function pieceFiles(slug: string): { files: PromptFile[]; component: string } {
   if (!/^[a-z0-9-]+$/.test(slug)) throw new Error(`Bad slug: ${slug}`);
   const source = read("pieces", `${slug}.tsx`), files: PromptFile[] = [];
-  for (const name of ["ascii-stage.tsx", "media-field.ts"]) {
-    if (!source.includes(`from "../runtime/${name.replace(/\.tsx?$/, "")}"`)) continue;
+  // The engine (core.ts) comes with its React wrapper (ascii-stage.tsx): the wrapper imports it.
+  const uses = (name: string): boolean => source.includes(`from "../runtime/${name.replace(/\.tsx?$/, "")}"`) || (name === "core.ts" && uses("ascii-stage.tsx"));
+  for (const name of ["core.ts", "ascii-stage.tsx", "media-field.ts"]) {
+    if (!uses(name)) continue;
     const text = read("runtime", name);
     files.push({ path: `ascii/runtime/${name}`, source: text, version: versionLine(text) });
   }

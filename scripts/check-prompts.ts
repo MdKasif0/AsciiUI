@@ -8,6 +8,7 @@ import { CONTROLS } from "../src/animations/controls.ts";
 import { pieceFiles } from "../src/lib/animation-files.ts";
 import { buildAnimationPrompt, parseUsage, usage } from "../src/lib/animation-prompt.ts";
 import { MOVED } from "../src/lib/moved.ts";
+import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 
 const NOT_COMPONENTS = new Set(["registry.ts", "meta.ts"]);
@@ -67,7 +68,7 @@ for (const slug of pieces) {
 
 // The catalog's style labels (the grid ships them without the runtime) match the runtime's STYLES.
 const stylesIn = (file: string, re: RegExp, from: string) => [...readFileSync(join(process.cwd(), file), "utf8").split(from).pop()!.split("};")[0].matchAll(re)].map((m) => `${m[1]}=${m[2]}`).join(",");
-const runtimeStyles = stylesIn("src/animations/runtime/ascii-stage.tsx", /^  (\w+): \{ label: "([^"]+)"/gm, "export const STYLES");
+const runtimeStyles = stylesIn("src/animations/runtime/core.ts", /^  (\w+): \{ label: "([^"]+)"/gm, "export const STYLES");
 const catalogStyles = stylesIn("src/animations/catalog.ts", /(\w+): "([^"]+)"(?=[,\n])/g, "export const STYLE_LABELS");
 if (!runtimeStyles || runtimeStyles !== catalogStyles) failures.push(`style labels differ: runtime ${runtimeStyles}, catalog ${catalogStyles}`);
 
@@ -80,6 +81,10 @@ for (const [slug, to] of Object.entries(MOVED)) {
   if (!existsSync(join(process.cwd(), "src", "app", "components", slug, "page.tsx"))) failures.push(`${slug}: no redirect page at src/app/components/${slug}/page.tsx`);
   if (!hostRedirects.split("\n").some((l) => l.split(/\s+/).slice(0, 2).join(" ") === `/components/${slug} ${to}`)) failures.push(`${slug}: no line for it in public/_redirects`);
 }
+
+// registry.json is generated from the same sources: it must be current (and valid against shadcn's schema).
+try { execFileSync(process.execPath, [join(process.cwd(), "scripts", "registry.ts"), "--check"], { stdio: "pipe" }); }
+catch (e) { failures.push(String((e as { stderr?: Buffer }).stderr ?? e).trim()); }
 
 if (failures.length) {
   console.error(`\n${failures.length} problem(s):\n${failures.map((f) => `  - ${f}`).join("\n")}`);

@@ -4,13 +4,20 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "predev": "node scripts/llms.ts",
     "dev": "next dev",
-    "build": "node scripts/check-posters.ts && next build && node scripts/postbuild.ts",
+    "prebuild": "node scripts/check-posters.ts && node scripts/registry.ts && pnpm registry:build && node scripts/registry.ts --built && node scripts/llms.ts && node scripts/embed.ts",
+    "build": "next build && node scripts/postbuild.ts",
     "preview": "node scripts/preview.ts",
     "lint": "eslint",
     "check:prompts": "node scripts/check-prompts.ts",
     "check:posters": "node scripts/check-posters.ts",
-    "posters": "node scripts/posters.ts"
+    "posters": "node scripts/posters.ts",
+    "registry": "node scripts/registry.ts",
+    "registry:build": "shadcn build",
+    "llms": "node scripts/llms.ts",
+    "embed": "node scripts/embed.ts",
+    "mcp:build": "pnpm --filter asciiui-mcp build"
   },
   "dependencies": {
     "next": "16.5.2",
@@ -25,8 +32,11 @@
     "eslint": "^10",
     "eslint-config-next": "16.5.2",
     "playwright": "^1.66.0",
+    "preact": "^11.3.0",
+    "shadcn": "^4.24.1",
     "tailwindcss": "4.3.5",
-    "typescript": "^5"
+    "typescript": "^5",
+    "vite": "^8.4.4"
   },
   "packageManager": "pnpm@11.10.0"
 }

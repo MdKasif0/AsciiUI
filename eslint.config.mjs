@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Generated: the registry, the script-tag build and the MCP package's output.
+    "public/r/**",
+    "public/v1/**",
+    "packages/*/dist/**",
   ]),
 ]);
 

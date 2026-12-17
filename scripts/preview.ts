@@ -1,6 +1,6 @@
 // pnpm preview — serve the static export in out/ the way a static host would.
 // `next start` does not work with output: "export", so this is the local preview.
-// Node built-ins only; run `pnpm build` first.
+// Node built-ins only; run `pnpm build` first. It applies out/_headers, as the host does (CORS for the script tag).
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { extname, join, normalize, sep } from "node:path";
@@ -20,7 +20,17 @@ const types: Record<string, string> = {
   ".jpg": "image/jpeg",
   ".mp4": "video/mp4",
   ".json": "application/json",
+  ".md": "text/markdown; charset=utf-8",
 };
+
+// The headers a host sets from out/_headers (Netlify and Cloudflare Pages syntax): a path, then indented "Name: value" lines.
+const rules: { re: RegExp; headers: [string, string][] }[] = [];
+for (const line of (await readFile(join(root, "_headers"), "utf8").catch(() => "")).split("\n")) {
+  if (!line.trim() || line.trim().startsWith("#")) continue;
+  if (!/^\s/.test(line)) rules.push({ re: new RegExp(`^${line.trim().replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, ".*")}$`), headers: [] });
+  else { const i = line.indexOf(":"); rules.at(-1)?.headers.push([line.slice(0, i).trim(), line.slice(i + 1).trim()]); }
+}
+const headersFor = (path: string) => Object.fromEntries(rules.filter((r) => r.re.test(path)).flatMap((r) => r.headers));
 
 async function resolve(urlPath: string): Promise<string | null> {
   const file = normalize(join(root, decodeURIComponent(urlPath)));
@@ -45,6 +55,6 @@ createServer(async (req, res) => {
   const file = await resolve(path);
   const status = file ? 200 : 404;
   const body = await readFile(file ?? join(root, "404.html"));
-  res.writeHead(status, { "content-type": types[file ? extname(file) : ".html"] ?? "application/octet-stream" });
+  res.writeHead(status, { ...headersFor(path), "content-type": types[file ? extname(file) : ".html"] ?? "application/octet-stream" });
   res.end(body);
 }).listen(port, () => console.log(`preview: http://localhost:${port}`));

@@ -18,8 +18,14 @@ export type AnimationPromptInput = {
   children?: string;
 };
 
-/** The first line of a file, when it is a version line such as "// asciiui-stage v1.0.0". */
-export const versionLine = (source: string) => /^\/\/ (asciiui-[a-z]+ v\d+\.\d+\.\d+)\n/.exec(source)?.[1];
+/**
+ * A runtime file's version line, such as "// asciiui-stage v1.0.2". It sits right after the file's first statement
+ * ("use client" or an import), not above it: the shadcn CLI strips comments that come before the first statement.
+ */
+export const versionLine = (source: string) => /^[^\n]*\n\/\/ (asciiui-[a-z]+ v\d+\.\d+\.\d+)\n/.exec(source)?.[1];
+
+/** What goes between the tags in the usage, for pieces that wrap your content. */
+export const CHILDREN: Record<string, string> = { "fluid-hero": "{/* your headline, text and buttons */}", "signal-lost": '<a href="/">Back to home</a>' };
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
@@ -59,7 +65,7 @@ export function parseUsage(snippet: string): Record<string, unknown> {
 export function buildAnimationPrompt(p: AnimationPromptInput): string {
   const runtime = p.files.slice(0, -1), piece = p.files[p.files.length - 1];
   const steps = [
-    ...runtime.map((f) => `   - ${f.path}${f.version ? ` (skip it if it already exists with the same first line, "// ${f.version}")` : ""}`),
+    ...runtime.map((f) => `   - ${f.path}${f.version ? ` (skip it if it already exists with the same version line, "// ${f.version}", near its top)` : ""}`),
     `   - ${piece.path}`,
   ].join("\n");
   // A piece that shows media reads it from the public folder; the demo file is on asciiui.site.
@@ -77,7 +83,7 @@ ${steps}
 
 ${usage(p)}
 
-5. If my project is not React, port ${p.files.length === 1 ? "the file" : "the files"} to my stack and keep all maths, ramps and timings the same.
+5. If my project is not React (plain HTML, Webflow, Framer, WordPress, Vue, Svelte), do not port the files: place the same piece with AsciiUI's script tag instead, <script type="module" src="https://asciiui.site/v1/asciiui.js"></script> and <ascii-piece name="${p.slug}"></ascii-piece>, with my settings as attributes (see https://asciiui.site/animations/${p.slug}.md).
 6. Add no packages. Keep the reduced-motion poster, the pause control and the off-screen pause.
 7. When done, list the files you changed and where you placed the piece.
 

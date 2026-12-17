@@ -39,3 +39,16 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Built by `pnpm registry:build` (prebuild) from registry.json
+/public/r/
+# Built by `pnpm llms` (prebuild, predev) from the sources
+/public/llms.txt
+/public/llms-full.txt
+/public/components/
+/public/animations/
+# Built by `pnpm embed` (prebuild): the <ascii-piece> script tag
+/public/v1/
+# The MCP package's build output (npm publish builds it)
+/packages/*/dist/
+/packages/*/node_modules/

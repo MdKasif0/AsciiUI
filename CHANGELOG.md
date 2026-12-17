@@ -3,6 +3,26 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Four install channels
+
+- **shadcn registry.** Every component and piece installs with
+  `npx shadcn@latest add https://asciiui.site/r/<name>.json`; pieces bring the runtime
+  once, as registry dependencies. Detail pages open on an Install tab (npm, pnpm,
+  yarn, bun).
+- **Script tag for any website.** `<ascii-piece name="…">` from
+  `https://asciiui.site/v1/asciiui.js`, with guides for Webflow, Framer and WordPress at
+  `/install/`, and an HTML tab on every animation page that carries the panel's settings.
+- **llms.txt**, **llms-full.txt** and a markdown twin of every detail page
+  (`/components/<slug>.md`, `/animations/<slug>.md`).
+- **MCP server** `asciiui-mcp` (search, read and install pieces from your AI tool), setup at `/mcp/`.
+- **Runtime v1.1.0.** The engine moved to `core.ts` (`asciiui-core v1.1.0`), with no
+  framework: `createStage(canvas, field, options)`. `ascii-stage.tsx`
+  (`asciiui-stage v1.1.0`) is now a thin React wrapper, and `media-field.ts`
+  (`asciiui-media v1.1.0`) imports its types from the core. Frames are unchanged: every
+  piece's canvas pixels match the old runtime, paused at a seek, in four styles and
+  under reduced motion. Version lines now sit on each file's second line, after its
+  first statement, because the shadcn CLI drops comments above it.
+
 ## 2026-12-17 — One design system, scenes moved, posters checked
 
 - **One design system** on every page: five colours (stage, panel, line, ink,

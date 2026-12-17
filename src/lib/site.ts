@@ -20,12 +20,13 @@ type OgImage = { url: string; width: number; height: number; alt: string };
 type OgVideo = { url: string; width: number; height: number; type: string };
 
 /** image replaces the site's card; video adds an og:video (a short muted loop). */
-export function pageMeta({ title, description, path, absoluteTitle = false, image = ogImage, video }: { title: string; description: string; path: string; absoluteTitle?: boolean; image?: OgImage; video?: OgVideo }): Metadata {
+/** markdown: the page's .md twin (scripts/llms.ts writes it), linked as rel="alternate" type="text/markdown". */
+export function pageMeta({ title, description, path, absoluteTitle = false, image = ogImage, video, markdown }: { title: string; description: string; path: string; absoluteTitle?: boolean; image?: OgImage; video?: OgVideo; markdown?: string }): Metadata {
   const fullTitle = absoluteTitle ? title : `${title} · ${site.name}`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: path },
+    alternates: { canonical: path, ...(markdown && { types: { "text/markdown": markdown } }) },
     openGraph: { type: "website", siteName: site.name, locale: "en_US", url: path, title: fullTitle, description, images: [image], ...(video && { videos: [video] }) },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [image.url] },
   };

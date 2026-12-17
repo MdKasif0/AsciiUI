@@ -4,14 +4,17 @@ import { useId, useRef, useState, type KeyboardEvent } from "react";
 import { CopyButton } from "@/components/CopyButton";
 import { cn } from "@/lib/cn";
 
-type Tab = { id: string; label: string; text: string; hint: string };
+/** A tab's text, or several (one per package manager) with a switch between them. */
+export type Tab = { id: string; label: string; text: string; hint: string; variants?: { id: string; text: string }[] };
 
-/** Prompt / Code / Usage. Arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern). */
+/** Install / Prompt / Code / Usage. Arrow keys, Home and End move between tabs (WAI-ARIA tabs pattern). */
 export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string; className?: string }) {
   const [active, setActive] = useState(0);
+  const [variant, setVariant] = useState(0);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const base = useId();
   const tab = tabs[active];
+  const textOf = (t: Tab) => t.variants?.[variant]?.text ?? t.text;
 
   const onKeyDown = (e: KeyboardEvent) => {
     const last = tabs.length - 1;
@@ -25,7 +28,7 @@ export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string;
   return (
     <section aria-label={`${name} prompt and code`} className={cn("border border-line bg-panel", className)}>
       <div className="flex flex-wrap items-center justify-between gap-1 border-b border-line pr-1">
-        <div role="tablist" aria-label="Prompt, code and usage" className="flex" onKeyDown={onKeyDown}>
+        <div role="tablist" aria-label={tabs.map((t) => t.label.toLowerCase()).join(", ")} className="flex" onKeyDown={onKeyDown}>
           {tabs.map((t, i) => (
             <button
               key={t.id}
@@ -48,14 +51,26 @@ export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string;
             </button>
           ))}
         </div>
-        <CopyButton key={tab.id} size="sm" text={tab.text} label={`Copy ${tab.label.toLowerCase()}`} announce={`${tab.label} copied`} dialogTitle={`${name}: ${tab.label}`} />
+        <CopyButton key={`${tab.id}-${variant}`} size="sm" text={textOf(tab)} label={`Copy ${tab.label.toLowerCase()}`} announce={`${tab.label} copied`} dialogTitle={`${name}: ${tab.label}`} />
       </div>
       {tabs.map((t, i) => (
         <div key={t.id} role="tabpanel" id={`${base}-panel-${t.id}`} aria-labelledby={`${base}-tab-${t.id}`} hidden={i !== active}>
-          <p className="border-b border-line px-2 py-1 text-[13px] text-ink-2">{t.hint}</p>
+          <div className="flex flex-wrap items-center justify-between gap-1 border-b border-line px-2 py-1">
+            <p className="text-[13px] text-ink-2">{t.hint}</p>
+            {t.variants && (
+              <div role="group" aria-label="Package manager" className="flex">
+                {t.variants.map((v, k) => (
+                  <button key={v.id} type="button" aria-pressed={k === variant} onClick={() => setVariant(k)}
+                    className={cn("h-3 border px-1 text-[13px] transition-colors duration-150", k === variant ? "border-ink bg-ink text-stage" : "border-line text-ink-2 hover:text-ink", k > 0 && "-ml-px")}>
+                    {v.id}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
           {/* tabIndex lets keyboard users scroll long code. */}
           <pre tabIndex={0} className="max-h-[480px] overflow-auto p-2 text-[13px] leading-[1.55] text-ink focus-visible:outline-offset-[-2px]">
-            <code>{t.text}</code>
+            <code>{textOf(t)}</code>
           </pre>
         </div>
       ))}
