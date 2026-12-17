@@ -18,12 +18,12 @@ export async function generateMetadata({ params }: PageProps<"/animations/[slug]
   const { slug } = await params;
   if (!pieceSlugs().includes(slug)) return {};
   const m = readPieceMeta(slug);
-  // The card and clip come from `pnpm posters` (public/og/animations); a piece without a clip has no og:video.
-  const clip = existsSync(join(process.cwd(), "public", "og", "animations", `${slug}.mp4`));
+  // The card and clip come from `pnpm posters` (public/social/animations); a piece without a clip has no og:video.
+  const clip = existsSync(join(process.cwd(), "public", "social", "animations", `${slug}.mp4`));
   return pageMeta({
     title: `${m.name} · animated ASCII`, description: `${m.description} Live, with every setting, and a prompt that carries them.`, path: `/animations/${slug}/`,
-    image: { url: `/og/animations/${slug}.jpg`, width: 1200, height: 630, alt: `${m.name}: ${m.use}` },
-    video: clip ? { url: `${site.url}/og/animations/${slug}.mp4`, width: 960, height: 504, type: "video/mp4" } : undefined,
+    image: { url: `/social/animations/${slug}.jpg`, width: 1200, height: 630, alt: `${m.name}: ${m.use}` },
+    video: clip ? { url: `${site.url}/social/animations/${slug}.mp4`, width: 960, height: 504, type: "video/mp4" } : undefined,
   });
 }
 

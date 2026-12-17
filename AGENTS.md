@@ -123,7 +123,7 @@ rules when it is next changed, and never add new work in the old style.
   (a "use client" file's exports are client references on the server).
 - `src/components/animations/LazyPiece.tsx` — a piece that loads its code only
   near the viewport, with its poster in place until then (the home page).
-- `public/og/animations/` — a 1200 × 630 social card per piece, and a 4 s muted
+- `public/social/animations/` — a 1200 × 630 social card per piece, and a 4 s muted
   clip (og:video) for the hero backgrounds, made by `pnpm posters` (`--og` for
   only these) from `/lab/poster?p=<slug>&og=1`; the clip needs ffmpeg.
 - `CHANGELOG.md` — what changed, newest first, with runtime versions.

@@ -1,5 +1,5 @@
 // pnpm posters [base-url] [slug] [--og] — a still poster for every animated piece, in its default look and in each style,
-// then a 1200 × 630 social card per piece (public/og/animations/<slug>.jpg) and, where motion is the point and ffmpeg is
+// then a 1200 × 630 social card per piece (public/social/animations/<slug>.jpg) and, where motion is the point and ffmpeg is
 // installed, a 4 s muted clip for og:video (<slug>.mp4). --og makes only the cards and clips.
 // Drives the Chrome on this machine over the DevTools protocol (no packages), with reduced motion on, so
 // each stage draws its posterT frame. Writes public/posters/<slug>.webp and <slug>-<style>.webp; commit them.
@@ -63,7 +63,7 @@ for (const slug of ogOnly ? [] : slugs) {
 if (!ogOnly) console.log(`\n${(total / 1024 / 1024).toFixed(2)} MB in public/posters`);
 
 // Social cards: the posterT frame full bleed, with the piece's name.
-const og = join(root, "public", "og", "animations");
+const og = join(root, "public", "social", "animations");
 mkdirSync(og, { recursive: true });
 await send("Emulation.setDeviceMetricsOverride", { width: 1200, height: 700, deviceScaleFactor: 1, mobile: false });
 for (const slug of slugs) {
