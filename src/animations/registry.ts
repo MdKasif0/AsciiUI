@@ -12,6 +12,16 @@ import OrbitLoader, { defaults as loaderDefaults, meta as loaderMeta } from "./p
 import SignalLost, { defaults as lostDefaults, meta as lostMeta } from "./pieces/signal-lost";
 import Flashlight, { defaults as flashDefaults, meta as flashMeta } from "./pieces/flashlight";
 import WordmarkAssemble, { defaults as wordmarkDefaults, meta as wordmarkMeta } from "./pieces/wordmark-assemble";
+import TerrainWave, { defaults as terrainDefaults, meta as terrainMeta } from "./pieces/terrain-wave";
+import TorusKnot, { defaults as knotDefaults, meta as knotMeta } from "./pieces/torus-knot";
+import PulseWave, { defaults as pulseDefaults, meta as pulseMeta } from "./pieces/pulse-wave";
+import MagneticField, { defaults as magneticDefaults, meta as magneticMeta } from "./pieces/magnetic-field";
+import AuroraRibbon, { defaults as auroraDefaults, meta as auroraMeta } from "./pieces/aurora-ribbon";
+import SolarEclipse, { defaults as eclipseDefaults, meta as eclipseMeta } from "./pieces/solar-eclipse";
+import HorizonGrid, { defaults as horizonDefaults, meta as horizonMeta } from "./pieces/horizon-grid";
+import FireflySwarm, { defaults as fireflyDefaults, meta as fireflyMeta } from "./pieces/firefly-swarm";
+import PagodaDusk, { defaults as pagodaDefaults, meta as pagodaMeta } from "./pieces/pagoda-dusk";
+import KoiPond, { defaults as koiDefaults, meta as koiMeta } from "./pieces/koi-pond";
 
 /** The four jobs, in filter order. */
 export const JOBS = ["Hero backgrounds", "Brand and content", "Transitions and loaders", "Interaction and states"] as const;
@@ -51,6 +61,24 @@ export const PIECES: Piece[] = [
     children: h("a", { href: "#", style: { padding: "8px 16px", border: "1px solid #3A3A42", color: "#E8E5DE", background: "rgba(0,0,0,0.6)", textDecoration: "none", fontFamily: "var(--font-ui, ui-sans-serif, system-ui, sans-serif)", fontSize: 14 } }, "Back to home"),
   }),
   piece(flashMeta, Flashlight, flashDefaults),
+  piece(terrainMeta, TerrainWave, terrainDefaults, {
+    children: h("div", { style: { fontFamily: "var(--font-ui, ui-sans-serif, system-ui, sans-serif)", color: "#F4F1EA" } },
+      h("h2", { style: { fontSize: "clamp(28px, 4.5vw, 56px)", lineHeight: 1.04, letterSpacing: "-0.02em", fontWeight: 600, margin: 0 } }, "Built for scale."),
+      h("p", { style: { fontSize: "clamp(14px, 1.3vw, 17px)", lineHeight: 1.5, color: "#B9B5AC", margin: "12px 0 0", maxWidth: "28rem" } }, "Topographic ridges in live glyphs. Move your cursor to raise a swell.")),
+  }),
+  piece(knotMeta, TorusKnot, knotDefaults),
+  piece(pulseMeta, PulseWave, pulseDefaults),
+  piece(magneticMeta, MagneticField, magneticDefaults),
+  piece(auroraMeta, AuroraRibbon, auroraDefaults, {
+    children: h("div", { style: { fontFamily: "var(--font-ui, ui-sans-serif, system-ui, sans-serif)", color: "#F4F1EA" } },
+      h("h2", { style: { fontSize: "clamp(28px, 4.5vw, 56px)", lineHeight: 1.04, letterSpacing: "-0.02em", fontWeight: 600, margin: 0 } }, "Light in motion."),
+      h("p", { style: { fontSize: "clamp(14px, 1.3vw, 17px)", lineHeight: 1.5, color: "#D6D2C9", margin: "12px 0 0", maxWidth: "28rem" } }, "Silky aurora ribbons rendered in live glyphs.")),
+  }),
+  piece(eclipseMeta, SolarEclipse, eclipseDefaults),
+  piece(horizonMeta, HorizonGrid, horizonDefaults),
+  piece(fireflyMeta, FireflySwarm, fireflyDefaults),
+  piece(pagodaMeta, PagodaDusk, pagodaDefaults),
+  piece(koiMeta, KoiPond, koiDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);

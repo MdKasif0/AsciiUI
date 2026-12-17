@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/animations/[slug]
 }
 
 /** Library order for previous and next; related pieces do the same job. */
-const ORDER = ["fluid-hero", "medusa", "globe", "ascii-video", "ascii-image", "logo-3d", "wordmark-assemble", "scramble-reveal", "orbit-loader", "text-effect", "signal-lost", "flashlight"];
+const ORDER = ["fluid-hero", "aurora-ribbon", "koi-pond", "terrain-wave", "horizon-grid", "medusa", "globe", "pagoda-dusk", "torus-knot", "solar-eclipse", "ascii-video", "ascii-image", "logo-3d", "wordmark-assemble", "scramble-reveal", "orbit-loader", "pulse-wave", "text-effect", "signal-lost", "flashlight", "magnetic-field", "firefly-swarm"];
 
 export default async function AnimationPage({ params }: PageProps<"/animations/[slug]">) {
   const { slug } = await params;

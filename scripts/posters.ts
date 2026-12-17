@@ -3,13 +3,19 @@
 // each stage draws its posterT frame. Writes public/posters/<slug>.webp and <slug>-<style>.webp; commit them.
 // Run it with the dev server or `pnpm preview` up, after changing a piece's look.
 import { spawn } from "node:child_process";
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const base = (process.argv[2] ?? "http://localhost:3000").replace(/\/$/, "");
 const only = process.argv[3];
-const chromePath = process.env.CHROME ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const chromeCandidates = [
+  process.env.CHROME,
+  "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
+  "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+].filter((p): p is string => Boolean(p));
+const chromePath = chromeCandidates.find((p) => existsSync(p)) ?? chromeCandidates[0];
 const root = process.cwd(), out = join(root, "public", "posters");
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
