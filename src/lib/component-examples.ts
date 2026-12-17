@@ -26,10 +26,65 @@ function uptime() {
   return Array.from({ length: 90 }, (_, i) => ({ date: iso(END - (89 - i) * DAY), status: i === 61 ? "down" : [17, 44, 62].includes(i) ? "degraded" : "up" }));
 }
 
+/** Sample data: weekly downloads (thousands) of twelve made-up plugins, 2015 to 2026, on S-curves that cross. */
+function race() {
+  const names = ["quill", "tarn", "fennel", "kestrel", "cobble", "marrow", "brine", "sprocket", "thimble", "lumen", "pallet", "drift"];
+  const years = Array.from({ length: 12 }, (_, i) => String(2015 + i));
+  const data = names.map((label, n) => {
+    const peak = 40 + hash(n, 1) * 260, mid = hash(n, 2) * 11, rate = 0.5 + hash(n, 4) * 0.9, fade = n % 5 === 1 ? 0.12 : 0;
+    return { label, values: years.map((_, y) => Math.round((peak / (1 + Math.exp(-rate * (y - mid)))) * (1 - fade * Math.max(0, y - mid - 2)) * 10) / 10) };
+  });
+  return { data, periods: years };
+}
+
+/** Sample data: response times (ms) that are roughly log-normal, from a hash, for five made-up services. */
+export const LATENCY_SERVICES = [["edge", 18, 0.35], ["api", 42, 0.4], ["auth", 66, 0.3], ["search", 118, 0.6], ["billing", 190, 0.4]] as const;
+export function latencySample(service: number, i: number) {
+  const [, median, spread] = LATENCY_SERVICES[service];
+  const u = Math.max(1e-6, hash(service * 7919 + i, 11)), v = hash(service * 7919 + i, 12);
+  return Math.round(median * Math.exp(spread * Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v)));
+}
+
+/** Sample data: 60 trading days of a made-up ticker, a seeded random walk with a dip and a recovery. */
+function candles() {
+  let c = 84.2;
+  return Array.from({ length: 60 }, (_, i) => {
+    const o = c, drift = i < 22 ? 0.25 : i < 34 ? -0.9 : 0.55;
+    c = Math.round((o + drift + (hash(i, 21) - 0.5) * 3.2) * 100) / 100;
+    const h = Math.round((Math.max(o, c) + hash(i, 22) * 1.6) * 100) / 100, l = Math.round((Math.min(o, c) - hash(i, 23) * 1.6) * 100) / 100;
+    return { t: END - (59 - i) * DAY, o, h, l, c, v: Math.round(400_000 + hash(i, 24) * 900_000 + Math.abs(c - o) * 250_000) };
+  });
+}
+
+/** Sample data: log lines from a made-up app, mostly info, some warnings, the odd error, every 0.4 to 1.6 s. */
+const LOG_START = Date.UTC(2026, 11, 12, 9, 41, 7, 120);
+const LOG_TEMPLATES: [level: string, source: string, msg: (n: number) => string][] = [
+  ["info", "api", (n) => `GET /v1/orders/${4100 + n} 200 in ${18 + (n % 7) * 9} ms`],
+  ["info", "worker", (n) => `job mail.send done: ${1 + (n % 4)} messages`],
+  ["info", "api", (n) => `POST /v1/cart 201 in ${31 + (n % 5) * 6} ms`],
+  ["info", "edge", (n) => `cache hit ratio 0.${90 + (n % 9)}`],
+  ["warn", "db", (n) => `slow query ${640 + (n % 6) * 55} ms on orders_by_day`],
+  ["info", "worker", (n) => `picked up export.csv for team ${200 + (n % 30)}`],
+  ["info", "api", () => "health check ok"],
+  ["warn", "billing", (n) => `retrying webhook delivery (${2 + (n % 3)}/5)`],
+  ["error", "billing", () => "card processor timed out after 10 s"],
+  ["info", "api", (n) => `GET /v1/products?page=${1 + (n % 6)} 200 in ${12 + (n % 4) * 5} ms`],
+];
+export function logLine(i: number) {
+  const k = i % 17 === 11 ? 8 : i % 9 === 4 ? 4 : i % 13 === 6 ? 7 : [0, 1, 2, 3, 5, 6, 9][Math.floor(hash(i, 33) * 7)];
+  const [level, source, msg] = LOG_TEMPLATES[k];
+  return { t: LOG_START + i * 1000 + Math.floor(hash(i, 34) * 600), level, source, msg: msg(i) };
+}
+
 export const COMPONENT_EXAMPLES: Record<string, Record<string, unknown>> = {
   sparkline: { title: "Signups per day", range: true, values: [42, 48, 45, 51, 58, 55, 49, 61, 67, 64, 72, 69, 75, 82, 78, 71, 88, 94, 90, 97, 105, 101, 96, 112, 118, 114, 109, 126, 133, 129, 141, 152] },
   "bar-chart": { title: "Visits by browser", unit: "%", decimals: 1, data: [{ label: "Chrome", value: 61.4 }, { label: "Safari", value: 24.1 }, { label: "Edge", value: 6.8 }, { label: "Firefox", value: 5.3 }, { label: "Other", value: 2.4 }] },
   "contribution-graph": { noun: "commit", days: contributions() },
   "uptime-bars": { name: "API", days: uptime() },
   "terminal-demo": { loop: true },
+  "latency-spread": { title: "Response times by service (sample data)", limit: 300, width: 72, services: LATENCY_SERVICES.map(([name], n) => ({ name, samples: Array.from({ length: 400 }, (_, i) => latencySample(n, i)) })) },
+  candles: { title: "Daily price (sample data)", symbol: "ACME", width: 72, height: 14, ohlc: candles() },
+  "process-monitor": { title: "Web server (demo data)", width: 80, rows: 8 },
+  "log-stream": { title: "App log (sample data)", filter: "slow", width: 76, height: 12, lines: Array.from({ length: 40 }, (_, i) => logLine(i)) },
+  "ranked-bars": { title: "Weekly downloads by plugin, thousands (sample data)", unit: "k", width: 72, ...race() },
 };

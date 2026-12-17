@@ -3,6 +3,29 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Live data, part 1
+
+- **Five live data components**, in a new Live data category. They draw only the data
+  you pass, update while they run, describe their main finding to screen readers and
+  render a visually hidden table of the same numbers.
+  - **Ranked bars**: a bar chart race. Bars ease to each period's values in
+    eighth-blocks, rows that change rank slide past each other one line at a time (the
+    one falling is shaded while it moves), and the period stands in large block digits.
+  - **Latency spread**: per service, p5–p95 whiskers, a p25–p75 box, the median and p99
+    against a dashed limit line; `push(name, value)` drops a dot that settles into the
+    spread.
+  - **Candles**: an OHLC chart with a price axis on round ticks, the last price as a
+    dashed line and tag, volume underneath, and a `tick` prop that moves only the last
+    candle.
+  - **Process monitor**: CPU, memory and swap meters in low, mid and high bands and a
+    process table sorted by the header you click, with a seeded `useDemoSystem` hook for
+    demo data.
+  - **Log stream**: a live tail with aligned times, coloured levels and the filter
+    inverted; new lines slide in, and hover or focus holds the view with a count of
+    what arrived and a button to jump to the latest.
+- Colour comes only from `--ascii-fg`, `--ascii-dim` and `--ascii-1` to `--ascii-4`
+  (the four that use colour also take a `palette` prop), so each one works on light and dark pages.
+
 ## 2026-12-17 — Search opens as a blueprint
 
 - **Cmd+K search draws itself.** On opening, a dotted construction frame with corner

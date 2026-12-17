@@ -25,6 +25,12 @@ import ContributionGraph from "./contribution-graph";
 import UptimeBars from "./uptime-bars";
 import TerminalDemo from "./terminal-demo";
 import { COMPONENT_EXAMPLES } from "@/lib/component-examples";
+import { PREVIEWS } from "@/lib/component-previews";
+import RankedBars from "./ranked-bars";
+import LatencySpread from "./latency-spread";
+import Candles from "./candles";
+import ProcessMonitor from "./process-monitor";
+import LogStream from "./log-stream";
 import { META, type AsciiMeta } from "./meta";
 
 export { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "./meta";
@@ -61,9 +67,14 @@ const COMPONENTS: Record<string, ComponentType<BaseAsciiProps>> = {
   "contribution-graph": ContributionGraph,
   "uptime-bars": UptimeBars,
   "terminal-demo": TerminalDemo,
+  "ranked-bars": RankedBars,
+  "latency-spread": LatencySpread,
+  "candles": Candles,
+  "process-monitor": ProcessMonitor,
+  "log-stream": LogStream,
 };
 
-/** Metadata joined with the live component, in library order. */
-export const registry: AsciiEntry[] = META.map((m) => ({ ...m, Component: COMPONENTS[m.slug], example: COMPONENT_EXAMPLES[m.slug] ?? {} }));
+/** Metadata joined with the live component, in library order. Live data components show through a site-only feed. */
+export const registry: AsciiEntry[] = META.map((m) => ({ ...m, Component: PREVIEWS[m.slug] ?? COMPONENTS[m.slug], example: COMPONENT_EXAMPLES[m.slug] ?? {} }));
 
 export const getEntry = (slug: string) => registry.find((e) => e.slug === slug);
