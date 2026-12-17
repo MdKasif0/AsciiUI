@@ -42,8 +42,8 @@ export type FieldContext = {
 
 export type StageStats = { fps: number; ms: number; cols: number; rows: number; level: number };
 
-/** A labelled leader line pinned to a point of the piece. Anchor is in field cells; "\n" starts the dimmer second line. */
-export type Callout = { anchor: (ctx: FieldContext) => { x: number; y: number } | null; label: (ctx: FieldContext) => string };
+/** A labelled leader line pinned to a point of the piece. Anchor is in field cells; "\n" starts the dimmer second line. Side: where the label sits (default: away from the nearer edge). */
+export type Callout = { anchor: (ctx: FieldContext) => { x: number; y: number } | null; label: (ctx: FieldContext) => string; side?: "left" | "right" };
 
 export type StyleName = "classic" | "detailed" | "blocks" | "braille" | "dots" | "dither" | "tiles" | "bricks" | "phosphor" | "sparse";
 /** A style by name, a ramp of characters (empty to full), or a style with its own characters or dither shape. */
@@ -63,8 +63,8 @@ export type AsciiStageProps = {
   /** Painted behind the glyphs (a CSS colour). Leave out for transparent. */
   background?: string;
   cols?: "auto" | number;
-  /** Used when cols is "auto": cell width = fontSize × 0.6 + letterSpacing. */
-  fontSize?: number;
+  /** Used when cols is "auto": cell width = fontSize × 0.6 + letterSpacing, kept between minCols and maxCols. */
+  fontSize?: number; minCols?: number; maxCols?: number;
   /** Glyph font family. Defaults to the page's --ascii-font. */
   font?: string;
   /** Cell width ÷ height. Defaults to 0.55 for glyphs, 0.5 for braille, 1 for the other pixel styles. */
@@ -85,6 +85,8 @@ export type AsciiStageProps = {
   timer?: boolean; caption?: string;
   /** Show the stage's own Pause / Play button. Turn off only if the page gives its own. */
   controls?: boolean;
+  /** Set false to ignore the pointer (ctx.pointer.inside stays false). */
+  interactive?: boolean;
   className?: string;
   /** Describes the piece for screen readers. Leave out when it is decorative. */
   ariaLabel?: string;
@@ -136,6 +138,57 @@ const BAYER = (() => {
   }
   return Float32Array.from(m, (v) => (v + 0.5) / 64);
 })();
+
+/* ── Presets: style, palette and finishing in one object ────────────────── */
+
+/** The parts of a look a preset sets. Spread one onto a stage: `<AsciiStage {...PRESETS.amber.props} field={…} />`. */
+export type PresetProps = Pick<
+  AsciiStageProps,
+  "style" | "palette" | "colour" | "background" | "glow" | "scanlines" | "grain" | "vignette" | "chroma" | "curve" | "outlines" | "annotate" | "timer"
+>;
+// Every finishing pass is named in each preset, so switching presets never leaves one behind.
+const none = { glow: 0, scanlines: 0, grain: 0, vignette: 0, chroma: 0, curve: 0, outlines: 0, background: undefined, colour: undefined, annotate: false, timer: false };
+export const PRESETS = {
+  signal: { name: "Signal", props: { ...none, style: "classic", palette: "source", outlines: 0.45, glow: 0.35, vignette: 0.3 } },
+  mono: { name: "Mono", props: { ...none, style: "classic", palette: "mono" } },
+  oldMonitor: { name: "Old monitor", props: { ...none, style: "phosphor", palette: "phosphor", scanlines: 0.5, glow: 0.6, curve: 0.35, vignette: 0.45, grain: 0.12 } },
+  amber: { name: "Amber", props: { ...none, style: "classic", palette: "amber", glow: 0.5, scanlines: 0.25, vignette: 0.3 } },
+  digitalRain: { name: "Digital rain", props: { ...none, style: { style: "sparse", chars: " .:+01" }, palette: "phosphor", glow: 0.7, chroma: 0.15 } },
+  printedPage: { name: "Printed page", props: { ...none, style: "classic", palette: ["#8a857a", "#1b1a17"], background: "#EDE9DF" } },
+  halftone: { name: "Halftone", props: { ...none, style: "dots", palette: "source", vignette: 0.25 } },
+  trueColour: { name: "True colour", props: { ...none, style: "detailed", palette: "source", glow: 0.3 } },
+  brickMosaic: { name: "Brick mosaic", props: { ...none, style: "bricks", palette: "source" } },
+  specimen: { name: "Specimen", props: { ...none, style: "detailed", palette: { stops: ["#FFFFFF", "#9EE7FF", "#FF7AC8", "#7A5CFF"], by: "depth" }, glow: 0.5, annotate: true, timer: true } },
+} satisfies Record<string, { name: string; props: PresetProps }>;
+export type PresetName = keyof typeof PRESETS;
+
+/** Props every piece takes, on top of its own content props. */
+export type PieceProps = {
+  preset?: PresetName;
+  /** Overrides the preset's palette. */
+  palette?: PaletteSpec;
+  /** One brand colour for every cell. */
+  color?: string;
+  speed?: number; paused?: boolean;
+  /** Follow the pointer (and a finger on touch). Default true. */
+  interactive?: boolean;
+  className?: string;
+  /** Cells across. "auto" (default) fits the width: about 80 on a phone, up to 180 on a wide screen. */
+  cols?: "auto" | number;
+  /** Frame rate and timing, for diagnostics. */
+  onStats?: (s: StageStats) => void;
+};
+
+/** A piece's shared props as stage props: the preset's look, then the palette and colour on top. */
+export function pieceStage(p: PieceProps, fallback: PresetName): Omit<AsciiStageProps, "field"> {
+  const look: PresetProps = (PRESETS[p.preset ?? fallback] ?? PRESETS[fallback]).props;
+  return {
+    ...look, palette: p.palette ?? look.palette, colour: p.color ?? look.colour, speed: p.speed, paused: p.paused,
+    interactive: p.interactive, onStats: p.onStats, cols: p.cols ?? "auto", fontSize: 9, minCols: 80, maxCols: 180, fps: 60,
+  };
+}
+/** Ease in and out (cubic), for motion with weight. */
+export const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2);
 
 /* ── Maths helpers (allocation free where it matters) ───────────────────── */
 
@@ -312,7 +365,7 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     const kinds = defs.map((d) => K[d.kind]), aspect = p.cellAspect ?? defs[0].aspect ?? 0.55;
     const snap = kinds.some((k) => k > K.sparse);
     [sx, sy] = kinds.includes(K.braille) ? [2, 4] : [1, 1];
-    const base = p.cols === undefined || p.cols === "auto" ? Math.floor(cssW / ((p.fontSize ?? 14) * 0.6 + ls)) : p.cols;
+    const base = p.cols === undefined || p.cols === "auto" ? clamp(Math.floor(cssW / ((p.fontSize ?? 14) * 0.6 + ls)), p.minCols ?? 1, p.maxCols ?? 1e4) : p.cols;
     cols = Math.max(4, Math.round(base * 0.85 ** Math.max(0, level - 1)));
     if (snap) {
       px = Math.max(1, Math.floor(W / cols)); py = Math.max(1, Math.round(px / aspect)); rows = Math.max(1, Math.floor(H / py));
@@ -495,7 +548,8 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
   /** Run the field at time t and draw it. Returns the milliseconds it took. */
   function draw(t: number, dt = 0, scrollProgress = 0) {
     const p = props(), start = performance.now();
-    const key = `${JSON.stringify(p.style)}|${p.cols}|${p.fontSize}|${p.font}|${p.cellAspect}|${p.letterSpacing}|${p.outlines ? 1 : 0}|${level}|${W}x${H}`;
+    if (W < 1 || H < 1) return 0; // not laid out yet: nothing to size the grid by
+    const key = `${JSON.stringify(p.style)}|${p.cols}|${p.minCols}|${p.maxCols}|${p.fontSize}|${p.font}|${p.cellAspect}|${p.letterSpacing}|${p.outlines ? 1 : 0}|${level}|${W}x${H}`;
     if (key !== layoutKey) { layoutKey = key; layout(); }
     if (!atlas || !rows) return 0;
     palette(p);
@@ -642,17 +696,22 @@ export function AsciiStage(props: AsciiStageProps) {
         const show = !!c && ax >= 0 && ay >= 0 && ax <= W / dpr && ay <= H / dpr;
         node.style.visibility = line.style.visibility = show ? "visible" : "hidden";
         if (!show) return;
-        const dir = ax > (W / dpr) * 0.62 ? -1 : 1, up = ay > 64 ? -1 : 1, bx = ax + dir * 22.5, by = ay + up * 13, cx = bx + dir * 28;
-        line.setAttribute("points", `${ax},${ay} ${bx},${by} ${cx},${by}`);
-        node.style.transform = `translate(${cx + dir * 6}px, ${by}px) translate(${dir < 0 ? "-100%" : "0"}, -50%)`;
-        node.style.textAlign = dir < 0 ? "right" : "left";
         const [first, second = ""] = c.label(R.ctx).split("\n");
         const [a, b] = node.children as unknown as HTMLElement[];
         if (a.textContent !== first) a.textContent = first;
         if (b.textContent !== second) b.textContent = second;
+        // A label stays on the side its piece chose (the other side may cover the subject); one with no side may flip.
+        // Where it doesn't fit, as on a small phone stage, it is left out.
+        const want = c.side ? (c.side === "left" ? -1 : 1) : ax > (W / dpr) * 0.62 ? -1 : 1, room = (d: number) => (d < 0 ? ax - 56.5 : W / dpr - ax - 56.5) - node.offsetWidth >= 4;
+        const dir = room(want) ? want : !c.side && room(-want) ? -want : 0;
+        if (!dir) { node.style.visibility = line.style.visibility = "hidden"; return; }
+        const up = ay > 64 ? -1 : 1, bx = ax + dir * 22.5, by = ay + up * 13, cx = bx + dir * 28;
+        line.setAttribute("points", `${ax},${ay} ${bx},${by} ${cx},${by}`);
+        node.style.transform = `translate(${cx + dir * 6}px, ${by}px) translate(${dir < 0 ? "-100%" : "0"}, -50%)`;
+        node.style.textAlign = dir < 0 ? "right" : "left";
       });
-      const time = box.querySelector("[data-clock]");
-      if (time) time.textContent = clock(t);
+      const time = box.querySelector<HTMLElement>("[data-clock]");
+      if (time) { time.textContent = clock(t); time.style.fontSize = W / dpr < 520 ? "14px" : "20px"; }
     }
 
     /** Stats, and adaptive quality: a slow median drops glow, then 15% of the columns, twice at most. */
@@ -714,8 +773,9 @@ export function AsciiStage(props: AsciiStageProps) {
       R.pointer.x = (((e.clientX - b.left) * dpr - g.ox) / g.px) * g.sx; R.pointer.y = (((e.clientY - b.top) * dpr - g.oy) / g.py) * g.sy;
     };
     document.addEventListener("visibilitychange", () => sync(), on);
-    el.addEventListener("pointermove", (e) => { toCells(e); R.pointer.inside = true; }, on);
-    el.addEventListener("pointerdown", (e) => { toCells(e); R.pointer.down = true; }, on);
+    const live = () => latest.current.interactive !== false;
+    el.addEventListener("pointermove", (e) => { if (live()) { toCells(e); R.pointer.inside = true; } }, on);
+    el.addEventListener("pointerdown", (e) => { if (live()) { toCells(e); R.pointer.down = true; } }, on);
     el.addEventListener("pointerleave", () => { R.pointer.inside = false; }, on);
     addEventListener("pointerup", () => { R.pointer.down = false; }, on);
     watchDpr();
@@ -750,12 +810,14 @@ export function AsciiStage(props: AsciiStageProps) {
   const onButton = () => (running ? setUserPaused(true) : (setUserPaused(false), setPlayed(true)));
   const callouts = props.annotate ? props.callouts ?? [] : [];
   const [ink, ink2] = isLight(props.background) ? ["#1B1A17", "#5F5B53"] : ["#E8E5DE", "#8C8982"];
+  // A soft halo in the background colour keeps labels readable over bright glyphs or video.
+  const halo = props.background ?? "#000";
   return (
     <div ref={wrap} className={props.className} style={{ position: "relative", width: "100%", height: "100%", touchAction: "pan-y", background: props.background }}>
       <canvas ref={canvasRef} role={props.ariaLabel ? "img" : undefined} aria-label={props.ariaLabel} aria-hidden={props.ariaLabel ? undefined : true} style={{ display: "block", width: "100%", height: "100%" }} />
       {(callouts.length > 0 || props.timer) && (
-        <div ref={overlay} aria-hidden={props.ariaLabel ? undefined : true} style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden", color: ink }}>
-          <svg width="100%" height="100%" style={{ position: "absolute", inset: 0 }} aria-hidden>
+        <div ref={overlay} aria-hidden={props.ariaLabel ? undefined : true} style={{ position: "absolute", inset: 0, pointerEvents: "none", overflow: "hidden", color: ink, textShadow: `0 0 1px ${halo}, 0 0 2px ${halo}, 0 0 3px ${halo}, 0 0 6px ${halo}, 0 0 12px ${halo}` }}>
+          <svg width="100%" height="100%" style={{ position: "absolute", inset: 0, filter: `drop-shadow(0 0 1.5px ${halo})` }} aria-hidden>
             {callouts.map((_, i) => (
               <polyline key={i} fill="none" stroke={ink} strokeOpacity={0.6} strokeWidth={1} />
             ))}
@@ -767,7 +829,7 @@ export function AsciiStage(props: AsciiStageProps) {
             </div>
           ))}
           {props.timer && (
-            <div style={{ ...labelCss, top: "auto", bottom: 16, left: 16 }}>
+            <div style={{ ...labelCss, top: "auto", bottom: 12, left: 12 }}>
               <div data-clock style={{ fontSize: 20, lineHeight: 1.2, letterSpacing: "0.01em" }}>0:00.00</div>
               {props.caption && <div style={{ color: ink2, marginTop: 4 }}>{props.caption}</div>}
             </div>
