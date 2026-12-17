@@ -952,6 +952,166 @@
       }
     },
     {
+      "name": "terrain-wave",
+      "type": "registry:component",
+      "title": "Terrain wave",
+      "description": "A 3D perspective landscape of elevation ridges and contour lines sculpted from layered noise. Move your pointer across the horizon to raise a local swell, or let it drift as a calm hero backdrop.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/terrain-wave.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/terrain-wave.tsx"
+        }
+      ],
+      "docs": "Import TerrainWave from your components folder (ascii/pieces/terrain-wave) and place <TerrainWave />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "terrain-wave",
+        "job": "Hero backgrounds",
+        "use": "Drifting topographic ridges behind your copy",
+        "tags": [
+          "hero",
+          "terrain",
+          "topographic",
+          "3d",
+          "noise",
+          "background"
+        ],
+        "aspect": "16 / 9",
+        "component": "TerrainWave",
+        "page": "https://asciiui.site/animations/terrain-wave/",
+        "poster": "https://asciiui.site/posters/terrain-wave.webp"
+      }
+    },
+    {
+      "name": "aurora-ribbon",
+      "type": "registry:component",
+      "title": "Aurora ribbon",
+      "description": "Domain-warped aurora curtains that fold and shimmer across the stage in three-stop iridescent colour. Move your pointer to send a gentle breeze through the ribbons.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/aurora-ribbon.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/aurora-ribbon.tsx"
+        }
+      ],
+      "docs": "Import AuroraRibbon from your components folder (ascii/pieces/aurora-ribbon) and place <AuroraRibbon />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "aurora-ribbon",
+        "job": "Hero backgrounds",
+        "use": "Silky flowing curtains of light",
+        "tags": [
+          "hero",
+          "aurora",
+          "silk",
+          "gradient",
+          "ambient",
+          "aesthetic"
+        ],
+        "aspect": "16 / 9",
+        "component": "AuroraRibbon",
+        "page": "https://asciiui.site/animations/aurora-ribbon/",
+        "poster": "https://asciiui.site/posters/aurora-ribbon.webp"
+      }
+    },
+    {
+      "name": "horizon-grid",
+      "type": "registry:component",
+      "title": "Horizon grid",
+      "description": "A retro-futuristic perspective grid receding into a segmented horizon sun, with traveling light pulses and subtle pointer parallax. Built for developer tools, launch pages and synth-inspired heroes.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/horizon-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/horizon-grid.tsx"
+        }
+      ],
+      "docs": "Import HorizonGrid from your components folder (ascii/pieces/horizon-grid) and place <HorizonGrid />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "horizon-grid",
+        "job": "Hero backgrounds",
+        "use": "A perspective grid with a segmented sun",
+        "tags": [
+          "hero",
+          "grid",
+          "retro",
+          "sun",
+          "perspective",
+          "aesthetic"
+        ],
+        "aspect": "16 / 9",
+        "component": "HorizonGrid",
+        "page": "https://asciiui.site/animations/horizon-grid/",
+        "poster": "https://asciiui.site/posters/horizon-grid.webp"
+      }
+    },
+    {
+      "name": "koi-pond",
+      "type": "registry:component",
+      "title": "Koi pond",
+      "description": "A sculpted kohaku koi swimming smoothly through a dark pond, with undulating spine, translucent pectoral and tail fins, and subtle water ripples. Hover to guide it toward your cursor.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/koi-pond.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/koi-pond.tsx"
+        }
+      ],
+      "docs": "Import KoiPond from your components folder (ascii/pieces/koi-pond) and place <KoiPond />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "koi-pond",
+        "job": "Hero backgrounds",
+        "use": "A swimming koi with flowing fins",
+        "tags": [
+          "koi",
+          "fish",
+          "organic",
+          "water",
+          "hero",
+          "aesthetic"
+        ],
+        "aspect": "4 / 5",
+        "component": "KoiPond",
+        "page": "https://asciiui.site/animations/koi-pond/",
+        "poster": "https://asciiui.site/posters/koi-pond.webp"
+      }
+    },
+    {
       "name": "ascii-video",
       "type": "registry:component",
       "title": "ASCII video",
@@ -1188,6 +1348,165 @@
       }
     },
     {
+      "name": "pulse-wave",
+      "type": "registry:component",
+      "title": "Pulse wave",
+      "description": "Multi-band harmonic waves and spectrum bars that breathe on their own and resonate when you hover or tap. Built for AI voice states, audio players and live processing indicators.",
+      "categories": [
+        "animation",
+        "transitions-and-loaders"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/pulse-wave.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/pulse-wave.tsx"
+        }
+      ],
+      "docs": "Import PulseWave from your components folder (ascii/pieces/pulse-wave) and place <PulseWave />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "pulse-wave",
+        "job": "Transitions and loaders",
+        "use": "A live signal or voice waveform",
+        "tags": [
+          "audio",
+          "voice",
+          "waveform",
+          "spectrum",
+          "ai",
+          "state"
+        ],
+        "aspect": "16 / 9",
+        "component": "PulseWave",
+        "page": "https://asciiui.site/animations/pulse-wave/",
+        "poster": "https://asciiui.site/posters/pulse-wave.webp"
+      }
+    },
+    {
+      "name": "torus-knot",
+      "type": "registry:component",
+      "title": "Torus knot",
+      "description": "A twisted 3D torus knot raymarched in real time with specular highlights and a glowing rim. Drag to spin it with inertia. Built for product showcases, creative studio headers and technical brand pages.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/torus-knot.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/torus-knot.tsx"
+        }
+      ],
+      "docs": "Import TorusKnot from your components folder (ascii/pieces/torus-knot) and place <TorusKnot />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "torus-knot",
+        "job": "Brand and content",
+        "use": "A raymarched 3D sculpture you can spin",
+        "tags": [
+          "3d",
+          "raymarch",
+          "sculpture",
+          "drag",
+          "brand"
+        ],
+        "aspect": "16 / 9",
+        "component": "TorusKnot",
+        "page": "https://asciiui.site/animations/torus-knot/",
+        "poster": "https://asciiui.site/posters/torus-knot.webp"
+      }
+    },
+    {
+      "name": "solar-eclipse",
+      "type": "registry:component",
+      "title": "Solar eclipse",
+      "description": "A total solar eclipse with turbulent radial corona filaments, a subtle diamond-ring flare, and deep-space starlight. Move your pointer to shift the flare around the rim.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/solar-eclipse.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/solar-eclipse.tsx"
+        }
+      ],
+      "docs": "Import SolarEclipse from your components folder (ascii/pieces/solar-eclipse) and place <SolarEclipse />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "solar-eclipse",
+        "job": "Brand and content",
+        "use": "A glowing corona around a dark disc",
+        "tags": [
+          "eclipse",
+          "corona",
+          "space",
+          "glow",
+          "brand",
+          "aesthetic"
+        ],
+        "aspect": "16 / 9",
+        "component": "SolarEclipse",
+        "page": "https://asciiui.site/animations/solar-eclipse/",
+        "poster": "https://asciiui.site/posters/solar-eclipse.webp"
+      }
+    },
+    {
+      "name": "pagoda-dusk",
+      "type": "registry:component",
+      "title": "Pagoda dusk",
+      "description": "A five-tiered pagoda at dusk with warm glowing lantern windows, drifting clouds, flanking pines, and a rippling water reflection below. Move your pointer over the water to stir ripples.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/pagoda-dusk.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/pagoda-dusk.tsx"
+        }
+      ],
+      "docs": "Import PagodaDusk from your components folder (ascii/pieces/pagoda-dusk) and place <PagodaDusk />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "pagoda-dusk",
+        "job": "Brand and content",
+        "use": "A twilight pagoda reflected in rippling water",
+        "tags": [
+          "scenic",
+          "pagoda",
+          "reflection",
+          "water",
+          "twilight",
+          "aesthetic"
+        ],
+        "aspect": "4 / 5",
+        "component": "PagodaDusk",
+        "page": "https://asciiui.site/animations/pagoda-dusk/",
+        "poster": "https://asciiui.site/posters/pagoda-dusk.webp"
+      }
+    },
+    {
       "name": "text-effect",
       "type": "registry:component",
       "title": "Text effects",
@@ -1299,6 +1618,85 @@
         "component": "Flashlight",
         "page": "https://asciiui.site/animations/flashlight/",
         "poster": "https://asciiui.site/posters/flashlight.webp"
+      }
+    },
+    {
+      "name": "magnetic-field",
+      "type": "registry:component",
+      "title": "Magnetic field",
+      "description": "Orbiting magnetic dipoles and field lines that align toward your pointer. Press to reverse polarity and send a shockwave through the grid. For interactive sections, empty states and tactile backgrounds.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/magnetic-field.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/magnetic-field.tsx"
+        }
+      ],
+      "docs": "Import MagneticField from your components folder (ascii/pieces/magnetic-field) and place <MagneticField />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "magnetic-field",
+        "job": "Interaction and states",
+        "use": "Flux lines that bend toward your cursor",
+        "tags": [
+          "interactive",
+          "cursor",
+          "physics",
+          "field",
+          "particles"
+        ],
+        "aspect": "16 / 9",
+        "component": "MagneticField",
+        "page": "https://asciiui.site/animations/magnetic-field/",
+        "poster": "https://asciiui.site/posters/magnetic-field.webp"
+      }
+    },
+    {
+      "name": "firefly-swarm",
+      "type": "registry:component",
+      "title": "Firefly swarm",
+      "description": "Bioluminescent particles drifting on curl currents with soft fading trails. Hover to attract the swarm toward your pointer, or press to scatter them outward.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/firefly-swarm.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/firefly-swarm.tsx"
+        }
+      ],
+      "docs": "Import FireflySwarm from your components folder (ascii/pieces/firefly-swarm) and place <FireflySwarm />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "firefly-swarm",
+        "job": "Interaction and states",
+        "use": "Drifting particles with glowing trails",
+        "tags": [
+          "particles",
+          "swarm",
+          "interactive",
+          "trails",
+          "ambient",
+          "aesthetic"
+        ],
+        "aspect": "16 / 9",
+        "component": "FireflySwarm",
+        "page": "https://asciiui.site/animations/firefly-swarm/",
+        "poster": "https://asciiui.site/posters/firefly-swarm.webp"
       }
     }
   ]

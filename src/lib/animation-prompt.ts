@@ -25,7 +25,13 @@ export type AnimationPromptInput = {
 export const versionLine = (source: string) => /^[^\n]*\n\/\/ (asciiui-[a-z]+ v\d+\.\d+\.\d+)\n/.exec(source)?.[1];
 
 /** What goes between the tags in the usage, for pieces that wrap your content. */
-export const CHILDREN: Record<string, string> = { "fluid-hero": "{/* your headline, text and buttons */}", "signal-lost": '<a href="/">Back to home</a>' };
+export const CHILDREN: Record<string, string> = {
+  "fluid-hero": "{/* your headline, text and buttons */}",
+  "aurora-ribbon": "{/* your headline, text and buttons */}",
+  "horizon-grid": "{/* your headline, text and buttons */}",
+  "terrain-wave": "{/* your headline, text and buttons */}",
+  "signal-lost": '<a href="/">Back to home</a>',
+};
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
 
