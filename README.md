@@ -59,6 +59,8 @@ pnpm check:posters   # every animated piece has posters made from its current so
 pnpm test:visual     # builds, then screenshot and content tests (Playwright, your installed Chrome)
 pnpm test:visual --update   # refresh the screenshot baselines after you approve a change
 pnpm stats           # before a deploy: "Most copied" order from Umami (needs .env.local)
+pnpm clip medusa     # an 8 s 4:5 MP4 of a piece and a draft post for X, in clips/ (needs ffmpeg)
+pnpm clip:new        # clips for every piece added since the last git tag
 ```
 
 `pnpm build` runs `check:posters` first and stops if a poster is missing or out
@@ -66,6 +68,10 @@ of date. Posters are never rendered during the hosted build: see step 4 of
 "Adding a piece".
 
 ## Add a component
+
+The quick way, with every rule and the checks to run, is in
+[CONTRIBUTING.md](CONTRIBUTING.md): `pnpm new:component <slug>` writes the file
+from a template and registers it. By hand:
 
 1. **Write `src/ascii/<slug>.tsx`.** One file, default export, React as the only
    import. Copy the patterns of a similar component:
@@ -136,6 +142,10 @@ copied into the visitor's project with every piece, so it stays readable.
 
 ## Adding a piece
 
+`pnpm new:piece <slug>` writes a working piece from a template and registers it
+in all four places below; [CONTRIBUTING.md](CONTRIBUTING.md) walks through the
+rest. By hand:
+
 1. **Write `src/animations/pieces/<slug>.tsx`.** Import only React and the
    runtime. Export a default component, `meta` (slug, name, job, a one-line
    `use`, description, tags, aspect, defaultPreset, posterT, layers) and
@@ -188,6 +198,16 @@ Every item installs four ways, all from the same source files as the preview:
 - **MCP server**: `claude mcp add asciiui -- npx -y asciiui-mcp` (`packages/mcp`).
 - **Copy prompt** on every page, and `llms.txt` / `llms-full.txt` / `<page>.md` for AI tools
   (`pnpm llms`).
+
+## Contributors
+
+Thank you to everyone who has added to AsciiUI. Each piece's page says who made it.
+
+- [@MdKasif0](https://github.com/MdKasif0): the library, the runtime and the site
+- [@sarthakbystander](https://github.com/sarthakbystander): Aurora ribbon, Firefly swarm, Horizon grid, Koi pond,
+  Magnetic field, Pagoda dusk, Pulse wave, Solar eclipse, Terrain wave and Torus knot
+
+Want to add one? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Stack
 

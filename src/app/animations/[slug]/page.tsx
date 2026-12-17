@@ -56,7 +56,7 @@ export default async function AnimationPage({ params }: PageProps<"/animations/[
         <span>{meta.job}</span>
       </nav>
       <h1 className="mt-1 text-[clamp(32px,4vw,52px)] leading-[1.05] font-medium tracking-[-0.02em]">{meta.name}</h1>
-      <LicenseLine className="mt-1" />
+      <LicenseLine kind="animation" slug={slug} className="mt-1" />
       <p className="mt-1 max-w-[70ch] text-[16px] leading-relaxed text-ink-2">{meta.description}</p>
       <Studio entry={{ meta, defaults: readPieceDefaults(slug) }} component={component} files={files} />
       <nav aria-label="More animations" className="mt-8 border-t border-line pt-4">

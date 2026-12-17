@@ -27,6 +27,17 @@ line of the files the copy prompt carries.
   Both keep the licence header from v1.1.1, and `asciiui-stage` stays v1.1.1. Frames on dark
   backgrounds are unchanged.
 
+## 2026-12-17 — Changelog, showcase and contributions
+
+- **This changelog** is now a page, `/changelog/`, with an RSS feed at `/changelog.xml`. Pieces added from now on
+  carry a "New" tag on their cards for 14 days.
+- **Made with AsciiUI**: `/showcase/` will show real sites that use AsciiUI, each with its owner's permission.
+  Submit yours with the form on that page.
+- **Contributions.** `CONTRIBUTING.md`, `pnpm new:piece` and `pnpm new:component` to start from a working
+  template, a pull request checklist, and checks with a preview on every pull request. Every detail page now
+  says who made it.
+- **Custom work**: `/custom/` describes a custom ASCII hero for your brand and how to ask for one.
+
 ## 2026-12-17 — Licence, Cloudflare, screenshot tests, privacy-friendly analytics
 
 - **Licence on every piece.** Every file you copy or install carries a two-line MIT

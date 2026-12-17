@@ -26,7 +26,8 @@ export function pageMeta({ title, description, path, absoluteTitle = false, imag
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: path, ...(markdown && { types: { "text/markdown": markdown } }) },
+    // The changelog feed on every page, so feed readers find it from any address.
+    alternates: { canonical: path, types: { "application/rss+xml": [{ url: "/changelog.xml", title: "AsciiUI changelog" }], ...(markdown && { "text/markdown": markdown }) } },
     openGraph: { type: "website", siteName: site.name, locale: "en_US", url: path, title: fullTitle, description, images: [image], ...(video && { videos: [video] }) },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [image.url] },
   };

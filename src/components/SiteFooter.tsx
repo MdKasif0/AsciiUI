@@ -50,6 +50,21 @@ export function SiteFooter() {
                 </a>
               </li>
               <li>
+                <Link href="/changelog/" className={`${link} inline-block py-[4px]`}>
+                  Changelog
+                </Link>
+              </li>
+              <li>
+                <Link href="/showcase/" className={`${link} inline-block py-[4px]`}>
+                  Showcase
+                </Link>
+              </li>
+              <li>
+                <a href={`${site.github}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer" className={`${link} inline-block py-[4px]`}>
+                  Contribute ↗
+                </a>
+              </li>
+              <li>
                 <Link href="/license/" className={`${link} inline-block py-[4px]`}>
                   Licence
                 </Link>
@@ -75,7 +90,11 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <div className="label mx-auto flex max-w-content flex-wrap items-center justify-between gap-1 px-2 py-2 text-ink-2 sm:px-3">
           <p>© 2026 Md Kasif Uddin · MIT</p>
-          <p>{site.domain}</p>
+          <p className="flex flex-wrap items-center gap-2">
+            <Link href="/custom/" className="transition-colors duration-150 hover:text-ink">Custom work</Link>
+            <Link href="/pro/" className="transition-colors duration-150 hover:text-ink">Pro</Link>
+            <span>{site.domain}</span>
+          </p>
         </div>
       </div>
     </footer>
