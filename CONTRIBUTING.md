@@ -86,7 +86,7 @@ A piece or component is merged when it:
 
 ```bash
 pnpm lint
-pnpm exec tsc --noEmit
+pnpm exec next typegen && pnpm exec tsc --noEmit   # typegen: the route types, on a fresh clone
 pnpm check:prompts          # prompts, licence headers, registry, added dates, credits
 pnpm check:posters          # pieces: posters made from the current source
 pnpm test:visual --update   # builds, then refreshes the screenshot baselines (commit tests/__screenshots__/darwin)

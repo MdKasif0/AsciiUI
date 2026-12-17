@@ -26,7 +26,8 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
-      - run: pnpm exec tsc --noEmit
+      # PageProps and LayoutProps are generated from the routes (next dev and next build make them too).
+      - run: pnpm exec next typegen && pnpm exec tsc --noEmit
       - name: Posters are made from each piece's current source
         run: pnpm check:posters
       - name: Prompts, licence headers, registry and site data
