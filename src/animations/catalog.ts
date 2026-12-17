@@ -88,6 +88,8 @@ export const LOADERS: Record<string, PieceComponent> = {
   "rain-glass": lazy(() => import("./pieces/rain-glass")),
   "cloudscape": lazy(() => import("./pieces/cloudscape")),
   "growing-tree": lazy(() => import("./pieces/growing-tree")),
+  "murmuration": lazy(() => import("./pieces/murmuration")),
+  "deep-whale": lazy(() => import("./pieces/deep-whale")),
 };
 
 /** A piece from the meta and defaults the server read from its file, with its loader. */

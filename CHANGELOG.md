@@ -3,6 +3,24 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Living things
+
+- **Murmuration.** Up to 1,500 starlings flock at dusk, each one a small stroke drawn at its
+  heading. Every cycle they gather into your word, hold it for two and a half seconds, and
+  scatter. Your pointer is a hawk they flee. `text`, `cycleSeconds`, `count`, `trigger`
+  ("auto", "hover" or "scroll"), `onFormed`.
+- **Deep whale.** A whale bigger than the frame crosses through shafts of light, plankton at
+  three depths parting around it, with labels for its depth in metres and its speed in
+  knots. `callouts`, `depthStart`, `scheme` ("abyss" or "teal").
+- **Koi pond, rebuilt.** Three to five koi now glide on their own paths under lily pads and
+  petals, over caustics, and come to a resting pointer; clicks and falling petals drop
+  ripples that bend the light. New props `fish`, `colors`, `ripples` and `safeArea` replace
+  `swimSpeed`, `scale`, `pattern`, `markingColor` and `waterColor`.
+- **Firefly field** (was Firefly swarm, same address). Fireflies glow on their own rhythms
+  over swaying grass at dusk, and now and then a few fall into step. Your pointer is a
+  lantern. New props `wind` and `sync`; `trail`, `glowColor` and `accentColor` are gone.
+- No runtime change.
+
 ## 2026-12-17 — Weather and elements
 
 - **Campfire.** Flames rise from a heat field that cools as it climbs, embers drift up and

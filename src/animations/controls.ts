@@ -198,10 +198,9 @@ export const CONTROLS: Record<string, Control[]> = {
     { key: "sunColor", kind: "colour", label: "Sun colour" },
   ],
   "firefly-swarm": [
-    { key: "count", kind: "range", min: 12, max: 60, step: 1, label: "Particles" },
-    { key: "trail", kind: "range", min: 0.7, max: 0.96, step: 0.01, label: "Trail length" },
-    { key: "glowColor", kind: "colour", label: "Glow colour" },
-    { key: "accentColor", kind: "colour", label: "Core colour" },
+    { key: "count", kind: "range", min: 40, max: 120, step: 1, label: "Fireflies" },
+    { key: "wind", kind: "range", min: 0, max: 1, step: 0.05, label: "Wind" },
+    { key: "sync", kind: "toggle", label: "Blink together" },
   ],
   "pagoda-dusk": [
     { key: "tiers", kind: "range", min: 3, max: 6, step: 1, label: "Tiers" },
@@ -212,11 +211,8 @@ export const CONTROLS: Record<string, Control[]> = {
     { key: "lanternColor", kind: "colour", label: "Lantern colour" },
   ],
   "koi-pond": [
-    { key: "swimSpeed", kind: "range", min: 0.3, max: 2.2, step: 0.05, label: "Swim speed" },
-    { key: "scale", kind: "range", min: 0.6, max: 1.4, step: 0.05, label: "Size" },
-    { key: "pattern", kind: "select", label: "Pattern", options: ["kohaku", "sanke", "gold"] },
-    { key: "markingColor", kind: "colour", label: "Marking colour" },
-    { key: "waterColor", kind: "colour", label: "Water accent" },
+    { key: "fish", kind: "range", min: 3, max: 5, step: 1, label: "Koi" },
+    { key: "ripples", kind: "toggle", label: "Ripples" },
   ],
   "aurora-range": [
     { key: "aurora", kind: "range", min: 0, max: 1, step: 0.01, label: "Aurora" },
@@ -254,5 +250,16 @@ export const CONTROLS: Record<string, Control[]> = {
     { key: "progressSource", kind: "select", options: ["time", "scroll"], label: "Grows with" },
     { key: "season", kind: "select", options: ["spring", "autumn"], label: "Season" },
     { key: "seed", kind: "range", min: 1, max: 40, step: 1, label: "Seed" },
+  ],
+  "murmuration": [
+    { key: "text", kind: "text", label: "Word" },
+    { key: "cycleSeconds", kind: "range", min: 8, max: 30, step: 1, label: "Seconds a cycle" },
+    { key: "count", kind: "range", min: 600, max: 1500, step: 50, label: "Birds" },
+    { key: "trigger", kind: "select", options: ["auto", "hover", "scroll"], label: "Forms the word" },
+  ],
+  "deep-whale": [
+    { key: "callouts", kind: "toggle", label: "Depth and speed labels" },
+    { key: "depthStart", kind: "range", min: 20, max: 2000, step: 10, label: "Depth in metres" },
+    { key: "scheme", kind: "select", options: ["abyss", "teal"], label: "Water" },
   ],
 };

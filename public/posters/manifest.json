@@ -102,6 +102,23 @@
         "cloudscape-light.webp"
       ]
     },
+    "deep-whale": {
+      "source": "a109133a15aa9816",
+      "files": [
+        "deep-whale.webp",
+        "deep-whale-classic.webp",
+        "deep-whale-detailed.webp",
+        "deep-whale-blocks.webp",
+        "deep-whale-braille.webp",
+        "deep-whale-dots.webp",
+        "deep-whale-dither.webp",
+        "deep-whale-tiles.webp",
+        "deep-whale-bricks.webp",
+        "deep-whale-phosphor.webp",
+        "deep-whale-sparse.webp",
+        "deep-whale-light.webp"
+      ]
+    },
     "desert-highway": {
       "source": "c6b8613a4a04bad8",
       "files": [
@@ -137,7 +154,7 @@
       ]
     },
     "firefly-swarm": {
-      "source": "3def6e7911eef20b",
+      "source": "07b3012f52cbea8f",
       "files": [
         "firefly-swarm.webp",
         "firefly-swarm-classic.webp",
@@ -239,7 +256,7 @@
       ]
     },
     "koi-pond": {
-      "source": "460f7756e230964e",
+      "source": "bc8ad0097ba405e2",
       "files": [
         "koi-pond.webp",
         "koi-pond-classic.webp",
@@ -338,6 +355,23 @@
         "medusa-phosphor.webp",
         "medusa-sparse.webp",
         "medusa-light.webp"
+      ]
+    },
+    "murmuration": {
+      "source": "cef9aa43403bfece",
+      "files": [
+        "murmuration.webp",
+        "murmuration-classic.webp",
+        "murmuration-detailed.webp",
+        "murmuration-blocks.webp",
+        "murmuration-braille.webp",
+        "murmuration-dots.webp",
+        "murmuration-dither.webp",
+        "murmuration-tiles.webp",
+        "murmuration-bricks.webp",
+        "murmuration-phosphor.webp",
+        "murmuration-sparse.webp",
+        "murmuration-light.webp"
       ]
     },
     "night-city": {
