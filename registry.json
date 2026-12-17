@@ -2005,7 +2005,7 @@
       "name": "koi-pond",
       "type": "registry:component",
       "title": "Koi pond",
-      "description": "A sculpted kohaku koi swimming smoothly through a dark pond, with undulating spine, translucent pectoral and tail fins, and subtle water ripples. Hover to guide it toward your cursor.",
+      "description": "A still pond seen from above: a few koi glide on slow paths with their tails waving, under lily pads and fallen petals, over a floor lit by faint caustics. Rest your pointer and the koi drift over to it; click to drop a ripple that bends the light below. For wellness, finance and portfolio heroes.",
       "categories": [
         "animation",
         "hero-backgrounds"
@@ -2026,14 +2026,16 @@
         "kind": "animation",
         "slug": "koi-pond",
         "job": "Hero backgrounds",
-        "use": "A swimming koi with flowing fins",
+        "use": "Koi gliding under lily pads",
         "tags": [
           "koi",
           "fish",
-          "organic",
+          "pond",
           "water",
+          "ripples",
+          "calm",
           "hero",
-          "aesthetic"
+          "nature"
         ],
         "aspect": "4 / 5",
         "component": "KoiPond",
@@ -2592,8 +2594,8 @@
     {
       "name": "firefly-swarm",
       "type": "registry:component",
-      "title": "Firefly swarm",
-      "description": "Bioluminescent particles drifting on curl currents with soft fading trails. Hover to attract the swarm toward your pointer, or press to scatter them outward.",
+      "title": "Firefly field",
+      "description": "A summer evening: tall grass sways in front of a dusk sky and a far treeline, and fireflies wander through it, each glowing on its own rhythm. Now and then a few nearby fall into step and blink together, then drift apart. Your pointer is a lantern they drift towards. For community pages, events and footers.",
       "categories": [
         "animation",
         "interaction-and-states"
@@ -2614,14 +2616,16 @@
         "kind": "animation",
         "slug": "firefly-swarm",
         "job": "Interaction and states",
-        "use": "Drifting particles with glowing trails",
+        "use": "Fireflies over tall grass at dusk",
         "tags": [
-          "particles",
-          "swarm",
-          "interactive",
-          "trails",
-          "ambient",
-          "aesthetic"
+          "fireflies",
+          "summer",
+          "dusk",
+          "grass",
+          "nature",
+          "calm",
+          "footer",
+          "community"
         ],
         "aspect": "16 / 9",
         "component": "FireflySwarm",
@@ -2955,6 +2959,89 @@
         "component": "GrowingTree",
         "page": "https://asciiui.site/animations/growing-tree/",
         "poster": "https://asciiui.site/posters/growing-tree.webp"
+      }
+    },
+    {
+      "name": "murmuration",
+      "type": "registry:component",
+      "title": "Murmuration",
+      "description": "A murmuration of starlings at dusk: each bird a small stroke drawn at its heading, folding and pouring as one flock. Every cycle the flock gathers into your word, holds it for a breath, and scatters back into the sky. Your pointer is a hawk: birds near it flee in a ripple. For an about page, a launch or a brand moment.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/murmuration.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/murmuration.tsx"
+        }
+      ],
+      "docs": "Import Murmuration from your components folder (ascii/pieces/murmuration) and place <Murmuration />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "murmuration",
+        "job": "Brand and content",
+        "use": "A flock of starlings that spells your name",
+        "tags": [
+          "birds",
+          "flock",
+          "boids",
+          "wordmark",
+          "brand",
+          "dusk",
+          "nature"
+        ],
+        "aspect": "16 / 9",
+        "component": "Murmuration",
+        "page": "https://asciiui.site/animations/murmuration/",
+        "poster": "https://asciiui.site/posters/murmuration.webp"
+      }
+    },
+    {
+      "name": "deep-whale",
+      "type": "registry:component",
+      "title": "Deep whale",
+      "description": "A whale far bigger than the frame glides past in the deep, never seen whole, with light from the surface falling across its back. Plankton drifts at three depths and parts around its body as it goes. Labels read its depth in metres and its speed in knots. Your pointer is a diver's torch. For storytelling sections about scale, depth and patience.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/deep-whale.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/deep-whale.tsx"
+        }
+      ],
+      "docs": "Import DeepWhale from your components folder (ascii/pieces/deep-whale) and place <DeepWhale />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "deep-whale",
+        "job": "Brand and content",
+        "use": "A whale passing through shafts of light",
+        "tags": [
+          "whale",
+          "ocean",
+          "deep",
+          "scale",
+          "story",
+          "calm",
+          "light",
+          "nature"
+        ],
+        "aspect": "16 / 9",
+        "component": "DeepWhale",
+        "page": "https://asciiui.site/animations/deep-whale/",
+        "poster": "https://asciiui.site/posters/deep-whale.webp"
       }
     }
   ]

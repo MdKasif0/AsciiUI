@@ -36,6 +36,8 @@ import Campfire, { defaults as campfireDefaults, meta as campfireMeta } from "./
 import RainGlass, { defaults as rainGlassDefaults, meta as rainGlassMeta } from "./pieces/rain-glass";
 import Cloudscape, { defaults as cloudscapeDefaults, meta as cloudscapeMeta } from "./pieces/cloudscape";
 import GrowingTree, { defaults as growingTreeDefaults, meta as growingTreeMeta } from "./pieces/growing-tree";
+import Murmuration, { defaults as murmurationDefaults, meta as murmurationMeta } from "./pieces/murmuration";
+import DeepWhale, { defaults as deepWhaleDefaults, meta as deepWhaleMeta } from "./pieces/deep-whale";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
@@ -86,6 +88,8 @@ export const PIECES: Piece[] = [
   piece(rainGlassMeta, RainGlass, rainGlassDefaults),
   piece(cloudscapeMeta, Cloudscape, cloudscapeDefaults),
   piece(growingTreeMeta, GrowingTree, growingTreeDefaults),
+  piece(murmurationMeta, Murmuration, murmurationDefaults),
+  piece(deepWhaleMeta, DeepWhale, deepWhaleDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);
