@@ -220,6 +220,134 @@
   animation: fade-in 180ms ease-out;
 }
 
+/* ── Search blueprint ──────────────────────────────────────────────────── */
+/*
+ * The search dialog opens as a drawing: a dotted construction frame, corner handles, guides, a dot grid and the
+ * measured size of each part, then the panel wipes in and the drawing clears. About 0.6 s in all, no step over
+ * 180 ms. Colours are the palette's; only the readouts are mono (they are part of the drawing). SearchBlueprint.tsx.
+ */
+.bp {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: bp-out 180ms ease-in 430ms both;
+}
+.bp-grid,
+.bp-scatter,
+.bp-frame {
+  position: absolute;
+  inset: -12px;
+}
+.bp-grid {
+  background-image: radial-gradient(circle, var(--ink-2) 0.75px, transparent 1.25px);
+  background-size: 12px 12px;
+  background-position: center;
+  mask-image: radial-gradient(closest-side, #000 40%, transparent 100%);
+  animation: bp-grid 420ms linear both;
+}
+.bp-scatter span {
+  position: absolute;
+  color: var(--ink);
+  opacity: 0;
+  animation: bp-twinkle 180ms ease-out both;
+}
+.bp-frame {
+  border: 1px dotted color-mix(in srgb, var(--ink-2) 80%, transparent);
+  animation: bp-draw 160ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.bp-guide {
+  position: absolute;
+  border-color: color-mix(in srgb, var(--ink-2) 45%, transparent);
+  border-style: dotted;
+  border-width: 0;
+  animation: bp-guide 160ms cubic-bezier(0.2, 0.7, 0.2, 1) 40ms both;
+}
+.bp-guide[data-at="top"],
+.bp-guide[data-at="bottom"] {
+  left: -48px;
+  right: -48px;
+  border-top-width: 1px;
+}
+.bp-guide[data-at="top"] { top: -1px; }
+.bp-guide[data-at="bottom"] { bottom: -1px; }
+.bp-guide[data-at="left"],
+.bp-guide[data-at="right"] {
+  top: -48px;
+  bottom: -48px;
+  border-left-width: 1px;
+  animation-name: bp-guide-v;
+}
+.bp-guide[data-at="left"] { left: -1px; }
+.bp-guide[data-at="right"] { right: -1px; }
+.bp-handle {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border: 1px solid var(--ink);
+  background: var(--stage);
+  animation: bp-pop 120ms cubic-bezier(0.2, 0.7, 0.2, 1) 80ms both;
+}
+.bp-handle[data-at="tl"] { top: -4px; left: -4px; }
+.bp-handle[data-at="tr"] { top: -4px; right: -4px; }
+.bp-handle[data-at="bl"] { bottom: -4px; left: -4px; }
+.bp-handle[data-at="br"] { bottom: -4px; right: -4px; }
+.bp-label {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 6px);
+  display: flex;
+  gap: 12px;
+  white-space: pre;
+  animation: fade-in 120ms ease-out 60ms both;
+}
+.bp-clock {
+  color: var(--ink);
+}
+.bp-box {
+  position: absolute;
+  border: 1px dotted color-mix(in srgb, var(--ink-2) 70%, transparent);
+  animation: bp-draw-x 140ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(140ms + var(--i) * 30ms) both;
+}
+.bp-box .bp-handle {
+  width: 5px;
+  height: 5px;
+  animation-delay: calc(160ms + var(--i) * 30ms);
+}
+.bp-box .bp-handle[data-at="tl"], .bp-box .bp-handle[data-at="tr"] { top: -3px; }
+.bp-box .bp-handle[data-at="bl"], .bp-box .bp-handle[data-at="br"] { bottom: -3px; }
+.bp-box .bp-handle[data-at="tl"], .bp-box .bp-handle[data-at="bl"] { left: -3px; }
+.bp-box .bp-handle[data-at="tr"], .bp-box .bp-handle[data-at="br"] { right: -3px; }
+.bp-callout {
+  position: absolute;
+  border-top: 1px dotted color-mix(in srgb, var(--ink-2) 55%, transparent);
+  animation: bp-guide 140ms cubic-bezier(0.2, 0.7, 0.2, 1) calc(170ms + var(--i) * 30ms) both;
+  transform-origin: left;
+}
+.bp-callout .bp-label {
+  left: calc(100% + 6px);
+  bottom: auto;
+  top: -5px;
+  animation-delay: calc(190ms + var(--i) * 30ms);
+}
+/* The panel itself wipes in from the top while the frame is drawn around it. */
+.bp-body {
+  animation: bp-reveal 180ms cubic-bezier(0.2, 0.7, 0.2, 1) 60ms both;
+}
+@keyframes bp-out { to { opacity: 0; } }
+@keyframes bp-grid { 0% { opacity: 0; } 30% { opacity: 0.55; } 70% { opacity: 0.55; } 100% { opacity: 0; } }
+@keyframes bp-twinkle { 0% { opacity: 0; } 35% { opacity: 0.9; } 100% { opacity: 0; } }
+@keyframes bp-draw { from { clip-path: inset(50% 50% 50% 50%); } to { clip-path: inset(-56px -56px -56px -56px); } }
+@keyframes bp-draw-x { from { clip-path: inset(-8px 100% -8px -8px); } to { clip-path: inset(-20px -8px -8px -8px); } }
+@keyframes bp-guide { from { transform: scaleX(0); } }
+@keyframes bp-guide-v { from { transform: scaleY(0); } }
+@keyframes bp-pop { from { transform: scale(0); } }
+@keyframes bp-reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
 /* ── Reduced motion ────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
