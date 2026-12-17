@@ -1,16 +1,20 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { JOBS, lazyPiece, STYLE_LABELS, STYLE_NAMES, type Job, type Piece, type PieceMeta } from "@/animations/catalog";
 import type { StyleName } from "@/animations/runtime/ascii-stage";
 import { PieceCard } from "@/components/animations/PieceCard";
-import { cn } from "@/lib/cn";
+import { ChipRow, FilterBar, FilterChip, SearchBox, scrollToResults, useSlashFocus, writeParams } from "@/components/library/Filters";
+import { SectionHead, cardGrid } from "@/components/library/Shell";
+import { buttonClasses } from "@/components/ui/Button";
+import { JOB_NOTES, STYLE_SWATCHES } from "@/lib/library-notes";
 import { POPULARITY_READY, byCopies } from "@/lib/popularity";
 
 /** Short ids for the URL: ?j=hero. */
 export const JOB_IDS: Record<Job, string> = { "Hero backgrounds": "hero", "Brand and content": "brand", "Transitions and loaders": "transitions", "Interaction and states": "interaction" };
 const jobFromId = (id: string | null) => (Object.keys(JOB_IDS) as Job[]).find((j) => JOB_IDS[j] === id);
+const plural = (n: number) => `${n} ${n === 1 ? "piece" : "pieces"}`;
 
 /** What the server read from each piece's file: no piece code reaches the grid until a card plays. */
 export type CatalogEntry = { meta: PieceMeta; defaults: Record<string, unknown> };
@@ -25,82 +29,63 @@ function matches(p: Piece, words: string[]) {
   return words.every((w) => hay.includes(w));
 }
 
-/** A filter button: light on dark when it is on. */
-function Chip({ on, onClick, children, count }: { on: boolean; onClick: () => void; children: React.ReactNode; count?: number }) {
-  return (
-    <button type="button" aria-pressed={on} onClick={onClick}
-      className={cn("inline-flex h-[32px] shrink-0 items-center gap-1 border px-[12px] text-[14px] transition-colors duration-150",
-        on ? "border-ink bg-ink text-stage" : "border-line bg-panel text-ink hover:border-ink-2")}>
-      {children}
-      {count !== undefined && <span className={cn("tabular-nums text-[12px]", on ? "text-stage/70" : "text-ink-2")}>{count}</span>}
-    </button>
-  );
-}
-
 export function GalleryView({ catalog, initialQuery, initialJob, initialStyle, initialSort = false }: { catalog: CatalogEntry[]; initialQuery: string; initialJob: Job | "all"; initialStyle: string; initialSort?: boolean }) {
-  const [copied, setCopied] = useState(initialSort);
   const pieces = useMemo(() => catalog.map(lazyPiece), [catalog]);
   const [query, setQuery] = useState(initialQuery), [job, setJob] = useState<Job | "all">(initialJob), [style, setStyle] = useState(initialStyle);
+  const [copied, setCopied] = useState(initialSort);
   const search = useRef<HTMLInputElement>(null);
+  useSlashFocus(search);
 
-  // All three in the URL, replaced in place: no history entry per keystroke.
-  const sync = (q: string, j: Job | "all", s: string, c = copied) => {
-    const url = new URL(window.location.href);
-    for (const [k, v] of [["q", q.trim() ? q : ""], ["j", j === "all" ? "" : JOB_IDS[j]], ["s", s], ["sort", c ? "copied" : ""]] as const) {
-      if (v) url.searchParams.set(k, v);
-      else url.searchParams.delete(k);
-    }
-    window.history.replaceState(null, "", url.pathname + url.search);
-  };
-
-  // "/" focuses search unless the visitor is already typing somewhere.
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
-      if (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable='true']")) return;
-      e.preventDefault();
-      search.current?.focus();
-      search.current?.select();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, []);
+  // All four in the URL, replaced in place: no history entry per keystroke.
+  const sync = (q: string, j: Job | "all", s: string, c: boolean) => writeParams({ q: q.trim() ? q : "", j: j === "all" ? "" : JOB_IDS[j], s, sort: c ? "copied" : "" });
+  const changeJob = (j: Job | "all") => (setJob(j), sync(query, j, style, copied), scrollToResults("gallery"));
 
   const words = useMemo(() => query.toLowerCase().split(/\s+/).filter(Boolean), [query]);
   const found = useMemo(() => pieces.filter((p) => matches(p, words)), [pieces, words]);
   const inJob = job === "all" ? found : found.filter((p) => p.meta.job === job);
-  const shown = copied ? byCopies(inJob, "animation", (p) => p.meta.slug) : inJob;
   const count = (j: Job) => found.filter((p) => p.meta.job === j).length;
+  // One section per job; "Most copied" is a single ranked list instead.
+  const groups = copied
+    ? [{ id: "copied", index: 1, title: "Most copied", note: "Ranked by how often their prompt is copied.", items: byCopies(inJob, "animation", (p) => p.meta.slug) }]
+    : JOBS.filter((j) => job === "all" || j === job)
+      .map((j) => ({ id: JOB_IDS[j], index: JOBS.indexOf(j) + 1, title: j as string, note: JOB_NOTES[j], items: inJob.filter((p) => p.meta.job === j) }))
+      .filter((g) => g.items.length);
+  const showAll = job !== "all" && <button type="button" onClick={() => changeJob("all")} className={buttonClasses({ size: "sm" })}>Show all</button>;
+  let n = 0; // the first row of cards loads its posters eagerly
 
   return (
-    <div className="mt-5">
-      <div className="flex flex-col gap-1 border-y border-line py-2">
-        <div className="flex flex-wrap items-center justify-between gap-1">
-          <div role="group" aria-label="Job" className="-mx-2 flex gap-1 overflow-x-auto px-2 sm:mx-0 sm:flex-wrap sm:px-0">
-            <Chip on={job === "all"} count={found.length} onClick={() => (setJob("all"), sync(query, "all", style))}>All</Chip>
-            {JOBS.map((j) => <Chip key={j} on={job === j} count={count(j)} onClick={() => (setJob(j), sync(query, j, style))}>{j}</Chip>)}
+    <div id="gallery" className="mt-8 scroll-mt-8 sm:mt-10">
+      <FilterBar>
+        <div className="flex flex-col gap-1 lg:flex-row lg:items-center">
+          <SearchBox inputRef={search} value={query} onChange={(q) => (setQuery(q), sync(q, job, style, copied))} label="Search animations" placeholder={`Search ${pieces.length} pieces`} className="w-full lg:w-[264px]" />
+          <ChipRow label="Job" className="flex-1">
+            <FilterChip on={job === "all"} count={found.length} onClick={() => changeJob("all")}>All</FilterChip>
+            {JOBS.map((j) => <FilterChip key={j} on={job === j} count={count(j)} onClick={() => changeJob(j)}>{j}</FilterChip>)}
+            {POPULARITY_READY && <FilterChip on={copied} onClick={() => (setCopied(!copied), sync(query, job, style, !copied))}>Most copied</FilterChip>}
+          </ChipRow>
+        </div>
+        <div className="flex items-center gap-1">
+          <span className="hidden shrink-0 pr-[2px] text-small text-ink-2 sm:block">Look</span>
+          <ChipRow label="Show every piece in one look" className="flex-1">
+            <FilterChip on={!style} onClick={() => (setStyle(""), sync(query, job, "", copied))}>Own look</FilterChip>
+            {STYLE_NAMES.map((s) => <FilterChip key={s} on={style === s} swatch={STYLE_SWATCHES[s]} onClick={() => (setStyle(s), sync(query, job, s, copied))}>{STYLE_LABELS[s]}</FilterChip>)}
+          </ChipRow>
+        </div>
+      </FilterBar>
+      <p aria-live="polite" className="sr-only">{plural(inJob.length)}</p>
+
+      {groups.length ? groups.map((g) => (
+        <section key={g.id} aria-labelledby={`j-${g.id}`} className="mt-6 sm:mt-8">
+          <SectionHead index={g.index} id={`j-${g.id}`} title={g.title} note={words.length ? `Matching “${query.trim()}”` : g.note} count={plural(g.items.length)} action={showAll} />
+          <div className={cardGrid}>
+            {g.items.map((p) => <PieceCard key={p.meta.slug} piece={p} style={style} priority={n++ < 3} />)}
           </div>
-          <label className="flex h-[32px] w-full items-center gap-1 border border-line bg-panel px-[12px] text-[14px] sm:w-[260px]">
-            <span className="sr-only">Search animations</span>
-            <input ref={search} type="search" value={query} placeholder="Search" autoComplete="off" spellCheck={false}
-              onChange={(e) => (setQuery(e.target.value), sync(e.target.value, job, style))}
-              className="min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-ink-2" />
-            <kbd aria-hidden className="border border-line px-[5px] font-mono text-[11px] leading-[16px] text-ink-2">/</kbd>
-          </label>
-        </div>
-        <div role="group" aria-label="Show every piece in a style" className="-mx-2 flex gap-1 overflow-x-auto px-2 sm:mx-0 sm:flex-wrap sm:px-0">
-          {POPULARITY_READY && <Chip on={copied} onClick={() => (setCopied(!copied), sync(query, job, style, !copied))}>Most copied</Chip>}
-          <Chip on={!style} onClick={() => (setStyle(""), sync(query, job, ""))}>Each piece&apos;s own look</Chip>
-          {STYLE_NAMES.map((s) => <Chip key={s} on={style === s} onClick={() => (setStyle(s), sync(query, job, s))}>{STYLE_LABELS[s]}</Chip>)}
-        </div>
-      </div>
-      <p aria-live="polite" className="sr-only">{shown.length} {shown.length === 1 ? "animation" : "animations"}</p>
-      {shown.length ? (
-        <div className="mt-3 columns-1 gap-3 sm:columns-2 lg:columns-3">
-          {shown.map((p, i) => <PieceCard key={p.meta.slug} piece={p} style={style} priority={i < 3} />)}
-        </div>
-      ) : (
-        <p className="mt-6 text-[15px] text-ink-2">Nothing matches &ldquo;{query}&rdquo;. Try fewer words, or clear the search.</p>
+        </section>
+      )) : (
+        <p className="mt-6 border border-line bg-panel px-3 py-8 text-center text-[15px] text-ink-2">
+          Nothing matches &ldquo;{query}&rdquo;. Try fewer words, or{" "}
+          <button type="button" onClick={() => (setQuery(""), setJob("all"), sync("", "all", style, copied), search.current?.focus())} className="text-ink underline underline-offset-4">clear the search</button>.
+        </p>
       )}
     </div>
   );
