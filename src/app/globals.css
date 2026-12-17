@@ -3,22 +3,12 @@
 /* ── Design tokens ─────────────────────────────────────────────────────── */
 
 :root {
-  --bg: #08080a;
-  --surface: #0e0e11;
-  --raise: #141418; /* hover surface */
-  --line: #26262a; /* 1px rules and control borders */
-  --border: #222228;
-  --border-strong: #3a3a42;
-  --text: #edede8;
-  --muted: #8a8a93;
-  /* Amber: only for active states, copy success and the cursor. */
-  --accent: #ffb000;
-
-  /* Design rules (AGENTS.md): true black behind animations, quiet chrome, no accent. */
-  --stage: #000000;
-  --panel: #141416;
-  --ink: #e8e5de;
-  --ink-2: #8c8982;
+  /* The whole palette (AGENTS.md, Design rules). No accent colour: the pieces are the colour. */
+  --stage: #000000; /* page background, and behind every animation */
+  --panel: #141416; /* raised surfaces */
+  --line: #26262a; /* 1px rules and borders */
+  --ink: #e8e5de; /* text; selected and active states invert to ink on stage */
+  --ink-2: #8c8982; /* secondary text */
   --font-ui: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
 
   --duration: 150ms; /* every UI transition stays under 200ms */
@@ -30,17 +20,9 @@
 }
 
 @theme inline {
-  /* Replace Tailwind's palette with ours: bg-bg, text-muted, border-border… */
+  /* Replace Tailwind's palette with ours: bg-stage, bg-panel, border-line, text-ink, text-ink-2. */
   --color-*: initial;
-  --color-bg: var(--bg);
-  --color-surface: var(--surface);
-  --color-raise: var(--raise);
   --color-line: var(--line);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-text: var(--text);
-  --color-muted: var(--muted);
-  --color-accent: var(--accent);
   --color-stage: var(--stage);
   --color-panel: var(--panel);
   --color-ink: var(--ink);
@@ -48,8 +30,9 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
+  /* JetBrains Mono only for ASCII art and code; everything else is Instrument Sans. */
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --font-sans: var(--font-mono);
+  --font-sans: var(--font-ui);
   --font-ui: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
 
   /* 8px spacing scale: p-1 = 8px, p-2 = 16px, gap-3 = 24px … */
@@ -57,16 +40,16 @@
 
   --container-content: 1280px;
 
-  /* Display scale: one variable mono face, contrast from size and weight. */
-  --text-mega: clamp(56px, 10.5vw, 168px);
-  --text-mega--line-height: 0.92;
-  --text-mega--letter-spacing: -0.055em;
-  --text-display: clamp(40px, 6.2vw, 96px);
-  --text-display--line-height: 0.98;
-  --text-display--letter-spacing: -0.045em;
+  /* Display scale in Instrument Sans: contrast from size, slightly tight. */
+  --text-mega: clamp(56px, 10vw, 160px);
+  --text-mega--line-height: 0.95;
+  --text-mega--letter-spacing: -0.03em;
+  --text-display: clamp(40px, 6vw, 88px);
+  --text-display--line-height: 1;
+  --text-display--letter-spacing: -0.025em;
   --text-title: clamp(26px, 3vw, 44px);
-  --text-title--line-height: 1.08;
-  --text-title--letter-spacing: -0.03em;
+  --text-title--line-height: 1.1;
+  --text-title--letter-spacing: -0.02em;
   --text-lede: 18px;
   --text-lede--line-height: 1.55;
   --text-small: 13px;
@@ -78,9 +61,8 @@
   --text-hero-sm--line-height: 1.15;
   --text-body: 15px;
   --text-body--line-height: 1.6;
-  --text-label: 12px;
+  --text-label: 13px;
   --text-label--line-height: 1.4;
-  --text-label--letter-spacing: 0.14em;
 
   /* Square corners, no shadows. */
   --radius-*: initial;
@@ -100,9 +82,9 @@
   }
 
   body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--font-mono);
+    background: var(--stage);
+    color: var(--ink);
+    font-family: var(--font-ui);
     font-size: var(--text-body);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -110,8 +92,8 @@
   }
 
   ::selection {
-    background: var(--text);
-    color: var(--bg);
+    background: var(--ink);
+    color: var(--stage);
   }
 
   /* Coding ligatures (=> as one glyph) would misrepresent code and art. */
@@ -124,19 +106,17 @@
   }
 
   :focus-visible {
-    outline: 1px solid var(--text);
+    outline: 1px solid var(--ink);
     outline-offset: 2px;
   }
 }
 
 /* ── Utilities ─────────────────────────────────────────────────────────── */
 
-/* 12px uppercase label with wide tracking. */
+/* Small sentence-case label (13px, no tracking). */
 @utility label {
   font-size: var(--text-label);
   line-height: 1.4;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
 }
 
 /*
@@ -161,13 +141,13 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Blinking amber block cursor. */
+/* Blinking block cursor in ink. */
 @utility cursor-blink {
   display: inline-block;
   width: 0.6em;
   height: 1em;
   vertical-align: -0.12em;
-  background: var(--accent);
+  background: var(--ink);
   animation: cursor-blink 1s steps(1, end) infinite;
 }
 
@@ -185,7 +165,8 @@
   width: 11px;
   height: 11px;
   pointer-events: none;
-  color: var(--border-strong);
+  color: var(--ink-2);
+  opacity: 0.6;
 }
 .crop-mark::before,
 .crop-mark::after {
@@ -224,7 +205,7 @@
   width: 4ch;
   margin-right: 2ch;
   text-align: right;
-  color: var(--muted);
+  color: var(--ink-2);
   opacity: 0.7;
   user-select: none;
 }

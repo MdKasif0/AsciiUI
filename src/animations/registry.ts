@@ -14,6 +14,10 @@ import OrbitLoader, { defaults as loaderDefaults, meta as loaderMeta } from "./p
 import SignalLost, { defaults as lostDefaults, meta as lostMeta } from "./pieces/signal-lost";
 import Flashlight, { defaults as flashDefaults, meta as flashMeta } from "./pieces/flashlight";
 import WordmarkAssemble, { defaults as wordmarkDefaults, meta as wordmarkMeta } from "./pieces/wordmark-assemble";
+import MatrixRain, { defaults as rainDefaults, meta as rainMeta } from "./pieces/matrix-rain";
+import Starfield, { defaults as starDefaults, meta as starMeta } from "./pieces/starfield";
+import RippleField, { defaults as rippleDefaults, meta as rippleMeta } from "./pieces/ripple-field";
+import DriftingDunes, { defaults as dunesDefaults, meta as dunesMeta } from "./pieces/drifting-dunes";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
@@ -34,6 +38,10 @@ export const PIECES: Piece[] = [
   piece(loaderMeta, OrbitLoader, loaderDefaults),
   piece(lostMeta, SignalLost, lostDefaults),
   piece(flashMeta, Flashlight, flashDefaults),
+  piece(rainMeta, MatrixRain, rainDefaults),
+  piece(starMeta, Starfield, starDefaults),
+  piece(rippleMeta, RippleField, rippleDefaults),
+  piece(dunesMeta, DriftingDunes, dunesDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);

@@ -9,5 +9,5 @@ import { cn } from "@/lib/cn";
 export function NavLink({ href, className, ...props }: ComponentProps<typeof Link> & { href: string }) {
   const path = usePathname();
   const current = path === href || (href !== "/" && path.startsWith(href));
-  return <Link href={href} aria-current={current ? "page" : undefined} className={cn(className, current && "text-text")} {...props} />;
+  return <Link href={href} aria-current={current ? "page" : undefined} className={cn(className, current && "text-ink")} {...props} />;
 }

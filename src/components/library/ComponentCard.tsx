@@ -24,8 +24,8 @@ export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2", size
   const no = catalogueNo(META.findIndex((m) => m.slug === meta.slug));
   const feature = size === "feature";
   return (
-    <article className={cn("@container group relative flex h-full min-w-0 flex-col bg-bg transition-colors duration-150 hover:bg-surface has-[a:active]:bg-raise", className)}>
-      <div className="label flex items-center justify-between gap-1 px-2 pt-2 text-muted">
+    <article className={cn("@container group relative flex h-full min-w-0 flex-col bg-stage transition-colors duration-150 hover:bg-panel has-[a:active]:bg-panel", className)}>
+      <div className="label flex items-center justify-between gap-1 px-2 pt-2 text-ink-2">
         <span className="nums">No. {no}</span>
         <span className="truncate">{CATEGORIES[meta.category]}</span>
       </div>
@@ -38,15 +38,12 @@ export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2", size
       />
       {/* Narrow cards (under 400px) put the button under the name. */}
       <div className="flex flex-col items-start justify-between gap-2 px-2 pb-2 @[400px]:flex-row @[400px]:items-end">
-        <Heading className={cn("min-w-0 leading-tight font-light tracking-tight text-balance", feature ? "text-[clamp(22px,2.4vw,32px)]" : "text-[20px]")}>
+        <Heading className={cn("min-w-0 leading-tight tracking-tight text-balance", feature ? "text-[clamp(22px,2.4vw,32px)]" : "text-[20px]")}>
           <Link
             href={`/components/${meta.slug}/`}
-            className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-1 focus-visible:after:outline-offset-[-1px] focus-visible:after:outline-text"
+            className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-1 focus-visible:after:outline-offset-[-1px] focus-visible:after:outline-ink"
           >
             {meta.name}
-            <span aria-hidden="true" className="ml-1 inline-block text-muted opacity-0 transition-all duration-150 group-hover:translate-x-[4px] group-hover:opacity-100">
-              →
-            </span>
           </Link>
         </Heading>
         <div className="relative z-10 shrink-0">
@@ -63,5 +60,5 @@ export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2", size
  * row simply ends instead of leaving filled gaps.
  */
 export function hairlineGrid(className?: string) {
-  return cn("grid border-t border-l border-border [&>li]:border-r [&>li]:border-b [&>li]:border-border", className);
+  return cn("grid border-t border-l border-line [&>li]:border-r [&>li]:border-b [&>li]:border-line", className);
 }

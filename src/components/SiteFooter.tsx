@@ -3,23 +3,23 @@ import { CATEGORIES, META, type AsciiCategory } from "@/ascii/meta";
 import { site } from "@/lib/site";
 import { Masthead } from "./editorial/Masthead";
 
-const link = "text-muted transition-colors duration-150 hover:text-text";
+const link = "text-ink-2 transition-colors duration-150 hover:text-ink";
 
 /** Colophon footer: what the site is, where things live, how it is made, then the masthead. */
 export function SiteFooter() {
   return (
-    <footer className="border-t border-border">
+    <footer className="border-t border-line">
       <div className="mx-auto max-w-content px-2 pt-8 sm:px-3 sm:pt-10">
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-12 lg:gap-3">
           <div className="lg:col-span-4">
             <p className="text-[15px] font-semibold tracking-tight">{site.name}</p>
-            <p className="mt-1 max-w-[42ch] text-muted">
+            <p className="mt-1 max-w-[42ch] text-ink-2">
               Original ASCII art components. Copy a prompt, paste it into your AI coding tool, ship the exact component.
             </p>
           </div>
 
           <nav aria-label="Library" className="lg:col-span-3 lg:col-start-6">
-            <h2 className="label mb-1 text-text">Library</h2>
+            <h2 className="label mb-1 text-ink">Library</h2>
             <ul className="grid grid-cols-2 gap-x-2 text-small lg:grid-cols-1">
               {(Object.entries(CATEGORIES) as [AsciiCategory, string][]).map(([id, label]) => (
                 <li key={id}>
@@ -32,7 +32,7 @@ export function SiteFooter() {
           </nav>
 
           <nav aria-label="Project" className="lg:col-span-2">
-            <h2 className="label mb-1 text-text">Project</h2>
+            <h2 className="label mb-1 text-ink">Project</h2>
             <ul className="text-small">
               <li>
                 <Link href="/components/" className={`${link} inline-block py-[4px]`}>
@@ -53,17 +53,17 @@ export function SiteFooter() {
           </nav>
 
           <div className="lg:col-span-2">
-            <h2 className="label mb-1 text-text">Colophon</h2>
-            <p className="text-small text-muted">
-              Set in JetBrains Mono. A static site: no sign-up, no cookies, no tracking.
+            <h2 className="label mb-1 text-ink">Colophon</h2>
+            <p className="text-small text-ink-2">
+              Set in Instrument Sans, with the art in JetBrains Mono. A static site: no sign-up, no cookies, no tracking.
             </p>
           </div>
         </div>
 
-        <Masthead className="mt-8 text-border" backdrop={false} max={64} />
+        <Masthead className="mt-8 text-line" backdrop={false} max={64} />
       </div>
-      <div className="border-t border-border">
-        <div className="label mx-auto flex max-w-content flex-wrap items-center justify-between gap-1 px-2 py-2 text-muted sm:px-3">
+      <div className="border-t border-line">
+        <div className="label mx-auto flex max-w-content flex-wrap items-center justify-between gap-1 px-2 py-2 text-ink-2 sm:px-3">
           <p>© 2026 Md Kasif Uddin · MIT</p>
           <p>{site.domain}</p>
         </div>

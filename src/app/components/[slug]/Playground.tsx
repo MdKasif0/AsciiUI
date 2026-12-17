@@ -9,8 +9,8 @@ import { cn } from "@/lib/cn";
 
 const SPEEDS = [0.5, 1, 2] as const;
 const SWATCHES = [
-  { name: "Paper", value: "#EDEDE8" },
-  { name: "Amber", value: "#FFB000" },
+  { name: "Paper", value: "#E8E5DE" },
+  { name: "Sand", value: "#D9B98A" },
   { name: "Sage", value: "#9DB89A" },
   { name: "Steel", value: "#8FA8C8" },
 ] as const;
@@ -52,11 +52,11 @@ export function Playground({ slug, name, animated, interactive, cols, rows, clas
   const art = useRef<HTMLDivElement>(null);
 
   return (
-    <section aria-label={`${name} preview`} className={cn("relative border border-border bg-surface", className)}>
+    <section aria-label={`${name} preview`} className={cn("relative border border-line bg-panel", className)}>
       <CropMarks />
-      <div className="label flex h-5 items-center justify-between gap-2 border-b border-border px-2 text-muted">
+      <div className="label flex h-5 items-center justify-between gap-2 border-b border-line px-2 text-ink-2">
         <span className="flex items-center gap-1">
-          <span aria-hidden="true" className={cn("inline-block size-[6px]", animated && !paused ? "bg-accent" : "bg-muted")} />
+          <span aria-hidden="true" className={cn("inline-block size-[6px]", animated && !paused ? "bg-ink" : "bg-ink-2")} />
           {animated ? (paused ? "Paused" : "Live") : "Static"}
         </span>
         <span className="nums">
@@ -71,7 +71,7 @@ export function Playground({ slug, name, animated, interactive, cols, rows, clas
         speed={speed}
         paused={paused}
         color={color}
-        className="h-[clamp(260px,56vh,560px)] border-b border-border bg-bg p-3 sm:p-5"
+        className="h-[clamp(260px,56vh,560px)] border-b border-line bg-stage p-3 sm:p-5"
       />
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 p-2">
         {animated && (
@@ -97,7 +97,7 @@ export function Playground({ slug, name, animated, interactive, cols, rows, clas
               aria-label={s.name}
               aria-pressed={color === s.value}
               onClick={() => setColor(s.value)}
-              className={cn("grid size-4 place-items-center border transition-colors duration-150", color === s.value ? "border-accent" : "border-border hover:border-text active:bg-surface")}
+              className={cn("grid size-4 place-items-center border transition-colors duration-150", color === s.value ? "border-ink" : "border-line hover:border-ink active:bg-panel")}
             >
               <span className="block size-2" style={{ background: s.value }} />
             </button>

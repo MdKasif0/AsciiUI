@@ -59,6 +59,10 @@ export const LOADERS: Record<string, PieceComponent> = {
   "text-effect": lazy(() => import("./pieces/text-effect")),
   "signal-lost": lazy(() => import("./pieces/signal-lost")),
   flashlight: lazy(() => import("./pieces/flashlight")),
+  "matrix-rain": lazy(() => import("./pieces/matrix-rain")),
+  starfield: lazy(() => import("./pieces/starfield")),
+  "ripple-field": lazy(() => import("./pieces/ripple-field")),
+  "drifting-dunes": lazy(() => import("./pieces/drifting-dunes")),
 };
 
 /** A piece from the meta and defaults the server read from its file, with its loader. */
