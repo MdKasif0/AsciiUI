@@ -3,6 +3,31 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Interface
+
+- **A new Interface category**: five keyboard-first parts for docs, onboarding and app screens,
+  each a real control or list underneath for screen readers.
+  - **File tree**: a project's structure with `├──` `└──` branch lines and folders ending in `/`.
+    Folders open and close by click, Enter and the arrow keys (a `tree` with `aria-expanded`), and
+    a folder's rows draw in from the top over 150 ms. Notes sit in a dim column on the right, or
+    under their names when that column won't fit; `highlight` marks a path from the root down.
+  - **Diff view**: a line diff computed in the file (longest common subsequence, no packages), with
+    old and new line numbers, `−` and `+` lines, changed words inverted, long unchanged runs
+    folded, unified or split, and a Copy button for the new text. `play` replays the edit hunk by
+    hunk: removed lines go, added lines type in.
+  - **Keycaps**: shortcuts as three-row keycaps sized to their labels, with `Mod` drawn as ⌘ on a Mac
+    and Ctrl elsewhere. Press a listed shortcut and its keys press down and flash; the page's own
+    shortcuts still run.
+  - **Stepper**: `●━━━◉───○` steps with labels under each node, or down the side when they won't
+    fit across. A new current step fills the line with `━` over 400 ms before its node changes;
+    done steps get ✓ and the current one `aria-current`.
+  - **Toast stack**: `<ToastStack />` and `useToast()` with `toast({ title, body, tone, duration })`.
+    Each toast is a box with its title in the top border and a bar in the bottom one that drains as
+    time runs out. New toasts slide in a row at a time, older ones show only their top edge, hover
+    or focus stops every timer, Escape closes the newest, and each has a close button.
+- Detail pages keep the preview clickable for any component with a focusable part, not only
+  buttons and links.
+
 ## 2026-12-17 — Lettering
 
 - **A new Lettering category**: five pieces of type that move, for headlines, launches

@@ -7,6 +7,8 @@ import LatencySpread, { type LatencySpreadHandle, type LatencySpreadProps } from
 import ProcessMonitor, { useDemoSystem, type ProcessMonitorProps } from "@/ascii/process-monitor";
 import LogStream, { type LogStreamHandle, type LogStreamProps } from "@/ascii/log-stream";
 import FlowMap, { type FlowMapProps } from "@/ascii/flow-map";
+import Stepper, { type StepperProps } from "@/ascii/stepper";
+import ToastStack, { useToast, type ToastStackProps } from "@/ascii/toast-stack";
 import { LATENCY_SERVICES, latencySample, logLine } from "./component-examples";
 
 type Base = { color?: string; className?: string; speed?: number; paused?: boolean };
@@ -48,9 +50,36 @@ function FlowPreview(props: FlowMapProps & Base) {
   return <FlowMap {...props} nodes={nodes} />;
 }
 
+/** Moves the current step along every 2.5 s, as a real setup flow would, so the line's fill shows. */
+function StepperPreview(props: StepperProps & Base) {
+  const [at, setAt] = useState(2), steps = props.steps ?? [];
+  useFeed(() => setAt((a) => (a + 1) % (steps.length + 1)), 2500, props.paused, props.speed);
+  return <Stepper {...props} steps={steps.map((s, i) => ({ ...s, status: i < at ? "done" : i === at ? "current" : "todo" }))} />;
+}
+
+/** Sample toasts (sample data): three at first, staying put under reduced motion, then one every 2.5 s. */
+const TOASTS = [
+  { title: "Saved", body: "Your changes are live.", tone: "success" as const },
+  { title: "Invite sent", body: "We emailed sam@example.com a link to join.", tone: "info" as const },
+  { title: "Storage almost full", body: "You have used 92% of 10 GB.", tone: "warn" as const },
+  { title: "Deploy failed", body: "Build step exited with code 1.", tone: "error" as const },
+];
+function ToastPreview(props: ToastStackProps & Base) {
+  const { toast, dismiss } = useToast();
+  useEffect(() => {
+    dismiss();
+    TOASTS.slice(0, 3).forEach((t) => toast({ ...t, duration: still() ? 0 : 6000 }));
+    return () => dismiss();
+  }, [toast, dismiss]);
+  useFeed((i) => toast({ ...TOASTS[(i + 3) % TOASTS.length], duration: 6000 }), 2500, props.paused, props.speed);
+  return <ToastStack {...props} />;
+}
+
 export const PREVIEWS: Record<string, ComponentType<Base>> = {
   "latency-spread": LatencyPreview,
   "process-monitor": ProcessPreview,
   "log-stream": LogPreview,
   "flow-map": FlowPreview,
+  stepper: StepperPreview,
+  "toast-stack": ToastPreview,
 };

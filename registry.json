@@ -1453,6 +1453,161 @@
       }
     },
     {
+      "name": "file-tree",
+      "type": "registry:component",
+      "title": "File tree",
+      "description": "A project's structure with ├── └── branch lines, folders that open and close from the keyboard, notes in a dim column and a highlighted path.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/file-tree.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/file-tree.tsx"
+        }
+      ],
+      "docs": "Use it like this: <FileTree defaultOpen={2} tree={[{ name: \"my-site\", children: [{ name: \"app\", note: \"your routes live here\", children: [{ name: \"page.tsx\", highlight: true }] }, { name: \"package.json\" }] }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "file-tree",
+        "category": "Interface",
+        "tags": [
+          "files",
+          "docs",
+          "readme",
+          "tree"
+        ],
+        "usage": "<FileTree defaultOpen={2} tree={[{ name: \"my-site\", children: [{ name: \"app\", note: \"your routes live here\", children: [{ name: \"page.tsx\", highlight: true }] }, { name: \"package.json\" }] }]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/file-tree/"
+      }
+    },
+    {
+      "name": "diff-view",
+      "type": "registry:component",
+      "title": "Diff view",
+      "description": "A line diff with old and new line numbers, removed lines in --ascii-4, added in --ascii-2, changed words inverted, a Copy button and an optional replay of the edit.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/diff-view.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/diff-view.tsx"
+        }
+      ],
+      "docs": "Use it like this: <DiffView language=\"ts\" play before={\"const total = price * qty;\nreturn total;\"} after={\"const total = price * qty * (1 + tax);\nreturn round(total);\"} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "diff-view",
+        "category": "Interface",
+        "tags": [
+          "diff",
+          "code",
+          "changelog",
+          "review"
+        ],
+        "usage": "<DiffView language=\"ts\" play before={\"const total = price * qty;\nreturn total;\"} after={\"const total = price * qty * (1 + tax);\nreturn round(total);\"} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/diff-view/"
+      }
+    },
+    {
+      "name": "keycaps",
+      "type": "registry:component",
+      "title": "Keycaps",
+      "description": "Keyboard shortcuts as drawn keycaps sized to their labels, ⌘ or Ctrl by platform; press one and its keys press down and flash.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/keycaps.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/keycaps.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Keycaps shortcuts={[{ keys: [\"Mod\", \"K\"], label: \"Open search\" }, { keys: [\"Mod\", \"Shift\", \"P\"], label: \"Command palette\" }, { keys: [\"?\"], label: \"Show all shortcuts\" }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "keycaps",
+        "category": "Interface",
+        "tags": [
+          "shortcuts",
+          "keyboard",
+          "docs",
+          "onboarding"
+        ],
+        "usage": "<Keycaps shortcuts={[{ keys: [\"Mod\", \"K\"], label: \"Open search\" }, { keys: [\"Mod\", \"Shift\", \"P\"], label: \"Command palette\" }, { keys: [\"?\"], label: \"Show all shortcuts\" }]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/keycaps/"
+      }
+    },
+    {
+      "name": "stepper",
+      "type": "registry:component",
+      "title": "Stepper",
+      "description": "Steps joined by a line that fills with ━ as you move on, ✓ on done steps and the current one marked ◉; across, or down on narrow screens.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/stepper.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/stepper.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Stepper steps={[{ label: \"Account\", status: \"done\" }, { label: \"Workspace\", status: \"done\" }, { label: \"Invite team\", status: \"current\", note: \"2 of 5 sent\" }, { label: \"Billing\", status: \"todo\" }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "stepper",
+        "category": "Interface",
+        "tags": [
+          "steps",
+          "onboarding",
+          "checkout",
+          "progress"
+        ],
+        "usage": "<Stepper steps={[{ label: \"Account\", status: \"done\" }, { label: \"Workspace\", status: \"done\" }, { label: \"Invite team\", status: \"current\", note: \"2 of 5 sent\" }, { label: \"Billing\", status: \"todo\" }]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/stepper/"
+      }
+    },
+    {
+      "name": "toast-stack",
+      "type": "registry:component",
+      "title": "Toast stack",
+      "description": "Notifications as character boxes: the title in the top border, the body inside, and a bar in the bottom border that drains as time runs out.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/toast-stack.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/toast-stack.tsx"
+        }
+      ],
+      "docs": "Use it like this: // Render the stack once, then call toast() from anywhere:\n<ToastStack position=\"bottom-right\" />\nconst { toast } = useToast();\ntoast({ title: \"Saved\", body: \"Your changes are live.\", tone: \"success\" }); // sample data\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "toast-stack",
+        "category": "Interface",
+        "tags": [
+          "toast",
+          "notification",
+          "alert",
+          "feedback"
+        ],
+        "usage": "// Render the stack once, then call toast() from anywhere:\n<ToastStack position=\"bottom-right\" />\nconst { toast } = useToast();\ntoast({ title: \"Saved\", body: \"Your changes are live.\", tone: \"success\" }); // sample data",
+        "page": "https://asciiui.site/components/toast-stack/"
+      }
+    },
+    {
       "name": "fluid-hero",
       "type": "registry:component",
       "title": "Fluid hero",

@@ -46,6 +46,11 @@ import SplitFlap from "./split-flap";
 import StatusTicker from "./status-ticker";
 import Countdown from "./countdown";
 import CreditsRoll from "./credits-roll";
+import FileTree from "./file-tree";
+import DiffView from "./diff-view";
+import Keycaps from "./keycaps";
+import Stepper from "./stepper";
+import ToastStack from "./toast-stack";
 import { META, type AsciiMeta } from "./meta";
 
 export { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "./meta";
@@ -102,6 +107,11 @@ const COMPONENTS: Record<string, ComponentType<BaseAsciiProps>> = {
   "status-ticker": StatusTicker,
   "countdown": Countdown,
   "credits-roll": CreditsRoll,
+  "file-tree": FileTree,
+  "diff-view": DiffView,
+  "keycaps": Keycaps,
+  "stepper": Stepper,
+  "toast-stack": ToastStack,
 };
 
 /** Metadata joined with the live component, in library order. Live data components show through a site-only feed. */
