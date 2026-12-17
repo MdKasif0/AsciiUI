@@ -3,6 +3,26 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Cosmos and motion lab
+
+- **Ringed planet.** A banded giant hangs right of centre against still stars. Its cloud
+  bands drift at their own speeds by latitude, the planet throws its shadow across the
+  rings and the rings shade the planet, and a small moon passes in front and behind.
+  Labels read its rotation and ring radius. `lightAngle`, `tilt`, `bands` ("amber", "ice"
+  or "rose"), `callouts`, `safeArea`.
+- **Accretion disk.** A black hole with a thin photon ring and a hot disc drawn twice, its
+  far side bent up over the top. The side turning towards you burns brighter and bluer,
+  streaks race faster near the centre, and stars near the edge smear into arcs. `tilt`,
+  `spin`, `temperature`, `safeArea`.
+- **Reaction-diffusion.** Coral, spots, mazes or worms grow out of the letters of your text
+  and never repeat; the pointer paints more chemical. `text`, `pattern`, `reset`.
+- **Interference lab** (was Ripple field, same address). Two to five sources send out
+  waves and the frame draws their sum. Drag a source, click to add one, double-click to
+  remove it; labels read the wavelength and the phase difference. New props `sources`,
+  `wavelength`, `damping`, `callouts` and `safeArea`; `drops`, `spacing`, `follow` and
+  `fade` are gone.
+- No runtime change.
+
 ## 2026-12-17 — Living things
 
 - **Murmuration.** Up to 1,500 starlings flock at dusk, each one a small stroke drawn at its

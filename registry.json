@@ -992,11 +992,11 @@
     {
       "name": "ripple-field",
       "type": "registry:component",
-      "title": "Ripple field",
-      "description": "A few drifting drops whose rings overlap into an interference pattern that fades toward the edges. The pointer drops one more. Quiet enough to sit behind text. For calm landing pages, audio and wellness.",
+      "title": "Interference lab",
+      "description": "Two to five point sources send out circular waves, and the frame draws their sum: bright crests, blue troughs and dark lines where they cancel. Drag a source to move it, click empty space to add one, double-click a source to remove it. Labels read the wavelength and the phase difference between the first two sources. For signal, audio, physics and education brands.",
       "categories": [
         "animation",
-        "hero-backgrounds"
+        "interaction-and-states"
       ],
       "registryDependencies": [
         "https://asciiui.site/r/ascii-core.json",
@@ -1013,13 +1013,16 @@
       "meta": {
         "kind": "animation",
         "slug": "ripple-field",
-        "job": "Hero backgrounds",
-        "use": "Calm rings behind a headline",
+        "job": "Interaction and states",
+        "use": "Waves you can move, add and remove",
         "tags": [
-          "water",
           "waves",
-          "background",
-          "calm",
+          "interference",
+          "physics",
+          "signal",
+          "audio",
+          "education",
+          "interactive",
           "cursor"
         ],
         "aspect": "16 / 9",
@@ -2267,6 +2270,130 @@
         "component": "DeepWhale",
         "page": "https://asciiui.site/animations/deep-whale/",
         "poster": "https://asciiui.site/posters/deep-whale.webp"
+      }
+    },
+    {
+      "name": "ringed-planet",
+      "type": "registry:component",
+      "title": "Ringed planet",
+      "description": "A ringed giant hangs right of centre against still stars. Its cloud bands drift at their own speeds by latitude, the planet throws its shadow across the rings and the rings shade the planet, and a small moon passes in front and behind it. Labels can read its rotation and ring radius. For launch and AI heroes.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/ringed-planet.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/ringed-planet.tsx"
+        }
+      ],
+      "docs": "Import RingedPlanet from your components folder (ascii/pieces/ringed-planet) and place <RingedPlanet />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "ringed-planet",
+        "job": "Hero backgrounds",
+        "use": "A banded planet with rings and a moon",
+        "tags": [
+          "space",
+          "planet",
+          "rings",
+          "moon",
+          "launch",
+          "ai",
+          "hero",
+          "cosmos"
+        ],
+        "aspect": "16 / 9",
+        "component": "RingedPlanet",
+        "page": "https://asciiui.site/animations/ringed-planet/",
+        "poster": "https://asciiui.site/posters/ringed-planet.webp"
+      }
+    },
+    {
+      "name": "accretion-disk",
+      "type": "registry:component",
+      "title": "Accretion disk",
+      "description": "A black hole with a thin photon ring and a hot disc drawn twice, its far side bent up over the top. The side turning towards you burns brighter and bluer, the receding side dimmer and redder, and streaks race faster near the centre. Stars near the edge are pulled into arcs. For a dramatic launch or a pull moment.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/accretion-disk.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/accretion-disk.tsx"
+        }
+      ],
+      "docs": "Import AccretionDisk from your components folder (ascii/pieces/accretion-disk) and place <AccretionDisk />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "accretion-disk",
+        "job": "Hero backgrounds",
+        "use": "A black hole bending its own light",
+        "tags": [
+          "space",
+          "black hole",
+          "gravity",
+          "launch",
+          "dramatic",
+          "hero",
+          "cosmos"
+        ],
+        "aspect": "16 / 9",
+        "component": "AccretionDisk",
+        "page": "https://asciiui.site/animations/accretion-disk/",
+        "poster": "https://asciiui.site/posters/accretion-disk.webp"
+      }
+    },
+    {
+      "name": "reaction-diffusion",
+      "type": "registry:component",
+      "title": "Reaction-diffusion",
+      "description": "Two chemicals that feed and consume each other (Gray-Scott), seeded inside the letters of your text. Coral, spots, mazes or worms grow out of the words and spread across the frame, always new, never the same twice. The pointer paints more chemical where it moves. For biotech and generative brands.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/reaction-diffusion.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/reaction-diffusion.tsx"
+        }
+      ],
+      "docs": "Import ReactionDiffusion from your components folder (ascii/pieces/reaction-diffusion) and place <ReactionDiffusion />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "reaction-diffusion",
+        "job": "Interaction and states",
+        "use": "Living patterns that grow out of your name",
+        "tags": [
+          "generative",
+          "organic",
+          "biotech",
+          "simulation",
+          "pattern",
+          "text",
+          "cursor"
+        ],
+        "aspect": "16 / 9",
+        "component": "ReactionDiffusion",
+        "page": "https://asciiui.site/animations/reaction-diffusion/",
+        "poster": "https://asciiui.site/posters/reaction-diffusion.webp"
       }
     }
   ]

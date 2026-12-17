@@ -138,11 +138,10 @@ export const CONTROLS: Record<string, Control[]> = {
     { key: "ink", kind: "colour", label: "Star colour" },
   ],
   "ripple-field": [
-    { key: "drops", kind: "range", min: 1, max: 5, step: 1, label: "Drops" },
-    { key: "spacing", kind: "range", min: 0.5, max: 2, step: 0.05, label: "Ring spacing" },
-    { key: "follow", kind: "toggle", label: "Pointer adds a drop" },
-    { key: "fade", kind: "range", min: 0, max: 1, step: 0.05, label: "Edge fade" },
-    { key: "ink", kind: "colour", label: "Ring colour" },
+    { key: "wavelength", kind: "range", min: 3, max: 25, step: 0.5, label: "Wavelength" },
+    { key: "damping", kind: "range", min: 0, max: 1, step: 0.05, label: "Damping" },
+    { key: "callouts", kind: "toggle", label: "Labels" },
+    { key: "ink", kind: "colour", label: "Crest colour" },
   ],
   "drifting-dunes": [
     { key: "wind", kind: "range", min: 0, max: 3, step: 0.05, label: "Wind" },
@@ -261,5 +260,20 @@ export const CONTROLS: Record<string, Control[]> = {
     { key: "callouts", kind: "toggle", label: "Depth and speed labels" },
     { key: "depthStart", kind: "range", min: 20, max: 2000, step: 10, label: "Depth in metres" },
     { key: "scheme", kind: "select", options: ["abyss", "teal"], label: "Water" },
+  ],
+  "ringed-planet": [
+    { key: "lightAngle", kind: "range", min: 0, max: 360, step: 5, label: "Light from (degrees)" },
+    { key: "tilt", kind: "range", min: 4, max: 40, step: 1, label: "Ring tilt" },
+    { key: "bands", kind: "select", options: ["amber", "ice", "rose"], label: "Bands" },
+    { key: "callouts", kind: "toggle", label: "Labels" },
+  ],
+  "accretion-disk": [
+    { key: "tilt", kind: "range", min: 3, max: 30, step: 1, label: "Disc tilt" },
+    { key: "spin", kind: "range", min: -1, max: 1, step: 0.05, label: "Spin" },
+    { key: "temperature", kind: "range", min: 0, max: 1, step: 0.05, label: "Temperature" },
+  ],
+  "reaction-diffusion": [
+    { key: "text", kind: "text", label: "Text" },
+    { key: "pattern", kind: "select", options: ["coral", "spots", "maze", "worms"], label: "Pattern" },
   ],
 };
