@@ -3,6 +3,20 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-18 — A finer finish
+
+- **Components.** 21 of the 25 basic components lose their heavy ░▒▓ fills for hairlines
+  and space: a dotted track on the bar chart, ■ tiles in the contribution graph, a
+  status-page strip in uptime bars, joined strokes in the orbiting box and line spinner,
+  a quiet bracket button that fills in on hover, an empty tray in empty inbox. Props are
+  unchanged.
+- **Animations.** Terrain wave, Horizon grid, Aurora ribbon, Solar eclipse, Pulse wave,
+  Torus knot and Flashlight draw in Braille under their own preset, so the form reads
+  instead of a wall of letters. Every other preset and style still applies.
+- **Posters.** Orbit loader, Scramble reveal and Text effects show their effect at work
+  instead of an empty frame. Text effects takes `seek` with `paused` for a still. Six
+  pieces get the social card their page already pointed to.
+
 ## 2026-12-17 — Brand, transitions and scroll
 
 - **Ignite title.** Your headline, cut from your site's own font, catches fire from the

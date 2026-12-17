@@ -13,7 +13,7 @@ export const meta = {
   tags: ["text", "headline", "link", "hover", "scroll"],
   aspect: "16 / 9",
   defaultPreset: "mono",
-  posterT: 99,
+  posterT: 0.9,
   layers: ["Text"],
 } as const;
 
@@ -40,6 +40,8 @@ export type TextEffectProps = {
   /** Shared with the canvas pieces; speed scales the duration, paused holds it. */
   speed?: number;
   paused?: boolean;
+  /** With paused: show the moment this many seconds in, for a still. */
+  seek?: number;
 };
 
 export const defaults = { text: "Built from characters, not pixels.", effect: "decode", trigger: "view", as: "h2", duration: 1.4, delay: 0.1, glyphs: "symbols" } as const;
@@ -101,7 +103,7 @@ export default function TextEffect(props: TextEffectProps) {
       return t >= settleAt(n - 1) + 0.05 && (effect !== "type" || t >= duration + 3);
     };
     const tick = (now: number) => {
-      if (o().paused) { start = -1; raf = requestAnimationFrame(tick); return; }
+      if (o().paused) { start = -1; if (o().seek !== undefined) paint(o().seek! - o().delay); raf = requestAnimationFrame(tick); return; }
       if (start < 0) start = now;
       const t = ((now - start) / 1000) * (o().speed ?? 1) - o().delay;
       done = paint(t);
@@ -115,7 +117,8 @@ export default function TextEffect(props: TextEffectProps) {
     };
     const trig = o().trigger;
     // Before it plays, view and load start hidden (or scrambled); hover starts as plain text.
-    paint(trig === "hover" || still ? 1e9 : -o().delay - 0.001);
+    const held = o().paused && o().seek !== undefined;
+    paint(held ? o().seek! - o().delay : trig === "hover" || still ? 1e9 : -o().delay - 0.001);
     let io: IntersectionObserver | undefined;
     if (trig === "load") play();
     else if (trig === "view") { io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io?.disconnect(); play(); } }, { threshold: 0.4 }); io.observe(el); }

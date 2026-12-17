@@ -14,6 +14,7 @@ export const meta = {
   tags: ["eclipse", "corona", "space", "glow", "brand", "aesthetic"],
   aspect: "16 / 9",
   defaultPreset: "trueColour",
+  style: "braille",
   posterT: 1.9,
   layers: ["Corona", "Flare"],
 } as const;
@@ -124,10 +125,12 @@ export default function SolarEclipse(props: SolarEclipseProps) {
     return (c: FieldContext) => draw(c, latest.current);
   }, []);
   const stage = pieceStage(p, meta.defaultPreset);
+  // Under its own preset it draws in Braille: eight dots a cell resolve the form, where a letter ramp turns it to noise.
+  const style = !p.asciiStyle && (p.preset ?? meta.defaultPreset) === meta.defaultPreset ? meta.style : stage.style;
 
   return (
     <div className={p.className} style={{ position: "relative", width: "100%", aspectRatio: p.className ? undefined : meta.aspect, background: stage.background ?? "#000" }}>
-      <AsciiStage {...stage} field={field} posterT={meta.posterT} ariaLabel={p.ariaLabel} />
+      <AsciiStage {...stage} style={style} field={field} posterT={meta.posterT} ariaLabel={p.ariaLabel} />
     </div>
   );
 }

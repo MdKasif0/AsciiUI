@@ -53,7 +53,8 @@ function createField() {
     let P: number;
     if (o.progress !== undefined) P = c.clamp(o.progress);
     else if (still) P = 0.68;
-    else if (o.loop) { const k = (t - t0) % (o.duration + 1.4); P = k >= o.duration ? 1 : played(k / o.duration); }
+    // A loop runs on the stage's own clock, so a paused stage sought to a time (the poster) shows that moment.
+    else if (o.loop) { const k = t % (o.duration + 1.4); P = k >= o.duration ? 1 : played(k / o.duration); }
     else P = played(c.clamp((t - t0) / o.duration));
     if (P >= 1 && flash < 0) flash = t;
     if (P < 1) flash = -1;

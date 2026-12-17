@@ -20,6 +20,8 @@ export type PieceMeta = {
   loopSeconds?: number | null;
   /** The frame rate it is built for. */
   fps?: number;
+  /** The glyph style it draws in under its default preset, when that is not the preset's own. */
+  style?: StyleName;
 };
 export type PieceComponent = ComponentType<PieceProps & Record<string, unknown>>;
 /** preview: props for cards and the lab, on top of the defaults (a wipe that loops, say). */

@@ -14,6 +14,7 @@ export const meta = {
   tags: ["hero", "aurora", "silk", "gradient", "ambient", "aesthetic"],
   aspect: "16 / 9",
   defaultPreset: "trueColour",
+  style: "braille",
   posterT: 2.2,
   layers: ["Curtain", "Crest"],
 } as const;
@@ -131,10 +132,12 @@ export default function AuroraRibbon(props: AuroraRibbonProps) {
     return (c: FieldContext) => draw(c, latest.current);
   }, []);
   const stage = pieceStage(p, meta.defaultPreset);
+  // Under its own preset it draws in Braille: eight dots a cell resolve the form, where a letter ramp turns it to noise.
+  const style = !p.asciiStyle && (p.preset ?? meta.defaultPreset) === meta.defaultPreset ? meta.style : stage.style;
 
   return (
     <div className={p.className} style={{ position: "relative", width: "100%", aspectRatio: p.className ? undefined : meta.aspect, background: stage.background ?? "#000", overflow: "hidden" }}>
-      <AsciiStage {...stage} field={field} posterT={meta.posterT} ariaLabel={p.children ? undefined : p.ariaLabel} />
+      <AsciiStage {...stage} style={style} field={field} posterT={meta.posterT} ariaLabel={p.children ? undefined : p.ariaLabel} />
       {p.children && (
         <div style={{ position: "relative", zIndex: 1, height: "100%", display: "flex", flexDirection: "column", justifyContent: "center", padding: "clamp(20px, 5vw, 56px)", pointerEvents: "none" }}>
           <div style={{ pointerEvents: "auto" }}>{p.children}</div>
