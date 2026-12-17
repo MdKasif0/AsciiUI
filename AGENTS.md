@@ -49,7 +49,7 @@ their AI coding tool, and gets that exact component in their own website.
    `tests/__screenshots__/<platform>/` and tests the prompt, registry, script tag and
    reduced-motion poster. It runs on pull requests (`visual.yml`), never in the
    deploy. After an approved visual change: `pnpm test:visual --update` locally (darwin)
-   and the "Visual baselines" workflow on the branch (linux).
+   and the "update baselines" label on the pull request (linux), then re-run Visual tests.
 
 ## Design rules
 
