@@ -1,0 +1,39 @@
+name: Request a custom ASCII hero
+description: An ASCII hero made for your brand. Tell us about it and we'll reply on this issue.
+title: "Custom hero: "
+labels: ["custom"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        What you get is on [asciiui.site/custom](https://asciiui.site/custom/). This issue is public: don't post anything confidential. We'll reply here with questions and a plan.
+  - type: input
+    id: site
+    attributes:
+      label: Your site or brand
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should the hero show?
+      description: Your logo, product, a scene or a mood. Links to references help.
+    validations:
+      required: true
+  - type: dropdown
+    id: stack
+    attributes:
+      label: Where will it run?
+      options:
+        - React or Next.js
+        - Another framework
+        - Webflow, Framer or WordPress (script tag)
+        - Not sure yet
+    validations:
+      required: true
+  - type: input
+    id: when
+    attributes:
+      label: When do you need it?
+      placeholder: e.g. a launch on 1 March

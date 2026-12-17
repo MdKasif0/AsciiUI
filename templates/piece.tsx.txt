@@ -1,0 +1,62 @@
+"use client";
+
+import { useEffect, useMemo, useRef } from "react";
+import { AsciiStage, pieceStage, type FieldContext, type PieceProps } from "../runtime/ascii-stage";
+
+// A starting point from pnpm new:piece: a slow diagonal swell. Replace createField with your own scene and keep the
+// rules in CONTRIBUTING.md (React and the runtime only, ctx.t / ctx.rand / ctx.hash, never Math.random or Date.now).
+
+export const meta = {
+  slug: "__SLUG__",
+  name: "__NAME__",
+  job: "__JOB__",
+  use: "A slow swell of glyphs behind a headline",
+  description: "Diagonal bands of glyphs that rise and fall slowly. Quiet enough to sit behind text.",
+  tags: ["background", "calm", "waves"],
+  aspect: "16 / 9",
+  defaultPreset: "mono",
+  posterT: 2,
+  layers: ["Swell"],
+} as const;
+
+export type __PASCAL__Props = PieceProps & {
+  /** How many bands cross the stage, 1 to 8. */
+  bands?: number;
+  /** Band colour, shown by presets that keep the piece's own colours (Signal, True colour). */
+  ink?: string;
+  ariaLabel?: string;
+};
+
+export const defaults = { bands: 3, ink: "#E8E5DE" };
+
+type Live = __PASCAL__Props & typeof defaults;
+const rgb = (hex: string) => { const h = /^#?([0-9a-f]{6})$/i.exec(hex)?.[1] ?? "ffffff"; return [0, 2, 4].map((k) => parseInt(h.slice(k, k + 2), 16)); };
+
+/** Per-stage state lives here, outside the component. */
+function createField() {
+  return (c: FieldContext, o: Live) => {
+    const { cols, rows, aspect, t, lum, r, g, b, layer } = c;
+    const I = rgb(o.ink), n = c.clamp(o.bands, 1, 8);
+    for (let y = 0, i = 0; y < rows; y++) for (let x = 0; x < cols; x++, i++) {
+      const u = (x * aspect) / (cols * aspect) + y / rows;
+      lum[i] = c.clamp(0.5 + 0.5 * Math.sin(u * n * Math.PI * 2 - t * 0.8));
+      r[i] = I[0]; g[i] = I[1]; b[i] = I[2]; layer[i] = 0;
+    }
+  };
+}
+
+export default function __PASCAL__(props: __PASCAL__Props) {
+  const p = { ...defaults, ...props } as Live;
+  const latest = useRef(p);
+  useEffect(() => { latest.current = p; });
+  const field = useMemo(() => {
+    const draw = createField();
+    return (c: FieldContext) => draw(c, latest.current);
+  }, []);
+  const stage = pieceStage(p, meta.defaultPreset);
+  return (
+    <div className={p.className} style={{ position: "relative", width: "100%", aspectRatio: p.className ? undefined : meta.aspect, background: stage.background ?? "#000" }}>
+      <AsciiStage {...stage} field={field} posterT={meta.posterT} ariaLabel={p.ariaLabel ?? "Slow diagonal bands of text characters rising and falling"} />
+    </div>
+  );
+}

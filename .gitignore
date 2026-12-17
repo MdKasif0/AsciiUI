@@ -59,3 +59,7 @@ next-env.d.ts
 # Playwright reports and run output (baselines in tests/__screenshots__ are committed)
 /playwright-report/
 /test-results/
+
+# pnpm clip output: videos and draft posts for X, made locally
+/clips/
+/public/changelog.xml

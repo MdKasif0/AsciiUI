@@ -4,6 +4,7 @@ import { CopyButton } from "@/components/CopyButton";
 import { catalogueNo } from "@/components/editorial/Editorial";
 import { cn } from "@/lib/cn";
 import { ArtPreview } from "./ArtPreview";
+import { isNew } from "@/lib/new";
 import { isPopular } from "@/lib/popularity";
 
 type ComponentCardProps = {
@@ -29,6 +30,7 @@ export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2", size
       <div className="label flex items-center justify-between gap-1 px-2 pt-2 text-ink-2">
         <span className="nums">No. {no}</span>
         <span className="flex min-w-0 items-center gap-1">
+          {isNew("component", meta.slug) && <span className="shrink-0 border border-line px-[6px] text-[11px] leading-[18px] text-ink">New</span>}
           {isPopular("component", meta.slug) && <span className="shrink-0 border border-line px-[6px] text-[11px] leading-[18px]">Popular</span>}
           <span className="truncate">{CATEGORIES[meta.category]}</span>
         </span>

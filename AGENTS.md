@@ -50,6 +50,13 @@ their AI coding tool, and gets that exact component in their own website.
    reduced-motion poster. It runs on pull requests (`visual.yml`), never in the
    deploy. After an approved visual change: `pnpm test:visual --update` locally (darwin)
    and the "update baselines" label on the pull request (linux), then re-run Visual tests.
+8. Growth, all static: `/changelog` and `/changelog.xml` come from CHANGELOG.md (`src/lib/changelog.ts`,
+   `scripts/feeds.ts`), so every release needs a "## YYYY-MM-DD — Title" entry. "New" marks items added after
+   `LAUNCH` (`src/lib/new.ts`) within 14 days, from `src/data/added.json`. `/showcase` reads
+   `src/data/showcase.json`: only sites whose owner asked through the issue form, never invented ones.
+   "Made by" comes from `src/data/credits.json` (default: the owner). `/pro` is a plan, with no form and no
+   prices; `/custom` takes requests through `.github/ISSUE_TEMPLATE/custom.yml`. Both are linked only from the
+   footer. No email collection.
 
 ## Design rules
 
@@ -166,7 +173,12 @@ interface text, no uppercase labels).
 - `public/social/animations/` — a 1200 × 630 social card per piece, and a 4 s muted
   clip (og:video) for the hero backgrounds, made by `pnpm posters` (`--og` for
   only these) from `/lab/poster?p=<slug>&og=1`; the clip needs ffmpeg.
-- `CHANGELOG.md` — what changed, newest first, with runtime versions.
+- `CHANGELOG.md` — what changed, newest first, with runtime versions. It is also `/changelog` and its RSS feed.
+- `scripts/clip.ts` — `pnpm clip <slug>`: a 60 fps MP4 for X from `/lab/poster?clip=1`, each frame sought
+  (`window.__clip`), plus a draft post in `clips/` (not committed). `pnpm clip:new` does every piece since the
+  last git tag.
+- `scripts/new.ts` — `pnpm new:piece` and `pnpm new:component`: a file from `templates/` with its licence header,
+  registered in every list above. Keep it working when those lists change shape. `CONTRIBUTING.md` is the guide.
 - `public/posters/` — one WebP per piece and style (1200 wide at the piece's aspect,
   960 × 1200 for 4 / 5, quality 80), drawn paused at posterT, plus `manifest.json`
   with a hash of each piece's source. Made on your machine only, never in CI or the

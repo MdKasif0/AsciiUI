@@ -1,0 +1,84 @@
+# Every pull request: lint, types and the prompt and poster checks (quick, here), the screenshot tests (visual.yml),
+# and a preview on Cloudflare with its link in a comment. Never deploys to the live site: deploy.yml does that from main.
+name: Checks
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: Lint, types and checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm exec tsc --noEmit
+      - name: Posters are made from each piece's current source
+        run: pnpm check:posters
+      - name: Prompts, licence headers, registry and site data
+        run: pnpm check:prompts
+
+  preview:
+    name: Preview
+    # Secrets don't reach pull requests from forks: those get the checks and no preview.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+    steps:
+      - name: Cloudflare isn't set up yet
+        if: env.HAS_CLOUDFLARE != 'true'
+        run: echo "::notice::No CLOUDFLARE_API_TOKEN secret, so no Cloudflare preview. DEPLOY.md step 5 sets it up."
+      - uses: actions/checkout@v7
+        if: env.HAS_CLOUDFLARE == 'true'
+      - uses: pnpm/action-setup@v6
+        if: env.HAS_CLOUDFLARE == 'true'
+      - uses: actions/setup-node@v7
+        if: env.HAS_CLOUDFLARE == 'true'
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+        if: env.HAS_CLOUDFLARE == 'true'
+      - run: pnpm build
+        if: env.HAS_CLOUDFLARE == 'true'
+      # A preview version of the Worker: it gets its own URL and doesn't touch what asciiui.site serves.
+      - name: Upload a preview
+        id: upload
+        if: env.HAS_CLOUDFLARE == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          packageManager: pnpm
+          command: versions upload --preview-alias pr-${{ github.event.pull_request.number }} --message "PR #${{ github.event.pull_request.number }}"
+      - name: Comment with the link
+        if: env.HAS_CLOUDFLARE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OUTPUT: ${{ steps.upload.outputs.command-output }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          url=$(printf '%s\n' "$OUTPUT" | grep -oE 'https://pr-[0-9]+-[a-z0-9.-]+\.workers\.dev' | head -1)
+          [ -n "$url" ] || url=$(printf '%s\n' "$OUTPUT" | grep -oE 'https://[a-z0-9.-]+\.workers\.dev' | head -1)
+          [ -n "$url" ] || { echo "::warning::No preview URL in wrangler's output"; exit 0; }
+          body=$(printf 'Preview on Cloudflare: %s\n\nBuilt from %s. It updates with every push to this pull request.' "$url" "$SHA")
+          gh pr comment ${{ github.event.pull_request.number }} --repo ${{ github.repository }} --edit-last --create-if-none --body "$body"

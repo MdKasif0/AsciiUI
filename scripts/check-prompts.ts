@@ -114,6 +114,28 @@ if (existsSync(v1)) {
   built.push(`${pieces.length} script-tag pieces`);
 }
 
+// Site data: every item has the date it was added ("New" tag), credits name real items and appear in the README,
+// showcase entries are complete, use real items and have their screenshot.
+const items = new Set([...META.map((m) => `component:${m.slug}`), ...pieces.map((p) => `animation:${p}`)]);
+const json = <T,>(p: string) => JSON.parse(readFileSync(join(process.cwd(), p), "utf8")) as T;
+const added = json<Record<string, string>>("src/data/added.json");
+for (const i of items) if (!/^\d{4}-\d{2}-\d{2}$/.test(added[i] ?? "")) failures.push(`src/data/added.json: no date for ${i} (YYYY-MM-DD)`);
+for (const k of Object.keys(added)) if (!items.has(k)) failures.push(`src/data/added.json: ${k} isn't a component or piece`);
+const credits = json<Record<string, string>>("src/data/credits.json"), readme = readFileSync(join(process.cwd(), "README.md"), "utf8");
+for (const k of Object.keys(credits)) if (!items.has(k)) failures.push(`src/data/credits.json: ${k} isn't a component or piece`);
+for (const handle of new Set(Object.values(credits))) {
+  if (!readme.includes(`[@${handle}](https://github.com/${handle})`)) failures.push(`README.md: add [@${handle}](https://github.com/${handle}) to Contributors`);
+}
+const showcase = json<{ id: string; name: string; url: string; pieces: string[]; issue: number; added: string }[]>("src/data/showcase.json");
+for (const e of showcase) {
+  const where = `src/data/showcase.json: ${e.id ?? "an entry"}`;
+  if (!/^[a-z0-9-]+$/.test(e.id ?? "") || showcase.filter((x) => x.id === e.id).length > 1) failures.push(`${where}: id must be unique, lower case and hyphens`);
+  if (!e.name || !/^https:\/\//.test(e.url ?? "")) failures.push(`${where}: needs a name and an https url`);
+  if (!Number.isInteger(e.issue) || !/^\d{4}-\d{2}-\d{2}$/.test(e.added ?? "")) failures.push(`${where}: needs the issue number it came from (the owner's permission) and the date added`);
+  if (!e.pieces?.length || e.pieces.some((p) => !items.has(p))) failures.push(`${where}: pieces must be "component:<slug>" or "animation:<slug>" of real items`);
+  if (!existsSync(join(process.cwd(), "public", "showcase", `${e.id}.webp`))) failures.push(`${where}: no screenshot; run pnpm showcase:shots ${e.id}`);
+}
+
 // registry.json is generated from the same sources: it must be current (and valid against shadcn's schema).
 try { execFileSync(process.execPath, [join(process.cwd(), "scripts", "registry.ts"), "--check"], { stdio: "pipe" }); }
 catch (e) { failures.push(String((e as { stderr?: Buffer }).stderr ?? e).trim()); }
