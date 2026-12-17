@@ -7,6 +7,8 @@ import { pieceSlugs } from "../src/lib/animation-meta.ts";
 
 for (const m of META) {
   test(`component ${m.slug}`, async ({ page }) => {
+    // The countdown reads the real clock: fix it, so its digits are the same every run.
+    if (m.slug === "countdown") await page.clock.setFixedTime(new Date("2027-02-26T09:41:30Z"));
     await page.goto(`/components/${m.slug}/`);
     await settle(page);
     await expect(page).toHaveScreenshot(`component-${m.slug}.png`);

@@ -3,6 +3,28 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-17 — Lettering
+
+- **A new Lettering category**: five pieces of type that move, for headlines, launches
+  and announcements. The text always comes from props and is in the page for screen
+  readers and search; each pauses on hover and focus and keeps still under reduced motion.
+  - **Display title**: a headline in an original 5×7 pixel font (A–Z, 0–9 and
+    `. , ! ? - & : / '`) as dots, solid half-row blocks or a single box-line stroke. It
+    picks 3×, 2× or 1× pixels to fit, wraps words, and reveals once: decode, print, burn
+    (embers in --ascii-3 that cool) or rise.
+  - **Split-flap board**: messages on framed flaps with a hairline hinge; every cell steps
+    through its charset in order to the next letter, 30 ms apart per column. Long rows wrap
+    onto more rows on narrow screens.
+  - **Status ticker**: a seamless marquee of labelled items in their tone's colour, ◆
+    between them and an optional blinking ● LIVE. It eases to a stop on hover or focus,
+    brings a focused link into view, and is a wrapped static list under reduced motion.
+  - **Countdown**: days, hours, minutes and seconds in block digits that roll up as they
+    change, the end time in the reader's own zone, and the done text burning in at zero.
+    Dashes until the clock is read after mount.
+  - **Credits roll**: roles right-aligned against a centre gutter, names to the left, a
+    short rule between sections; it scrolls under a fade, loops without a seam, and the
+    arrow keys scroll it while it is paused.
+
 ## 2026-12-17 — Explainers
 
 - **A new Explainers category**: five animated diagrams that explain how a system works.

@@ -41,6 +41,11 @@ import RolloutGates from "./rollout-gates";
 import CachePath from "./cache-path";
 import JobQueue from "./job-queue";
 import GitGraph from "./git-graph";
+import DisplayTitle from "./display-title";
+import SplitFlap from "./split-flap";
+import StatusTicker from "./status-ticker";
+import Countdown from "./countdown";
+import CreditsRoll from "./credits-roll";
 import { META, type AsciiMeta } from "./meta";
 
 export { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "./meta";
@@ -92,6 +97,11 @@ const COMPONENTS: Record<string, ComponentType<BaseAsciiProps>> = {
   "cache-path": CachePath,
   "job-queue": JobQueue,
   "git-graph": GitGraph,
+  "display-title": DisplayTitle,
+  "split-flap": SplitFlap,
+  "status-ticker": StatusTicker,
+  "countdown": Countdown,
+  "credits-roll": CreditsRoll,
 };
 
 /** Metadata joined with the live component, in library order. Live data components show through a site-only feed. */

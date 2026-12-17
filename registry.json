@@ -1298,6 +1298,161 @@
       }
     },
     {
+      "name": "display-title",
+      "type": "registry:component",
+      "title": "Display title",
+      "description": "A headline in an original 5×7 pixel font, as dots, solid blocks or a box-line stroke, scaled to fit and revealed once: decode, print, burn or rise.",
+      "categories": [
+        "component",
+        "lettering"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/display-title.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/display-title.tsx"
+        }
+      ],
+      "docs": "Use it like this: <DisplayTitle text=\"Launch day\" face=\"block\" reveal=\"burn\" align=\"center\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "display-title",
+        "category": "Lettering",
+        "tags": [
+          "headline",
+          "hero",
+          "launch",
+          "letters"
+        ],
+        "usage": "<DisplayTitle text=\"Launch day\" face=\"block\" reveal=\"burn\" align=\"center\" />",
+        "page": "https://asciiui.site/components/display-title/"
+      }
+    },
+    {
+      "name": "split-flap",
+      "type": "registry:component",
+      "title": "Split-flap board",
+      "description": "A departure-board sign: every cell flips through its charset in order to the next message, one column after another, then holds.",
+      "categories": [
+        "component",
+        "lettering"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/split-flap.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/split-flap.tsx"
+        }
+      ],
+      "docs": "Use it like this: <SplitFlap cols={14} messages={[\"Doors 6 pm\", \"Talks 7 pm\", [\"Gate 4\", \"On time\"]]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "split-flap",
+        "category": "Lettering",
+        "tags": [
+          "announcement",
+          "event",
+          "board",
+          "sign"
+        ],
+        "usage": "<SplitFlap cols={14} messages={[\"Doors 6 pm\", \"Talks 7 pm\", [\"Gate 4\", \"On time\"]]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/split-flap/"
+      }
+    },
+    {
+      "name": "status-ticker",
+      "type": "registry:component",
+      "title": "Status ticker",
+      "description": "A strip of news or status that loops without a seam, labels in their tone's colour, ◆ between items; it eases to a stop on hover or focus.",
+      "categories": [
+        "component",
+        "lettering"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/status-ticker.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/status-ticker.tsx"
+        }
+      ],
+      "docs": "Use it like this: <StatusTicker live items={[{ label: \"Status\", text: \"All systems normal\", tone: \"good\" }, { label: \"New\", text: \"Dark mode is here\", href: \"/changelog\" }, { label: \"Maintenance\", text: \"Sunday 02:00–03:00 UTC\", tone: \"warn\" }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "status-ticker",
+        "category": "Lettering",
+        "tags": [
+          "news",
+          "status",
+          "marquee",
+          "promo"
+        ],
+        "usage": "<StatusTicker live items={[{ label: \"Status\", text: \"All systems normal\", tone: \"good\" }, { label: \"New\", text: \"Dark mode is here\", href: \"/changelog\" }, { label: \"Maintenance\", text: \"Sunday 02:00–03:00 UTC\", tone: \"warn\" }]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/status-ticker/"
+      }
+    },
+    {
+      "name": "countdown",
+      "type": "registry:component",
+      "title": "Countdown",
+      "description": "Days, hours, minutes and seconds to a launch in big block digits; each changing digit rolls up, and at zero the done text burns in.",
+      "categories": [
+        "component",
+        "lettering"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/countdown.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/countdown.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Countdown to=\"2027-03-01T17:00:00Z\" doneText=\"We are live\" /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "countdown",
+        "category": "Lettering",
+        "tags": [
+          "launch",
+          "event",
+          "timer",
+          "countdown"
+        ],
+        "usage": "<Countdown to=\"2027-03-01T17:00:00Z\" doneText=\"We are live\" /> {/* sample data */}",
+        "page": "https://asciiui.site/components/countdown/"
+      }
+    },
+    {
+      "name": "credits-roll",
+      "type": "registry:component",
+      "title": "Credits roll",
+      "description": "Credits that scroll up under a fade: roles right-aligned in dim against a centre gutter, names to the left, a short rule between sections.",
+      "categories": [
+        "component",
+        "lettering"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/credits-roll.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/credits-roll.tsx"
+        }
+      ],
+      "docs": "Use it like this: <CreditsRoll title=\"Thank you\" sections={[{ role: \"Design\", names: [\"Ada Moreno\", \"Kenji Sato\"] }, { role: \"Engineering\", names: [\"Lena Brandt\", \"Omar Haddad\", \"Priya Rao\"] }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "credits-roll",
+        "category": "Lettering",
+        "tags": [
+          "credits",
+          "contributors",
+          "sponsors",
+          "thanks"
+        ],
+        "usage": "<CreditsRoll title=\"Thank you\" sections={[{ role: \"Design\", names: [\"Ada Moreno\", \"Kenji Sato\"] }, { role: \"Engineering\", names: [\"Lena Brandt\", \"Omar Haddad\", \"Priya Rao\"] }]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/credits-roll/"
+      }
+    },
+    {
       "name": "fluid-hero",
       "type": "registry:component",
       "title": "Fluid hero",
