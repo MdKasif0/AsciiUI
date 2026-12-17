@@ -85,7 +85,9 @@ export default function LoadingButton({ label = "Deploy", loadingLabel = "Deploy
     const p = progress ?? Math.min(0.96, (tick - start) / ((duration / 1000) * FPS));
     const slots = inner - loadingLabel.length - 5, fill = p * slots, full = Math.floor(fill);
     const bar = "█".repeat(full) + (full < slots ? EIGHTHS[Math.floor((fill - full) * 8)] : "");
-    content = [[` ${SPIN[Math.floor(tick / 2) % 4]} ${loadingLabel} `, 1], [bar.padEnd(slots, "░").slice(0, slots), 0.7], [" ", 1]];
+    const shown = bar.slice(0, slots);
+    // Solid fill on a hairline rail.
+    content = [[` ${SPIN[Math.floor(tick / 2) % 4]} ${loadingLabel} `, 1], [shown, 0.8], ["─".repeat(slots - shown.length), 0.25], [" ", 1]];
   } else content = [[center(state === "done" ? `[ok] ${doneLabel}` : `${label}  >`), 1]];
 
   const rows: Cell[][] = [[["╭" + "─".repeat(inner) + "╮", 1]], [["│", 1], ...content, ["│", 1]], [["╰" + "─".repeat(inner) + "╯", 1]]];

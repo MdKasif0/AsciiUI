@@ -54,11 +54,11 @@ function useTick<T extends HTMLElement>(speed: number, paused: boolean) {
   return [ref, tick] as const;
 }
 
-// Original inbox tray: a shaded back wall over a scooped front lip.
+// Original inbox tray: an empty back wall, a faint floor line for depth, and a scooped front lip.
 const TRAY = String.raw`
-┌──────────────────────────┐
-│▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒│
-│░░░░░░░░░░░░░░░░░░░░░░░░░░│
+╭──────────────────────────╮
+│                          │
+│  ┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄┄  │
 ├───────╮          ╭───────┤
 │       ╰──────────╯       │
 │                          │
@@ -86,7 +86,7 @@ export default function EmptyInbox({ title = "Inbox zero", message = "Nothing ne
     const y = SKY - 1 - Math.floor(p * SKY), x = 16 + Math.round(p * 6 + (i % 2) * 2);
     sky[y][x] = [p > 0.45 ? "Z" : "z", p < 0.15 ? 0.5 : p > 0.8 ? 0.25 : 0.85];
   }
-  const rows: Cell[][] = [...sky, ...TRAY.map((line): Cell[] => [[line, 1]])];
+  const rows: Cell[][] = [...sky, ...TRAY.map((line): Cell[] => [...line].map((ch): Cell => [ch, ch === "┄" ? 0.35 : 1]))];
 
   const font = "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)";
   const pre: CSSProperties = { margin: 0, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontFamily: font, fontVariantLigatures: "none" };

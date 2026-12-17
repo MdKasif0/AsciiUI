@@ -33,7 +33,7 @@ export type BlockBannerProps = {
   text?: string;
   /** Extrusion depth in cells (0 to 3). */
   depth?: number;
-  /** Faint dot grid behind the letters. */
+  /** A faint dotted ground line under the letters. */
   backdrop?: boolean;
   color?: string;
   className?: string;
@@ -60,7 +60,7 @@ export default function BlockBanner({ text = "ASCII", depth = 1, backdrop = true
     Array.from({ length: W }, (_, x): Cell => {
       if (on(y, x)) return ["█", 1];
       for (let s = 1; s <= d; s++) if (on(y - s, x - s)) return SIDE[s - 1];
-      return backdrop && (x + y * 3) % 4 === 0 ? [".", 0.18] : [" ", 0.18];
+      return backdrop && y === H - 1 && x % 2 === 0 ? ["·", 0.3] : [" ", 0.3]; // a dotted ground line under the letters
     }),
   );
 

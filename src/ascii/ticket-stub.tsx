@@ -35,7 +35,7 @@ export default function TicketStub({ title = "ASCII Nights", subtitle = "A live 
   const main: Cell[][] = [
     [[" ADMIT ONE", 0.6], [fit("", M - 20), 1], ["SERIES 01 ", 0.6]],
     [[fit("", M), 1]],
-    [[" ▓▒░ ", 0.6], [fit(title.toUpperCase(), M - 5), 1]],
+    [[" ■   ", 0.6], [fit(title.toUpperCase(), M - 5), 1]],
     [["     ", 1], [fit(subtitle, M - 5), 0.6]],
     [[fit("", M), 1]],
     [[fit(" " + col("DATE", "TIME", "SEAT"), M), 0.6]],
@@ -50,7 +50,7 @@ export default function TicketStub({ title = "ASCII Nights", subtitle = "A live 
     [[fit(" " + seat, S), 1]],
     [[fit(" " + date, S), 0.6]],
     [[fit("", S), 1]],
-    [[" ░▒▓█▓▒░   ".slice(0, S).padEnd(S), 0.5]],
+    [[fit(" " + barcode.slice(0, S - 2), S), 0.6]], // the stub repeats the start of the barcode
     [[fit("", S), 1]],
     [[fit(" KEEP THIS", S), 0.6]],
   ];

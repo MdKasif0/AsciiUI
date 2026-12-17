@@ -52,7 +52,7 @@ const subscribe = (cb: () => void) => {
 export type ScrambleRevealProps = {
   text?: string;
   loop?: boolean;
-  /** Decoder strip under the text: shade blocks that settle as each letter locks. */
+  /** Decoder strip under the text: a dotted rule that turns solid as each letter locks. */
   strip?: boolean;
   color?: string;
   className?: string;
@@ -73,7 +73,7 @@ export default function ScrambleReveal({ text = "DECRYPTING ASCIIUI", loop = tru
   const top = chars.map((ch, i) => (ch === " " || f >= lockAt[i] ? ch : NOISE[Math.floor(hash(i * 31, beat) * NOISE.length)]));
   const bottom = chars.map((ch, i) => {
     const since = f - lockAt[i];
-    return ch === " " ? " " : since < 0 ? "░" : since < 2 ? "▓" : since < 4 ? "▒" : "▔";
+    return ch === " " ? " " : since < 0 ? "·" : since < 3 ? "━" : "─"; // waiting, just locked, settled
   });
   const locked = chars.filter((ch, i) => ch !== " " && f >= lockAt[i]).length;
 

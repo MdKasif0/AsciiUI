@@ -45,8 +45,8 @@ export type BracketButtonProps = Omit<ButtonHTMLAttributes<HTMLButtonElement>, "
 };
 
 /**
- * A real <button> framed by tall block brackets. Shaded ramps point at the label;
- * on hover or keyboard focus a light ripple runs through them.
+ * A real <button> framed by tall block brackets, quiet at rest. On hover or
+ * keyboard focus, shaded ramps fill in and a light ripple runs toward the label.
  */
 export default function BracketButton({ label = "Continue", color = "currentColor", className, speed = 1, paused = false, type = "button", style: styleProp, onMouseEnter, onMouseLeave, onFocus, onBlur, ...rest }: BracketButtonProps) {
   const [hover, setHover] = useState(false);
@@ -60,7 +60,7 @@ export default function BracketButton({ label = "Continue", color = "currentColo
       const near = side < 0 ? i : PAD - 1 - i; // 0 far from label, PAD-1 next to it
       const base = near / (PAD - 1);
       const wave = active ? 0.5 + 0.5 * sin(near * 0.9 - tick * 0.7) : 0;
-      const v = active ? 0.35 + 0.65 * Math.max(base, wave) : base * 0.85;
+      const v = active ? 0.35 + 0.65 * Math.max(base, wave) : 0; // at rest: brackets and label only
       return near === PAD - 1 ? " " : SHADES[Math.min(4, Math.round(v * 4))];
     }).join("");
 

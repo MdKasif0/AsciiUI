@@ -24,7 +24,7 @@ export type NotFoundProps = {
   className?: string;
 };
 
-/** A 404 screen: extruded block numerals with a dithered hole in the zero, a horizon rule, a message and a way home. */
+/** A 404 screen: extruded block numerals, a horizon rule, a message and a way home. */
 export default function NotFound({ title = "Page not found", message = "This page drifted off the grid.", href = "/", linkLabel = "Back home", color = "currentColor", className }: NotFoundProps) {
   const W = ART[0].length + 1;
   const solid = (y: number, x: number) => y >= 0 && x >= 0 && "█▀▄".includes(ART[y]?.[x] ?? " ");
@@ -33,8 +33,6 @@ export default function NotFound({ title = "Page not found", message = "This pag
       const ch = line[x] ?? " ";
       if (ch !== " ") return [ch, 1];
       if (solid(y - 1, x - 1)) return ["░", 1]; // drop shadow, down and right
-      const hole = y >= 1 && y <= 5 && x >= 14 && x <= 18; // inside the zero
-      if (hole) return [(x + y) % 2 ? "░" : " ", 0.5];
       return [" ", 1];
     }),
   );

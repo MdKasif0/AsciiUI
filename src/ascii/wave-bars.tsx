@@ -74,7 +74,7 @@ export type WaveBarsProps = {
   paused?: boolean;
 };
 
-/** Equaliser bars with eighth-block tops over a dithered reflection. Stacked blocks stay opaque: semi-transparent ones stripe where rows overlap. */
+/** Equaliser bars with eighth-block tops over a faint reflection. Stacked blocks stay opaque: semi-transparent ones stripe where rows overlap. */
 export default function WaveBars({ bars = 11, rows = 6, label = "Loading", color = "currentColor", className, speed = 1, paused = false }: WaveBarsProps) {
   const [ref, tick] = useTick<HTMLPreElement>(speed, paused);
   const t = tick + 4;
@@ -95,7 +95,7 @@ export default function WaveBars({ bars = 11, rows = 6, label = "Loading", color
       }),
     );
   }
-  for (const [depth, glyph, o] of [[1, "░", 0.5], [2, "░", 0.22]] as const) {
+  for (const [depth, glyph, o] of [[1, "▀", 0.22], [2, "▔", 0.12]] as const) { // a faint reflection that fades out
     grid.push(heights.flatMap((h, i): Cell[] => {
       const cell: Cell = h * rows > depth + 0.5 ? [glyph, o] : [" ", o];
       return i < bars - 1 ? [cell, cell, [" ", o]] : [cell, cell];

@@ -94,7 +94,7 @@ export default function OrbitingBox({ label = "Loading", color = "currentColor",
 
   for (let k = 0; k < 64; k++) {
     const a = (k / 64) * TAU, p = turn([2.15 * cos(a), 0.15, 2.15 * sin(a)]);
-    put([p[0], p[1], p[2] - 0.5], [k % 2 ? " " : ".", 0.3]); // orbit, pushed back so edges win
+    put([p[0], p[1], p[2] - 0.5], [k % 2 ? " " : "·", 0.35]); // orbit, pushed back so edges win
   }
   const corners: V3[] = [];
   for (let i = 0; i < 8; i++) corners.push(turn([i & 1 ? 1 : -1, i & 2 ? 1 : -1, i & 4 ? 1 : -1]));
@@ -104,16 +104,17 @@ export default function OrbitingBox({ label = "Loading", color = "currentColor",
       const [p, q] = [corners[i], corners[i | b]];
       const vx = (q[0] - p[0]) * S, vy = (q[1] - p[1]) * S; // on-screen direction, in rows
       const sx = vx / ASPECT, sy = vy; // the same, in cells
-      const glyph = Math.abs(vx) > 2 * Math.abs(vy) ? "-" : Math.abs(vy) > 2 * Math.abs(vx) ? "|" : vx * vy > 0 ? "\\" : "/";
+      // Box-drawing lines join cell to cell, so an edge reads as one stroke rather than a row of dashes.
+      const glyph = Math.abs(vx) > 2 * Math.abs(vy) ? "─" : Math.abs(vy) > 2 * Math.abs(vx) ? "│" : vx * vy > 0 ? "╲" : "╱";
       const steps = Math.ceil(Math.max(Math.abs(sx), Math.abs(sy)) * 1.5) + 1;
       for (let s = 0; s <= steps; s++) {
         const m = s / steps, pt: V3 = [p[0] + (q[0] - p[0]) * m, p[1] + (q[1] - p[1]) * m, p[2] + (q[2] - p[2]) * m];
         put(pt, [glyph, shade(pt[2])]);
       }
     }
-  for (const c of corners) put([c[0], c[1], c[2] + 0.01], ["+", shade(c[2])]);
+  for (const c of corners) put([c[0], c[1], c[2] + 0.01], ["•", shade(c[2])]);
   const sat = turn([2.15 * cos(t * 0.21), 0.15, 2.15 * sin(t * 0.21)]);
-  put([sat[0], sat[1], sat[2] + 0.02], sat[2] > 0 ? ["@", 1] : ["o", 0.45]);
+  put([sat[0], sat[1], sat[2] + 0.02], sat[2] > 0 ? ["●", 1] : ["○", 0.45]);
 
   const style: CSSProperties = { margin: 0, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontFamily: "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)", fontVariantLigatures: "none", color };
   return (

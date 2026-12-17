@@ -72,7 +72,7 @@ export type LineSpinnerProps = {
   paused?: boolean;
 };
 
-/** A wheel of slash-drawn spokes inside a dotted ring; the lit spoke sweeps round, leaving a fading trail. */
+/** A wheel of line-drawn spokes inside a dotted ring; the lit spoke sweeps round, leaving a fading trail. */
 export default function LineSpinner({ label = "Loading", spokes = 12, color = "currentColor", className, speed = 1, paused = false }: LineSpinnerProps) {
   const [ref, tick] = useTick<HTMLPreElement>(speed, paused);
   const W = 29, H = 15, R = 7, ASPECT = 0.6; // R in rows; a cell is ~0.6 rows wide
@@ -82,7 +82,7 @@ export default function LineSpinner({ label = "Loading", spokes = 12, color = "c
     Array.from({ length: W }, (_, x): Cell => {
       const px = (x - cx) * ASPECT, py = y - cy;
       const r = Math.sqrt(px * px + py * py);
-      return Math.abs(r - R) < 0.32 && (x + y) % 2 === 0 ? [".", 0.22] : [" ", 0.22];
+      return Math.abs(r - R) < 0.32 && (x + y) % 2 === 0 ? ["·", 0.22] : [" ", 0.22];
     }),
   );
   for (let k = 0; k < spokes; k++) {
@@ -91,7 +91,7 @@ export default function LineSpinner({ label = "Loading", spokes = 12, color = "c
     const age = ((head - k + spokes) % spokes) / spokes;
     const op = [1, 0.8, 0.6, 0.45, 0.32, 0.22][Math.min(5, Math.floor(age * 6))];
     const deg = ((k / spokes) * 360) % 180; // stroke that matches the spoke's direction
-    const stroke = deg < 20 || deg > 160 ? "|" : deg < 70 ? "/" : deg < 110 ? "-" : "\\";
+    const stroke = deg < 20 || deg > 160 ? "│" : deg < 70 ? "╱" : deg < 110 ? "─" : "╲"; // box-drawing, so each spoke is one stroke
     const step = 1 / Math.max(Math.abs(dx) / ASPECT, Math.abs(dy)); // one cell along the main axis
     for (let s = R * 0.35; s <= R * 0.85; s += step) {
       const x = Math.round(cx + (dx * s) / ASPECT), y = Math.round(cy + dy * s);
