@@ -90,6 +90,7 @@ line of the files the copy prompt carries.
 - All four take `safeArea` (in % of the stage): glyphs there thin out and dim, so a
   headline over them stays readable. All four loop seamlessly; piece meta now says how
   long (`loopSeconds`) and at what frame rate (`fps`). No runtime change.
+
 ## 2026-12-17 — Interface
 
 - **A new Interface category**: five keyboard-first parts for docs, onboarding and app screens,
