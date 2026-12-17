@@ -1,5 +1,10 @@
+import Link from "next/link";
 import { Suspense } from "react";
+import { FeaturedPieces } from "@/components/animations/FeaturedPieces";
+import { LibraryHero } from "@/components/library/Shell";
+import { buttonClasses } from "@/components/ui/Button";
 import { pieceSlugs, readCatalog } from "@/lib/animation-meta";
+import { STYLE_SWATCHES } from "@/lib/library-notes";
 import { pageMeta } from "@/lib/site";
 import { Gallery, GalleryView } from "./Gallery";
 
@@ -9,14 +14,27 @@ export const metadata = pageMeta({
   path: "/animations/",
 });
 
+// The catalog is a client module: on the server its lists are references, so counts come from the data here.
+/** Scenes that hold a hero on their own, at 16 / 9. */
+const PICKS = ["medusa", "globe", "aurora-ribbon", "horizon-grid", "solar-eclipse", "terrain-wave", "torus-knot"];
+
 export default function AnimationsPage() {
   const catalog = readCatalog();
+  const features = PICKS.map((slug) => catalog.find((e) => e.meta.slug === slug)?.meta).filter((m) => !!m)
+    .map((m) => ({ key: m.slug, name: m.name, note: m.use, href: `/animations/${m.slug}/` }));
+
   return (
-    <section className="mx-auto max-w-content px-2 pt-6 pb-10 font-ui text-ink sm:px-3 sm:pt-8 sm:pb-14">
-      <h1 className="text-[clamp(36px,5vw,64px)] leading-[1.02] font-medium tracking-[-0.02em]">Animations</h1>
-      <p className="mt-2 max-w-[60ch] text-[17px] leading-relaxed text-ink-2">
-        {pieceSlugs().length} animated pieces, each made for a job on a real website. Hover a card to play it. Open one to change its look, then copy a prompt that carries your settings.
-      </p>
+    <section className="mx-auto max-w-content px-2 pt-4 pb-10 font-ui text-ink sm:px-3 sm:pt-6 sm:pb-14">
+      <LibraryHero
+        title="Animations"
+        lede={<>{catalog.length} animated pieces, each made for a job on a real website. Hover a card to play it. Open one to change its look, then copy a prompt that carries your settings.</>}
+        actions={<>
+          <a href="#gallery" className={buttonClasses({ variant: "primary", size: "md" })}>Browse all {catalog.length}</a>
+          <Link href="/install/" className={buttonClasses({ size: "md" })}>Install guide</Link>
+        </>}
+        stats={[[String(catalog.length), "pieces"], [String(new Set(catalog.map((e) => e.meta.job)).size), "jobs"], [String(Object.keys(STYLE_SWATCHES).length), "looks"], ["MIT", "licence"]]}
+        feature={<FeaturedPieces items={features} />}
+      />
       {/* Filters live in the URL; useSearchParams needs a Suspense boundary in a static export. */}
       <Suspense fallback={<GalleryView catalog={catalog} initialQuery="" initialJob="all" initialStyle="" />}>
         <Gallery catalog={catalog} />

@@ -77,6 +77,8 @@
 
 @layer base {
   html {
+    /* Clip, not hide: nothing full-bleed (the library's filter bar) can add a sideways scroll, and sticky still works. */
+    overflow-x: clip;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
   }

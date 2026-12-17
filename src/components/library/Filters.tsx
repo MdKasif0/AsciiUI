@@ -1,0 +1,91 @@
+"use client";
+
+import { useEffect, type ReactNode, type RefObject } from "react";
+import { cn } from "@/lib/cn";
+
+/** The bar under the hero. It sticks under the site header while the grid scrolls. */
+export function FilterBar({ children }: { children: ReactNode }) {
+  return (
+    <div className="sticky top-8 z-30 flex flex-col gap-1 py-2">
+      {/* The bar's ground and rule run edge to edge, like the header's, while its content keeps the page's width. */}
+      <div aria-hidden="true" className="absolute inset-y-0 left-1/2 -z-10 w-[100vw] -translate-x-1/2 border-b border-line bg-stage" />
+      {children}
+    </div>
+  );
+}
+
+/** One row of chips: scrolls sideways on phones, wraps from tablets up. */
+export function ChipRow({ label, children, className }: { label: string; children: ReactNode; className?: string }) {
+  return (
+    <div role="group" aria-label={label} className={cn("-mx-2 flex min-w-0 gap-[6px] overflow-x-auto px-2 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0", className)}>
+      {children}
+    </div>
+  );
+}
+
+/** A filter toggle: ink on stage when on. `swatch` is a few characters of the look, drawn in the mono face. */
+export function FilterChip({ on, onClick, children, count, swatch }: { on: boolean; onClick: () => void; children: ReactNode; count?: number; swatch?: string }) {
+  return (
+    <button type="button" aria-pressed={on} onClick={onClick}
+      className={cn("inline-flex h-[32px] shrink-0 items-center gap-[6px] border px-[10px] text-[14px] whitespace-nowrap transition-colors duration-150",
+        on ? "border-ink bg-ink text-stage" : "border-line bg-panel text-ink hover:border-ink-2")}>
+      {swatch && <span aria-hidden="true" className={cn("ascii text-[12px]", on ? "text-stage/60" : "text-ink-2")}>{swatch}</span>}
+      {children}
+      {count !== undefined && <span className={cn("nums text-[12px]", on ? "text-stage/60" : "text-ink-2")}>{count}</span>}
+    </button>
+  );
+}
+
+/** The search field, with "/" to focus it and Escape to clear it. */
+export function SearchBox({ inputRef, value, onChange, label, placeholder, className }: {
+  inputRef: RefObject<HTMLInputElement | null>;
+  value: string;
+  onChange: (v: string) => void;
+  label: string;
+  placeholder: string;
+  className?: string;
+}) {
+  return (
+    <label className={cn("flex h-[32px] shrink-0 items-center gap-1 border border-line bg-panel px-[12px] text-[14px] transition-colors duration-150 focus-within:border-ink hover:border-ink-2", className)}>
+      <span className="sr-only">{label}</span>
+      <input ref={inputRef} type="search" value={value} placeholder={placeholder} autoComplete="off" spellCheck={false}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => e.key === "Escape" && value && (e.preventDefault(), onChange(""))}
+        className="min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-ink-2 focus-visible:outline-none" />
+      <kbd aria-hidden="true" className="border border-line px-[5px] font-mono text-[11px] leading-[16px] text-ink-2">/</kbd>
+    </label>
+  );
+}
+
+/** "/" focuses the search unless the visitor is already typing somewhere. */
+export function useSlashFocus(ref: RefObject<HTMLInputElement | null>) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "/" || e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.target instanceof Element && e.target.closest("input, textarea, select, [contenteditable='true']")) return;
+      e.preventDefault();
+      ref.current?.focus();
+      ref.current?.select();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [ref]);
+}
+
+/** Replace the query string in place: no history entry per keystroke. Empty values are dropped. */
+export function writeParams(values: Record<string, string>) {
+  const url = new URL(window.location.href);
+  for (const [k, v] of Object.entries(values)) {
+    if (v) url.searchParams.set(k, v);
+    else url.searchParams.delete(k);
+  }
+  window.history.replaceState(null, "", url.pathname + url.search);
+}
+
+/** After choosing a category from a section, bring the top of the results back under the bar. */
+export function scrollToResults(id: string) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const top = el.getBoundingClientRect().top + window.scrollY - 64;
+  if (window.scrollY > top) window.scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+}
