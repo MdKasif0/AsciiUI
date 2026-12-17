@@ -67,7 +67,7 @@ export type BlockProgressBarProps = {
   paused?: boolean;
 };
 
-/** Solid block fill with an 1/8-cell leading edge, a travelling sheen, a dithered track and a quarter ruler. */
+/** Solid block fill with an 1/8-cell leading edge, a travelling sheen, a hairline track and a quarter ruler. */
 export default function BlockProgressBar({ value, label = "Loading assets", cols = 40, color = "currentColor", className, speed = 1, paused = false }: BlockProgressBarProps) {
   const [ref, tick] = useTick<HTMLPreElement>(speed, paused);
   const W = Math.max(cols, 16), inner = W - 2;
@@ -79,7 +79,7 @@ export default function BlockProgressBar({ value, label = "Loading assets", cols
   for (let i = 0; i < inner; i++) {
     if (i < full) bar.push(["█", Math.abs(i - sheen) < 2 ? 1 : 0.75]);
     else if (i === full && part !== " ") bar.push([part, 0.75]);
-    else bar.push(["░", 0.22]);
+    else bar.push(["─", 0.25]); // a hairline rail, so the fill is the only solid thing
   }
   bar.push(["▏", 0.5]);
 

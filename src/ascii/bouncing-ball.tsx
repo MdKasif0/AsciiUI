@@ -93,7 +93,7 @@ export default function BouncingBall({ label = "Loading", color = "currentColor"
     Array.from({ length: W }, (_, x): Cell => {
       if (y === H - 1) {
         const off = Math.abs((x - cx) * ASPECT);
-        return off < shadow * 0.35 ? ["▒", 0.6] : off < shadow * 0.6 ? ["░", 0.45] : ["_", 0.22];
+        return off < shadow * 0.35 ? ["━", 0.7] : off < shadow * 0.6 ? ["━", 0.35] : ["─", 0.18]; // contact shadow on a hairline floor
       }
       const px = ((x - cx) * ASPECT) / rx, py = (y - cy) / ry, d2 = px * px + py * py;
       if (d2 > 1) return [" ", 0.35];

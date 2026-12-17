@@ -91,7 +91,7 @@ export default function Typewriter({ text = ["Build it in ASCII.", "Copy the pro
   // Three stacked layers of the same width (typed text, cursor, ghost), so the
   // cursor moves by changing text, not by pushing spans: no layout shift.
   const typedText = line.slice(0, shown).padEnd(width);
-  const cursor = " ".repeat(shown) + "█";
+  const cursor = " ".repeat(shown) + "▌"; // a half-width caret: it marks the spot without hiding the next letter
   const ghostText = (" ".repeat(shown + 1) + line.slice(shown + 1)).padEnd(width);
   const layer: CSSProperties = { gridArea: "1 / 1" };
   const style: CSSProperties = { margin: 0, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontFamily: "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)", fontVariantLigatures: "none", color };

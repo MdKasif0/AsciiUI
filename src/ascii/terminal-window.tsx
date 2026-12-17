@@ -30,7 +30,7 @@ const DEFAULT_LINES = [
 
 const fit = (s: string, w: number) => (s.length > w ? s.slice(0, w) : s.padEnd(w));
 
-/** A double-ruled terminal with a shaded title bar, a scroll track and a dithered shadow. */
+/** A double-ruled terminal with window dots in the title bar, a hairline scroll track and a dithered shadow. */
 export default function TerminalWindow({ title = "~/asciiui", lines = DEFAULT_LINES, prompt = "$", cols = 50, shadow = true, color = "currentColor", className }: TerminalWindowProps) {
   const W = Math.max(cols, 24);
   const inner = W - 4; // "║ " + text + track + "║"
@@ -40,7 +40,7 @@ export default function TerminalWindow({ title = "~/asciiui", lines = DEFAULT_LI
 
   const rows: Cell[][] = [
     [["╔" + "═".repeat(W - 2) + "╗", 1], [" ", 0]],
-    [["║ ", 1], ["░ ▒ ▓", 0.6], ["  " + fit(title, inner - 12), 1], ["80x24 ", 0.6], ["║", 1], sh],
+    [["║ ", 1], ["○ ○ ○", 0.45], ["  " + fit(title, inner - 12), 1], ["80x24 ", 0.6], ["║", 1], sh],
     [["╟" + "─".repeat(W - 2) + "╢", 1], sh],
     ...body.map((line, i): Cell[] => {
       const last = i === body.length - 1;
@@ -48,7 +48,7 @@ export default function TerminalWindow({ title = "~/asciiui", lines = DEFAULT_LI
         ["║ ", 1],
         last ? [`${prompt} `, 1] : [fit(line, inner), line.startsWith("$") ? 1 : 0.55],
         ...(last ? ([["█", 1], [" ".repeat(Math.max(0, inner - prompt.length - 2)), 1]] as Cell[]) : []),
-        [i < thumb ? "▓" : "░", i < thumb ? 1 : 0.3],
+        [i < thumb ? "┃" : "│", i < thumb ? 0.8 : 0.2],
         ["║", 1],
         sh,
       ];

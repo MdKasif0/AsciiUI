@@ -77,7 +77,7 @@ export default function BoxCard({ title = "Field notes", body = "Every pixel her
     row([[pad(title.toUpperCase(), inner - meta.length - 1), 1], [" " + meta, 0.6]]),
     ...wrap(body, inner).map((l) => row([[pad(l, inner), 0.7]])),
     row([[" ".repeat(inner), 1]]),
-    row([[pad(cta, inner - 6), 1], ["░▒▓███".slice(0, Math.min(6, inner)), 0.5]]),
+    row([[pad(cta, inner), 1]]),
     [["└" + "─".repeat(W - 2) + "┘", 1]],
   ];
 
