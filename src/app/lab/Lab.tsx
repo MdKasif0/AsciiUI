@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { AsciiStage, createRenderer, PALETTES, STYLES, type AsciiStageProps, type Callout, type PaletteName, type StageStats, type StyleName, type StyleSpec } from "@/animations/runtime/ascii-stage";
+import { AsciiStage, createRenderer, PALETTES, PRESETS, STYLES, type PresetName, type PresetProps, type AsciiStageProps, type Callout, type PaletteName, type StageStats, type StyleName, type StyleSpec } from "@/animations/runtime/ascii-stage";
 import { mediaField, type MediaField, type MediaOptions } from "@/animations/runtime/media-field";
-import { PRESETS, type PresetName, type PresetProps } from "@/animations/runtime/presets";
+
 import { orbitCallouts, orbitField, posterT } from "./test-field";
 import { runTintBench, type BenchRow } from "./tint-bench";
 
