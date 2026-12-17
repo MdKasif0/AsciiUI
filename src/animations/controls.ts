@@ -218,4 +218,23 @@ export const CONTROLS: Record<string, Control[]> = {
     { key: "markingColor", kind: "colour", label: "Marking colour" },
     { key: "waterColor", kind: "colour", label: "Water accent" },
   ],
+  "aurora-range": [
+    { key: "aurora", kind: "range", min: 0, max: 1, step: 0.01, label: "Aurora" },
+    { key: "scheme", kind: "select", label: "Scheme", options: ["aurora", "dawn"] },
+    { key: "lake", kind: "toggle", label: "Lake" },
+  ],
+  "lighthouse-coast": [
+    { key: "beamSeconds", kind: "range", min: 4, max: 16, step: 1, label: "Beam turn (s)" },
+    { key: "mist", kind: "range", min: 0, max: 1, step: 0.01, label: "Mist" },
+  ],
+  "night-city": [
+    { key: "signs", kind: "text", label: "Signs (comma between)" },
+    { key: "rain", kind: "toggle", label: "Rain" },
+    { key: "density", kind: "range", min: 0.2, max: 1, step: 0.01, label: "Density" },
+  ],
+  "desert-highway": [
+    { key: "timeOfDay", kind: "range", min: 0, max: 1, step: 0.01, label: "Time of day" },
+    { key: "followScroll", kind: "toggle", label: "Time follows scroll" },
+    { key: "tailLights", kind: "toggle", label: "Tail lights" },
+  ],
 };

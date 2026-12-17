@@ -99,7 +99,9 @@ const sized = (prefix: string) => chunks.filter((c) => c.f.startsWith(prefix)).r
 const core = loader + sized("ascii-stage");
 console.log(`embed: public/v1, gzipped: core ${kb(core)} (loader asciiui.js ${kb(loader)} + engine ${kb(sized("ascii-stage"))}), React stand-in preact/compat ${kb(sized("mount"))}, media field ${kb(sized("media-field"))} (only for media pieces); all shared chunks ${kb(engine)}`);
 console.log(`embed: each piece on top: ${slugs.map((s) => `${s} ${kb(report.pieces[s])}`).join(", ")}`);
-// The budget is for code: the licence header each file starts with (required, about 0.2 KB) is not counted.
-const code = (p: string) => gzipSync(readFileSync(p, "utf8").replace(/^(\/\/[^\n]*\n)+/, ""), { level: 9 }).length;
+// The budget is for code: the licence header each file starts with (required, about 0.2 KB) is not counted, nor the
+// loader's table of piece names and aspects, which is data that grows by one line with every piece in the library.
+const TABLE = /\{\n(?:\t(?:"[a-z0-9-]+"|[a-z]\w*): "[^"\n]*",?\n){5,}\}/;
+const code = (p: string) => gzipSync(readFileSync(p, "utf8").replace(/^(\/\/[^\n]*\n)+/, "").replace(TABLE, "{}"), { level: 9 }).length;
 const coreCode = code(join(out, "asciiui.js")) + chunks.filter((c) => c.f.startsWith("ascii-stage")).reduce((s, c) => s + code(join(out, "chunks", c.f)), 0);
 if (coreCode > 15 * 1024) { console.error(`embed: the core's code is ${kb(coreCode)} gzipped (without the licence headers), over the 15 KB budget`); process.exit(1); }

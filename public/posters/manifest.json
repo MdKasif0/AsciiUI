@@ -34,6 +34,23 @@
         "ascii-video-light.webp"
       ]
     },
+    "aurora-range": {
+      "source": "2156e135f3286e4a",
+      "files": [
+        "aurora-range.webp",
+        "aurora-range-classic.webp",
+        "aurora-range-detailed.webp",
+        "aurora-range-blocks.webp",
+        "aurora-range-braille.webp",
+        "aurora-range-dots.webp",
+        "aurora-range-dither.webp",
+        "aurora-range-tiles.webp",
+        "aurora-range-bricks.webp",
+        "aurora-range-phosphor.webp",
+        "aurora-range-sparse.webp",
+        "aurora-range-light.webp"
+      ]
+    },
     "aurora-ribbon": {
       "source": "d7adf1b44bcb156f",
       "files": [
@@ -49,6 +66,23 @@
         "aurora-ribbon-phosphor.webp",
         "aurora-ribbon-sparse.webp",
         "aurora-ribbon-light.webp"
+      ]
+    },
+    "desert-highway": {
+      "source": "c6b8613a4a04bad8",
+      "files": [
+        "desert-highway.webp",
+        "desert-highway-classic.webp",
+        "desert-highway-detailed.webp",
+        "desert-highway-blocks.webp",
+        "desert-highway-braille.webp",
+        "desert-highway-dots.webp",
+        "desert-highway-dither.webp",
+        "desert-highway-tiles.webp",
+        "desert-highway-bricks.webp",
+        "desert-highway-phosphor.webp",
+        "desert-highway-sparse.webp",
+        "desert-highway-light.webp"
       ]
     },
     "drifting-dunes": {
@@ -170,6 +204,23 @@
         "koi-pond-light.webp"
       ]
     },
+    "lighthouse-coast": {
+      "source": "cc148bfe25944393",
+      "files": [
+        "lighthouse-coast.webp",
+        "lighthouse-coast-classic.webp",
+        "lighthouse-coast-detailed.webp",
+        "lighthouse-coast-blocks.webp",
+        "lighthouse-coast-braille.webp",
+        "lighthouse-coast-dots.webp",
+        "lighthouse-coast-dither.webp",
+        "lighthouse-coast-tiles.webp",
+        "lighthouse-coast-bricks.webp",
+        "lighthouse-coast-phosphor.webp",
+        "lighthouse-coast-sparse.webp",
+        "lighthouse-coast-light.webp"
+      ]
+    },
     "logo-3d": {
       "source": "8baccaa25b1d48da",
       "files": [
@@ -236,6 +287,23 @@
         "medusa-phosphor.webp",
         "medusa-sparse.webp",
         "medusa-light.webp"
+      ]
+    },
+    "night-city": {
+      "source": "51b31d953608e6c1",
+      "files": [
+        "night-city.webp",
+        "night-city-classic.webp",
+        "night-city-detailed.webp",
+        "night-city-blocks.webp",
+        "night-city-braille.webp",
+        "night-city-dots.webp",
+        "night-city-dither.webp",
+        "night-city-tiles.webp",
+        "night-city-bricks.webp",
+        "night-city-phosphor.webp",
+        "night-city-sparse.webp",
+        "night-city-light.webp"
       ]
     },
     "orbit-loader": {

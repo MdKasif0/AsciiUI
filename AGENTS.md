@@ -149,7 +149,8 @@ interface text, no uppercase labels).
   React and the runtime, under about 250 lines. Each exports a default component,
   `meta` (slug, name, job (one of the four `JOBS` in the registry), use (one line
   for the card), description, tags, aspect (16 / 9 or 4 / 5), defaultPreset,
-  posterT, layers) and `defaults`, and takes the shared `PieceProps` (preset,
+  posterT, layers, and optionally loopSeconds (null when it never repeats) and fps)
+  and `defaults`, and takes the shared `PieceProps` (preset,
   palette, color, speed, paused, interactive, className, cols, the look overrides
   asciiStyle, glyphFont, letterSpacing, glow, scanlines and grain, and seek and
   onTime for a play bar) plus its own content props. Text effects is the one piece
@@ -161,6 +162,10 @@ interface text, no uppercase labels).
   next/dynamic loader per piece (`LOADERS`), the `preview` props and the style
   labels (check:prompts keeps them equal to the runtime's). `registry.ts` loads
   every piece at once and is for the lab and the poster page only.
+  Hero backgrounds take `safeArea` ({ x, y, w, h } in % of the stage): glyphs there
+  thin out and dim so a headline over them stays readable. A piece may give each
+  layer its own style (a list on `style`) only under its default preset and with no
+  `asciiStyle`, so presets and the grid's style row still apply.
   `src/animations/controls.ts` lists each piece's own props as controls. A new
   piece needs an entry in `LOADERS`, the registry, controls and `ORDER` in
   `animation-meta.ts`.

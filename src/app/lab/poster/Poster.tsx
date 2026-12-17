@@ -12,15 +12,15 @@ import type { PresetName, StyleName } from "@/animations/runtime/ascii-stage";
  * ?p=<slug>&props=<json>: exactly the copied usage with those props, in an 800px column (the round-trip test).
  * ?p=<slug>&og=1: the 1200 × 630 social card, the piece full bleed with its name, paused at posterT
  *   (&live=1 lets it run, for the og:video clip).
- * ?p=<slug>&clip=1&w=1080&h=1350[&preset=<name>]: the piece full bleed at that size for `pnpm clip`, paused, with
+ * ?p=<slug>&clip=1&w=1080&h=1350[&preset=<name>][&light]: the piece full bleed (on white, transparent, with light) at that size for `pnpm clip`, paused, with
  *   window.__clip(t, end) to draw the frame at t seconds (end 0–1: how far the end card has faded in).
  */
 export function Poster() {
-  const [q, setQ] = useState<{ p: string; s: string; og: boolean; live: boolean; light: boolean; props?: Record<string, unknown>; clip?: { w: number; h: number; preset?: string } } | null>(null);
+  const [q, setQ] = useState<{ p: string; s: string; og: boolean; live: boolean; light: boolean; props?: Record<string, unknown>; clip?: { w: number; h: number; preset?: string; light?: boolean } } | null>(null);
   useEffect(() => {
     const u = new URLSearchParams(location.search);
     setQ({ p: u.get("p") ?? "", s: u.get("s") ?? "", og: u.has("og"), live: u.has("live"), light: u.has("light"), props: u.has("props") ? JSON.parse(u.get("props")!) : undefined, // eslint-disable-line react-hooks/set-state-in-effect -- the URL is only known in the browser
-      clip: u.has("clip") ? { w: Number(u.get("w") ?? 1080), h: Number(u.get("h") ?? 1350), preset: u.get("preset") ?? undefined } : undefined });
+      clip: u.has("clip") ? { w: Number(u.get("w") ?? 1080), h: Number(u.get("h") ?? 1350), preset: u.get("preset") ?? undefined, light: u.has("light") } : undefined });
   }, []);
   const piece = PIECES.find((x) => x.meta.slug === q?.p);
   if (!q || !piece) return null;
@@ -64,7 +64,7 @@ declare global { interface Window { __clip?: (t: number, end: number) => Promise
  * One frame at a time for `pnpm clip`: the piece paused and sought to t, so every frame is exact whatever the machine's
  * speed. A DOM piece has no seek: the script steps the page's clock instead. The end card fades in over the last second.
  */
-function Clip({ piece, w, h, preset }: { piece: (typeof PIECES)[number]; w: number; h: number; preset?: string }) {
+function Clip({ piece, w, h, preset, light }: { piece: (typeof PIECES)[number]; w: number; h: number; preset?: string; light?: boolean }) {
   const [f, setF] = useState<Frame & { started?: boolean }>({ t: piece.meta.posterT, end: 0 });
   const done = useRef<(() => void) | null>(null);
   const dom = DOM_PIECES.has(piece.meta.slug);
@@ -82,11 +82,11 @@ function Clip({ piece, w, h, preset }: { piece: (typeof PIECES)[number]; w: numb
   const Piece = piece.Component;
   const url = `asciiui.site/animations/${piece.meta.slug}`;
   return (
-    <div data-poster style={{ width: w, height: h, background: "#000", position: "relative", overflow: "hidden", fontFamily: "var(--font-ui)" }}>
+    <div data-poster style={{ width: w, height: h, background: light ? "#FFFFFF" : "#000", position: "relative", overflow: "hidden", fontFamily: "var(--font-ui)" }}>
       <style>{"[data-poster] button{display:none!important} nextjs-portal{display:none!important}"}</style>
       <div style={{ position: "absolute", inset: 0, display: dom ? "grid" : undefined, alignContent: "center" }}>
         {/* A DOM piece plays once when it mounts: mount it afresh when capture starts and every 3 seconds after. */}
-        <Piece key={dom && f.started ? `run-${Math.floor(f.t / 3)}` : "idle"} {...piece.defaults} {...(dom ? piece.preview : {})} {...(preset ? { preset: preset as PresetName } : {})} {...(dom ? {} : { paused: true, seek: f.t })} className={dom ? undefined : "h-full w-full"} />
+        <Piece key={dom && f.started ? `run-${Math.floor(f.t / 3)}` : "idle"} {...piece.defaults} {...(dom ? piece.preview : {})} {...(preset ? { preset: preset as PresetName } : {})} {...(dom ? {} : { paused: true, seek: f.t })} {...(light ? { transparent: true } : {})} className={dom ? undefined : "h-full w-full"} />
       </div>
       {f.end > 0 && (
         <div style={{ position: "absolute", inset: 0, background: "#000", opacity: f.end, display: "grid", placeContent: "center", justifyItems: "center", gap: Math.round(w * 0.03), color: "#E8E5DE" }}>
