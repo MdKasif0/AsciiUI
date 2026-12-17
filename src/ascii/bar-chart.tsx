@@ -37,7 +37,7 @@ function bar(value: number, max: number, width: number) {
   return "█".repeat(Math.floor(eighths / 8)) + (eighths % 8 ? EIGHTHS[(eighths % 8) - 1] : "");
 }
 
-/** Horizontal bars of █ with eighth-blocks at the ends, aligned labels and an optional value column. */
+/** Horizontal bars of █ with eighth-blocks at the ends on a dotted track, labels right-aligned to the axis, a row of air between bars and the leader at full strength. */
 export default function BarChart({ data = [], width = 24, max, showValues = true, labelWidth = 14, decimals, unit = "", title = "Bar chart", color = "currentColor", className }: BarChartProps) {
   const style: CSSProperties = { margin: 0, whiteSpace: "pre", lineHeight: 1, letterSpacing: 0, fontFamily: "var(--ascii-font, ui-monospace, Menlo, Consolas, monospace)", fontVariantLigatures: "none", color };
   const places = decimals ?? Math.min(3, Math.max(0, ...data.map((d) => (Number.isFinite(d.value) ? String(d.value).split(".")[1] ?? "" : "").length)));
@@ -58,6 +58,7 @@ export default function BarChart({ data = [], width = 24, max, showValues = true
   const L = Math.max(...labels.map((l) => l.length));
   const values = data.map((d) => (ok(d.value) ? fmt(d.value) : "–"));
   const V = Math.max(...values.map((v) => v.length));
+  const best = Math.max(...data.map((d) => d.value).filter(ok));
 
   return (
     <div className={className} style={{ position: "relative", color }}>
@@ -65,12 +66,17 @@ export default function BarChart({ data = [], width = 24, max, showValues = true
         <span aria-hidden="true">
           {data.map((d, i) => {
             const b = ok(d.value) ? bar(d.value, top, W) : "";
+            const lead = ok(d.value) && d.value === best;
+            // The rest of the row is a faint dotted track, so every bar reads against the same full width.
+            const track = Array.from({ length: W - b.length }, (_, k) => ((b.length + k) % 2 ? "·" : " ")).join("");
             return (
               <Fragment key={i}>
-                <span style={{ opacity: 0.7 }}>{labels[i].padEnd(L)}</span>
-                {" │"}
-                {b.padEnd(W)}
-                {showValues && <span style={{ opacity: 0.7 }}>{" " + values[i].padStart(V)}</span>}
+                {i > 0 && <span style={{ opacity: 0.35 }}>{`${" ".repeat(L)} │\n`}</span>}
+                <span style={{ opacity: lead ? 1 : 0.7 }}>{labels[i].padStart(L)}</span>
+                <span style={{ opacity: 0.35 }}>{" │"}</span>
+                <span style={{ opacity: lead ? 1 : 0.8 }}>{b}</span>
+                <span style={{ opacity: 0.25 }}>{track}</span>
+                {showValues && <span style={{ opacity: lead ? 1 : 0.7 }}>{"  " + values[i].padStart(V)}</span>}
                 {i < data.length - 1 ? "\n" : null}
               </Fragment>
             );

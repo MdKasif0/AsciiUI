@@ -26,7 +26,7 @@ export type SparklineProps = {
 const hidden: CSSProperties = { position: "absolute", width: 1, height: 1, padding: 0, margin: -1, overflow: "hidden", clip: "rect(0 0 0 0)", whiteSpace: "nowrap", border: 0 };
 const ok = (v: unknown): v is number => typeof v === "number" && Number.isFinite(v);
 
-/** A one-line chart of numbers in ▁▂▃▄▅▆▇█, with the last value and the range if you want them. */
+/** A one-line chart of numbers in ▁▂▃▄▅▆▇█: the history dimmed, the latest point bright, with its value and the range if you want them. */
 export default function Sparkline({ values = [], min, max, label = true, range = false, decimals, title = "Values", color = "currentColor", className }: SparklineProps) {
   const real = values.filter(ok);
   const places = decimals ?? Math.min(3, Math.max(0, ...real.map((v) => (String(v).split(".")[1] ?? "").length)));
@@ -47,15 +47,21 @@ export default function Sparkline({ values = [], min, max, label = true, range =
   const line = values.map((v) => (ok(v) ? tick(v) : " ")).join("");
   const last = real[real.length - 1], low = Math.min(...real), high = Math.max(...real);
   const lowText = `min ${fmt(low)}`, highText = `max ${fmt(high)}`;
-  const gap = Math.max(1, line.length - lowText.length - highText.length);
+  const gap = Math.max(2, line.length - lowText.length - highText.length);
+  let end = values.length - 1;
+  while (end > 0 && !ok(values[end])) end--;
 
   return (
     <div className={className} style={{ position: "relative", color }}>
       <pre style={style} role="img" aria-label={`${title}: ${real.length} values from ${fmt(low)} to ${fmt(high)}, last ${fmt(last)}`}>
         <span aria-hidden="true">
-          {line}
-          {label && <span style={{ opacity: 0.7 }}>{` ${fmt(last)}`}</span>}
-          {range && <span style={{ opacity: 0.55 }}>{`\n${lowText}${" ".repeat(gap)}${highText}`}</span>}
+          {/* The history sits back; the latest point and its value are at full strength. */}
+          <span style={{ opacity: 0.55 }}>{line.slice(0, end)}</span>
+          {line.slice(end, end + 1)}
+          <span style={{ opacity: 0.55 }}>{line.slice(end + 1)}</span>
+          {label && ` ${fmt(last)}`}
+          {/* A blank row: at line-height 1 the tallest tick would touch the range text. */}
+          {range && <span style={{ opacity: 0.55 }}>{`\n\n${lowText}${" ".repeat(gap)}${highText}`}</span>}
         </span>
       </pre>
       <table style={hidden}>
