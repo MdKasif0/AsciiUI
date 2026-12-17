@@ -26,13 +26,15 @@ export default function AnimationsPage() {
   return (
     <section className="mx-auto max-w-content px-2 pt-4 pb-10 font-ui text-ink sm:px-3 sm:pt-6 sm:pb-14">
       <LibraryHero
-        title="Animations"
-        lede={<>{catalog.length} animated pieces, each made for a job on a real website. Hover a card to play it. Open one to change its look, then copy a prompt that carries your settings.</>}
+        crumb="Animations"
+        title="Animated ASCII pieces"
+        lede={<>{catalog.length} pieces made for real jobs on a website: hero backgrounds, logos, loaders and error pages. Change the look, then copy a prompt that carries your settings, or install one in a single command.</>}
         actions={<>
           <a href="#gallery" className={buttonClasses({ variant: "primary", size: "md" })}>Browse all {catalog.length}</a>
-          <Link href="/install/" className={buttonClasses({ size: "md" })}>Install guide</Link>
+          <Link href="/changelog/" className={buttonClasses({ size: "md" })}>What&apos;s new</Link>
         </>}
         stats={[[String(catalog.length), "pieces"], [String(new Set(catalog.map((e) => e.meta.job)).size), "jobs"], [String(Object.keys(STYLE_SWATCHES).length), "looks"], ["MIT", "licence"]]}
+        install={{ kind: "animation", first: features[0].key }}
         feature={<FeaturedPieces items={features} />}
       />
       {/* Filters live in the URL; useSearchParams needs a Suspense boundary in a static export. */}

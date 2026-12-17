@@ -1,39 +1,53 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { site } from "@/lib/site";
+import { InstallChip } from "./InstallChip";
 
 /**
- * The frame shared by /components and /animations: a split hero (words and numbers on the left, a live
- * featured piece on the right), then the sticky filter bar and one numbered section per category.
+ * The frame shared by /components and /animations: a split hero (words, numbers and the install line on the
+ * left, a live featured piece filling the right), then the sticky filter bar and one numbered section per category.
  */
-export function LibraryHero({ title, lede, actions, stats, feature }: {
+export function LibraryHero({ crumb, title, lede, actions, stats, install, feature }: {
+  /** The page's short name, for the breadcrumb. */
+  crumb: string;
   title: string;
   lede: ReactNode;
   actions: ReactNode;
   stats: [value: string, label: string][];
+  /** Which kind the install command is for, and the item it shows before the featured frame says otherwise. */
+  install: { kind: "component" | "animation"; first: string };
   feature: ReactNode;
 }) {
+  const chip = "inline-flex h-5 shrink-0 items-center gap-1 border border-line px-2 text-[14px] text-ink transition-colors duration-150 hover:border-ink-2 active:bg-panel";
   return (
     <div className="grid gap-5 lg:grid-cols-12 lg:gap-4">
-      <div className="flex flex-col lg:col-span-5 lg:py-1">
+      <div className="flex min-w-0 flex-col lg:col-span-5">
         <nav aria-label="Breadcrumb">
           <ol className="flex items-center gap-1 text-small text-ink-2">
             <li><Link href="/" className="transition-colors duration-150 hover:text-ink">Home</Link></li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-ink">{title}</li>
+            <li aria-current="page" className="text-ink">{crumb}</li>
           </ol>
         </nav>
-        <h1 className="mt-3 text-display font-medium">{title}</h1>
-        <p className="mt-2 max-w-[44ch] text-lede text-ink-2">{lede}</p>
-        <div className="mt-3 flex flex-wrap gap-1">{actions}</div>
-        <dl className="mt-5 grid grid-cols-2 gap-y-2 border-t border-line pt-2 sm:grid-cols-4 lg:mt-auto">
+        <h1 className="mt-3 text-[clamp(44px,5.6vw,80px)] leading-[0.98] font-medium tracking-[-0.03em] text-balance">{title}</h1>
+        <p className="mt-3 max-w-[46ch] text-lede text-ink-2">{lede}</p>
+        <div className="mt-4 flex flex-wrap gap-1">{actions}</div>
+        <dl className="mt-5 mb-4 grid max-w-[460px] grid-cols-4 gap-x-2">
           {stats.map(([value, label]) => (
-            <div key={label} className="flex flex-col-reverse gap-[2px]">
+            <div key={label} className="flex flex-col-reverse justify-end gap-[4px]">
               <dt className="text-small text-ink-2">{label}</dt>
-              <dd className="nums text-[28px] leading-none tracking-[-0.02em] sm:text-[32px]">{value}</dd>
+              <dd className="nums text-[26px] leading-none tracking-[-0.02em] sm:text-[30px]">{value}</dd>
             </div>
           ))}
         </dl>
+        <div className="flex flex-col gap-1 border-t border-line pt-3 sm:flex-row sm:items-center lg:mt-auto">
+          <div className="flex gap-1">
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className={chip}>GitHub <span aria-hidden="true" className="text-ink-2">↗</span></a>
+            <Link href="/install/" className={chip}>Docs</Link>
+          </div>
+          <InstallChip kind={install.kind} fallback={install.first} />
+        </div>
       </div>
       <div className="min-w-0 lg:col-span-7">{feature}</div>
     </div>

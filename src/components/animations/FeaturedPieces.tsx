@@ -11,6 +11,6 @@ import { LazyPiece } from "./LazyPiece";
 export function FeaturedPieces({ items }: { items: FeatureItem[] }) {
   return (
     <FeatureFrame label="Featured animations" items={items}
-      stage={(item) => <LazyPiece slug={item.key} {...(PREVIEWS[item.key] ?? {})} className="aspect-video h-full w-full" />} />
+      stage={(item) => <div className="absolute inset-0"><LazyPiece slug={item.key} {...(PREVIEWS[item.key] ?? {})} className="h-full w-full" /></div>} />
   );
 }

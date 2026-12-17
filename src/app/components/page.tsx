@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import { CATEGORIES, META } from "@/ascii/meta";
-import { FeaturedComponents } from "@/components/library/FeaturedComponents";
+import { FEATURED_COMPONENTS, FeaturedComponents } from "@/components/library/FeaturedComponents";
 import { LibraryHero } from "@/components/library/Shell";
 import { buttonClasses } from "@/components/ui/Button";
 import { buildPrompt } from "@/lib/build-prompt";
@@ -23,13 +23,15 @@ export default function ComponentsPage() {
   return (
     <section className="mx-auto max-w-content px-2 pt-4 pb-10 sm:px-3 sm:pt-6 sm:pb-14">
       <LibraryHero
-        title="Components"
-        lede={<>{META.length} original ASCII components, every one running live. Pick one, copy its prompt, and paste it into your AI coding tool, or install it from the registry.</>}
+        crumb="Components"
+        title="Original ASCII components"
+        lede={<>{META.length} components drawn in text characters, every one running live: loaders, live data, diagrams, lettering and interface parts. Copy a prompt for your AI coding tool, or install one in a single command.</>}
         actions={<>
           <a href="#library" className={buttonClasses({ variant: "primary", size: "md" })}>Browse all {META.length}</a>
-          <Link href="/install/" className={buttonClasses({ size: "md" })}>Install guide</Link>
+          <Link href="/changelog/" className={buttonClasses({ size: "md" })}>What&apos;s new</Link>
         </>}
         stats={[[String(META.length), "components"], [String(Object.keys(CATEGORIES).length), "categories"], [String(ways), "ways to install"], ["MIT", "licence"]]}
+        install={{ kind: "component", first: FEATURED_COMPONENTS[0] }}
         feature={<FeaturedComponents />}
       />
       {/* Search and category live in the URL. useSearchParams needs a Suspense boundary for static export;
