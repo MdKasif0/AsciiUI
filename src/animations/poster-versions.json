@@ -1,4 +1,5 @@
 {
+  "accretion-disk": "08881040",
   "ascii-image": "d2e07665",
   "ascii-video": "ee2ccec6",
   "aurora-range": "417cd405",
@@ -26,7 +27,9 @@
   "pagoda-dusk": "c4108f02",
   "pulse-wave": "39321d24",
   "rain-glass": "eebbd7ba",
-  "ripple-field": "5f7f8150",
+  "reaction-diffusion": "c4d81c2b",
+  "ringed-planet": "7b8ddfd4",
+  "ripple-field": "d0471cf8",
   "scramble-reveal": "40df56f3",
   "signal-lost": "4f41a388",
   "solar-eclipse": "fcf21db6",

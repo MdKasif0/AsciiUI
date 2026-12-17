@@ -1,5 +1,22 @@
 {
   "pieces": {
+    "accretion-disk": {
+      "source": "a76d989060479ea2",
+      "files": [
+        "accretion-disk.webp",
+        "accretion-disk-classic.webp",
+        "accretion-disk-detailed.webp",
+        "accretion-disk-blocks.webp",
+        "accretion-disk-braille.webp",
+        "accretion-disk-dots.webp",
+        "accretion-disk-dither.webp",
+        "accretion-disk-tiles.webp",
+        "accretion-disk-bricks.webp",
+        "accretion-disk-phosphor.webp",
+        "accretion-disk-sparse.webp",
+        "accretion-disk-light.webp"
+      ]
+    },
     "ascii-image": {
       "source": "387888124e7a831a",
       "files": [
@@ -459,8 +476,42 @@
         "rain-glass-light.webp"
       ]
     },
+    "reaction-diffusion": {
+      "source": "f3db042298cd71d9",
+      "files": [
+        "reaction-diffusion.webp",
+        "reaction-diffusion-classic.webp",
+        "reaction-diffusion-detailed.webp",
+        "reaction-diffusion-blocks.webp",
+        "reaction-diffusion-braille.webp",
+        "reaction-diffusion-dots.webp",
+        "reaction-diffusion-dither.webp",
+        "reaction-diffusion-tiles.webp",
+        "reaction-diffusion-bricks.webp",
+        "reaction-diffusion-phosphor.webp",
+        "reaction-diffusion-sparse.webp",
+        "reaction-diffusion-light.webp"
+      ]
+    },
+    "ringed-planet": {
+      "source": "e117f62d86a4d4ab",
+      "files": [
+        "ringed-planet.webp",
+        "ringed-planet-classic.webp",
+        "ringed-planet-detailed.webp",
+        "ringed-planet-blocks.webp",
+        "ringed-planet-braille.webp",
+        "ringed-planet-dots.webp",
+        "ringed-planet-dither.webp",
+        "ringed-planet-tiles.webp",
+        "ringed-planet-bricks.webp",
+        "ringed-planet-phosphor.webp",
+        "ringed-planet-sparse.webp",
+        "ringed-planet-light.webp"
+      ]
+    },
     "ripple-field": {
-      "source": "acd2a0999b658041",
+      "source": "e241390c8cc1d8ae",
       "files": [
         "ripple-field.webp",
         "ripple-field-classic.webp",

@@ -38,6 +38,9 @@ import Cloudscape, { defaults as cloudscapeDefaults, meta as cloudscapeMeta } fr
 import GrowingTree, { defaults as growingTreeDefaults, meta as growingTreeMeta } from "./pieces/growing-tree";
 import Murmuration, { defaults as murmurationDefaults, meta as murmurationMeta } from "./pieces/murmuration";
 import DeepWhale, { defaults as deepWhaleDefaults, meta as deepWhaleMeta } from "./pieces/deep-whale";
+import RingedPlanet, { defaults as ringedPlanetDefaults, meta as ringedPlanetMeta } from "./pieces/ringed-planet";
+import AccretionDisk, { defaults as accretionDiskDefaults, meta as accretionDiskMeta } from "./pieces/accretion-disk";
+import ReactionDiffusion, { defaults as reactionDiffusionDefaults, meta as reactionDiffusionMeta } from "./pieces/reaction-diffusion";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
@@ -90,6 +93,9 @@ export const PIECES: Piece[] = [
   piece(growingTreeMeta, GrowingTree, growingTreeDefaults),
   piece(murmurationMeta, Murmuration, murmurationDefaults),
   piece(deepWhaleMeta, DeepWhale, deepWhaleDefaults),
+  piece(ringedPlanetMeta, RingedPlanet, ringedPlanetDefaults),
+  piece(accretionDiskMeta, AccretionDisk, accretionDiskDefaults),
+  piece(reactionDiffusionMeta, ReactionDiffusion, reactionDiffusionDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);

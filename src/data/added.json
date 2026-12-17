@@ -1,4 +1,5 @@
 {
+  "animation:accretion-disk": "2026-12-17",
   "animation:ascii-image": "2026-12-17",
   "animation:ascii-video": "2026-12-17",
   "animation:aurora-range": "2026-12-17",
@@ -26,6 +27,8 @@
   "animation:pagoda-dusk": "2026-12-17",
   "animation:pulse-wave": "2026-12-17",
   "animation:rain-glass": "2026-12-17",
+  "animation:reaction-diffusion": "2026-12-17",
+  "animation:ringed-planet": "2026-12-17",
   "animation:ripple-field": "2026-12-17",
   "animation:scramble-reveal": "2026-12-17",
   "animation:signal-lost": "2026-12-17",
