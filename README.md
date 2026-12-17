@@ -1,8 +1,9 @@
 # AsciiUI
 
 A free library of ASCII art UI components: loaders, text effects, buttons,
-cards, dividers, empty states and data (sparkline, bar chart, contribution graph,
-uptime bars), plus animated pieces for real pages: hero backgrounds, logos, image
+cards, dividers, empty states, data (sparkline, bar chart, contribution graph,
+uptime bars) and live data (ranked bars, latency spread, candles, process monitor,
+log stream), plus animated pieces for real pages: hero backgrounds, logos, image
 cards, loaders and 404s. **[asciiui.site](https://asciiui.site)**
 
 There is also a free [image to ASCII art converter](https://asciiui.site/convert/):
@@ -28,7 +29,9 @@ so on) and it adds that exact component to your project.
   ink dark on a light page by themselves, and glow, scanlines and grain switch off there.
   The Printed page preset is dark ink on paper.
 - Data components only draw the numbers you pass: empty data shows an empty state,
-  and each one also renders a visually hidden table for screen readers.
+  and each one also renders a visually hidden table for screen readers. Live data
+  components also take new values while they run (a `push` ref or new props), and colour
+  only through `--ascii-fg`, `--ascii-dim` and `--ascii-1` to `--ascii-4`, so they fit any site.
 - All art is original.
 
 ## Run it locally

@@ -99,7 +99,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
         </dl>
       </header>
 
-      <Playground slug={slug} name={meta.name} animated={meta.animated} interactive={/<button|<a\s|href=/.test(source)} cols={meta.cols} rows={meta.rows} className="mt-6 sm:mt-8" />
+      <Playground slug={slug} name={meta.name} animated={meta.animated} interactive={/<button|<a\s|href=|tabIndex=/.test(source)} cols={meta.cols} rows={meta.rows} className="mt-6 sm:mt-8" />
       <CodeTabs
         className="mt-3"
         name={meta.name}
