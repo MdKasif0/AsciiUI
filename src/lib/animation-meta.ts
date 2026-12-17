@@ -7,7 +7,7 @@ import type { PieceMeta } from "@/animations/catalog";
 
 export type ServerPieceMeta = PieceMeta;
 /** Library order: the grid, previous and next. A piece missing here goes last. */
-export const ORDER = ["fluid-hero", "medusa", "globe", "starfield", "ripple-field", "drifting-dunes", "matrix-rain", "ascii-video", "ascii-image", "logo-3d", "wordmark-assemble", "scramble-reveal", "orbit-loader", "text-effect", "signal-lost", "flashlight"];
+export const ORDER = ["fluid-hero", "medusa", "globe", "starfield", "ripple-field", "drifting-dunes", "matrix-rain", "terrain-wave", "aurora-ribbon", "horizon-grid", "koi-pond", "ascii-video", "ascii-image", "logo-3d", "wordmark-assemble", "scramble-reveal", "orbit-loader", "pulse-wave", "torus-knot", "solar-eclipse", "pagoda-dusk", "text-effect", "signal-lost", "flashlight", "magnetic-field", "firefly-swarm"];
 
 const dir = () => join(process.cwd(), "src", "animations", "pieces");
 
@@ -19,8 +19,8 @@ const source = (slug: string) => {
 const literal = (slug: string, re: RegExp) => {
   const m = re.exec(source(slug));
   if (!m) throw new Error(`${slug}: no literal for ${re}`);
-  // Drop the type assertions inside (`] as Place[],`): what is left is plain JavaScript.
-  return new Function(`return (${m[1].replace(/(?<=[\]}])\s+as\s+[^\n]*?(?=,\s*\w+:|,\s*\n|\n)/g, "")});`)();
+  // Drop the type assertions inside (`] as Place[],`, `"kohaku" as "kohaku" | "gold",`): what is left is plain JavaScript.
+  return new Function(`return (${m[1].replace(/(?<=[\]}"'\d])\s+as\s+[^\n]*?(?=,\s*\w+:|,\s*\n|\n)/g, "")});`)();
 };
 
 /** The meta of one piece, from its file. */

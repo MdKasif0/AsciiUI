@@ -63,6 +63,16 @@ export const LOADERS: Record<string, PieceComponent> = {
   starfield: lazy(() => import("./pieces/starfield")),
   "ripple-field": lazy(() => import("./pieces/ripple-field")),
   "drifting-dunes": lazy(() => import("./pieces/drifting-dunes")),
+  "terrain-wave": lazy(() => import("./pieces/terrain-wave")),
+  "torus-knot": lazy(() => import("./pieces/torus-knot")),
+  "pulse-wave": lazy(() => import("./pieces/pulse-wave")),
+  "magnetic-field": lazy(() => import("./pieces/magnetic-field")),
+  "aurora-ribbon": lazy(() => import("./pieces/aurora-ribbon")),
+  "solar-eclipse": lazy(() => import("./pieces/solar-eclipse")),
+  "horizon-grid": lazy(() => import("./pieces/horizon-grid")),
+  "firefly-swarm": lazy(() => import("./pieces/firefly-swarm")),
+  "pagoda-dusk": lazy(() => import("./pieces/pagoda-dusk")),
+  "koi-pond": lazy(() => import("./pieces/koi-pond")),
 };
 
 /** A piece from the meta and defaults the server read from its file, with its loader. */

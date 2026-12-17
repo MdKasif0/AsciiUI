@@ -1,6 +1,6 @@
 // Every piece loaded at once, for the lab and the poster page. The site's pages use catalog.ts, which loads
 // each piece only when it is needed.
-import type { ComponentType } from "react";
+import { createElement as h, type ComponentType } from "react";
 import { PREVIEWS, type Piece, type PieceMeta } from "./catalog";
 import FluidHero, { defaults as fluidDefaults, meta as fluidMeta } from "./pieces/fluid-hero";
 import AsciiImage, { defaults as imageDefaults, meta as imageMeta } from "./pieces/ascii-image";
@@ -18,11 +18,21 @@ import MatrixRain, { defaults as rainDefaults, meta as rainMeta } from "./pieces
 import Starfield, { defaults as starDefaults, meta as starMeta } from "./pieces/starfield";
 import RippleField, { defaults as rippleDefaults, meta as rippleMeta } from "./pieces/ripple-field";
 import DriftingDunes, { defaults as dunesDefaults, meta as dunesMeta } from "./pieces/drifting-dunes";
+import TerrainWave, { defaults as terrainDefaults, meta as terrainMeta } from "./pieces/terrain-wave";
+import TorusKnot, { defaults as knotDefaults, meta as knotMeta } from "./pieces/torus-knot";
+import PulseWave, { defaults as pulseDefaults, meta as pulseMeta } from "./pieces/pulse-wave";
+import MagneticField, { defaults as magneticDefaults, meta as magneticMeta } from "./pieces/magnetic-field";
+import AuroraRibbon, { defaults as auroraDefaults, meta as auroraMeta } from "./pieces/aurora-ribbon";
+import SolarEclipse, { defaults as eclipseDefaults, meta as eclipseMeta } from "./pieces/solar-eclipse";
+import HorizonGrid, { defaults as horizonDefaults, meta as horizonMeta } from "./pieces/horizon-grid";
+import FireflySwarm, { defaults as fireflyDefaults, meta as fireflyMeta } from "./pieces/firefly-swarm";
+import PagodaDusk, { defaults as pagodaDefaults, meta as pagodaMeta } from "./pieces/pagoda-dusk";
+import KoiPond, { defaults as koiDefaults, meta as koiMeta } from "./pieces/koi-pond";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
-const piece = <P,>(meta: PieceMeta, Component: ComponentType<P>, defaults: object): Piece =>
-  ({ meta, Component: Component as unknown as Piece["Component"], defaults: { ...defaults }, preview: { ...PREVIEWS[meta.slug] } });
+const piece = <P,>(meta: PieceMeta, Component: ComponentType<P>, defaults: object, preview: Record<string, unknown> = {}): Piece =>
+  ({ meta, Component: Component as unknown as Piece["Component"], defaults: { ...defaults }, preview: { ...PREVIEWS[meta.slug], ...preview } });
 
 /** Every animated piece, in library order. */
 export const PIECES: Piece[] = [
@@ -42,6 +52,24 @@ export const PIECES: Piece[] = [
   piece(starMeta, Starfield, starDefaults),
   piece(rippleMeta, RippleField, rippleDefaults),
   piece(dunesMeta, DriftingDunes, dunesDefaults),
+  piece(terrainMeta, TerrainWave, terrainDefaults, {
+    children: h("div", { style: { fontFamily: "var(--font-ui, ui-sans-serif, system-ui, sans-serif)", color: "#F4F1EA" } },
+      h("h2", { style: { fontSize: "clamp(28px, 4.5vw, 56px)", lineHeight: 1.04, letterSpacing: "-0.02em", fontWeight: 600, margin: 0 } }, "Built for scale."),
+      h("p", { style: { fontSize: "clamp(14px, 1.3vw, 17px)", lineHeight: 1.5, color: "#B9B5AC", margin: "12px 0 0", maxWidth: "28rem" } }, "Topographic ridges in live glyphs. Move your cursor to raise a swell.")),
+  }),
+  piece(knotMeta, TorusKnot, knotDefaults),
+  piece(pulseMeta, PulseWave, pulseDefaults),
+  piece(magneticMeta, MagneticField, magneticDefaults),
+  piece(auroraMeta, AuroraRibbon, auroraDefaults, {
+    children: h("div", { style: { fontFamily: "var(--font-ui, ui-sans-serif, system-ui, sans-serif)", color: "#F4F1EA" } },
+      h("h2", { style: { fontSize: "clamp(28px, 4.5vw, 56px)", lineHeight: 1.04, letterSpacing: "-0.02em", fontWeight: 600, margin: 0 } }, "Light in motion."),
+      h("p", { style: { fontSize: "clamp(14px, 1.3vw, 17px)", lineHeight: 1.5, color: "#D6D2C9", margin: "12px 0 0", maxWidth: "28rem" } }, "Silky aurora ribbons rendered in live glyphs.")),
+  }),
+  piece(eclipseMeta, SolarEclipse, eclipseDefaults),
+  piece(horizonMeta, HorizonGrid, horizonDefaults),
+  piece(fireflyMeta, FireflySwarm, fireflyDefaults),
+  piece(pagodaMeta, PagodaDusk, pagodaDefaults),
+  piece(koiMeta, KoiPond, koiDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);
