@@ -1,0 +1,26 @@
+/*!
+ * AsciiUI - Static site headers for Netlify
+ * https://asciiui.site
+ */
+
+/* Cache HTML files */
+"/*.html":
+  Cache-Control: public, max-age=0, must-revalidate
+
+/* Cache web feeds (XML, RSS, sitemap) */
+"/sitemap*.xml":
+  Cache-Control: public, max-age=86400
+
+/* Prevent framing */
+"/":
+  X-Frame-Options: DENY
+
+/* Prevent MIME-type sniffing */
+"/*.js":
+  X-Content-Type-Options: nosniff
+"/*.css":
+  X-Content-Type-Options: nosniff
+
+/* Referrer policy */
+"/":
+  Referrer-Policy: strict-origin-when-downgrade

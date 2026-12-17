@@ -1,0 +1,13 @@
+/*!
+ * AsciiUI - Static site redirects for Netlify
+ * https://asciiui.site
+ */
+
+/* Redirect root to animations section */
+"/" "/animations"
+
+/* Catch-all for animation pieces */
+"/:slug" "/animations/:slug"
+
+/* 404 fallback for client-side routing */
+"/*" "/404"
