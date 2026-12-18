@@ -260,6 +260,16 @@
   display: block;
   counter-increment: line;
 }
+/* Wrapped lines hang under their own text: the number sits in the 6ch indent. */
+.code-lines-wrap {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.code-lines-wrap > span {
+  padding-left: 6ch;
+  text-indent: -6ch;
+}
+
 .code-lines > span::before {
   content: counter(line);
   display: inline-block;

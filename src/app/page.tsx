@@ -5,14 +5,12 @@ import { pieceSlugs, readPieceDefaults, readPieceMeta } from "@/lib/animation-me
 import { pageMeta } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { buttonClasses } from "@/components/ui/Button";
-import { CopyButton } from "@/components/CopyButton";
-import { ArtPreview } from "@/components/library/ArtPreview";
 import { ComponentCard, hairlineGrid } from "@/components/library/ComponentCard";
 import { HeroSpecimen } from "@/components/home/HeroSpecimen";
 import { LiveAnimation } from "@/components/home/LiveAnimation";
-import { PromptLines } from "@/components/home/PromptLines";
 import { HowItWorks } from "@/components/home/HowItWorks";
-import { CropMarks, GridLines, SectionRail } from "@/components/editorial/Editorial";
+import { PromptProof } from "@/components/home/PromptProof";
+import { GridLines, SectionRail } from "@/components/editorial/Editorial";
 import { Masthead } from "@/components/editorial/Masthead";
 
 export const metadata = pageMeta({
@@ -56,7 +54,6 @@ const SCENE = [
 ].join("\n");
 
 const meta = (slug: string) => META.find((m) => m.slug === slug)!;
-const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
 
 /** One row of the category index: number, name, dot leader, count. */
 function IndexRow({ href, no, label, count, note }: { href: string; no: string; label: string; count: string; note: string }) {
@@ -228,61 +225,10 @@ export default function Home() {
 
       <HowItWorks components={META.length} animations={pieceSlugs().length} />
 
+      <PromptProof slug={SHOWCASE} name={showcase.name} prompt={showcasePrompt} bytes={Buffer.byteLength(showcaseSource)} />
+
       <div className="mx-auto max-w-content px-2 sm:px-3">
 
-        {/* ── 02 The prompt ────────────────────────────────────────────── */}
-        <section aria-labelledby="proof-title" className="pt-10 sm:pt-14">
-          <SectionRail index="02" id="proof-title" title="The prompt" meta={`${SHOWCASE}.tsx`} />
-          <div className="mt-4 flex flex-col justify-between gap-2 lg:flex-row lg:items-end">
-            <p className="max-w-[22ch] text-title text-balance">
-              What you copy <span className="text-ink-2">is what ships.</span>
-            </p>
-            <p className="max-w-[46ch] text-ink-2">
-              The exact prompt “Copy prompt” gives you for {showcase.name}, next to the component built from the same source file.
-            </p>
-          </div>
-
-          <div className="relative mt-6 border border-line bg-panel">
-            <CropMarks />
-            <div className="grid lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)]">
-              <div className="flex min-w-0 flex-col">
-                <div className="flex h-5 items-center justify-between gap-2 border-b border-line pr-1 pl-2">
-                  <h3 className="label text-ink-2">You copy</h3>
-                  <CopyButton size="sm" text={showcasePrompt} label="Copy prompt" announce={`Prompt for ${showcase.name} copied`} dialogTitle={`Prompt for ${showcase.name}`} event={{ name: "copy_prompt", slug: showcase.slug }} />
-                </div>
-                <PromptLines text={showcasePrompt} label={`Prompt for ${showcase.name}`} className="h-[360px] bg-stage sm:h-[440px]" />
-              </div>
-
-              <div aria-hidden="true" className="hidden flex-col items-center justify-center gap-1 border-x border-line lg:flex">
-                <span className="label text-ink-2 [writing-mode:vertical-rl]">builds</span>
-                <span className="text-[20px] text-ink">→</span>
-              </div>
-
-              <div className="flex min-w-0 flex-col border-t border-line lg:border-t-0">
-                <div className="flex h-5 items-center justify-between gap-2 border-b border-line px-2">
-                  <h3 className="label text-ink-2">You get</h3>
-                  <Link href={`/components/${SHOWCASE}/`} className="label text-ink-2 transition-colors duration-150 hover:text-ink">
-                    Open {showcase.name}
-                  </Link>
-                </div>
-                <ArtPreview slug={SHOWCASE} maxFont={26} className="h-[300px] bg-stage p-3 sm:h-[440px]" />
-              </div>
-            </div>
-            <dl className="grid grid-cols-2 border-t border-line sm:grid-cols-4">
-              {[
-                ["File", `${SHOWCASE}.tsx`],
-                ["Size", kb(Buffer.byteLength(showcaseSource))],
-                ["Dependencies", "React only"],
-                ["Prompt to file", "Byte for byte"],
-              ].map(([k, v], i) => (
-                <div key={k} className={cn("px-2 py-2", i % 2 === 1 && "border-l border-line", i >= 2 && "border-t border-line sm:border-t-0", i === 2 && "sm:border-l")}>
-                  <dt className="label text-ink-2">{k}</dt>
-                  <dd className="mt-[4px] truncate text-small">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
 
         {/* ── 03 Selected ──────────────────────────────────────────────── */}
         <section aria-labelledby="featured-title" className="pt-10 sm:pt-14">

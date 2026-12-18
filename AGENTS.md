@@ -92,8 +92,10 @@ interface text other than VT323 headings, no uppercase labels).
   follows the same frame (a second mockup): an all-caps `[ ANIMATIONS ]` label, four
   rounded tiles whose counts come from the sources, the live window and the converter card.
   "How it works" (a third mockup) follows it too: a `[ 01. HOW IT WORKS ]` rail, three
-  rounded step cards with arrows between them, and a facts strip. Everything below that keeps
-  the rules above.
+  rounded step cards with arrows between them, and a facts strip. "The prompt" (a fourth
+  mockup, `PromptProof`) too: a `[ 02. THE PROMPT ]` rail with the file name, the real prompt
+  and the component in two windows with an arrow between, and a facts strip. Everything below
+  that keeps the rules above.
 - Motion: pieces may move; page chrome barely does. Chrome responds to user
   actions and does not decorate. UI transitions under 200ms. Respect
   `prefers-reduced-motion`.
@@ -139,7 +141,8 @@ interface text other than VT323 headings, no uppercase labels).
   `LiveAnimation` (the animations section's window: Medusa with its own play bar, clock and
   Pause button; `.own-controls` hides the stage's copies, and it starts paused under reduced
   motion) and
-  `PromptLines` (a prompt with CSS line numbers, so copying never picks them up)
+  `PromptLines` (a prompt with CSS line numbers, so copying never picks them up; `wrap` hangs
+  long lines under their own text)
 - `src/app/not-found.tsx`, `sitemap.ts`, `robots.ts`, `icon.svg` — 404, SEO files and
   favicon, all built statically. The social image is `src/app/og/opengraph-image.tsx`;
   `scripts/postbuild.ts` (run by `pnpm build`) copies it to `out/og.png`, which
