@@ -1,18 +1,17 @@
 import Link from "next/link";
-import { CATEGORIES, META, type AsciiCategory } from "@/ascii/meta";
+import { META } from "@/ascii/meta";
 import { buildPrompt, readSource } from "@/lib/build-prompt";
 import { pieceSlugs, readPieceDefaults, readPieceMeta } from "@/lib/animation-meta";
 import { pageMeta } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { buttonClasses } from "@/components/ui/Button";
-import { CopyButton } from "@/components/CopyButton";
-import { ArtPreview } from "@/components/library/ArtPreview";
 import { ComponentCard, hairlineGrid } from "@/components/library/ComponentCard";
 import { HeroSpecimen } from "@/components/home/HeroSpecimen";
 import { LiveAnimation } from "@/components/home/LiveAnimation";
-import { PromptLines } from "@/components/home/PromptLines";
 import { HowItWorks } from "@/components/home/HowItWorks";
-import { CropMarks, GridLines, SectionRail } from "@/components/editorial/Editorial";
+import { IndexSection } from "@/components/home/IndexSection";
+import { PromptProof } from "@/components/home/PromptProof";
+import { GridLines, SectionRail } from "@/components/editorial/Editorial";
 import { Masthead } from "@/components/editorial/Masthead";
 
 export const metadata = pageMeta({
@@ -56,24 +55,7 @@ const SCENE = [
 ].join("\n");
 
 const meta = (slug: string) => META.find((m) => m.slug === slug)!;
-const kb = (bytes: number) => `${(bytes / 1024).toFixed(1)} KB`;
 
-/** One row of the category index: number, name, dot leader, count. */
-function IndexRow({ href, no, label, count, note }: { href: string; no: string; label: string; count: string; note: string }) {
-  return (
-    <li className="min-w-0 border-b border-line">
-      <Link href={href} className="group flex flex-col gap-[4px] py-2 transition-colors duration-150 active:bg-panel">
-        <span className="flex items-baseline gap-2">
-          <span className="label nums w-3 shrink-0 text-ink-2">{no}</span>
-          <span className="text-[22px] leading-tight tracking-tight transition-transform duration-150 group-hover:translate-x-[4px]">{label}</span>
-          <span aria-hidden="true" className="h-px min-w-2 flex-1 border-b border-dotted border-ink-2" />
-          <span className="nums text-[22px] leading-tight">{count}</span>
-        </span>
-        <span className="truncate pl-5 text-small text-ink-2">{note}</span>
-      </Link>
-    </li>
-  );
-}
 
 export default function Home() {
   const showcase = meta(SHOWCASE);
@@ -86,7 +68,6 @@ export default function Home() {
   const loaderCount = META.filter((m) => m.category === "loaders").length + pieces.filter((m) => m.job === "Transitions and loaders").length;
   const showcaseSource = readSource(SHOWCASE);
   const showcasePrompt = buildPrompt(showcase, showcaseSource);
-  const byCategory = (Object.keys(CATEGORIES) as AsciiCategory[]).map((id) => ({ id, label: CATEGORIES[id], items: META.filter((m) => m.category === id) }));
 
   return (
     <>
@@ -228,61 +209,10 @@ export default function Home() {
 
       <HowItWorks components={META.length} animations={pieceSlugs().length} />
 
+      <PromptProof slug={SHOWCASE} name={showcase.name} prompt={showcasePrompt} bytes={Buffer.byteLength(showcaseSource)} />
+
       <div className="mx-auto max-w-content px-2 sm:px-3">
 
-        {/* ── 02 The prompt ────────────────────────────────────────────── */}
-        <section aria-labelledby="proof-title" className="pt-10 sm:pt-14">
-          <SectionRail index="02" id="proof-title" title="The prompt" meta={`${SHOWCASE}.tsx`} />
-          <div className="mt-4 flex flex-col justify-between gap-2 lg:flex-row lg:items-end">
-            <p className="max-w-[22ch] text-title text-balance">
-              What you copy <span className="text-ink-2">is what ships.</span>
-            </p>
-            <p className="max-w-[46ch] text-ink-2">
-              The exact prompt “Copy prompt” gives you for {showcase.name}, next to the component built from the same source file.
-            </p>
-          </div>
-
-          <div className="relative mt-6 border border-line bg-panel">
-            <CropMarks />
-            <div className="grid lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)]">
-              <div className="flex min-w-0 flex-col">
-                <div className="flex h-5 items-center justify-between gap-2 border-b border-line pr-1 pl-2">
-                  <h3 className="label text-ink-2">You copy</h3>
-                  <CopyButton size="sm" text={showcasePrompt} label="Copy prompt" announce={`Prompt for ${showcase.name} copied`} dialogTitle={`Prompt for ${showcase.name}`} event={{ name: "copy_prompt", slug: showcase.slug }} />
-                </div>
-                <PromptLines text={showcasePrompt} label={`Prompt for ${showcase.name}`} className="h-[360px] bg-stage sm:h-[440px]" />
-              </div>
-
-              <div aria-hidden="true" className="hidden flex-col items-center justify-center gap-1 border-x border-line lg:flex">
-                <span className="label text-ink-2 [writing-mode:vertical-rl]">builds</span>
-                <span className="text-[20px] text-ink">→</span>
-              </div>
-
-              <div className="flex min-w-0 flex-col border-t border-line lg:border-t-0">
-                <div className="flex h-5 items-center justify-between gap-2 border-b border-line px-2">
-                  <h3 className="label text-ink-2">You get</h3>
-                  <Link href={`/components/${SHOWCASE}/`} className="label text-ink-2 transition-colors duration-150 hover:text-ink">
-                    Open {showcase.name}
-                  </Link>
-                </div>
-                <ArtPreview slug={SHOWCASE} maxFont={26} className="h-[300px] bg-stage p-3 sm:h-[440px]" />
-              </div>
-            </div>
-            <dl className="grid grid-cols-2 border-t border-line sm:grid-cols-4">
-              {[
-                ["File", `${SHOWCASE}.tsx`],
-                ["Size", kb(Buffer.byteLength(showcaseSource))],
-                ["Dependencies", "React only"],
-                ["Prompt to file", "Byte for byte"],
-              ].map(([k, v], i) => (
-                <div key={k} className={cn("px-2 py-2", i % 2 === 1 && "border-l border-line", i >= 2 && "border-t border-line sm:border-t-0", i === 2 && "sm:border-l")}>
-                  <dt className="label text-ink-2">{k}</dt>
-                  <dd className="mt-[4px] truncate text-small">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </section>
 
         {/* ── 03 Selected ──────────────────────────────────────────────── */}
         <section aria-labelledby="featured-title" className="pt-10 sm:pt-14">
@@ -305,24 +235,9 @@ export default function Home() {
           </ul>
         </section>
 
-        {/* ── 04 Index ─────────────────────────────────────────────────── */}
-        <section aria-labelledby="index-title" className="pt-10 sm:pt-14">
-          <SectionRail index="04" id="index-title" title="Index" meta={`${byCategory.length} categories`} />
-          <ul className="mt-4 grid gap-x-6 md:grid-cols-2">
-            {byCategory.map(({ id, label, items }, i) => (
-              <IndexRow
-                key={id}
-                href={`/components/?c=${id}`}
-                no={String(i + 1).padStart(2, "0")}
-                label={label}
-                count={String(items.length).padStart(2, "0")}
-                note={items.map((m) => m.name).join(" · ")}
-              />
-            ))}
-            <IndexRow href="/components/" no="∗" label="Everything" count={String(META.length)} note="The whole library, live." />
-          </ul>
-        </section>
       </div>
+
+      <IndexSection />
 
       {/* ── 05 Closing statement ──────────────────────────────────────── */}
       <section aria-labelledby="cta-title" className="relative mt-10 overflow-hidden border-t border-line sm:mt-14">
