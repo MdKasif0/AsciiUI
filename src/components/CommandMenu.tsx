@@ -60,7 +60,7 @@ export function CommandMenu({ pieces = [] }: { pieces?: Item[] }) {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
-        className="flex h-5 items-center gap-1 rounded-[6px] border border-ink-2 px-[10px] font-mono text-[12px] sm:px-[12px] text-ink transition-colors duration-150 hover:border-ink hover:bg-panel active:bg-panel sm:text-[14px]"
+        className="flex h-5 items-center gap-1 rounded-sm border border-ink-2 px-[10px] font-mono text-[12px] sm:px-[12px] text-ink transition-colors duration-150 hover:border-ink hover:bg-panel active:bg-panel sm:text-[14px]"
       >
         <span aria-hidden="true" className="hidden text-ink-2 sm:inline">[</span>
         <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="sm:hidden"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
@@ -135,7 +135,7 @@ function Palette({ pieces, onClose }: { pieces: Item[]; onClose: () => void }) {
       aria-label="Search components"
       className="mx-auto mt-[14vh] w-[min(680px,calc(100vw-32px))] overflow-visible bg-transparent p-0 text-ink backdrop:bg-stage/70 backdrop:backdrop-blur-sm"
     >
-      <div className={cn("border border-ink-2 bg-panel", plan && "bp-body")}>
+      <div className={cn("overflow-hidden rounded-lg border border-ink-2 bg-panel", plan && "bp-body")}>
       <div className="flex h-7 items-center gap-1 border-b border-line px-2 text-[18px]">
         <span aria-hidden="true" className="text-ink-2">
           &gt;
@@ -157,7 +157,7 @@ function Palette({ pieces, onClose }: { pieces: Item[]; onClose: () => void }) {
           data-bp
           className="h-full min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-ink-2"
         />
-        <kbd className="label border border-line px-[6px] py-[2px] text-ink-2">Esc</kbd>
+        <kbd className="label rounded-xs border border-line px-[6px] py-[2px] text-ink-2">Esc</kbd>
       </div>
       <ul ref={list} id={`${base}-list`} role="listbox" aria-label="Results" className="max-h-[min(420px,60vh)] overflow-y-auto py-1">
         {results.map((item, i) => (
@@ -170,7 +170,7 @@ function Palette({ pieces, onClose }: { pieces: Item[]; onClose: () => void }) {
             aria-selected={i === active}
             onMouseMove={() => setActive(i)}
             onClick={() => go(item)}
-            className={cn("mx-1 flex cursor-pointer items-center justify-between gap-2 border-l px-1 py-1", i === active ? "border-accent bg-accent text-stage" : "border-transparent text-ink-2")}
+            className={cn("mx-1 flex cursor-pointer items-center justify-between gap-2 rounded-sm border-l px-1 py-1", i === active ? "border-accent bg-accent text-stage" : "border-transparent text-ink-2")}
           >
             <span className="flex min-w-0 items-baseline gap-2">
               <span aria-hidden="true" className={cn("label nums w-3 shrink-0", i === active ? "text-stage" : "text-ink-2")}>

@@ -5,7 +5,7 @@ import { CATEGORIES, META, type AsciiMeta } from "@/ascii/meta";
 import { buildPrompt, readSource } from "@/lib/build-prompt";
 import { pageMeta } from "@/lib/site";
 import { Chip } from "@/components/ui/Chip";
-import { ComponentCard, hairlineGrid } from "@/components/library/ComponentCard";
+import { ComponentCard } from "@/components/library/ComponentCard";
 import { SectionRail, catalogueNo } from "@/components/editorial/Editorial";
 import { Playground } from "./Playground";
 import { CodeTabs } from "./CodeTabs";
@@ -129,7 +129,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
 
       <section aria-labelledby="related-title" className="mt-10 sm:mt-14">
         <SectionRail index="∗" id="related-title" title="Related components" meta={`${more.length} picks`} />
-        <ul className={hairlineGrid("mt-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3")}>
+        <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {more.map((m) => (
             <li key={m.slug} className="min-w-0">
               <ComponentCard meta={m} prompt={buildPrompt(m)} headingLevel="h3" />

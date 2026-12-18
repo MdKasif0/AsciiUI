@@ -108,7 +108,7 @@ export default function InstallPage() {
                 The script is a small loader. It fetches nothing more until a piece appears, then the engine and that piece only: <code className="font-mono text-[12px] text-ink">{SCRIPT_URL}</code>
               </p>
             </div>
-            <dl className="border border-line lg:col-span-5">
+            <dl className="overflow-hidden rounded-lg border border-line lg:col-span-5">
               {ATTRIBUTES.map(([k, v]) => (
                 <div key={k} className="grid grid-cols-[96px_1fr] gap-2 border-b border-line px-2 py-1 last:border-b-0">
                   <dt className="font-mono text-[12px] leading-[1.6] text-ink">{k}</dt>

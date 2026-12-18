@@ -27,7 +27,7 @@ export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string;
   };
 
   return (
-    <section aria-label={`${name} prompt and code`} className={cn("border border-line bg-panel", className)}>
+    <section aria-label={`${name} prompt and code`} className={cn("overflow-hidden rounded-lg border border-line bg-panel", className)}>
       <div className="flex flex-wrap items-center justify-between gap-1 border-b border-line pr-1">
         <div role="tablist" aria-label={tabs.map((t) => t.label.toLowerCase()).join(", ")} className="flex" onKeyDown={onKeyDown}>
           {tabs.map((t, i) => (
@@ -62,7 +62,7 @@ export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string;
               <div role="group" aria-label="Package manager" className="flex">
                 {t.variants.map((v, k) => (
                   <button key={v.id} type="button" aria-pressed={k === variant} onClick={() => setVariant(k)}
-                    className={cn("h-3 border px-1 text-[13px] transition-colors duration-150", k === variant ? "border-accent bg-accent text-stage" : "border-line text-ink-2 hover:text-ink", k > 0 && "-ml-px")}>
+                    className={cn("h-3 border px-1 text-[13px] transition-colors duration-150 first:rounded-l-sm last:rounded-r-sm", k === variant ? "border-accent bg-accent text-stage" : "border-line text-ink-2 hover:text-ink", k > 0 && "-ml-px")}>
                     {v.id}
                   </button>
                 ))}

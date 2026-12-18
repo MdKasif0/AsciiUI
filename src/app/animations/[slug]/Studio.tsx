@@ -7,7 +7,7 @@ import { PALETTES, PRESETS, type PaletteName, type PresetName, type StyleName } 
 import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
 import { track } from "@/lib/analytics";
-import { buttonClasses } from "@/components/ui/Button";
+import { buttonClasses, segment } from "@/components/ui/Button";
 import { CHILDREN, buildAnimationPrompt, usage, type PromptFile } from "@/lib/animation-prompt";
 import { PACKAGE_MANAGERS, installCommand, registryName, scriptTag, type PackageManager } from "@/lib/install";
 import { cn } from "@/lib/cn";
@@ -34,7 +34,7 @@ function videoFormat(): VideoFormat | null {
 }
 const clock = (t: number) => `${Math.floor(t / 60)}:${(t % 60).toFixed(1).padStart(4, "0")}`;
 const quiet = (on = false, extra?: string) => buttonClasses({ variant: "quiet", active: on, className: extra });
-const input = "h-[32px] w-full border border-line bg-stage px-1 text-[14px] text-ink outline-none focus-visible:border-ink";
+const input = "h-[32px] w-full rounded-sm border border-line bg-stage px-1 text-[14px] text-ink outline-none focus-visible:border-ink";
 
 function Row({ label, value, children }: { label: string; value?: string; children: ReactNode }) {
   return (
@@ -155,7 +155,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
     if (c.kind === "select") return <Row key={c.key} label={c.label}><select data-control={c.key} aria-label={c.label} className={input} value={String(v)} onChange={(e) => set(c.key, e.target.value)}>{c.options.map((o) => <option key={o}>{o}</option>)}</select></Row>;
     if (c.kind === "colour") return (
       <Row key={c.key} label={c.label} value={String(v ?? "")}>
-        <input data-control={c.key} aria-label={c.label} aria-describedby={own ? undefined : "colour-note"} type="color" className="h-[32px] w-full border border-line bg-stage" value={String(v ?? "#ffffff")} onChange={(e) => set(c.key, e.target.value.toUpperCase())} />
+        <input data-control={c.key} aria-label={c.label} aria-describedby={own ? undefined : "colour-note"} type="color" className="h-[32px] w-full overflow-hidden rounded-sm border border-line bg-stage" value={String(v ?? "#ffffff")} onChange={(e) => set(c.key, e.target.value.toUpperCase())} />
       </Row>
     );
     if (c.kind === "text") return <Row key={c.key} label={c.label}><input data-control={c.key} aria-label={c.label} className={input} value={String(v ?? "")} onChange={(e) => set(c.key, e.target.value)} /></Row>;
@@ -165,7 +165,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
       return (
         <Row key={c.key} label={c.label} value={media[c.key]?.name}>
           <label onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); take(e.dataTransfer.files[0]); }}
-            className="flex min-h-[64px] cursor-pointer items-center justify-center border border-dashed border-line px-1 text-center text-[13px] text-ink-2 hover:border-ink-2">
+            className="flex min-h-[64px] cursor-pointer items-center justify-center rounded-md border border-dashed border-line px-1 text-center text-[13px] text-ink-2 hover:border-ink-2">
             Drop an image or video, or choose one. It stays in this browser.
             <input type="file" accept="image/*,video/*" className="sr-only" onChange={(e) => take(e.target.files?.[0])} />
           </label>
@@ -200,7 +200,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
               {PALETTE_NAMES.map((p) => <option key={p} value={p}>{p[0].toUpperCase() + p.slice(1)}</option>)}
               <option value="one">One colour</option>
             </select>
-            {colourMode === "one" && <input type="color" aria-label="Colour" className="h-[32px] w-full border border-line bg-stage" value={String(settings.color)} onChange={(e) => set("color", e.target.value.toUpperCase())} />}
+            {colourMode === "one" && <input type="color" aria-label="Colour" className="h-[32px] w-full overflow-hidden rounded-sm border border-line bg-stage" value={String(settings.color)} onChange={(e) => set("color", e.target.value.toUpperCase())} />}
           </Row>
           <label className="flex items-center justify-between gap-1 text-[13px]"><span className="text-ink-2">Transparent background</span><input data-control="transparent" type="checkbox" checked={!!settings.transparent || preset === "printedPage"} disabled={preset === "printedPage"} onChange={(e) => set("transparent", e.target.checked || undefined)} /></label>
           {(["glow", "scanlines", "grain"] as const).map((k) => (
@@ -227,7 +227,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
       <div className="absolute inset-0 bg-cover bg-center" style={dom ? { display: "grid", alignContent: "center" } : convert ? {} : light ? { backgroundImage: settings.asciiStyle || preset !== meta.defaultPreset ? undefined : `url(${posterSrc(slug, "", true)})` } : { backgroundImage: `url(${posterSrc(slug, (settings.asciiStyle as string | undefined) ?? "")})` }}>
         <Piece {...props} {...extra} className={dom ? undefined : "h-full w-full"} />
       </div>
-      {label && <span className="absolute top-1 left-1 border border-line bg-stage/80 px-[6px] text-[12px] text-ink-2">{label}</span>}
+      {label && <span className="absolute top-1 left-1 rounded-xs border border-line bg-stage/80 px-[6px] text-[12px] text-ink-2">{label}</span>}
     </div>
   );
 
@@ -236,7 +236,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
       <div className="min-w-0">
         {convert && <DropZone samples={convert.samples} current={String(settings.src ?? "")} onPick={pick} />}
         {/* The play bar below has the Pause button, so the stage's own is hidden; under reduced motion it stays, as the stage's Play. */}
-        <div ref={stage} style={stageStyle(bg)} className={cn(!reduced && "piece-card-live", "flex border border-line", !light && "bg-stage", full && "h-full items-center")}>
+        <div ref={stage} style={stageStyle(bg)} className={cn(!reduced && "piece-card-live", "flex overflow-hidden rounded-lg border border-line", !light && "bg-stage", full && "h-full items-center")}>
           {compare && !dom ? <>{view({ preset: "mono", asciiStyle: undefined, palette: undefined, color: undefined }, "Mono")}{view({}, PRESETS[preset].name)}</> : view({})}
         </div>
         <div className="mt-1 flex flex-wrap items-center gap-1">
@@ -259,7 +259,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
             </div>
           </div>
         )}
-        <div className="mt-3 border border-line">
+        <div className="mt-3 overflow-hidden rounded-lg border border-line">
           <div role="tablist" aria-label="Get it" className="flex flex-wrap items-center gap-1 border-b border-line bg-panel p-1">
             {TABS.map(([t, label]) => <button key={t} role="tab" aria-selected={tab === t} type="button" className={quiet(tab === t)} onClick={() => setTab(t)}>{label}</button>)}
             {/* ml-auto: the copy button sits at the end, and on its own line when the tabs fill a phone's width */}
@@ -275,7 +275,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
             <div className="flex flex-wrap items-center justify-between gap-1 border-b border-line px-2 py-1">
               <p className="text-[13px] text-ink-2">Adds the piece and its runtime to your components folder with the shadcn CLI. Your settings are in Usage.</p>
               <div role="group" aria-label="Package manager" className="flex">
-                {PACKAGE_MANAGERS.map((p) => <button key={p.id} type="button" aria-pressed={pm === p.id} className={quiet(pm === p.id, "h-[28px]")} onClick={() => setPm(p.id)}>{p.id}</button>)}
+                {PACKAGE_MANAGERS.map((p) => <button key={p.id} type="button" aria-pressed={pm === p.id} className={quiet(pm === p.id, `${segment} h-[28px]`)} onClick={() => setPm(p.id)}>{p.id}</button>)}
               </div>
             </div>
           )}
@@ -307,7 +307,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
         )}
       </div>
       {/* On wide screens the panel sits on the right; on phones it is a sheet along the bottom. */}
-      <aside aria-label="Settings" className={cn("border border-line bg-panel max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:border-x-0 max-lg:border-b-0 lg:sticky lg:top-10", sheet ? "max-lg:max-h-[50svh] max-lg:overflow-y-auto" : "")}>
+      <aside aria-label="Settings" className={cn("rounded-lg border border-line bg-panel max-lg:rounded-b-none max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:border-x-0 max-lg:border-b-0 lg:sticky lg:top-10", sheet ? "max-lg:max-h-[50svh] max-lg:overflow-y-auto" : "")}>
         <button type="button" aria-expanded={sheet} onClick={() => setSheet((v) => !v)} className="flex h-[48px] w-full items-center justify-between px-2 text-[15px] lg:hidden">
           Settings <span aria-hidden className="text-ink-2">{sheet ? "Close" : "Open"}</span>
         </button>
@@ -327,7 +327,7 @@ function PresetTile({ name, on, aspect, onPick, children }: { name: PresetName; 
     return () => io.disconnect();
   }, []);
   return (
-    <button ref={box} type="button" aria-pressed={on} onClick={onPick} className={cn("group flex flex-col border text-left transition-colors duration-150", on ? "border-ink" : "border-line hover:border-ink-2")}>
+    <button ref={box} type="button" aria-pressed={on} onClick={onPick} className={cn("group flex flex-col overflow-hidden rounded-md border text-left transition-colors duration-150", on ? "border-ink" : "border-line hover:border-ink-2")}>
       {/* Printed page is made for light pages, so its tile shows it on white. */}
       <div inert className={cn("piece-card-live relative w-full overflow-hidden", name !== "printedPage" && "bg-stage")} style={{ aspectRatio: aspect, ...(name === "printedPage" ? stageStyle("white") : {}) }}>{near && children}</div>
       <span className={cn("px-1 py-[6px] text-[13px]", on ? "bg-accent text-stage" : "text-ink")}>{PRESETS[name].name}</span>

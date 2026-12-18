@@ -19,7 +19,7 @@ const CORNERS = ["top-[10px] left-0 border-t border-l", "top-[10px] right-0 bord
 function Card({ card, prompt }: { card: SelectedCard; prompt: string }) {
   return (
     <li className="min-w-0">
-      <article className="group relative flex h-full flex-col rounded-[8px] border border-ink/60 bg-stage px-2 pt-[14px] pb-2 transition-colors duration-150 hover:bg-panel has-[a:active]:bg-panel">
+      <article className="group relative flex h-full flex-col rounded-lg border border-ink/60 bg-stage px-2 pt-[14px] pb-2 transition-colors duration-150 hover:bg-panel has-[a:active]:bg-panel">
         <div className="flex items-center justify-between gap-2 text-[13px] text-ink sm:text-[14px]">
           <span className="nums whitespace-nowrap"><span aria-hidden="true">[ </span>No. {card.no}<span aria-hidden="true"> ]</span></span>
           <span className="truncate"><span aria-hidden="true">[ </span>{card.category}<span aria-hidden="true"> ]</span></span>
@@ -32,7 +32,7 @@ function Card({ card, prompt }: { card: SelectedCard; prompt: string }) {
           <h3 className="min-w-0 truncate text-[16px] font-medium text-ink sm:text-[17px]">
             <Link
               href={`/components/${card.slug}/`}
-              className="after:absolute after:inset-0 after:rounded-[8px] focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-1 focus-visible:after:outline-ink"
+              className="after:absolute after:inset-0 after:rounded-lg focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-1 focus-visible:after:outline-ink"
             >
               {card.name}
             </Link>
@@ -45,7 +45,7 @@ function Card({ card, prompt }: { card: SelectedCard; prompt: string }) {
               announce={`Prompt for ${card.name} copied`}
               dialogTitle={`Prompt for ${card.name}`}
               event={{ name: "copy_prompt", slug: card.slug }}
-              className="h-[28px]! rounded-[4px] border-ink/60! bg-stage! px-[10px]! font-mono! text-[12px]! text-ink! hover:bg-panel! sm:text-[13px]!"
+              className="h-[28px]! rounded-sm border-ink/60! bg-stage! px-[10px]! font-mono! text-[12px]! text-ink! hover:bg-panel! sm:text-[13px]!"
             />
           </div>
         </div>
@@ -91,7 +91,7 @@ export function SelectedComponents({ total, groups, cards, prompts }: { total: n
               aria-pressed={on}
               onClick={() => setActive(g.id)}
               className={cn(
-                "h-[36px] shrink-0 rounded-[4px] border px-2 text-[13px] whitespace-nowrap transition-colors duration-150 sm:text-[14px]",
+                "h-[36px] shrink-0 rounded-sm border px-2 text-[13px] whitespace-nowrap transition-colors duration-150 sm:text-[14px]",
                 on ? "border-accent bg-accent text-stage" : "border-ink/60 text-ink hover:bg-panel",
               )}
             >
@@ -110,7 +110,7 @@ export function SelectedComponents({ total, groups, cards, prompts }: { total: n
       <div className="mt-5 flex items-center gap-2">
         <span aria-hidden="true" className="hidden h-px flex-1 bg-ink/60 sm:block" />
         <span aria-hidden="true" className="hidden text-ink-2 sm:inline">········</span>
-        <Link href="/components/" className="mx-auto inline-flex h-[48px] items-center gap-[12px] rounded-[6px] border border-ink/70 px-3 text-[15px] font-medium whitespace-nowrap text-ink transition-colors duration-150 hover:bg-panel sm:mx-0 sm:text-[16px]">
+        <Link href="/components/" className="mx-auto inline-flex h-[48px] items-center gap-[12px] rounded-sm border border-ink/70 px-3 text-[15px] font-medium whitespace-nowrap text-ink transition-colors duration-150 hover:bg-panel sm:mx-0 sm:text-[16px]">
           <span aria-hidden="true">[</span> View all {total} components
           <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
           <span aria-hidden="true">]</span>

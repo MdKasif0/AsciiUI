@@ -83,7 +83,7 @@ export function DropZone({ samples, current, onPick }: { samples: Sample[]; curr
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}
         onDrop={(e) => { e.preventDefault(); setOver(false); void take(e.dataTransfer.files[0]); }}
-        className={cn("flex min-h-[176px] cursor-pointer flex-col items-center justify-center gap-1 border border-dashed px-2 py-3 text-center transition-colors duration-150", over ? "border-ink bg-panel" : "border-line hover:border-ink-2")}
+        className={cn("flex min-h-[176px] cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed px-2 py-3 text-center transition-colors duration-150", over ? "border-ink bg-panel" : "border-line hover:border-ink-2")}
       >
         <span className="text-[clamp(18px,2.2vw,24px)] text-ink">{busy ? "Opening…" : "Drop an image or video, or paste from the clipboard."}</span>
         <span className="text-[14px] text-ink-2">Or <span className="text-ink underline underline-offset-2">choose a file</span>. JPG, PNG, WebP, MP4 or MOV; video up to 60 s and 1080p.</span>

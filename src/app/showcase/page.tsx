@@ -51,12 +51,12 @@ export default function ShowcasePage() {
         <div className="mt-6">
           <SectionRail index="01" title="Sites" />
           {SHOWCASE.length === 0 ? (
-            <div className="mt-3 grid place-items-center gap-2 border border-line bg-stage px-2 py-8 text-center">
+            <div className="mt-3 grid place-items-center gap-2 rounded-lg border border-line bg-stage px-2 py-8 text-center">
               <p className="text-lede text-ink">Using AsciiUI on your site? Submit it to be featured.</p>
               <a href={SUBMIT_URL} target="_blank" rel="noopener noreferrer" className={buttonClasses()}>Submit your site ↗</a>
             </div>
           ) : (
-            <ul className="mt-3 grid grid-cols-1 gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+            <ul className="mt-3 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
               {SHOWCASE.map((e) => (
                 <li key={e.id} className="flex flex-col bg-stage">
                   <a href={e.url} target="_blank" rel="nofollow ugc noopener noreferrer" className="block border-b border-line" tabIndex={-1} aria-hidden="true">

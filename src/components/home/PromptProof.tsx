@@ -60,7 +60,7 @@ export function PromptProof({ slug, name, prompt, bytes }: { slug: string; name:
             <span aria-hidden="true">]</span>
           </span>
           <span aria-hidden="true" className="h-px flex-1 bg-ink/60" />
-          <span className="shrink-0 rounded-[6px] border border-ink/60 px-[12px] py-[4px] font-normal tracking-normal">{slug}.tsx</span>
+          <span className="shrink-0 rounded-sm border border-ink/60 px-[12px] py-[4px] font-normal tracking-normal">{slug}.tsx</span>
         </div>
 
         <div className="relative mt-4">
@@ -77,7 +77,7 @@ export function PromptProof({ slug, name, prompt, bytes }: { slug: string; name:
 
         <div className="mt-5 grid gap-3 lg:grid-cols-[minmax(0,1fr)_56px_minmax(0,1fr)] lg:gap-0">
           {/* You copy */}
-          <div className="flex min-w-0 flex-col rounded-[8px] border border-ink/60">
+          <div className="flex min-w-0 flex-col rounded-lg border border-ink/60">
             <div className="flex h-6 items-center gap-2 border-b border-ink/60 pr-1 pl-2 text-[14px] sm:text-[15px]">
               <Dots />
               <h3 className="min-w-0 truncate text-ink">
@@ -91,7 +91,7 @@ export function PromptProof({ slug, name, prompt, bytes }: { slug: string; name:
                 announce={`Prompt for ${name} copied`}
                 dialogTitle={`Prompt for ${name}`}
                 event={{ name: "copy_prompt", slug }}
-                className="ml-auto h-[32px]! shrink-0 rounded-[6px] border-ink/60! bg-stage! px-[12px]! font-mono! text-[14px]! text-ink! hover:bg-panel!"
+                className="ml-auto h-[32px]! shrink-0 rounded-sm border-ink/60! bg-stage! px-[12px]! font-mono! text-[14px]! text-ink! hover:bg-panel!"
               />
             </div>
             <PromptLines wrap text={prompt} label={`Prompt for ${name}`} className="h-[340px] text-[13px]! sm:h-[380px] sm:text-[14px]!" />
@@ -100,11 +100,11 @@ export function PromptProof({ slug, name, prompt, bytes }: { slug: string; name:
           {/* The arrow between, on a dashed spine */}
           <div aria-hidden="true" className="relative hidden items-center justify-center lg:flex">
             <span className="absolute inset-y-2 left-1/2 border-l border-dashed border-ink/40" />
-            <span className="relative grid size-6 place-items-center rounded-[6px] border border-ink bg-stage text-[20px] text-ink">→</span>
+            <span className="relative grid size-6 place-items-center rounded-sm border border-ink bg-stage text-[20px] text-ink">→</span>
           </div>
 
           {/* You get */}
-          <div className="flex min-w-0 flex-col rounded-[8px] border border-ink/60">
+          <div className="flex min-w-0 flex-col rounded-lg border border-ink/60">
             <div className="flex h-6 items-center gap-2 border-b border-ink/60 px-2 text-[14px] sm:text-[15px]">
               <Dots />
               <h3 className="min-w-0 truncate text-ink">
@@ -122,7 +122,7 @@ export function PromptProof({ slug, name, prompt, bytes }: { slug: string; name:
           </div>
         </div>
 
-        <ul className="mt-5 grid gap-y-2 sm:grid-cols-2 rounded-[10px] border border-ink/60 px-2 py-2 sm:px-3 md:grid-cols-4 md:py-3">
+        <ul className="mt-5 grid gap-y-2 sm:grid-cols-2 rounded-lg border border-ink/60 px-2 py-2 sm:px-3 md:grid-cols-4 md:py-3">
           {facts.map((f, i) => (
             <li key={f.icon} className={`flex min-w-0 items-center gap-2 md:justify-center ${i > 0 ? "md:border-l md:border-ink/40" : ""}`}>
               <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 text-accent sm:size-5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{FACT_ICONS[f.icon]}</svg>

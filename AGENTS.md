@@ -81,7 +81,13 @@ other than VT323 headings, no uppercase labels).
   Copy prompt as the yellow button on detail pages (`quiet-primary` in the Studio's compact size).
   Components and pieces keep their own palettes (`currentColor`, presets).
   Copy success is a check mark and the word: "✓ Copied", never a colour.
-- Square corners, 1px `--line` borders, no shadows, no gradients.
+- Rounded corners (the owner's choice, 2026-12-19: premium), 1px `--line` borders, no shadows, no gradients.
+  One scale in `globals.css`, never a hand-typed radius: `rounded-xs` 4px (key caps, tiny drawings), `rounded-sm`
+  8px (buttons, inputs, filter chips), `rounded-md` 12px (code blocks, small panels, a window inside a card),
+  `rounded-lg` 16px (cards, windows, panels, dialogs), `rounded-xl` 24px (large framed sections, the phone frame)
+  and `rounded-full` for small tags (New, Popular, Live). A surface inside another steps down one size so the
+  curves stay concentric; a box that clips its content (a card's poster, a table's rows) adds `overflow-hidden`.
+  Buttons joined into one switch use `segment` from `Button.tsx`, so only the outer ends are rounded.
 - Type: JetBrains Mono only inside ASCII art and code blocks. Page titles and
   section headings are VT323, through the `heading` utility (one weight, no
   tracking, drawn at 125% so it matches the sizes around it); small headings that
@@ -95,8 +101,7 @@ other than VT323 headings, no uppercase labels).
   sit in square brackets (`[ Components (50) ]`, the brackets `aria-hidden`), the
   logo is `src/components/Logo.tsx` (the owner's design, 2026-12-19: heavy letters, a yellow `>` and a
   blinking `_` cut into the A, braces in the c, yellow dots on the i's, a dashed box in the U), and the hero uses the mockup's Title Case labels and
-  "→" on its main button. Only the hero's live preview window (8px) and the Search
-  button (6px) have rounded corners. The home page's animations section under it
+  "→" on its main button. Its corners follow the scale above. The home page's animations section under it
   follows the same frame (a second mockup): an all-caps `[ ANIMATIONS ]` label, four
   rounded tiles whose counts come from the sources, the live window and the converter card.
   "How it works" (a third mockup) follows it too: a `[ 01. HOW IT WORKS ]` rail, three
@@ -105,9 +110,11 @@ other than VT323 headings, no uppercase labels).
   and the component in two windows with an arrow between, and a facts strip. The "Index"
   (a fifth mockup, `IndexSection`) too: a `[ 04. INDEX ]` rail, a ridge drawing, and a rounded
   row per category with a drawn sign, as many real names as fit one line, and the real count.
-  The site footer (a sixth mockup, `SiteFooter`) too: four bracketed mono columns (AsciiUI with the
-  ridge, Library, Project, Colophon in a dashed box), the masthead in corner marks, and a bottom
-  bar. "Start here" (a seventh mockup, `StartHere`) too: a framed panel with a `[ 05 · START HERE ]`
+  The site footer (`SiteFooter`, a halftone wordmark footer, 2026-12-19) too: the brand line and three bracketed
+  mono link columns (Library, Project, More) with real counts, a hairline with the colophon and Back to top, then
+  the logo printed in dots across the full width and cropped by the bottom edge (`HalftoneLogo`: dots sampled from
+  `Logo`, ink and yellow; the pointer parts them on springs and they warm to yellow, a click sends a ring; it draws
+  only while something moves, and is a still print under reduced motion). Custom work and Pro stay in it. "Start here" (a seventh mockup, `StartHere`) too: a framed panel with a `[ 05 · START HERE ]`
   chip, "Pick one. Copy. Paste." in large VT323, Browse components and Copy sample prompt, three
   step windows, Aurora range live in mono, and a facts strip. "Selected components" (an eighth mockup,
   `SelectedComponents`) too: a `[ 03. SELECTED COMPONENTS ]` rail, filter chips for All and five
@@ -148,13 +155,13 @@ other than VT323 headings, no uppercase labels).
 
 - `src/app/layout.tsx` — root layout: header (`SiteHeader`: the logo, bracketed Components, Animations, Templates, GitHub, Search) and footer
 - `src/components/ui/` — reusable `Button`, `Chip`, `Panel`
-- `src/app/page.tsx` — home page. The hero: an index strip, the block-letter masthead in a
+- `src/app/page.tsx` — home page. The hero: an index strip, the logo (`Logo`) in a
   dashed frame with corner brackets, a `>` prompt headline in VT323 with a cursor, two
   bracketed buttons, and a facts row whose counts come from the sources (a dot field sits
   only in the margins, `.hero-dots`). `src/components/home/` holds `HowItWorks` (three step
   cards whose window drawings are HTML, decorative and inert, and a facts strip),
-  `HeroSpecimen` (the "Live Preview" window: one real component per category, a menu of
-  those categories with their real notes; pauses on hover, focus, button and reduced motion),
+  `HeroSpecimen` (the "Live Preview" window: real templates, an animation and a component from `ON_STAGE` in
+  page.tsx, each with its own line and page, a menu of their names; pauses on hover, focus, button and reduced motion),
   `LiveAnimation` (the animations section's window: Medusa with its own play bar, clock and
   Pause button; `.own-controls` hides the stage's copies, and it starts paused under reduced
   motion) and

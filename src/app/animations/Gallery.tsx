@@ -82,7 +82,7 @@ export function GalleryView({ catalog, initialQuery, initialJob, initialStyle, i
           </div>
         </section>
       )) : (
-        <p className="mt-6 border border-line bg-panel px-3 py-8 text-center text-[15px] text-ink-2">
+        <p className="mt-6 rounded-lg border border-line bg-panel px-3 py-8 text-center text-[15px] text-ink-2">
           Nothing matches &ldquo;{query}&rdquo;. Try fewer words, or{" "}
           <button type="button" onClick={() => (setQuery(""), setJob("all"), sync("", "all", style, copied), search.current?.focus())} className="text-ink underline underline-offset-4">clear the search</button>.
         </p>

@@ -98,7 +98,7 @@ export function LibraryView({ prompts, initialQuery, initialCategory, initialCop
           </ul>
         </section>
       )) : (
-        <div className="mt-6 flex justify-center border border-line bg-panel px-2 py-8">
+        <div className="mt-6 flex justify-center rounded-lg border border-line bg-panel px-2 py-8">
           <EmptyInbox title="No components found" message={words.length ? `Nothing matches “${query.trim()}”.` : "Nothing in this category yet."} actionLabel="Clear filters" onAction={clear} />
         </div>
       )}

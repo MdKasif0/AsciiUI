@@ -4,7 +4,8 @@ import { buildPrompt, readSource } from "@/lib/build-prompt";
 import { pieceSlugs, readPieceDefaults, readPieceMeta } from "@/lib/animation-meta";
 import { pageMeta } from "@/lib/site";
 import { cn } from "@/lib/cn";
-import { HeroSpecimen } from "@/components/home/HeroSpecimen";
+import { HeroSpecimen, type SpecimenItem } from "@/components/home/HeroSpecimen";
+import { TEMPLATES } from "@/lib/templates";
 import { LiveAnimation } from "@/components/home/LiveAnimation";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { IndexSection } from "@/components/home/IndexSection";
@@ -12,7 +13,7 @@ import { PromptProof } from "@/components/home/PromptProof";
 import { StartHere } from "@/components/home/StartHere";
 import { SelectedComponents } from "@/components/home/SelectedComponents";
 import { catalogueNo } from "@/components/editorial/Editorial";
-import { Masthead } from "@/components/editorial/Masthead";
+import { Logo } from "@/components/Logo";
 
 export const metadata = pageMeta({
   title: "AsciiUI — ASCII art components for your website",
@@ -62,6 +63,29 @@ const SCENE = [
 
 const meta = (slug: string) => META.find((m) => m.slug === slug)!;
 
+/** The hero's live preview, in order: three templates, an animation and a component. Each line is its own. */
+const ON_STAGE: [SpecimenItem["kind"], string][] = [
+  ["template", "meadow-hero"],
+  ["animation", "firefly-swarm"],
+  ["template", "galleon-hero"],
+  ["template", "ink-hero"],
+  ["component", "job-queue"],
+];
+const specimen = (): SpecimenItem[] =>
+  ON_STAGE.map(([kind, slug]) => {
+    if (kind === "template") {
+      const t = TEMPLATES.find((x) => x.slug === slug)!;
+      return { kind, slug, name: t.name, note: t.use, href: `/templates/${slug}/` };
+    }
+    if (kind === "animation") {
+      const m = readPieceMeta(slug);
+      return { kind, slug, name: m.name, note: m.use, href: `/animations/${slug}/` };
+    }
+    // A component's description can run long: keep its first clauses, up to 70 characters, so the stage keeps its room.
+    const m = meta(slug), d = m.description, cut = d.length > 70 ? d.lastIndexOf(", ", 70) : -1;
+    return { kind, slug, name: m.name, note: cut > 0 ? `${d.slice(0, cut)}.` : d, href: `/components/${slug}/` };
+  });
+
 
 export default function Home() {
   const showcase = meta(SHOWCASE);
@@ -94,11 +118,11 @@ export default function Home() {
 
           <div className="grid gap-6 pt-5 pb-6 sm:pt-8 lg:grid-cols-12 lg:gap-6 lg:pb-8">
             <div className="flex flex-col lg:col-span-6">
-              {/* The logotype in a dashed frame, with corner brackets outside it. */}
+              {/* The logo in a dashed frame, with corner brackets outside it. Its cursor stays still here: the header's blinks. */}
               <div className="relative p-[12px] sm:p-2">
                 {(["tl", "tr", "bl", "br"] as const).map((at) => <span key={at} aria-hidden="true" data-at={at} className="hero-corner" />)}
-                <div className="rounded-[6px] border border-dashed border-ink-2 px-1 py-[12px] sm:px-2 sm:py-2">
-                  <Masthead max={64} className="text-ink" />
+                <div role="img" aria-label="AsciiUI" className="rounded-md border border-dashed border-ink-2 px-2 py-3 sm:px-4 sm:py-5">
+                  <Logo blink={false} className="mx-auto block h-auto w-full max-w-[520px] text-ink" />
                 </div>
               </div>
 
@@ -120,7 +144,7 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <HeroSpecimen className="lg:col-span-6 lg:self-stretch" />
+            <HeroSpecimen items={specimen()} className="lg:col-span-6 lg:self-stretch" />
           </div>
 
           {/* Four facts, each true by construction: counts come from the sources. */}
@@ -170,7 +194,7 @@ export default function Home() {
               <ul className="mt-4 grid grid-cols-2 gap-[12px] sm:grid-cols-4">
                 {WAYS_IN(heroCount, loaderCount, META.length, pieceSlugs().length).map((w) => (
                   <li key={w.title}>
-                    <Link href={w.href} className="flex h-full flex-col items-center gap-1 rounded-[6px] border border-ink/60 px-1 pt-2 pb-[12px] text-center transition-colors duration-150 hover:bg-panel active:bg-panel">
+                    <Link href={w.href} className="flex h-full flex-col items-center gap-1 rounded-md border border-ink/60 px-1 pt-2 pb-[12px] text-center transition-colors duration-150 hover:bg-panel active:bg-panel">
                       <svg aria-hidden="true" viewBox="0 0 32 32" className="size-5 text-accent" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
                         {w.icon}
                       </svg>
@@ -196,8 +220,8 @@ export default function Home() {
           <div className="relative border-t border-line pt-3 pb-8 lg:pb-10">
             <span aria-hidden="true" className="absolute -top-[9px] -left-[5px] text-[14px] leading-none text-ink-2">+</span>
             <span aria-hidden="true" className="absolute -top-[9px] -right-[5px] text-[14px] leading-none text-ink-2">+</span>
-            <div className="grid items-center gap-3 rounded-[8px] border border-ink/60 p-2 sm:p-3 lg:grid-cols-[auto_1px_minmax(0,1fr)_auto] lg:gap-4">
-              <div aria-hidden="true" inert className="hidden border border-dashed border-ink-2 px-2 py-[12px] sm:block lg:self-stretch">
+            <div className="grid items-center gap-3 rounded-lg border border-ink/60 p-2 sm:p-3 lg:grid-cols-[auto_1px_minmax(0,1fr)_auto] lg:gap-4">
+              <div aria-hidden="true" inert className="hidden rounded-md border border-dashed border-ink-2 px-2 py-[12px] sm:block lg:self-stretch">
                 <pre className="ascii text-[12px] text-ink lg:text-[13px]">{SCENE}</pre>
               </div>
               <span aria-hidden="true" className="hidden h-[64px] w-px bg-line lg:block" />

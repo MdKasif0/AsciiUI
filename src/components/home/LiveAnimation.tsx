@@ -32,7 +32,7 @@ export function LiveAnimation({ slug, name, use, note, className }: { slug: stri
   }, []);
 
   return (
-    <section aria-label={`Live animation: ${name}`} className={cn("flex flex-col rounded-[8px] border border-ink/60 bg-stage font-mono", className)}>
+    <section aria-label={`Live animation: ${name}`} className={cn("flex flex-col rounded-lg border border-ink/60 bg-stage font-mono", className)}>
       <div className="flex h-6 items-center gap-2 border-b border-ink/60 px-2 text-[14px] sm:text-[15px]">
         <span aria-hidden="true" className="hidden shrink-0 gap-[6px] sm:flex">
           <span className="size-[11px] rounded-full bg-accent" />
@@ -62,7 +62,7 @@ export function LiveAnimation({ slug, name, use, note, className }: { slug: stri
         <button
           type="button"
           onClick={() => setChoice(!paused)}
-          className="ml-auto inline-flex h-4 shrink-0 items-center gap-[8px] rounded-[4px] border border-ink/60 px-[12px] text-ink transition-colors duration-150 hover:bg-panel active:bg-panel"
+          className="ml-auto inline-flex h-4 shrink-0 items-center gap-[8px] rounded-sm border border-ink/60 px-[12px] text-ink transition-colors duration-150 hover:bg-panel active:bg-panel"
         >
           <span aria-hidden="true" className="text-[11px]">{paused ? "▶" : "❚❚"}</span>
           {paused ? "Play" : "Pause"}

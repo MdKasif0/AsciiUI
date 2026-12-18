@@ -27,7 +27,7 @@ export function ChipRow({ label, children, className }: { label: string; childre
 export function FilterChip({ on, onClick, children, count, swatch }: { on: boolean; onClick: () => void; children: ReactNode; count?: number; swatch?: string }) {
   return (
     <button type="button" aria-pressed={on} onClick={onClick}
-      className={cn("inline-flex h-[40px] shrink-0 items-center gap-[6px] rounded-[4px] border px-[10px] font-mono text-[13px] whitespace-nowrap transition-colors duration-150",
+      className={cn("inline-flex h-[40px] shrink-0 items-center gap-[6px] rounded-sm border px-[10px] font-mono text-[13px] whitespace-nowrap transition-colors duration-150",
         on ? "border-accent bg-accent font-semibold text-stage" : "border-ink/50 bg-stage text-ink hover:border-ink")}>
       {!swatch && <span aria-hidden="true" className={on ? "text-stage/70" : "text-ink-2"}>[</span>}
       {swatch && <span aria-hidden="true" className={cn("ascii text-[12px]", on ? "text-stage/60" : "text-ink-2")}>{swatch}</span>}
@@ -48,14 +48,14 @@ export function SearchBox({ inputRef, value, onChange, label, placeholder, class
   className?: string;
 }) {
   return (
-    <label className={cn("flex h-[40px] shrink-0 items-center gap-1 rounded-[4px] border border-ink/50 bg-stage px-[12px] text-[14px] transition-colors duration-150 focus-within:border-accent hover:border-ink sm:text-[15px]", className)}>
+    <label className={cn("flex h-[40px] shrink-0 items-center gap-1 rounded-sm border border-ink/50 bg-stage px-[12px] text-[14px] transition-colors duration-150 focus-within:border-accent hover:border-ink sm:text-[15px]", className)}>
       <span className="sr-only">{label}</span>
       <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[18px] shrink-0 text-ink" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.5 15.5 20 20" /></svg>
       <input ref={inputRef} type="search" value={value} placeholder={placeholder} autoComplete="off" spellCheck={false}
         onChange={(e) => onChange(e.target.value)}
         onKeyDown={(e) => e.key === "Escape" && value && (e.preventDefault(), onChange(""))}
         className="min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-ink-2 focus-visible:outline-none" />
-      <kbd aria-hidden="true" className="rounded-[3px] border border-ink/40 px-[6px] font-mono text-[12px] leading-[18px] text-ink-2">/</kbd>
+      <kbd aria-hidden="true" className="rounded-xs border border-ink/40 px-[6px] font-mono text-[12px] leading-[18px] text-ink-2">/</kbd>
     </label>
   );
 }

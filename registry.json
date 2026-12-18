@@ -4273,6 +4273,49 @@
         "page": "https://asciiui.site/animations/tentacle-field/",
         "poster": "https://asciiui.site/posters/tentacle-field.webp"
       }
+    },
+    {
+      "name": "cabin-sunset",
+      "type": "registry:component",
+      "title": "Cabin sunset",
+      "description": "Mountains, pines and a log cabin drawn in pale line glyphs, with a striped gold sun setting into the valley between the peaks. Clouds of dots drift, smoke curls from the chimney, the windows flicker with firelight, birds cross the sun and its reflection shimmers on the lake. Your pointer sends ripples across the water and the smoke leans towards it. Warm and calm, for travel, outdoor and cosy product pages.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/cabin-sunset.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/cabin-sunset.tsx"
+        }
+      ],
+      "docs": "Import CabinSunset from your components folder (ascii/pieces/cabin-sunset) and place <CabinSunset />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "cabin-sunset",
+        "job": "Hero backgrounds",
+        "use": "A cabin by a lake as the sun sets behind the mountains",
+        "tags": [
+          "landscape",
+          "sunset",
+          "mountains",
+          "cabin",
+          "lake",
+          "pines",
+          "line art",
+          "calm",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "CabinSunset",
+        "page": "https://asciiui.site/animations/cabin-sunset/",
+        "poster": "https://asciiui.site/posters/cabin-sunset.webp"
+      }
     }
   ]
 }

@@ -42,7 +42,7 @@ export default async function AnimationPage({ params }: PageProps<"/animations/[
   const { files, component } = pieceFiles(slug);
 
   const link = (m: ServerPieceMeta, label: string) => (
-    <Link href={`/animations/${m.slug}/`} className="group flex flex-col gap-[2px] border border-line bg-panel px-2 py-1.5 transition-colors duration-150 hover:border-ink-2">
+    <Link href={`/animations/${m.slug}/`} className="group flex flex-col gap-[2px] rounded-md border border-line bg-panel px-2 py-1.5 transition-colors duration-150 hover:border-ink-2">
       <span className="text-[13px] text-ink-2">{label}</span>
       <span className="text-[16px] text-ink group-hover:underline">{m.name}</span>
     </Link>

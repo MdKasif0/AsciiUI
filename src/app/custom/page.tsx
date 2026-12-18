@@ -50,7 +50,7 @@ export default function CustomPage() {
 
         <div className="mt-6">
           <SectionRail index="01" title="What you get" />
-          <dl className="mt-3 grid grid-cols-1 border border-line sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-3 grid grid-cols-1 overflow-hidden rounded-lg border border-line sm:grid-cols-2 lg:grid-cols-4">
             {GET.map(([k, v]) => (
               <div key={k} className="border-b border-line p-2 last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-r lg:border-b-0 lg:last:border-r-0">
                 <dt className="text-body text-ink">{k}</dt>
@@ -62,7 +62,7 @@ export default function CustomPage() {
 
         <div className="mt-6">
           <SectionRail index="02" title="Rough timeline" meta="Most take one to two weeks" />
-          <ol className="mt-3 border border-line">
+          <ol className="mt-3 overflow-hidden rounded-lg border border-line">
             {STEPS.map(([k, v], i) => (
               <li key={k} className="grid grid-cols-1 gap-1 border-b border-line p-2 last:border-b-0 sm:grid-cols-12 sm:gap-3">
                 <span className="text-body text-ink sm:col-span-3"><span className="nums text-ink-2">{String(i + 1).padStart(2, "0")}</span> {k}</span>

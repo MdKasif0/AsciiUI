@@ -66,7 +66,7 @@ export default function McpPage() {
 
         <div className="mt-6">
           <SectionRail index="04" title="What it can do" meta={`${TOOLS.length} tools`} />
-          <dl className="mt-3 grid grid-cols-1 border border-line lg:grid-cols-3">
+          <dl className="mt-3 grid grid-cols-1 overflow-hidden rounded-lg border border-line lg:grid-cols-3">
             {TOOLS.map(([k, v]) => (
               <div key={k} className="border-b border-line p-2 last:border-b-0 lg:border-r lg:border-b-0 lg:last:border-r-0">
                 <dt className="font-mono text-[12px] text-ink">{k}</dt>

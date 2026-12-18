@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import { setFeatured } from "./InstallChip";
 
 const control =
-  "grid size-[36px] place-items-center rounded-[5px] border border-ink/70 text-[17px] text-ink transition-colors duration-150 hover:border-accent hover:text-accent active:bg-panel";
+  "grid size-[36px] place-items-center rounded-sm border border-ink/70 text-[17px] text-ink transition-colors duration-150 hover:border-accent hover:text-accent active:bg-panel";
 
 export type FeatureItem = { key: string; name: string; note: string; href: string };
 
@@ -34,7 +34,7 @@ export function FeatureFrame({ items, label, caption, stage, footer = true, dots
   useEffect(() => setFeatured(item.key), [item.key]);
 
   return (
-    <section aria-roledescription="carousel" aria-label={label} className="relative flex h-full flex-col overflow-hidden rounded-[10px] border border-ink/60 bg-stage font-mono">
+    <section aria-roledescription="carousel" aria-label={label} className="relative flex h-full flex-col overflow-hidden rounded-lg border border-ink/60 bg-stage font-mono">
       <div className="flex min-h-[56px] items-center gap-2 border-b border-ink/40 px-2 sm:px-3">
         <span aria-hidden="true" className="flex shrink-0 gap-[7px]">{[0, 1, 2].map((d) => <span key={d} className={cn("size-[9px] rounded-full", dots === "accent" || d === 0 ? "bg-accent" : "bg-ink-2/60")} />)}</span>
         <p className="flex min-w-0 items-baseline gap-[10px] text-[13px] sm:text-[15px]">
