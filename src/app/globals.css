@@ -67,8 +67,14 @@
   --text-label: 13px;
   --text-label--line-height: 1.4;
 
-  /* Square corners, no shadows. */
+  /* One corner scale (owner's choice 2026-12-19: rounded, to feel premium), no shadows. A surface nested inside
+     another steps down one size, so the curves stay concentric: a card is lg, a window inside it md, a button sm. */
   --radius-*: initial;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
   --shadow-*: initial;
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
@@ -194,6 +200,7 @@
   width: 16px;
   height: 16px;
   border: 0 solid var(--ink-2);
+  border-radius: var(--radius-md);
   pointer-events: none;
 }
 .hero-corner[data-at="tl"] { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
@@ -222,6 +229,7 @@
   align-items: center;
   gap: 0.6ch;
   padding-inline: 24px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 15px;
   font-weight: 500;
@@ -343,6 +351,7 @@
   animation: bp-twinkle 180ms ease-out both;
 }
 .bp-frame {
+  border-radius: calc(var(--radius-lg) + 12px);
   border: 1px dotted color-mix(in srgb, var(--ink-2) 80%, transparent);
   animation: bp-draw 160ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }

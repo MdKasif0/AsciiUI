@@ -49,7 +49,7 @@ export default function ConvertPage() {
         <h2 id="how" className="heading text-[20px]">How to turn an image into ASCII art</h2>
         <ol className="mt-2 grid gap-2 sm:grid-cols-3">
           {STEPS.map(([title, text], i) => (
-            <li key={title} className="border border-line bg-panel p-2">
+            <li key={title} className="rounded-lg border border-line bg-panel p-2">
               <span className="text-[13px] text-ink-2 tabular-nums">Step {i + 1}</span>
               <h3 className="mt-[2px] text-[16px] text-ink">{title}</h3>
               <p className="mt-1 text-[14px] leading-relaxed text-ink-2">{text}</p>

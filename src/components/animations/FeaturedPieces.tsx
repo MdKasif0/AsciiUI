@@ -49,7 +49,7 @@ function PlayingPiece({ item }: { item: FeatureItem }) {
           <button
             type="button"
             onClick={() => { setChoice(!paused); setSeek(undefined); }}
-            className="ml-auto inline-flex h-[36px] items-center rounded-[5px] border border-ink/70 px-2 text-[13px] text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:text-[14px]"
+            className="ml-auto inline-flex h-[36px] items-center rounded-sm border border-ink/70 px-2 text-[13px] text-ink transition-colors duration-150 hover:border-accent hover:text-accent sm:text-[14px]"
           >
             {paused ? "Play" : "Pause"}
           </button>

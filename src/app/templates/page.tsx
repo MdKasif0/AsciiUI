@@ -11,7 +11,7 @@ export const metadata = pageMeta({
   path: "/templates/",
 });
 
-const btn = "inline-flex h-[52px] items-center gap-[10px] rounded-[4px] px-3 font-mono text-[15px] font-semibold transition-colors duration-150 sm:text-[16px]";
+const btn = "inline-flex h-[52px] items-center gap-[10px] rounded-sm px-3 font-mono text-[15px] font-semibold transition-colors duration-150 sm:text-[16px]";
 
 export default function TemplatesPage() {
   const first = TEMPLATES[0], kinds = new Set(TEMPLATES.map((t) => t.kind));

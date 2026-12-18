@@ -119,6 +119,23 @@
         "bloom-branch-light.webp"
       ]
     },
+    "cabin-sunset": {
+      "source": "e693c738b843afde",
+      "files": [
+        "cabin-sunset.webp",
+        "cabin-sunset-classic.webp",
+        "cabin-sunset-detailed.webp",
+        "cabin-sunset-blocks.webp",
+        "cabin-sunset-braille.webp",
+        "cabin-sunset-dots.webp",
+        "cabin-sunset-dither.webp",
+        "cabin-sunset-tiles.webp",
+        "cabin-sunset-bricks.webp",
+        "cabin-sunset-phosphor.webp",
+        "cabin-sunset-sparse.webp",
+        "cabin-sunset-light.webp"
+      ]
+    },
     "campfire": {
       "source": "da6229875c7a5e30",
       "files": [

@@ -38,7 +38,7 @@ export default function ProPage() {
 
         <div className="mt-6">
           <SectionRail index="01" title="What it might include" meta="Planned" />
-          <dl className="mt-3 grid grid-cols-1 border border-line sm:grid-cols-3">
+          <dl className="mt-3 grid grid-cols-1 overflow-hidden rounded-lg border border-line sm:grid-cols-3">
             {PLANNED.map(([k, v]) => (
               <div key={k} className="border-b border-line p-2 last:border-b-0 sm:border-r sm:border-b-0 sm:last:border-r-0">
                 <dt className="text-body text-ink">{k}</dt>

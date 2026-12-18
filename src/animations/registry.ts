@@ -66,6 +66,7 @@ import SheepHill, { defaults as sheepHillDefaults, meta as sheepHillMeta } from 
 import KoiSun, { defaults as koiSunDefaults, meta as koiSunMeta } from "./pieces/koi-sun";
 import LanternBridge, { defaults as lanternBridgeDefaults, meta as lanternBridgeMeta } from "./pieces/lantern-bridge";
 import TentacleField, { defaults as tentacleFieldDefaults, meta as tentacleFieldMeta } from "./pieces/tentacle-field";
+import CabinSunset, { defaults as cabinSunsetDefaults, meta as cabinSunsetMeta } from "./pieces/cabin-sunset";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
@@ -146,6 +147,7 @@ export const PIECES: Piece[] = [
   piece(koiSunMeta, KoiSun, koiSunDefaults),
   piece(lanternBridgeMeta, LanternBridge, lanternBridgeDefaults),
   piece(tentacleFieldMeta, TentacleField, tentacleFieldDefaults),
+  piece(cabinSunsetMeta, CabinSunset, cabinSunsetDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);

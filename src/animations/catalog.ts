@@ -122,6 +122,7 @@ export const LOADERS: Record<string, PieceComponent> = {
   "koi-sun": lazy(() => import("./pieces/koi-sun")),
   "lantern-bridge": lazy(() => import("./pieces/lantern-bridge")),
   "tentacle-field": lazy(() => import("./pieces/tentacle-field")),
+  "cabin-sunset": lazy(() => import("./pieces/cabin-sunset")),
 };
 
 /** A piece from the meta and defaults the server read from its file, with its loader. */

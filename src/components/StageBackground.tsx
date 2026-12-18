@@ -1,7 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
-import { buttonClasses } from "@/components/ui/Button";
+import { buttonClasses, segment } from "@/components/ui/Button";
 
 /**
  * The backgrounds a detail page's stage can show, to check a piece on the page it will live on. These are the
@@ -24,7 +24,7 @@ export function BackgroundSwitch({ value, onChange, className }: { value: StageB
   return (
     <div role="group" aria-label="Stage background" className={className ?? "flex"}>
       {BACKGROUNDS.map(([id, label]) => (
-        <button key={id} type="button" aria-pressed={value === id} onClick={() => onChange(id)} className={buttonClasses({ variant: "quiet", active: value === id, className: "-ml-px h-[28px] px-1 text-[13px] first:ml-0" })}>
+        <button key={id} type="button" aria-pressed={value === id} onClick={() => onChange(id)} className={buttonClasses({ variant: "quiet", active: value === id, className: `${segment} h-[28px] px-1 text-[13px]` })}>
           {label}
         </button>
       ))}

@@ -24,7 +24,7 @@ export function LibraryHero({ crumb, title, lede, actions, stats, install, featu
   open?: boolean;
   titleClassName?: string;
 }) {
-  const chip = "inline-flex h-[44px] shrink-0 items-center gap-1 rounded-[4px] border border-ink/60 px-2 font-mono text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-panel sm:text-[15px]";
+  const chip = "inline-flex h-[44px] shrink-0 items-center gap-1 rounded-sm border border-ink/60 px-2 font-mono text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-panel sm:text-[15px]";
   return (
     <div className="grid gap-5 lg:grid-cols-12 lg:gap-5">
       <div className="relative flex min-w-0 flex-col lg:col-span-5">
@@ -39,7 +39,7 @@ export function LibraryHero({ crumb, title, lede, actions, stats, install, featu
         <h1 className={cn("heading relative mt-3 leading-[0.98]", titleClassName ?? "text-[clamp(52px,6.2vw,92px)]")}>{title}</h1>
         <p className="mt-4 max-w-[48ch] text-[16px] leading-[1.65] text-ink-2 sm:text-[18px]">{lede}</p>
         <div className="mt-4 flex flex-wrap gap-2">{actions}</div>
-        <dl className={cn("mt-4 grid grid-cols-4", open ? "border-b border-ink/40 pt-1 pb-3" : "rounded-[6px] border border-ink/60 py-2")}>
+        <dl className={cn("mt-4 grid grid-cols-4", open ? "border-b border-ink/40 pt-1 pb-3" : "rounded-md border border-ink/60 py-2")}>
           {stats.map(([value, label], n) => (
             <div key={label} className={cn("flex min-w-0 flex-col-reverse justify-end gap-[6px] px-[8px] sm:px-2", n > 0 && "border-l border-ink/30", open && "py-[6px]")}>
               <dt className="text-[12px] leading-tight text-ink sm:text-[14px]">{label}</dt>
@@ -62,7 +62,7 @@ export function LibraryHero({ crumb, title, lede, actions, stats, install, featu
 
 /** The library heroes' two buttons, in the terminal frame: browse the list (the accent), then what's new. */
 export function HeroActions({ href, count }: { href: string; count: number }) {
-  const btn = "inline-flex h-[52px] items-center gap-[10px] rounded-[4px] px-3 font-mono text-[15px] font-semibold transition-colors duration-150 sm:text-[16px]";
+  const btn = "inline-flex h-[52px] items-center gap-[10px] rounded-sm px-3 font-mono text-[15px] font-semibold transition-colors duration-150 sm:text-[16px]";
   return (
     <>
       <a href={href} className={cn(btn, "bg-accent text-stage hover:bg-accent/85")}>
@@ -111,7 +111,7 @@ export function CardFrame({ stage, name, href, note, aside, className }: {
   className?: string;
 }) {
   return (
-    <article className={cn("group relative flex min-w-0 flex-col border border-line bg-stage transition-colors duration-150 hover:border-ink-2 has-[a:focus-visible]:border-ink", className)}>
+    <article className={cn("group relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-stage transition-colors duration-150 hover:border-ink-2 has-[a:focus-visible]:border-ink", className)}>
       {stage}
       <div className="flex min-h-[64px] items-center justify-between gap-2 border-t border-line px-2 py-[12px] transition-colors duration-150 group-hover:bg-panel">
         <div className="min-w-0">
@@ -128,7 +128,7 @@ export function CardFrame({ stage, name, href, note, aside, className }: {
 
 /** Small outlined tag on a card: New, Popular, Live. */
 export function Tag({ children, strong }: { children: ReactNode; strong?: boolean }) {
-  return <span className={cn("border border-line px-[6px] text-[11px] leading-[18px]", strong ? "text-ink" : "text-ink-2")}>{children}</span>;
+  return <span className={cn("rounded-full border border-line px-[8px] text-[11px] leading-[18px]", strong ? "text-ink" : "text-ink-2")}>{children}</span>;
 }
 
 /** The card grid: three across on wide screens, two on tablets, one on phones. */

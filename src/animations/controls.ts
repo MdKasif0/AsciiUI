@@ -407,4 +407,10 @@ export const CONTROLS: Record<string, Control[]> = {
     { key: "mist", kind: "range", min: 0, max: 2, step: 0.1, label: "Mist" },
     { key: "skyColor", kind: "colour", label: "Sky" },
   ],
+  "cabin-sunset": [
+    { key: "clouds", kind: "range", min: 0, max: 2, step: 0.05, label: "Clouds" },
+    { key: "smoke", kind: "toggle", label: "Chimney smoke" },
+    { key: "birds", kind: "toggle", label: "Birds" },
+    { key: "sunColor", kind: "colour", label: "Sun" },
+  ],
 };

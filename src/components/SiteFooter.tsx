@@ -1,12 +1,13 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { CATEGORIES, META, type AsciiCategory } from "@/ascii/meta";
-import { RIDGE } from "@/components/home/HowItWorks";
+import { META } from "@/ascii/meta";
+import { pieceSlugs } from "@/lib/animation-meta";
 import { site } from "@/lib/site";
-import { Masthead } from "./editorial/Masthead";
+import { TEMPLATES } from "@/lib/templates";
+import { BackToTop, HalftoneLogo } from "./HalftoneLogo";
 
-// The site footer, in the terminal frame: four bracketed columns (what it is, the library, the project,
-// the colophon), the masthead in corner marks, then a bottom bar. Every link and count is real.
+// The site footer: the brand line and three bracketed link columns, a hairline with the colophon and Back to top,
+// then the logo printed in halftone dots across the full width, cropped by the bottom edge. Every link and count is real.
 
 const link = "group inline-flex items-baseline gap-[14px] py-[3px] text-ink transition-colors duration-150 hover:text-ink-2";
 
@@ -45,80 +46,67 @@ function Title({ children }: { children: ReactNode }) {
   );
 }
 
-const col = "min-w-0 lg:border-l lg:border-ink/40 lg:pl-4";
+const col = "min-w-0";
 
 export function SiteFooter() {
+  const animations = pieceSlugs().length;
   return (
-    <footer className="hero-dots border-t border-line">
-      <div className="mx-auto max-w-content bg-stage px-2 pt-8 font-mono sm:px-3 sm:pt-10">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.8fr)_minmax(0,1.1fr)_minmax(0,1fr)] lg:gap-x-4">
-          <div className="min-w-0 sm:col-span-2 lg:col-span-1 lg:pr-2">
+    <footer className="relative overflow-hidden border-t border-line bg-stage">
+      <div className="mx-auto max-w-content px-2 pt-8 font-mono sm:px-3 sm:pt-10">
+        <div className="grid grid-cols-2 gap-x-2 gap-y-6 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.35fr)_repeat(3,minmax(0,1fr))] lg:gap-x-4">
+          <div className="col-span-2 min-w-0 sm:col-span-3 lg:col-span-1 lg:pr-4">
             <Title>{site.name}</Title>
             <p className="mt-2 max-w-[46ch] text-[14px] leading-[1.75] text-ink-2 sm:text-[15px]">
               Original ASCII art components. Copy a prompt, paste it into your AI coding tool, ship the exact component.
             </p>
-            <pre aria-hidden="true" className="ascii mt-4 hidden text-[12px] text-ink lg:block xl:text-[13px]">{RIDGE}</pre>
+            <p className="mt-2 text-[14px] text-ink sm:text-[15px]">© 2026 Md Kasif Uddin · MIT</p>
           </div>
 
           <nav aria-label="Library" className={col}>
             <Title>Library</Title>
-            <ul className="mt-2 grid grid-cols-2 gap-x-2 text-[14px] sm:grid-cols-1 sm:text-[15px]">
-              {(Object.entries(CATEGORIES) as [AsciiCategory, string][]).map(([id, label]) => (
-                <Item key={id} href={`/components/?c=${id}`}>
-                  {label}
-                </Item>
-              ))}
-              <Item href="/templates/">Templates</Item>
+            <ul className="mt-2 text-[14px] sm:text-[15px]">
+              <Item href="/components/">Components ({META.length})</Item>
+              <Item href="/animations/">Animations ({animations})</Item>
+              <Item href="/templates/">Templates ({TEMPLATES.length})</Item>
+              <Item href="/convert/">Image to ASCII</Item>
+              <Item href="/install/">Install</Item>
             </ul>
           </nav>
 
           <nav aria-label="Project" className={col}>
             <Title>Project</Title>
-            <ul className="mt-2 text-[14px] sm:text-[15px] [&_li]:py-[2px]">
-              <Item href="/components/">All {META.length} components</Item>
-              <Item href="/convert/">Image to ASCII converter</Item>
-              <Item href={site.github} external>Source on GitHub</Item>
+            <ul className="mt-2 text-[14px] sm:text-[15px]">
               <Item href="/changelog/">Changelog</Item>
               <Item href="/showcase/">Showcase</Item>
+              <Item href={site.github} external>GitHub</Item>
               <Item href={`${site.github}/blob/main/CONTRIBUTING.md`} external>Contribute</Item>
+            </ul>
+          </nav>
+
+          <nav aria-label="More" className={col}>
+            <Title>More</Title>
+            <ul className="mt-2 text-[14px] sm:text-[15px]">
+              <Item href="/custom/">Custom work</Item>
+              <Item href="/pro/">Pro</Item>
               <Item href="/license/">Licence</Item>
               <Item href="/privacy/">Privacy</Item>
             </ul>
           </nav>
-
-          <div className={col}>
-            <Title>Colophon</Title>
-            <p className="mt-2 rounded-[6px] border border-dashed border-ink/70 px-2 py-[14px] text-[13px] leading-[1.85] text-ink sm:text-[14px]">
-              Set in Instrument Sans and VT323, with the art in JetBrains Mono. A static site: no sign-up and no cookies. It counts page views and copies, nothing about you.
-            </p>
-            <p aria-hidden="true" className="mt-2 flex items-center gap-1 text-[16px] text-accent">
-              └─&gt;<span className="cursor-blink" />
-            </p>
-          </div>
         </div>
 
-        {/* The logotype in corner marks. */}
-        <div className="relative mt-8 px-2 py-3 sm:px-4 sm:py-4">
-          {(["tl", "tr", "bl", "br"] as const).map((at) => <span key={at} aria-hidden="true" data-at={at} className="hero-corner" />)}
-          <Masthead max={64} className="text-ink" />
-        </div>
-
-        <div className="mt-6 flex flex-col gap-2 border-t border-ink/50 py-3 text-[14px] sm:text-[15px] lg:flex-row lg:items-center lg:gap-4">
-          <p className="shrink-0 text-ink">© 2026 Md Kasif Uddin · MIT</p>
-          <div aria-hidden="true" className="hidden flex-1 items-center gap-2 text-ink-2 lg:flex">
-            <span className="h-px flex-1 bg-ink/50" />
-            <span className="whitespace-nowrap">·:·· <span className="text-accent">&lt;/&gt;</span> ··:·</span>
-            <span className="h-px flex-1 bg-ink/50" />
-          </div>
-          <p className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-ink">
-            <Link href="/custom/" className="transition-colors duration-150 hover:text-ink-2">Custom work</Link>
-            <span aria-hidden="true" className="text-ink-2">/</span>
-            <Link href="/pro/" className="transition-colors duration-150 hover:text-ink-2">Pro</Link>
-            <span aria-hidden="true" className="text-ink-2">/</span>
+        <div className="mt-6 flex flex-col gap-2 border-t border-ink/30 pt-3 text-[13px] sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-[14px]">
+          <p className="max-w-[72ch] leading-[1.7] text-ink-2">
+            Set in Instrument Sans and VT323, with the art in JetBrains Mono. A static site: no sign-up and no cookies. It counts page views and copies, nothing about you.
+          </p>
+          <p className="flex shrink-0 items-center gap-3 text-ink">
             <span>{site.domain}</span>
+            <BackToTop className="transition-colors duration-150 hover:text-accent" />
           </p>
         </div>
       </div>
+
+      {/* The logo printed in dots across the full width, cropped by the bottom edge. */}
+      <HalftoneLogo className="mt-4 aspect-[1652/320] w-full sm:mt-6" />
     </footer>
   );
 }

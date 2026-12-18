@@ -84,7 +84,7 @@ function CopyDialog({ title, text, onClose }: { title: string; text: string; onC
       onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && onClose()}
       aria-labelledby="copy-dialog-title"
-      className="m-auto w-[min(720px,calc(100vw-32px))] border border-line bg-panel p-0 text-ink backdrop:bg-stage/80"
+      className="m-auto w-[min(720px,calc(100vw-32px))] overflow-hidden rounded-lg border border-line bg-panel p-0 text-ink backdrop:bg-stage/80"
     >
       <div className="flex items-center justify-between gap-2 border-b border-line px-2 py-1">
         <h2 id="copy-dialog-title" className="label text-ink-2">
@@ -101,7 +101,7 @@ function CopyDialog({ title, text, onClose }: { title: string; text: string; onC
           readOnly
           value={text}
           spellCheck={false}
-          className="h-[50vh] w-full resize-none border border-line bg-stage p-1 font-mono text-[13px] leading-normal text-ink outline-none focus-visible:border-ink"
+          className="h-[50vh] w-full resize-none rounded-md border border-line bg-stage p-1 font-mono text-[13px] leading-normal text-ink outline-none focus-visible:border-ink"
         />
       </div>
     </dialog>

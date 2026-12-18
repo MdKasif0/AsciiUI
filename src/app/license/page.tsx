@@ -52,7 +52,7 @@ export default function LicensePage() {
 
         <div className="mt-6">
           <SectionRail index="01" title="What you can do" />
-          <dl className="mt-3 grid grid-cols-1 border border-line sm:grid-cols-2 lg:grid-cols-4">
+          <dl className="mt-3 grid grid-cols-1 overflow-hidden rounded-lg border border-line sm:grid-cols-2 lg:grid-cols-4">
             {CAN.map(([k, v]) => (
               <div key={k} className="border-b border-line p-2 last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-r lg:border-b-0 lg:last:border-r-0">
                 <dt className="text-body text-ink">{k}</dt>
@@ -68,7 +68,7 @@ export default function LicensePage() {
             <p className="text-body lg:col-span-5">
               The MIT licence asks that its notice stays with the code. Each file you get from AsciiUI has a two-line comment at the top that names it and its licence: leave that comment in the file and you are done. It never shows on your page.
             </p>
-            <pre className="overflow-auto border border-line bg-stage p-2 font-mono text-[12px] leading-[1.6] whitespace-pre text-ink [font-variant-ligatures:none] lg:col-span-7">
+            <pre className="overflow-auto rounded-md border border-line bg-stage p-2 font-mono text-[12px] leading-[1.6] whitespace-pre text-ink [font-variant-ligatures:none] lg:col-span-7">
               {"// AsciiUI · Box card · https://asciiui.site/components/box-card\n// MIT licence. Free for personal and commercial use. No credit needed."}
             </pre>
           </div>
@@ -79,7 +79,7 @@ export default function LicensePage() {
 
         <div className="mt-6">
           <SectionRail index="03" title="Other people's work in AsciiUI" meta={`${THIRD.length} licences`} />
-          <ul className="mt-3 border border-line">
+          <ul className="mt-3 overflow-hidden rounded-lg border border-line">
             {THIRD.map((t) => (
               <li key={t.name} className="grid grid-cols-1 gap-1 border-b border-line p-2 last:border-b-0 sm:grid-cols-12 sm:gap-3">
                 <span className="text-body text-ink sm:col-span-3">{t.name}</span>
@@ -97,7 +97,7 @@ export default function LicensePage() {
 
         <div className="mt-6">
           <SectionRail index="04" title="The licence text" />
-          <pre tabIndex={0} className="mt-3 overflow-auto border border-line bg-stage p-2 font-mono text-[12px] leading-[1.6] whitespace-pre-wrap text-ink [font-variant-ligatures:none] focus-visible:outline-offset-[-2px]">
+          <pre tabIndex={0} className="mt-3 overflow-auto rounded-md border border-line bg-stage p-2 font-mono text-[12px] leading-[1.6] whitespace-pre-wrap text-ink [font-variant-ligatures:none] focus-visible:outline-offset-[-2px]">
             {MIT}
           </pre>
         </div>

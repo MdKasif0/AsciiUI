@@ -19,7 +19,7 @@ export const RIDGE = [
 /** A window title bar: three dots in a rounded box. */
 function Bar() {
   return (
-    <div className="flex h-[26px] items-center gap-[6px] rounded-[3px] border border-ink/70 px-1">
+    <div className="flex h-[26px] items-center gap-[6px] rounded-xs border border-ink/70 px-1">
       {[0, 1, 2].map((i) => <span key={i} className={`size-[7px] rounded-full ${i === 0 ? "bg-accent" : "bg-ink"}`} />)}
     </div>
   );
@@ -27,7 +27,7 @@ function Bar() {
 
 /** A dashed tile holding one small sign. */
 function Tile({ children }: { children: ReactNode }) {
-  return <div className="grid h-[52px] place-items-center rounded-[2px] border border-dashed border-ink/60 text-[14px] text-ink">{children}</div>;
+  return <div className="grid h-[52px] place-items-center rounded-xs border border-dashed border-ink/60 text-[14px] text-ink">{children}</div>;
 }
 
 const icon = "size-[22px]";
@@ -56,12 +56,12 @@ function CopyArt() {
     <div className="relative px-2 pt-2 pb-[12px] text-[14px] leading-[1.5] text-ink">
       <p>&gt; prompt</p>
       <p className="pl-[2ch]">Add the ASCII component…</p>
-      <div className="mt-1 rounded-[2px] border border-dashed border-ink/60 px-1 py-[4px]">
+      <div className="mt-1 rounded-xs border border-dashed border-ink/60 px-1 py-[4px]">
         <p>&lt;source&gt;</p>
         <p className="overflow-hidden whitespace-nowrap text-ink-2">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</p>
         <p>&lt;/source&gt;</p>
       </div>
-      <span className="absolute -right-[12px] -bottom-[16px] inline-flex items-center gap-[8px] rounded-[3px] bg-accent px-1 py-[3px] text-[13px] font-medium text-stage">
+      <span className="absolute -right-[12px] -bottom-[16px] inline-flex items-center gap-[8px] rounded-xs bg-accent px-1 py-[3px] text-[13px] font-medium text-stage">
         [ Copied ✓ ]
       </span>
     </div>
@@ -127,12 +127,12 @@ export function HowItWorks({ components, animations }: { components: number; ani
           {STEPS.map(({ n, word, title, text, Art }, i) => (
             <li key={n} className={cn("contents")}>
               {i > 0 && <span aria-hidden="true" className="hidden place-self-center text-[22px] text-ink lg:block">→</span>}
-              <div className="flex flex-col rounded-[10px] border border-ink/60 p-2 sm:p-3">
+              <div className="flex flex-col rounded-lg border border-ink/60 p-2 sm:p-3">
                 <div className="flex items-center justify-between text-[15px] font-medium text-ink sm:text-[16px]">
                   <span className="nums inline-flex items-center gap-[12px]"><span aria-hidden="true">[</span>{n}<span aria-hidden="true">]</span></span>
                   <span aria-hidden="true" className="tracking-[0.04em]">{word}</span>
                 </div>
-                <div aria-hidden="true" inert className="mt-2 rounded-[2px] border border-dashed border-ink/60 p-1 sm:p-2">
+                <div aria-hidden="true" inert className="mt-2 rounded-xs border border-dashed border-ink/60 p-1 sm:p-2">
                   <Bar />
                   <Art />
                 </div>
@@ -143,7 +143,7 @@ export function HowItWorks({ components, animations }: { components: number; ani
           ))}
         </ol>
 
-        <ul className="mt-5 grid grid-cols-2 items-center gap-y-2 rounded-[10px] border border-ink/60 px-2 py-2 sm:px-3 md:grid-cols-[auto_repeat(4,minmax(0,1fr))] md:py-3">
+        <ul className="mt-5 grid grid-cols-2 items-center gap-y-2 rounded-lg border border-ink/60 px-2 py-2 sm:px-3 md:grid-cols-[auto_repeat(4,minmax(0,1fr))] md:py-3">
           <li aria-hidden="true" className="hidden text-[18px] font-medium text-ink md:block md:pr-3">&gt;_</li>
           {STRIP.map((s) => (
             <li key={s.label} className="flex items-center gap-2 text-[14px] text-ink sm:text-[16px] md:justify-center md:border-l md:border-ink/40">

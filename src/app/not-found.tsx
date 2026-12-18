@@ -18,7 +18,7 @@ export default function NotFoundPage() {
           <span>Error</span>
           <span className="nums text-accent">404</span>
         </div>
-        <div className="relative mt-6 flex justify-center border border-line bg-stage px-2 py-8 sm:mt-8 sm:py-12">
+        <div className="relative mt-6 flex justify-center rounded-lg border border-line bg-stage px-2 py-8 sm:mt-8 sm:py-12">
           <CropMarks />
           {/* Font size keeps the 34-cell numerals inside a 375px screen. */}
           <div className="text-[clamp(9px,3.6vw,18px)]">

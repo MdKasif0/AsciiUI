@@ -3,6 +3,40 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-19 — Cabin sunset
+
+- A new hero background, Cabin sunset: mountains, pines and a log cabin drawn in pale line glyphs, with a striped
+  gold sun setting into the valley between the peaks. Clouds of dots drift, smoke curls from the chimney, the
+  windows flicker with firelight, a few birds cross the sun and its reflection shimmers on the lake. Your pointer
+  sends ripples across the water and the smoke leans towards it. Props for the clouds, the smoke, the birds and the
+  sun's colour; it loops every 24 seconds.
+
+## 2026-12-19 — Rounded corners everywhere
+
+- Every box on the site has rounded corners now, from one scale: 8px buttons, inputs and filter chips, 12px code
+  blocks and small panels, 16px cards, windows and dialogs, 24px for the large framed sections, and pill-shaped
+  tags. The component and animation cards each have their own rounded border, with a gap between them, and a
+  window inside a card steps down one size so the curves stay concentric. Switches made of joined buttons
+  (Black / White / Checkerboard, npm / pnpm) round only their outer ends. The components and pieces you copy are
+  unchanged.
+- The block-letter masthead on the home page and in the footer is the new logo now, in the same dashed frame and
+  corner marks.
+- The home page's Live Preview shows Meadow hero, Firefly field, Galleon hero, Ink hero and Job queue: three
+  templates running in the window, the animation and the component, each with its own line and a link to its page.
+- A new footer: the brand line and three link columns over a hairline with the colophon and Back to top, then the
+  logo printed in halftone dots across the full width, cropped by the bottom edge. The yellow prompt and i's stay
+  yellow; move across it and the dots part around the pointer and warm to yellow, click and a ring runs through
+  them. It is still under reduced motion and draws nothing while nothing moves.
+- A new Privacy page: the answer up front in four facts (no cookies, no accounts, the 8 kinds of click counted, six
+  months kept), an On this page index, the events in a proper table, what is never collected as its own cards, a
+  last-updated date and a way to ask on GitHub. It now says the site is hosted on Netlify, which it is; it said
+  Cloudflare before.
+
+## 2026-12-19 — A favicon from the new logo
+
+- The favicon is the new logo's A: off-white on black, with the yellow prompt and the cursor cut through it, drawn a
+  little bolder so it still reads at 16 px.
+
 ## 2026-12-19 — Template previews show on the live site
 
 - The template previews were blank on asciiui.site: every page was sent with `X-Frame-Options: DENY`, which also

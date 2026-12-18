@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { ArtPreview } from "@/components/library/ArtPreview";
 import { CopyButton } from "@/components/CopyButton";
-import { Button } from "@/components/ui/Button";
+import { Button, segment } from "@/components/ui/Button";
 import { CropMarks } from "@/components/editorial/Editorial";
 import { cn } from "@/lib/cn";
 import { BackgroundSwitch, stageStyle, type StageBg } from "@/components/StageBackground";
@@ -55,7 +55,7 @@ export function Playground({ slug, name, animated, interactive, cols, rows, clas
   const art = useRef<HTMLDivElement>(null);
 
   return (
-    <section aria-label={`${name} preview`} className={cn("relative border border-line bg-panel", className)}>
+    <section aria-label={`${name} preview`} className={cn("relative overflow-hidden rounded-lg border border-line bg-panel", className)}>
       <CropMarks />
       <div className="label flex h-5 items-center justify-between gap-2 border-b border-line px-2 text-ink-2">
         <span className="flex items-center gap-1">
@@ -85,7 +85,7 @@ export function Playground({ slug, name, animated, interactive, cols, rows, clas
             </Button>
             <div role="group" aria-label="Speed" className="flex">
               {SPEEDS.map((s) => (
-                <Button key={s} size="sm" active={speed === s} aria-pressed={speed === s} onClick={() => setSpeed(s)} className="-ml-px first:ml-0">
+                <Button key={s} size="sm" active={speed === s} aria-pressed={speed === s} onClick={() => setSpeed(s)} className={segment}>
                   {s}x
                 </Button>
               ))}

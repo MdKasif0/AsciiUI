@@ -33,7 +33,7 @@ export function TemplateFrame({ slug, title, still = false, className }: { slug:
   const src = `/templates/${slug}/preview/${still ? "?still=1" : ""}`;
 
   return (
-    <div className={cn("overflow-hidden rounded-[8px] border border-line bg-panel", className)}>
+    <div className={cn("overflow-hidden rounded-lg border border-line bg-panel", className)}>
       {!still && (
         <div className="flex h-5 items-center gap-2 border-b border-line px-2">
           <span aria-hidden="true" className="flex gap-[6px]">
@@ -45,7 +45,7 @@ export function TemplateFrame({ slug, title, still = false, className }: { slug:
           <div role="group" aria-label="Preview size" className="flex">
             {(Object.keys(DEVICES) as Device[]).map((k, i) => (
               <button key={k} type="button" aria-pressed={k === device} onClick={() => setDevice(k)}
-                className={cn("h-3 border px-1 text-[13px] transition-colors duration-150", k === device ? "border-accent bg-accent text-stage" : "border-line text-ink-2 hover:text-ink", i > 0 && "-ml-px")}>
+                className={cn("h-3 border px-1 text-[13px] transition-colors duration-150 first:rounded-l-sm last:rounded-r-sm", k === device ? "border-accent bg-accent text-stage" : "border-line text-ink-2 hover:text-ink", i > 0 && "-ml-px")}>
                 {DEVICES[k].label}
               </button>
             ))}
@@ -54,7 +54,7 @@ export function TemplateFrame({ slug, title, still = false, className }: { slug:
       )}
       <div ref={box} className="relative w-full overflow-hidden bg-stage" style={{ height: scale ? d.height * scale + (device === "phone" ? 32 : 0) : undefined, aspectRatio: scale ? undefined : `${d.width} / ${d.height}` }}>
         {scale > 0 && (
-          <div className={cn(device === "phone" && "absolute top-2 left-1/2 overflow-hidden rounded-[18px] border border-line")} style={device === "phone" ? { width: d.width * scale, height: d.height * scale, transform: "translateX(-50%)" } : undefined}>
+          <div className={cn(device === "phone" && "absolute top-2 left-1/2 overflow-hidden rounded-xl border border-line")} style={device === "phone" ? { width: d.width * scale, height: d.height * scale, transform: "translateX(-50%)" } : undefined}>
             <iframe
               key={device}
               src={src}

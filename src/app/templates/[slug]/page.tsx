@@ -61,13 +61,13 @@ export default async function TemplatePage({ params }: PageProps<"/templates/[sl
         piece={{ name: piece.name, href: `/animations/${t.piece}/` }}
         aside={
           <div className="flex flex-col gap-3">
-            <section aria-labelledby="inside" className="border border-line bg-panel p-2">
+            <section aria-labelledby="inside" className="rounded-lg border border-line bg-panel p-2">
               <h2 id="inside" className="text-[15px] font-medium">What&apos;s in it</h2>
               <ul className="mt-1 flex flex-col gap-[6px] text-[14px] text-ink-2">
                 {t.parts.map((p) => <li key={p} className="flex gap-1"><span aria-hidden="true" className="text-accent">›</span>{p}</li>)}
               </ul>
             </section>
-            <section aria-labelledby="files" className="border border-line bg-panel p-2">
+            <section aria-labelledby="files" className="rounded-lg border border-line bg-panel p-2">
               <h2 id="files" className="text-[15px] font-medium">{files.length} files, React only</h2>
               <ul className="mt-1 flex flex-col gap-[6px] font-mono text-[12px]">
                 {files.map((f) => (

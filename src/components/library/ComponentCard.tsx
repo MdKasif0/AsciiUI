@@ -19,19 +19,19 @@ type ComponentCardProps = {
 
 /**
  * A catalogue entry: number and category, a live preview, then the name and
- * "Copy prompt". Made for hairline grids (`HairlineGrid`): no border of its own.
+ * "Copy prompt", in its own rounded border, for a card grid.
  * The name link stretches over the whole card; the copy button sits above it.
  */
 export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2", size = "default", className }: ComponentCardProps) {
   const no = catalogueNo(META.findIndex((m) => m.slug === meta.slug));
   const feature = size === "feature";
   return (
-    <article className={cn("@container group relative flex h-full min-w-0 flex-col bg-stage transition-colors duration-150 hover:bg-panel has-[a:active]:bg-panel", className)}>
+    <article className={cn("@container group relative flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-stage transition-colors duration-150 hover:border-ink-2 hover:bg-panel has-[a:active]:bg-panel", className)}>
       <div className="label flex items-center justify-between gap-1 px-2 pt-2 text-ink-2">
         <span className="nums">No. {no}</span>
         <span className="flex min-w-0 items-center gap-1">
-          {isNew("component", meta.slug) && <span className="shrink-0 border border-line px-[6px] text-[11px] leading-[18px] text-ink">New</span>}
-          {isPopular("component", meta.slug) && <span className="shrink-0 border border-line px-[6px] text-[11px] leading-[18px]">Popular</span>}
+          {isNew("component", meta.slug) && <span className="shrink-0 rounded-full border border-line px-[8px] text-[11px] leading-[18px] text-ink">New</span>}
+          {isPopular("component", meta.slug) && <span className="shrink-0 rounded-full border border-line px-[8px] text-[11px] leading-[18px]">Popular</span>}
           <span className="truncate">{CATEGORIES[meta.category]}</span>
         </span>
       </div>
@@ -47,7 +47,7 @@ export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2", size
         <Heading className={cn("min-w-0 leading-tight tracking-tight text-balance", feature ? "text-[clamp(22px,2.4vw,32px)]" : "text-[20px]")}>
           <Link
             href={`/components/${meta.slug}/`}
-            className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-1 focus-visible:after:outline-offset-[-1px] focus-visible:after:outline-ink"
+            className="after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline focus-visible:after:outline-1 focus-visible:after:rounded-lg focus-visible:after:outline-offset-[-1px] focus-visible:after:outline-ink"
           >
             {meta.name}
           </Link>
@@ -58,13 +58,4 @@ export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2", size
       </div>
     </article>
   );
-}
-
-/**
- * A list laid out on 1px hairlines, like a catalogue table. Each cell draws its
- * right and bottom rule and the list draws the top and left, so a short last
- * row simply ends instead of leaving filled gaps.
- */
-export function hairlineGrid(className?: string) {
-  return cn("grid border-t border-l border-line [&>li]:border-r [&>li]:border-b [&>li]:border-line", className);
 }

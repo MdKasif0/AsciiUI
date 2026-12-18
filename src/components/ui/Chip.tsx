@@ -2,7 +2,7 @@ import type { ButtonHTMLAttributes, HTMLAttributes } from "react";
 import { cn } from "@/lib/cn";
 
 const base =
-  "inline-flex h-3 items-center border px-1 text-[13px] whitespace-nowrap transition-colors duration-150";
+  "inline-flex h-3 items-center rounded-full border px-[10px] text-[13px] whitespace-nowrap transition-colors duration-150";
 
 const idle = "border-line text-ink-2";
 const selectedStyles = "border-accent bg-accent text-stage";

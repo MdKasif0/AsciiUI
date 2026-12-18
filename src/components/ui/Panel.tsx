@@ -13,7 +13,7 @@ export type PanelProps = Omit<HTMLAttributes<HTMLElement>, "title"> & {
 /** Surface with a 1px border and an optional titled header bar. */
 export function Panel({ title, actions, flush = false, className, children, ...props }: PanelProps) {
   return (
-    <section className={cn("border border-line bg-panel", className)} {...props}>
+    <section className={cn("overflow-hidden rounded-lg border border-line bg-panel", className)} {...props}>
       {(title || actions) && (
         <header className="flex min-h-5 items-center justify-between gap-2 border-b border-line px-2">
           {title ? <h3 className="label text-ink-2">{title}</h3> : <span />}

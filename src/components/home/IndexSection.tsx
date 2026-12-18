@@ -21,14 +21,14 @@ const SIGNS: Record<AsciiCategory | "all", ReactNode> = {
       <span className="absolute bottom-[2px] left-[30px] text-[18px]">A</span>
     </span>
   ),
-  buttons: <span className="rounded-[4px] border border-current px-[8px] py-[2px] font-mono text-[15px] leading-none whitespace-nowrap">[ OK ]</span>,
+  buttons: <span className="rounded-sm border border-current px-[8px] py-[2px] font-mono text-[15px] leading-none whitespace-nowrap">[ OK ]</span>,
   cards: svg(<><rect x="8" y="5" width="26" height="17" rx="2" /><rect x="14" y="11" width="28" height="17" rx="2" fill="var(--stage)" /></>),
   dividers: svg(<><path d="M1 16h13M34 16h13" strokeDasharray="3 2.5" /><circle cx="18.5" cy="10.5" r="3" /><circle cx="18.5" cy="21.5" r="3" /><path d="M21 12.3 31 21M21 19.7 31 11" /></>),
-  empty: <span className="rounded-[4px] border border-dashed border-current px-[12px] py-[4px] font-mono text-[14px] leading-none">…</span>,
+  empty: <span className="rounded-sm border border-dashed border-current px-[12px] py-[4px] font-mono text-[14px] leading-none">…</span>,
   data: svg(<><rect x="9" y="20" width="6" height="8" /><rect x="17" y="15" width="6" height="13" /><rect x="25" y="9" width="6" height="19" /><rect x="33" y="3" width="6" height="25" /></>, true),
   live: svg(<path d="M4 16h.01M9 13v6M14 10v12M19 5v22M24 9v14M29 3v26M34 8v16M39 12v8M44 16h.01" />),
   explain: svg(<><rect x="18" y="3" width="12" height="8" rx="1.5" /><rect x="5" y="21" width="12" height="8" rx="1.5" /><rect x="31" y="21" width="12" height="8" rx="1.5" /><path d="M24 11v5M11 21v-5h26v5" /></>),
-  lettering: <span className="rounded-[4px] border border-dashed border-current px-[10px] py-[3px] font-mono text-[18px] leading-none">Aa</span>,
+  lettering: <span className="rounded-sm border border-dashed border-current px-[10px] py-[3px] font-mono text-[18px] leading-none">Aa</span>,
   interface: svg(<path d="M7 9a2 2 0 0 1 2-2h9l4 4h17a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2z" />),
   all: svg(<><path d="M24 4 41 11l-17 7-17-7z" /><path d="M7 16.5l17 7 17-7" /><path d="M7 22l17 7 17-7" /></>),
 };
@@ -48,7 +48,7 @@ function Row({ href, no, sign, title, note, count }: { href: string; no: string;
     <li className="min-w-0">
       <Link
         href={href}
-        className="group grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 rounded-[8px] border border-ink/60 px-2 py-[14px] transition-colors duration-150 hover:bg-panel active:bg-panel sm:grid-cols-[4ch_72px_1px_minmax(0,1fr)_auto] sm:gap-x-3 sm:px-3"
+        className="group grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 rounded-lg border border-ink/60 px-2 py-[14px] transition-colors duration-150 hover:bg-panel active:bg-panel sm:grid-cols-[4ch_72px_1px_minmax(0,1fr)_auto] sm:gap-x-3 sm:px-3"
       >
         <span className="nums text-[15px] text-accent sm:text-[17px]">[{no}]</span>
         <span aria-hidden="true" className="hidden place-items-center text-ink sm:grid">{sign}</span>
