@@ -2,9 +2,11 @@
 # A path on its own line, then indented "Name: value" lines; * matches the rest of a path. Every matching block applies.
 # Cache-Control is set by exactly one block per path, so values never get joined.
 
-# Everything: no framing, no MIME sniffing, a sane referrer.
+# Everything: framed only by AsciiUI itself (the template pages show /templates/<slug>/preview/ in an iframe), no MIME
+# sniffing, a sane referrer. frame-ancestors is what browsers read; X-Frame-Options covers older ones.
 /*
-  X-Frame-Options: DENY
+  Content-Security-Policy: frame-ancestors 'self'
+  X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
