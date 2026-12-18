@@ -30,7 +30,7 @@ export function LibraryHero({ crumb, title, lede, actions, stats, install, featu
             <li aria-current="page" className="text-ink">{crumb}</li>
           </ol>
         </nav>
-        <h1 className="mt-3 text-[clamp(44px,5.6vw,80px)] leading-[0.98] font-medium tracking-[-0.03em] text-balance">{title}</h1>
+        <h1 className="heading mt-3 text-[clamp(44px,5.6vw,80px)] leading-[0.98] text-balance">{title}</h1>
         <p className="mt-3 max-w-[46ch] text-lede text-ink-2">{lede}</p>
         <div className="mt-4 flex flex-wrap gap-1">{actions}</div>
         <dl className="mt-5 mb-4 grid max-w-[460px] grid-cols-4 gap-x-2">
@@ -66,8 +66,8 @@ export function SectionHead({ index, id, title, note, count, action }: {
   return (
     <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-2">
       <div className="min-w-0">
-        <h2 id={id} className="flex items-baseline gap-2 text-title font-medium">
-          <span aria-hidden="true" className="nums text-[15px] font-normal tracking-normal text-ink-2">{String(index).padStart(2, "0")}</span>
+        <h2 id={id} className="heading flex items-baseline gap-2 text-title">
+          <span aria-hidden="true" className="nums font-sans text-[15px] font-normal tracking-normal text-ink-2">{String(index).padStart(2, "0")}</span>
           {title}
         </h2>
         {note && <p className="mt-1 text-[15px] text-ink-2 sm:pl-[calc(2ch+16px)]">{note}</p>}

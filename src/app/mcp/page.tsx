@@ -44,7 +44,7 @@ export default function McpPage() {
         </div>
         <div className="grid grid-cols-1 gap-4 pt-4 lg:grid-cols-12 lg:gap-3">
           <div className="lg:col-span-7">
-            <h1 className="text-title text-balance">Ask for it, and your AI tool installs it.</h1>
+            <h1 className="heading text-title text-balance">Ask for it, and your AI tool installs it.</h1>
             <p className="mt-2 max-w-[56ch] text-lede text-ink-2">
               Add the AsciiUI server once. Then say &ldquo;add an ASCII loader to my hero&rdquo;: it finds a piece, writes the files and places it.
             </p>

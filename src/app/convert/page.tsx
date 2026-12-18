@@ -39,14 +39,14 @@ export default function ConvertPage() {
   const jsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return (
     <article className="mx-auto max-w-[1440px] px-2 pt-4 pb-10 font-ui text-ink sm:px-3 sm:pt-6">
-      <h1 className="text-[clamp(32px,4vw,52px)] leading-[1.05] font-medium tracking-[-0.02em]">Image to ASCII art converter</h1>
+      <h1 className="heading text-[clamp(32px,4vw,52px)] leading-[1.05]">Image to ASCII art converter</h1>
       <p className="mt-1 max-w-[70ch] text-[16px] leading-relaxed text-ink-2">
         Turn a picture or a short video into ASCII art, live, in ten glyph styles. It runs in your browser, so your file stays on your device. Then save it, copy it as text, or put it on your site as an <Link href={`/animations/${slug}/`} className="text-ink underline underline-offset-2">ASCII video</Link> piece.
       </p>
       <Studio entry={{ meta: readPieceMeta(slug), defaults: readPieceDefaults(slug) }} component={component} files={files} convert={{ samples: SAMPLES }} />
 
       <section aria-labelledby="how" className="mt-8 border-t border-line pt-4">
-        <h2 id="how" className="text-[20px] font-medium">How to turn an image into ASCII art</h2>
+        <h2 id="how" className="heading text-[20px]">How to turn an image into ASCII art</h2>
         <ol className="mt-2 grid gap-2 sm:grid-cols-3">
           {STEPS.map(([title, text], i) => (
             <li key={title} className="border border-line bg-panel p-2">
@@ -59,7 +59,7 @@ export default function ConvertPage() {
       </section>
 
       <section aria-labelledby="faq" className="mt-8 border-t border-line pt-4">
-        <h2 id="faq" className="text-[20px] font-medium">Questions</h2>
+        <h2 id="faq" className="heading text-[20px]">Questions</h2>
         <dl className="mt-2 grid max-w-[80ch] gap-3">
           {FAQ.map(([q, a]) => (
             <div key={q}>

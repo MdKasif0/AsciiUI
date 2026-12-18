@@ -55,12 +55,12 @@ export default async function AnimationPage({ params }: PageProps<"/animations/[
         <span aria-hidden> / </span>
         <span>{meta.job}</span>
       </nav>
-      <h1 className="mt-1 text-[clamp(32px,4vw,52px)] leading-[1.05] font-medium tracking-[-0.02em]">{meta.name}</h1>
+      <h1 className="heading mt-1 text-[clamp(32px,4vw,52px)] leading-[1.05]">{meta.name}</h1>
       <LicenseLine kind="animation" slug={slug} className="mt-1" />
       <p className="mt-1 max-w-[70ch] text-[16px] leading-relaxed text-ink-2">{meta.description}</p>
       <Studio entry={{ meta, defaults: readPieceDefaults(slug) }} component={component} files={files} />
       <nav aria-label="More animations" className="mt-8 border-t border-line pt-4">
-        <h2 className="text-[20px] font-medium">More for {meta.job.toLowerCase()}</h2>
+        <h2 className="heading text-[20px]">More for {meta.job.toLowerCase()}</h2>
         <div className="mt-2 grid gap-2 sm:grid-cols-3">{related.map((m) => <div key={m.slug}>{link(m, m.use)}</div>)}</div>
         <div className="mt-4 grid grid-cols-2 gap-2">
           {link(prev, "Previous")}

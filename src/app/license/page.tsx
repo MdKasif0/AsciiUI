@@ -24,6 +24,7 @@ const CAN: [string, string][] = [
 const THIRD: { name: string; what: string; licence: string; href: string }[] = [
   { name: "JetBrains Mono", what: "The font the ASCII art and code are drawn in, on this site and in the script tag's optional font file.", licence: "SIL Open Font License 1.1", href: "https://github.com/JetBrains/JetBrainsMono/blob/master/OFL.txt" },
   { name: "Instrument Sans", what: "The font for this site's interface text. It is not part of anything you copy or install.", licence: "SIL Open Font License 1.1", href: "https://github.com/Instrument/instrument-sans/blob/main/OFL.txt" },
+  { name: "VT323", what: "The font for this site's headings. It is not part of anything you copy or install.", licence: "SIL Open Font License 1.1", href: "https://github.com/google/fonts/blob/main/ofl/vt323/OFL.txt" },
   { name: "Preact", what: "Bundled into the script tag (asciiui.site/v1) so pieces run without React. Not part of the React files.", licence: "MIT", href: "https://github.com/preactjs/preact/blob/main/LICENSE" },
   { name: "MCP SDK and Zod", what: "Dependencies of the asciiui-mcp package, installed by npm when you run it.", licence: "MIT", href: "https://github.com/modelcontextprotocol/typescript-sdk/blob/main/LICENSE" },
 ];
@@ -39,7 +40,7 @@ export default function LicensePage() {
         </div>
         <div className="grid grid-cols-1 gap-4 pt-4 lg:grid-cols-12 lg:gap-3">
           <div className="lg:col-span-7">
-            <h1 className="text-title text-balance">{LICENSE_SENTENCE}</h1>
+            <h1 className="heading text-title text-balance">{LICENSE_SENTENCE}</h1>
             <p className="mt-2 max-w-[56ch] text-lede text-ink-2">
               Every component and animation on AsciiUI, and the engine they run on, is under the MIT licence. Copy it, install it, change it and ship it.
             </p>

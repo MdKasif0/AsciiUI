@@ -16,9 +16,9 @@ their AI coding tool, and gets that exact component in their own website.
   script). Headers in `public/_headers`, redirects in `public/_redirects` (Cloudflare
   syntax: no trailing `!`). `pnpm run deploy` builds and deploys; `.github/workflows/
   deploy.yml` deploys every push to main. `DEPLOY.md` has the one-time manual steps.
-- Fonts: JetBrains Mono variable (ASCII art and code) and Instrument Sans
-  variable (everything else), both self-hosted via `next/font/local` from
-  `src/fonts/`, each with its `OFL.txt`. Never switch JetBrains Mono to the
+- Fonts: JetBrains Mono variable (ASCII art and code), VT323 (headings) and
+  Instrument Sans variable (everything else), all self-hosted via `next/font/local`
+  from `src/fonts/`, each with its `OFL.txt`. Never switch JetBrains Mono to the
   Google Fonts version: its subsets can drop box-drawing characters and break
   alignment.
 
@@ -62,7 +62,7 @@ their AI coding tool, and gets that exact component in their own website.
 
 One design system for the whole site: home, Components, Animations, the 404.
 There is no older system left; don't bring one back (no amber, no mono
-interface text, no uppercase labels).
+interface text other than VT323 headings, no uppercase labels).
 
 - Mood: calm and editorial. The pieces are the show; the page around them is
   quiet. Not a neon hacker theme.
@@ -75,11 +75,25 @@ interface text, no uppercase labels).
   (buttons, chips, filters, tabs, menu rows) inverts to `--ink` on `--stage`.
   Copy success is a check mark and the word: "✓ Copied", never a colour.
 - Square corners, 1px `--line` borders, no shadows, no gradients.
-- Type: JetBrains Mono only inside ASCII art and code blocks. All interface
-  text (navigation, labels, body, buttons, headings) is Instrument Sans.
+- Type: JetBrains Mono only inside ASCII art and code blocks. Page titles and
+  section headings are VT323, through the `heading` utility (one weight, no
+  tracking, drawn at 125% so it matches the sizes around it); small headings that
+  act as labels or card names (15px and under) stay Instrument Sans. All other
+  interface text (navigation, labels, body, buttons) is Instrument Sans.
   Sentence case everywhere. No all-caps labels, no wide tracking on labels, no
   "→" after link text. Instrument Sans has weights 400 to 700: don't ask for
   thin or light.
+- The terminal frame (owner's mockup, 2026-12-18): the site header and the home
+  hero speak in JetBrains Mono, as a terminal. Header links and the hero's buttons
+  sit in square brackets (`[ Components (50) ]`, the brackets `aria-hidden`), the
+  wordmark has a `>` prompt, and the hero uses the mockup's Title Case labels and
+  "→" on its main button. Only the hero's live preview window (8px) and the Search
+  button (6px) have rounded corners. The home page's animations section under it
+  follows the same frame (a second mockup): an all-caps `[ ANIMATIONS ]` label, four
+  rounded tiles whose counts come from the sources, the live window and the converter card.
+  "How it works" (a third mockup) follows it too: a `[ 01. HOW IT WORKS ]` rail, three
+  rounded step cards with arrows between them, and a facts strip. Everything below that keeps
+  the rules above.
 - Motion: pieces may move; page chrome barely does. Chrome responds to user
   actions and does not decorate. UI transitions under 200ms. Respect
   `prefers-reduced-motion`.
@@ -113,11 +127,18 @@ interface text, no uppercase labels).
 
 ## Layout of the code
 
-- `src/app/layout.tsx` — root layout: header (wordmark, Components, GitHub) and footer
+- `src/app/layout.tsx` — root layout: header (`SiteHeader`: prompt and wordmark, bracketed Components, Animations, GitHub, Search) and footer
 - `src/components/ui/` — reusable `Button`, `Chip`, `Panel`
-- `src/app/page.tsx` — home page (the block-letter masthead, no background behind it);
-  `src/components/home/` holds its diagrams,
-  the rotating `HeroSpecimen` (pauses on hover, focus, button and reduced motion) and
+- `src/app/page.tsx` — home page. The hero: an index strip, the block-letter masthead in a
+  dashed frame with corner brackets, a `>` prompt headline in VT323 with a cursor, two
+  bracketed buttons, and a facts row whose counts come from the sources (a dot field sits
+  only in the margins, `.hero-dots`). `src/components/home/` holds `HowItWorks` (three step
+  cards whose window drawings are HTML, decorative and inert, and a facts strip),
+  `HeroSpecimen` (the "Live Preview" window: one real component per category, a menu of
+  those categories with their real notes; pauses on hover, focus, button and reduced motion),
+  `LiveAnimation` (the animations section's window: Medusa with its own play bar, clock and
+  Pause button; `.own-controls` hides the stage's copies, and it starts paused under reduced
+  motion) and
   `PromptLines` (a prompt with CSS line numbers, so copying never picks them up)
 - `src/app/not-found.tsx`, `sitemap.ts`, `robots.ts`, `icon.svg` — 404, SEO files and
   favicon, all built statically. The social image is `src/app/og/opengraph-image.tsx`;

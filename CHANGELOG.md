@@ -3,6 +3,21 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-18 — A terminal front page
+
+- **Home.** A new hero: the masthead in a dashed frame, a prompt-style headline, and a
+  live preview window that runs a real component from each of five categories, with a
+  menu to switch between them. A facts row underneath gives the counts.
+- **Animations on the home page.** Medusa now runs in a window with its own clock and
+  Pause button, beside four ways in (loaders, backgrounds, components, animations, each
+  with its real count) and a card for the image to ASCII converter.
+- **How it works.** Three cards with a drawn window each (the library, the copied prompt,
+  your AI tool adding the file) and arrows between them, then a facts strip.
+- **Header.** Mono, with bracketed links and a `>` prompt before the wordmark.
+- **Headings.** Page titles and section headings are set in VT323, a pixel terminal face,
+  self-hosted like the other fonts. Body text, labels and card names stay in Instrument
+  Sans. Nothing you copy or install changes.
+
 ## 2026-12-18 — A finer finish
 
 - **Components.** 21 of the 25 basic components lose their heavy ░▒▓ fills for hairlines
