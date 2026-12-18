@@ -93,7 +93,8 @@ other than VT323 headings, no uppercase labels).
 - The terminal frame (owner's mockup, 2026-12-18): the site header and the home
   hero speak in JetBrains Mono, as a terminal. Header links and the hero's buttons
   sit in square brackets (`[ Components (50) ]`, the brackets `aria-hidden`), the
-  wordmark has a `>` prompt, and the hero uses the mockup's Title Case labels and
+  logo is `src/components/Logo.tsx` (the owner's design, 2026-12-19: heavy letters, a yellow `>` and a
+  blinking `_` cut into the A, braces in the c, yellow dots on the i's, a dashed box in the U), and the hero uses the mockup's Title Case labels and
   "→" on its main button. Only the hero's live preview window (8px) and the Search
   button (6px) have rounded corners. The home page's animations section under it
   follows the same frame (a second mockup): an all-caps `[ ANIMATIONS ]` label, four
@@ -145,7 +146,7 @@ other than VT323 headings, no uppercase labels).
 
 ## Layout of the code
 
-- `src/app/layout.tsx` — root layout: header (`SiteHeader`: prompt and wordmark, bracketed Components, Animations, GitHub, Search) and footer
+- `src/app/layout.tsx` — root layout: header (`SiteHeader`: the logo, bracketed Components, Animations, Templates, GitHub, Search) and footer
 - `src/components/ui/` — reusable `Button`, `Chip`, `Panel`
 - `src/app/page.tsx` — home page. The hero: an index strip, the block-letter masthead in a
   dashed frame with corner brackets, a `>` prompt headline in VT323 with a cursor, two
@@ -242,6 +243,18 @@ other than VT323 headings, no uppercase labels).
   last git tag.
 - `scripts/new.ts` — `pnpm new:piece` and `pnpm new:component`: a file from `templates/` with its licence header,
   registered in every list above. Keep it working when those lists change shape. `CONTRIBUTING.md` is the guide.
+- Templates (`/templates/`): whole sections of a page (a hero, for now) over a piece. One file each in
+  `src/animations/templates/<slug>.tsx`, importing its piece from `../pieces/` (so users get `ascii/templates`,
+  `ascii/pieces`, `ascii/runtime`), React only, its CSS in a `<style>` tag with prefixed classes, every word a prop,
+  colours as CSS variables. A placeholder brand ("Acme"), never a real company's name or logo. Listed in
+  `src/lib/templates.ts` (pure data) and `src/animations/templates/index.ts` (components for the preview page).
+  `/templates/<slug>/preview/` is the template alone (noindex; the site's header and footer hide there), shown in
+  an iframe at desktop and phone widths (`TemplateFrame`). The prompt is `src/lib/template-prompt.ts` with the files
+  from `src/lib/template-files.ts`; `scripts/templates.ts` (`pnpm templates`, predev and prebuild) writes the zip to
+  `public/templates/` (not committed). check:prompts and the licence-header check cover templates. Each entry
+  in `templates.ts` gives its class prefix, usage example, props, CSS variables and scene props for the prompt and
+  README. Every template takes `scene` (the piece's props); cards load the preview with `?still=1` (`PreviewHost`),
+  which pauses it.
 - `src/app/convert/` — the image to ASCII converter: the animation Studio in convert mode
   (`DropZone.tsx`: drop, paste, samples, the 60 s / 1080p limits) on the ASCII video
   piece. Files stay in the browser. Samples in `public/convert/` are drawn by

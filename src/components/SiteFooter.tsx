@@ -68,6 +68,7 @@ export function SiteFooter() {
                   {label}
                 </Item>
               ))}
+              <Item href="/templates/">Templates</Item>
             </ul>
           </nav>
 

@@ -7,12 +7,14 @@ import { pieceSlugs, readPieceMeta } from "../src/lib/animation-meta.ts";
 import { RUNTIME_ITEMS } from "../src/lib/install.ts";
 import { SITE } from "../src/lib/install.ts";
 import { licenseHeader, withHeader } from "../src/lib/license.ts";
+import { TEMPLATES } from "../src/lib/templates.ts";
 
 /** Every file a user can receive, with the header it should carry. */
 export function headerFiles() {
   return [
     ...META.map((m) => ({ path: `src/ascii/${m.slug}.tsx`, header: licenseHeader(m.name, `${SITE}/components/${m.slug}`) })),
     ...pieceSlugs().map((s) => ({ path: `src/animations/pieces/${s}.tsx`, header: licenseHeader(readPieceMeta(s).name, `${SITE}/animations/${s}`) })),
+    ...TEMPLATES.map((t) => ({ path: `src/animations/templates/${t.slug}.tsx`, header: licenseHeader(t.name, `${SITE}/templates/${t.slug}`) })),
     ...Object.entries(RUNTIME_ITEMS).map(([file, r]) => ({ path: `src/animations/runtime/${file}`, header: licenseHeader(r.title, `${SITE}/animations`) })),
   ];
 }

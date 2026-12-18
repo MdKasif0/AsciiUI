@@ -7,5 +7,5 @@ import credits from "@/data/credits.json";
 export const OWNER = "MdKasif0";
 export const CREDITS = credits as Record<string, string>;
 
-export const madeBy = (kind: "component" | "animation", slug: string) => CREDITS[`${kind}:${slug}`] ?? OWNER;
+export const madeBy = (kind: "component" | "animation" | "template", slug: string) => CREDITS[`${kind}:${slug}`] ?? OWNER;
 export const profileUrl = (handle: string) => `https://github.com/${handle}`;

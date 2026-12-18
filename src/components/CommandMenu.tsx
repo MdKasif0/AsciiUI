@@ -15,6 +15,7 @@ const ITEMS: Item[] = [
   ...(Object.entries(CATEGORIES) as [AsciiCategory, string][]).map(([id, label]) => ({ id: `c-${id}`, label, hint: "Category", href: `/components/?c=${id}`, keywords: "" })),
   { id: "p-components", label: "All components", hint: "Page", href: "/components/", keywords: "library browse" },
   { id: "p-animations", label: "All animations", hint: "Page", href: "/animations/", keywords: "animated pieces studio backgrounds" },
+  { id: "p-templates", label: "All templates", hint: "Page", href: "/templates/", keywords: "hero sections landing page zip" },
   { id: "p-home", label: "Home", hint: "Page", href: "/", keywords: "start" },
 ];
 
@@ -59,10 +60,11 @@ export function CommandMenu({ pieces = [] }: { pieces?: Item[] }) {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
-        className="flex h-5 items-center gap-1 rounded-[6px] border border-ink-2 px-[8px] font-mono text-[12px] sm:px-[12px] text-ink transition-colors duration-150 hover:border-ink hover:bg-panel active:bg-panel sm:text-[14px]"
+        className="flex h-5 items-center gap-1 rounded-[6px] border border-ink-2 px-[10px] font-mono text-[12px] sm:px-[12px] text-ink transition-colors duration-150 hover:border-ink hover:bg-panel active:bg-panel sm:text-[14px]"
       >
         <span aria-hidden="true" className="hidden text-ink-2 sm:inline">[</span>
-        <span>Search</span>
+        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="sm:hidden"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
+        <span className="sr-only sm:not-sr-only">Search</span>
         <kbd className="hidden font-mono text-[13px] sm:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
         <span aria-hidden="true" className="hidden text-ink-2 sm:inline">]</span>
       </button>

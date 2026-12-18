@@ -4,9 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "predev": "node scripts/llms.ts && node scripts/feeds.ts",
+    "predev": "node scripts/llms.ts && node scripts/feeds.ts && node scripts/templates.ts",
     "dev": "next dev",
-    "prebuild": "node scripts/check-posters.ts && node scripts/registry.ts && pnpm registry:build && node scripts/registry.ts --built && node scripts/llms.ts && node scripts/feeds.ts && node scripts/embed.ts && node scripts/check-prompts.ts",
+    "prebuild": "node scripts/check-posters.ts && node scripts/registry.ts && pnpm registry:build && node scripts/registry.ts --built && node scripts/llms.ts && node scripts/feeds.ts && node scripts/templates.ts && node scripts/embed.ts && node scripts/check-prompts.ts",
     "build": "next build && node scripts/postbuild.ts",
     "preview": "node scripts/preview.ts",
     "deploy": "pnpm build && wrangler deploy",
@@ -29,6 +29,7 @@
     "registry:build": "shadcn build",
     "llms": "node scripts/llms.ts",
     "embed": "node scripts/embed.ts",
+    "templates": "node scripts/templates.ts",
     "land:mask": "node scripts/land-mask.ts",
     "mcp:build": "pnpm --filter asciiui-mcp build"
   },

@@ -1,3 +1,4 @@
+import { TEMPLATES } from "@/lib/templates";
 import type { MetadataRoute } from "next";
 import { META } from "@/ascii/meta";
 import { pieceSlugs } from "@/lib/animation-meta";
@@ -6,7 +7,7 @@ import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-/** Home, the library, every component page, the animations, every animation page, the converter and the install guides (trailing slashes match the exported URLs). */
+/** Home, the library, every component page, the animations, every animation page, the templates and every template page, the converter and the install guides (trailing slashes match the exported URLs). */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: `${site.url}/`, changeFrequency: "weekly", priority: 1 },
@@ -14,6 +15,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...META.map((m) => ({ url: `${site.url}/components/${m.slug}/`, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${site.url}/animations/`, changeFrequency: "weekly", priority: 0.9 },
     ...pieceSlugs().map((slug) => ({ url: `${site.url}/animations/${slug}/`, changeFrequency: "monthly" as const, priority: 0.7 })),
+    { url: `${site.url}/templates/`, changeFrequency: "weekly", priority: 0.9 },
+    ...TEMPLATES.map((t) => ({ url: `${site.url}/templates/${t.slug}/`, changeFrequency: "monthly" as const, priority: 0.7 })),
     { url: `${site.url}/install/`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${site.url}/convert/`, changeFrequency: "monthly", priority: 0.8 },
     { url: `${site.url}/license/`, changeFrequency: "yearly", priority: 0.3 },

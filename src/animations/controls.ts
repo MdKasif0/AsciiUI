@@ -294,4 +294,117 @@ export const CONTROLS: Record<string, Control[]> = {
     { key: "scrollLength", kind: "range", min: 0.5, max: 2, step: 0.25, label: "Scroll per stage (screens)" },
     { key: "ink", kind: "colour", label: "Word colour" },
   ],
+  "meadow-wall": [
+    { key: "wind", kind: "range", min: 0, max: 2, step: 0.1, label: "Wind" },
+    { key: "pollen", kind: "range", min: 0, max: 2, step: 0.1, label: "Pollen" },
+    { key: "paperColor", kind: "colour", label: "Paper" },
+    { key: "leftColor", kind: "colour", label: "Left friend" },
+    { key: "middleColor", kind: "colour", label: "Middle friend" },
+    { key: "rightColor", kind: "colour", label: "Right friend" },
+  ],
+  "panda-lake": [
+    { key: "wind", kind: "range", min: 0, max: 2, step: 0.1, label: "Wind" },
+    { key: "petals", kind: "range", min: 0, max: 2, step: 0.1, label: "Petals" },
+    { key: "paperColor", kind: "colour", label: "Paper" },
+  ],
+  "galleon-cove": [
+    { key: "mist", kind: "range", min: 0, max: 2, step: 0.1, label: "Mist" },
+    { key: "fireflies", kind: "range", min: 0, max: 2, step: 0.1, label: "Fireflies" },
+    { key: "skyColor", kind: "colour", label: "Sky" },
+  ],
+  "bloom-branch": [
+    { key: "wind", kind: "range", min: 0, max: 2, step: 0.1, label: "Wind" },
+    { key: "rays", kind: "range", min: 0, max: 2, step: 0.1, label: "Sun rays" },
+    { key: "paperColor", kind: "colour", label: "Paper" },
+  ],
+  "lantern-isle": [
+    { key: "lanterns", kind: "range", min: 0, max: 2, step: 0.1, label: "Lantern glow" },
+    { key: "stars", kind: "range", min: 0, max: 2, step: 0.1, label: "Stars" },
+    { key: "skyColor", kind: "colour", label: "Sky" },
+  ],
+  "redwood-trail": [
+    { key: "rays", kind: "range", min: 0, max: 2, step: 0.1, label: "Sun rays" },
+    { key: "mist", kind: "range", min: 0, max: 2, step: 0.1, label: "Mist" },
+    { key: "shadeColor", kind: "colour", label: "Shade" },
+  ],
+  "snack-podium": [
+    { key: "float", kind: "range", min: 0, max: 2, step: 0.1, label: "Float" },
+    { key: "shine", kind: "range", min: 0, max: 2, step: 0.1, label: "Shine" },
+    { key: "backdropColor", kind: "colour", label: "Backdrop" },
+  ],
+  "reaching-hands": [
+    { key: "spark", kind: "range", min: 0, max: 2, step: 0.1, label: "Spark" },
+    { key: "drift", kind: "range", min: 0, max: 2, step: 0.1, label: "Drift" },
+    { key: "paperColor", kind: "colour", label: "Paper" },
+  ],
+  "glass-torus": [
+    { key: "spin", kind: "range", min: 0, max: 2, step: 0.1, label: "Spin" },
+    { key: "glow", kind: "range", min: 0, max: 2, step: 0.1, label: "Glow" },
+    { key: "paperColor", kind: "colour", label: "Paper" },
+  ],
+  "lotus-camera": [
+    { key: "petals", kind: "range", min: 0, max: 2, step: 0.1, label: "Petals" },
+    { key: "sun", kind: "range", min: 0, max: 2, step: 0.1, label: "Sunlight" },
+    { key: "paperColor", kind: "colour", label: "Paper" },
+  ],
+  "studio-bike": [
+    { key: "spin", kind: "range", min: 0, max: 2, step: 0.1, label: "Wheel spin" },
+    { key: "glow", kind: "range", min: 0, max: 2, step: 0.1, label: "Glow" },
+    { key: "shadeColor", kind: "colour", label: "Shade" },
+  ],
+  "neon-coupe": [
+    { key: "trails", kind: "range", min: 0, max: 2, step: 0.1, label: "Light trails" },
+    { key: "smoke", kind: "range", min: 0, max: 2, step: 0.1, label: "Smoke" },
+    { key: "shadeColor", kind: "colour", label: "Shade" },
+  ],
+  "rocket-launch": [
+    { key: "thrust", kind: "range", min: 0, max: 2, step: 0.1, label: "Thrust" },
+    { key: "smoke", kind: "range", min: 0, max: 2, step: 0.1, label: "Smoke" },
+    { key: "skyColor", kind: "colour", label: "Sky" },
+  ],
+  "soda-splash": [
+    { key: "fizz", kind: "range", min: 0, max: 2, step: 0.1, label: "Fizz" },
+    { key: "splash", kind: "range", min: 0, max: 2, step: 0.1, label: "Splash" },
+    { key: "backdropColor", kind: "colour", label: "Backdrop" },
+  ],
+  "tuna-wave": [
+    { key: "current", kind: "range", min: 0, max: 2, step: 0.1, label: "Current" },
+    { key: "foam", kind: "range", min: 0, max: 2, step: 0.1, label: "Foam" },
+    { key: "paperColor", kind: "colour", label: "Paper" },
+  ],
+  "balloon-canopy": [
+    { key: "mist", kind: "range", min: 0, max: 2, step: 0.1, label: "Mist" },
+    { key: "drift", kind: "range", min: 0, max: 2, step: 0.1, label: "Drift" },
+    { key: "shadeColor", kind: "colour", label: "Shade" },
+  ],
+  "ink-cloud": [
+    { key: "wind", kind: "range", min: 0, max: 2, step: 0.1, label: "Wind" },
+    { key: "birds", kind: "range", min: 0, max: 2, step: 0.1, label: "Birds" },
+    { key: "paperColor", kind: "colour", label: "Paper" },
+  ],
+  "smash-burger": [
+    { key: "steam", kind: "range", min: 0, max: 2, step: 0.1, label: "Steam" },
+    { key: "rays", kind: "range", min: 0, max: 2, step: 0.1, label: "Light rays" },
+    { key: "warmColor", kind: "colour", label: "Backdrop" },
+  ],
+  "sheep-hill": [
+    { key: "graze", kind: "range", min: 0, max: 2, step: 0.1, label: "Grazing" },
+    { key: "breeze", kind: "range", min: 0, max: 2, step: 0.1, label: "Breeze" },
+    { key: "paperColor", kind: "colour", label: "Paper" },
+  ],
+  "koi-sun": [
+    { key: "swim", kind: "range", min: 0, max: 2, step: 0.1, label: "Swim" },
+    { key: "petals", kind: "range", min: 0, max: 2, step: 0.1, label: "Petals" },
+    { key: "paperColor", kind: "colour", label: "Paper" },
+  ],
+  "lantern-bridge": [
+    { key: "petals", kind: "range", min: 0, max: 2, step: 0.1, label: "Petals" },
+    { key: "glow", kind: "range", min: 0, max: 2, step: 0.1, label: "Lantern glow" },
+    { key: "skyColor", kind: "colour", label: "Sky" },
+  ],
+  "tentacle-field": [
+    { key: "sway", kind: "range", min: 0, max: 2, step: 0.1, label: "Sway" },
+    { key: "mist", kind: "range", min: 0, max: 2, step: 0.1, label: "Mist" },
+    { key: "skyColor", kind: "colour", label: "Sky" },
+  ],
 };

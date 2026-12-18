@@ -6,6 +6,10 @@ uptime bars) and live data (ranked bars, latency spread, candles, process monito
 log stream), plus animated pieces for real pages: hero backgrounds, logos, image
 cards, loaders and 404s. **[asciiui.site](https://asciiui.site)**
 
+**[Templates](https://asciiui.site/templates/)** are whole sections of a page built on a
+piece: a hero with navigation, a headline and a call to action over an animated scene. Copy
+one prompt, or download the zip (the same files, a README and the licence).
+
 There is also a free [image to ASCII art converter](https://asciiui.site/convert/):
 drop an image or a short video and it is drawn in any of the ten glyph styles, in your
 browser. Your file never leaves your device.
@@ -187,6 +191,15 @@ rest. By hand:
    whenever the piece's file changes, with a message such as "Poster for medusa
    is out of date. Run pnpm posters on your machine and commit public/posters."
    Playwright is a dev dependency only and never runs in CI or on the host.
+
+## Templates
+
+A template is one file in `src/animations/templates/<slug>.tsx` that imports a piece and lays
+a section over it, with its own CSS in a `<style>` tag (classes prefixed per template) and every
+word as a prop. Its entry in `src/lib/templates.ts` names the piece; the page, the Copy prompt
+(`src/lib/template-prompt.ts`) and the zip (`pnpm templates`, run by predev and prebuild into
+`public/templates/`, not committed) all read the same files. `pnpm check:prompts` checks the
+prompt carries every file byte for byte, with its licence header.
 
 ## Install channels
 
