@@ -33,7 +33,7 @@ export function SectionRail({
 }) {
   return (
     <div className={cn("flex items-center gap-2 border-t border-line pt-2", className)}>
-      <span aria-hidden="true" className="label nums text-ink-2">
+      <span aria-hidden="true" className="label nums text-accent">
         {index}
       </span>
       <Heading id={id} className="label text-ink">

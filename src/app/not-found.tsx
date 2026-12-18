@@ -16,7 +16,7 @@ export default function NotFoundPage() {
       <div className="relative mx-auto max-w-content px-2 pt-6 pb-10 sm:px-3 sm:pt-8 sm:pb-14">
         <div className="label flex items-center justify-between gap-2 border-b border-line pb-2 text-ink-2">
           <span>Error</span>
-          <span className="nums">404</span>
+          <span className="nums text-accent">404</span>
         </div>
         <div className="relative mt-6 flex justify-center border border-line bg-stage px-2 py-8 sm:mt-8 sm:py-12">
           <CropMarks />

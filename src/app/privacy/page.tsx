@@ -48,7 +48,7 @@ export default function PrivacyPage() {
         </div>
         <div className="grid grid-cols-1 gap-4 pt-4 lg:grid-cols-12 lg:gap-3">
           <div className="lg:col-span-7">
-            <h1 className="heading text-title text-balance">We count page views and copies. Nothing about you.</h1>
+            <h1 className="heading text-title text-balance">We count page views and copies. <span className="text-accent">Nothing</span> about you.</h1>
             <p className="mt-2 max-w-[56ch] text-lede text-ink-2">
               AsciiUI uses Umami, a privacy-friendly analytics tool, to see which pages people read and which pieces they copy. That is how the &ldquo;Most copied&rdquo; order works.
             </p>

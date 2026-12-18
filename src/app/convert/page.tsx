@@ -39,7 +39,7 @@ export default function ConvertPage() {
   const jsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: FAQ.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })) };
   return (
     <article className="mx-auto max-w-[1440px] px-2 pt-4 pb-10 font-ui text-ink sm:px-3 sm:pt-6">
-      <h1 className="heading text-[clamp(32px,4vw,52px)] leading-[1.05]">Image to ASCII art converter</h1>
+      <h1 className="heading text-[clamp(32px,4vw,52px)] leading-[1.05]">Image to <span className="text-accent">ASCII</span> art converter</h1>
       <p className="mt-1 max-w-[70ch] text-[16px] leading-relaxed text-ink-2">
         Turn a picture or a short video into ASCII art, live, in ten glyph styles. It runs in your browser, so your file stays on your device. Then save it, copy it as text, or put it on your site as an <Link href={`/animations/${slug}/`} className="text-ink underline underline-offset-2">ASCII video</Link> piece.
       </p>

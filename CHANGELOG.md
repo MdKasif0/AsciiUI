@@ -3,6 +3,13 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-18 — Yellow on every page
+
+- Every page title has one yellow word, and section numbers are yellow: Changelog, Install, MCP,
+  Pro, Privacy, Licence, Showcase, Custom and the converter.
+- Copy prompt is the yellow button on every component and animation page.
+- The 404's label is yellow.
+
 ## 2026-12-18 — Yellow, and a new library front
 
 - **Colour.** Yellow is now the site's accent: primary buttons, the current page in the

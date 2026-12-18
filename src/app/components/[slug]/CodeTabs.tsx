@@ -52,7 +52,7 @@ export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string;
             </button>
           ))}
         </div>
-        <CopyButton key={`${tab.id}-${variant}`} size="sm" text={textOf(tab)} label={`Copy ${tab.label.toLowerCase()}`} announce={`${tab.label} copied`} dialogTitle={`${name}: ${tab.label}`} event={tab.event} />
+        <CopyButton key={`${tab.id}-${variant}`} size="sm" variant={tab.id === "prompt" ? "primary" : "secondary"} text={textOf(tab)} label={`Copy ${tab.label.toLowerCase()}`} announce={`${tab.label} copied`} dialogTitle={`${name}: ${tab.label}`} event={tab.event} />
       </div>
       {tabs.map((t, i) => (
         <div key={t.id} role="tabpanel" id={`${base}-panel-${t.id}`} aria-labelledby={`${base}-tab-${t.id}`} hidden={i !== active}>

@@ -26,7 +26,7 @@ export default function ProPage() {
         </div>
         <div className="grid grid-cols-1 gap-4 pt-4 lg:grid-cols-12 lg:gap-3">
           <div className="lg:col-span-7">
-            <h1 className="heading text-title text-balance">A Pro pack, maybe</h1>
+            <h1 className="heading text-title text-balance">A <span className="text-accent">Pro</span> pack, maybe</h1>
             <p className="mt-2 max-w-[56ch] text-lede text-ink-2">
               We&apos;re thinking about a paid pack on top of the free library. It&apos;s planned, not built: there is nothing to buy and no date yet.
             </p>
