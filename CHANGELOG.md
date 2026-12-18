@@ -3,6 +3,12 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-19 — Template previews show on the live site
+
+- The template previews were blank on asciiui.site: every page was sent with `X-Frame-Options: DENY`, which also
+  stopped the site from showing its own template pages in a frame. Pages may now be framed by AsciiUI itself
+  (`frame-ancestors 'self'`, `X-Frame-Options: SAMEORIGIN`) and still by no other site.
+
 ## 2026-12-18 — Templates, with twenty-two heroes
 
 - **Templates.** A new section for whole parts of a page over an animated ASCII scene. Each one
