@@ -266,7 +266,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
             <span className="ml-auto flex">
               {tab === "install" && <CopyButton variant="quiet" text={install} label="Copy command" announce="Install command copied" dialogTitle="Copy this command" event={{ name: "copy_install", slug: eventSlug }} />}
               {tab === "html" && <CopyButton variant="quiet" text={html} label="Copy HTML" announce="HTML copied" dialogTitle="Copy this HTML" event={{ name: "copy_html", slug: eventSlug }} />}
-              {tab === "prompt" && <CopyButton variant="quiet" text={prompt} label="Copy prompt" announce="Prompt copied" dialogTitle="Copy this prompt" event={{ name: "copy_prompt", slug: eventSlug }} />}
+              {tab === "prompt" && <CopyButton variant="quiet-primary" text={prompt} label="Copy prompt" announce="Prompt copied" dialogTitle="Copy this prompt" event={{ name: "copy_prompt", slug: eventSlug }} />}
               {tab === "code" && <CopyButton variant="quiet" text={files[file].source} label={`Copy ${files[file].path.split("/").pop()}`} announce="File copied" dialogTitle="Copy this file" />}
               {tab === "usage" && <CopyButton variant="quiet" text={snippet} label="Copy usage" announce="Usage copied" dialogTitle="Copy this usage" />}
             </span>

@@ -89,7 +89,7 @@ export default function InstallPage() {
         </div>
         <div className="grid grid-cols-1 gap-4 pt-4 lg:grid-cols-12 lg:gap-3">
           <div className="lg:col-span-7">
-            <h1 className="heading text-title text-balance">Any website, one script tag.</h1>
+            <h1 className="heading text-title text-balance">Any website, one <span className="text-accent">script tag</span>.</h1>
             <p className="mt-2 max-w-[56ch] text-lede text-ink-2">
               For sites with no React and no build step. The tag runs the same piece files as the site&apos;s previews and the shadcn registry, so it looks the same everywhere.
             </p>

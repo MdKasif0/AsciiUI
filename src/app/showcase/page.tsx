@@ -35,7 +35,7 @@ export default function ShowcasePage() {
         </div>
         <div className="grid grid-cols-1 gap-4 pt-4 lg:grid-cols-12 lg:gap-3">
           <div className="lg:col-span-7">
-            <h1 className="heading text-title text-balance">Made with AsciiUI</h1>
+            <h1 className="heading text-title text-balance">Made with <span className="text-accent">AsciiUI</span></h1>
             <p className="mt-2 max-w-[56ch] text-lede text-ink-2">
               Real sites that use AsciiUI components and animations, each shown with its owner&apos;s permission.
             </p>

@@ -40,7 +40,7 @@ export default function LicensePage() {
         </div>
         <div className="grid grid-cols-1 gap-4 pt-4 lg:grid-cols-12 lg:gap-3">
           <div className="lg:col-span-7">
-            <h1 className="heading text-title text-balance">{LICENSE_SENTENCE}</h1>
+            <h1 className="heading text-title text-balance">{LICENSE_SENTENCE.split(/(Free)/).map((part, i) => (part === "Free" ? <span key={i} className="text-accent">{part}</span> : part))}</h1>
             <p className="mt-2 max-w-[56ch] text-lede text-ink-2">
               Every component and animation on AsciiUI, and the engine they run on, is under the MIT licence. Copy it, install it, change it and ship it.
             </p>

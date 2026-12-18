@@ -77,6 +77,8 @@ other than VT323 headings, no uppercase labels).
   `--accent`), the block cursors, and one highlighted word or number in a heading.
   On the home page also: the section numbers in the rails, the first of a window's three dots, the
   fact icons, the Index numbers, the hero's `>` and the footer's `›` markers. Body text stays ink.
+  Every other page: one yellow word in its title, yellow section numbers (`SectionRail`), and
+  Copy prompt as the yellow button on detail pages (`quiet-primary` in the Studio's compact size).
   Components and pieces keep their own palettes (`currentColor`, presets).
   Copy success is a check mark and the word: "✓ Copied", never a colour.
 - Square corners, 1px `--line` borders, no shadows, no gradients.
