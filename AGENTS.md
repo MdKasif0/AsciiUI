@@ -99,7 +99,12 @@ interface text other than VT323 headings, no uppercase labels).
   row per category with a drawn sign, as many real names as fit one line, and the real count.
   The site footer (a sixth mockup, `SiteFooter`) too: four bracketed mono columns (AsciiUI with the
   ridge, Library, Project, Colophon in a dashed box), the masthead in corner marks, and a bottom
-  bar. Everything else keeps the rules above.
+  bar. "Start here" (a seventh mockup, `StartHere`) too: a framed panel with a `[ 05 · START HERE ]`
+  chip, "Pick one. Copy. Paste." in large VT323, Browse components and Copy sample prompt, three
+  step windows, Aurora range live in mono, and a facts strip. "Selected components" (an eighth mockup,
+  `SelectedComponents`) too: a `[ 03. SELECTED COMPONENTS ]` rail, filter chips for All and five
+  categories with real counts, six hand-picked live cards per filter (`PICKS` in page.tsx), and a
+  "View all" button. Everything else keeps the rules above.
 - Motion: pieces may move; page chrome barely does. Chrome responds to user
   actions and does not decorate. UI transitions under 200ms. Respect
   `prefers-reduced-motion`.

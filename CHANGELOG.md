@@ -3,6 +3,14 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-18 — Start here and selected components
+
+- **Home.** The closing section is a framed panel: "Pick one. Copy. Paste." in large type, a
+  button to browse and one that copies a sample prompt, three small windows for the steps,
+  Aurora range running live, and a facts strip with the real counts.
+- **Selected components.** Hand-picked live cards in rounded frames, with filters for loaders,
+  text effects, buttons, cards and interface, each showing its strongest pieces first.
+
 ## 2026-12-18 — The prompt, the index and the footer
 
 - **Home.** "The prompt" section now shows the real Wave bars prompt in a window, wrapped
