@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CATEGORIES, META, type AsciiCategory } from "@/ascii/meta";
+import { META } from "@/ascii/meta";
 import { buildPrompt, readSource } from "@/lib/build-prompt";
 import { pieceSlugs, readPieceDefaults, readPieceMeta } from "@/lib/animation-meta";
 import { pageMeta } from "@/lib/site";
@@ -9,6 +9,7 @@ import { ComponentCard, hairlineGrid } from "@/components/library/ComponentCard"
 import { HeroSpecimen } from "@/components/home/HeroSpecimen";
 import { LiveAnimation } from "@/components/home/LiveAnimation";
 import { HowItWorks } from "@/components/home/HowItWorks";
+import { IndexSection } from "@/components/home/IndexSection";
 import { PromptProof } from "@/components/home/PromptProof";
 import { GridLines, SectionRail } from "@/components/editorial/Editorial";
 import { Masthead } from "@/components/editorial/Masthead";
@@ -55,22 +56,6 @@ const SCENE = [
 
 const meta = (slug: string) => META.find((m) => m.slug === slug)!;
 
-/** One row of the category index: number, name, dot leader, count. */
-function IndexRow({ href, no, label, count, note }: { href: string; no: string; label: string; count: string; note: string }) {
-  return (
-    <li className="min-w-0 border-b border-line">
-      <Link href={href} className="group flex flex-col gap-[4px] py-2 transition-colors duration-150 active:bg-panel">
-        <span className="flex items-baseline gap-2">
-          <span className="label nums w-3 shrink-0 text-ink-2">{no}</span>
-          <span className="text-[22px] leading-tight tracking-tight transition-transform duration-150 group-hover:translate-x-[4px]">{label}</span>
-          <span aria-hidden="true" className="h-px min-w-2 flex-1 border-b border-dotted border-ink-2" />
-          <span className="nums text-[22px] leading-tight">{count}</span>
-        </span>
-        <span className="truncate pl-5 text-small text-ink-2">{note}</span>
-      </Link>
-    </li>
-  );
-}
 
 export default function Home() {
   const showcase = meta(SHOWCASE);
@@ -83,7 +68,6 @@ export default function Home() {
   const loaderCount = META.filter((m) => m.category === "loaders").length + pieces.filter((m) => m.job === "Transitions and loaders").length;
   const showcaseSource = readSource(SHOWCASE);
   const showcasePrompt = buildPrompt(showcase, showcaseSource);
-  const byCategory = (Object.keys(CATEGORIES) as AsciiCategory[]).map((id) => ({ id, label: CATEGORIES[id], items: META.filter((m) => m.category === id) }));
 
   return (
     <>
@@ -251,24 +235,9 @@ export default function Home() {
           </ul>
         </section>
 
-        {/* ── 04 Index ─────────────────────────────────────────────────── */}
-        <section aria-labelledby="index-title" className="pt-10 sm:pt-14">
-          <SectionRail index="04" id="index-title" title="Index" meta={`${byCategory.length} categories`} />
-          <ul className="mt-4 grid gap-x-6 md:grid-cols-2">
-            {byCategory.map(({ id, label, items }, i) => (
-              <IndexRow
-                key={id}
-                href={`/components/?c=${id}`}
-                no={String(i + 1).padStart(2, "0")}
-                label={label}
-                count={String(items.length).padStart(2, "0")}
-                note={items.map((m) => m.name).join(" · ")}
-              />
-            ))}
-            <IndexRow href="/components/" no="∗" label="Everything" count={String(META.length)} note="The whole library, live." />
-          </ul>
-        </section>
       </div>
+
+      <IndexSection />
 
       {/* ── 05 Closing statement ──────────────────────────────────────── */}
       <section aria-labelledby="cta-title" className="relative mt-10 overflow-hidden border-t border-line sm:mt-14">

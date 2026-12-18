@@ -94,8 +94,12 @@ interface text other than VT323 headings, no uppercase labels).
   "How it works" (a third mockup) follows it too: a `[ 01. HOW IT WORKS ]` rail, three
   rounded step cards with arrows between them, and a facts strip. "The prompt" (a fourth
   mockup, `PromptProof`) too: a `[ 02. THE PROMPT ]` rail with the file name, the real prompt
-  and the component in two windows with an arrow between, and a facts strip. Everything below
-  that keeps the rules above.
+  and the component in two windows with an arrow between, and a facts strip. The "Index"
+  (a fifth mockup, `IndexSection`) too: a `[ 04. INDEX ]` rail, a ridge drawing, and a rounded
+  row per category with a drawn sign, as many real names as fit one line, and the real count.
+  The site footer (a sixth mockup, `SiteFooter`) too: four bracketed mono columns (AsciiUI with the
+  ridge, Library, Project, Colophon in a dashed box), the masthead in corner marks, and a bottom
+  bar. Everything else keeps the rules above.
 - Motion: pieces may move; page chrome barely does. Chrome responds to user
   actions and does not decorate. UI transitions under 200ms. Respect
   `prefers-reduced-motion`.

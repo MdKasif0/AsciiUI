@@ -5,7 +5,7 @@ import { cn } from "@/lib/cn";
 // The drawings are decoration (aria-hidden, inert); each step's title and text carry the meaning.
 
 /** A wide line drawing for the heading's right side: a ridge, two stands of pines and a moon. */
-const RIDGE = [
+export const RIDGE = [
   "                                               .--.  ",
   "                           /\\                 (    ) ",
   "               /\\         /  \\   /\\            `--'  ",

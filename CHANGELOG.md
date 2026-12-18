@@ -3,11 +3,15 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
-## 2026-12-18 — The prompt, side by side
+## 2026-12-18 — The prompt, the index and the footer
 
 - **Home.** "The prompt" section now shows the real Wave bars prompt in a window, wrapped
   and numbered, beside the component in a second window, with a facts strip for its file,
   size, dependencies and the byte-for-byte check.
+- **Index.** Each category is a rounded row with its own drawn sign, its first components
+  and its count, under a ridge drawing; Everything closes the list.
+- **Footer.** Mono, in four bracketed columns with the colophon in a dashed box, the masthead
+  in corner marks, and a bottom bar.
 
 ## 2026-12-18 — A terminal front page
 
