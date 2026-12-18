@@ -57,7 +57,7 @@ export function GalleryView({ catalog, initialQuery, initialJob, initialStyle, i
     <div id="gallery" className="mt-8 scroll-mt-8 sm:mt-10">
       <FilterBar>
         <div className="flex flex-col gap-1 lg:flex-row lg:items-center">
-          <SearchBox inputRef={search} value={query} onChange={(q) => (setQuery(q), sync(q, job, style, copied))} label="Search animations" placeholder={`Search ${pieces.length} pieces`} className="w-full lg:w-[264px]" />
+          <SearchBox inputRef={search} value={query} onChange={(q) => (setQuery(q), sync(q, job, style, copied))} label="Search animations" placeholder={`Search ${pieces.length} pieces`} className="w-full lg:w-[224px]" />
           <ChipRow label="Job" className="flex-1">
             <FilterChip on={job === "all"} count={found.length} onClick={() => changeJob("all")}>All</FilterChip>
             {JOBS.map((j) => <FilterChip key={j} on={job === j} count={count(j)} onClick={() => changeJob(j)}>{j}</FilterChip>)}

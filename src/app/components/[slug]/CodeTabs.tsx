@@ -45,7 +45,7 @@ export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string;
               onClick={() => setActive(i)}
               className={cn(
                 "label -mb-px h-5 border-b px-2 transition-colors duration-150 focus-visible:outline-offset-[-2px]",
-                i === active ? "border-ink bg-ink text-stage" : "border-transparent text-ink-2 hover:text-ink active:bg-stage",
+                i === active ? "border-accent bg-accent text-stage" : "border-transparent text-ink-2 hover:text-ink active:bg-stage",
               )}
             >
               {t.label}
@@ -62,7 +62,7 @@ export function CodeTabs({ tabs, name, className }: { tabs: Tab[]; name: string;
               <div role="group" aria-label="Package manager" className="flex">
                 {t.variants.map((v, k) => (
                   <button key={v.id} type="button" aria-pressed={k === variant} onClick={() => setVariant(k)}
-                    className={cn("h-3 border px-1 text-[13px] transition-colors duration-150", k === variant ? "border-ink bg-ink text-stage" : "border-line text-ink-2 hover:text-ink", k > 0 && "-ml-px")}>
+                    className={cn("h-3 border px-1 text-[13px] transition-colors duration-150", k === variant ? "border-accent bg-accent text-stage" : "border-line text-ink-2 hover:text-ink", k > 0 && "-ml-px")}>
                     {v.id}
                   </button>
                 ))}

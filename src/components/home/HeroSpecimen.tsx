@@ -64,7 +64,7 @@ export function HeroSpecimen({ className }: { className?: string }) {
       {/* Title bar */}
       <div className="flex h-6 items-center gap-2 border-b border-ink/60 px-2 text-[14px] sm:text-[15px]">
         <span aria-hidden="true" className="hidden shrink-0 gap-[6px] sm:flex">
-          <span className="size-[11px] rounded-full bg-ink-2" />
+          <span className="size-[11px] rounded-full bg-accent" />
           <span className="size-[11px] rounded-full bg-ink-2" />
           <span className="size-[11px] rounded-full border border-ink-2" />
         </span>
@@ -103,7 +103,7 @@ export function HeroSpecimen({ className }: { className?: string }) {
                   aria-current={on || undefined}
                   className={cn(
                     "flex h-[28px] w-full items-center gap-1 px-1 text-left transition-colors duration-150",
-                    on ? "bg-ink text-stage" : "text-ink hover:bg-panel",
+                    on ? "bg-accent text-stage" : "text-ink hover:bg-panel",
                   )}
                 >
                   <span aria-hidden="true" className={cn("w-[1ch] shrink-0", !on && "invisible")}>&gt;</span>

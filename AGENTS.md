@@ -61,18 +61,23 @@ their AI coding tool, and gets that exact component in their own website.
 ## Design rules
 
 One design system for the whole site: home, Components, Animations, the 404.
-There is no older system left; don't bring one back (no amber, no mono
-interface text other than VT323 headings, no uppercase labels).
+There is no older system left; don't bring one back (no mono interface text
+other than VT323 headings, no uppercase labels).
 
 - Mood: calm and editorial. The pieces are the show; the page around them is
   quiet. Not a neon hacker theme.
 - Colours (CSS variables in `src/app/globals.css`):
   `--stage #000000` (true black behind animations, so glyph glow reads),
-  `--panel #141416`, `--line #26262A`, `--ink #E8E5DE`, `--ink-2 #8C8982`.
-  These five are the whole palette; Tailwind's own colours are switched off
-  (`bg-stage`, `bg-panel`, `border-line`, `text-ink`, `text-ink-2`). No accent
-  colour: each piece's palette is the colour. Anything on, selected or active
-  (buttons, chips, filters, tabs, menu rows) inverts to `--ink` on `--stage`.
+  `--panel #141416`, `--line #26262A`, `--ink #E8E5DE`, `--ink-2 #8C8982`, and
+  one accent, `--accent #F6C21C` (yellow, the owner's choice, 2026-12-18). These six
+  are the whole palette; Tailwind's own colours are switched off (`bg-stage`,
+  `bg-panel`, `border-line`, `text-ink`, `text-ink-2`, `bg-accent`). Yellow is the
+  site's main colour, used sparingly: primary buttons, the current page in the header,
+  anything on, selected or active (chips, filters, tabs, menu rows: `--stage` text on
+  `--accent`), the block cursors, and one highlighted word or number in a heading.
+  On the home page also: the section numbers in the rails, the first of a window's three dots, the
+  fact icons, the Index numbers, the hero's `>` and the footer's `›` markers. Body text stays ink.
+  Components and pieces keep their own palettes (`currentColor`, presets).
   Copy success is a check mark and the word: "✓ Copied", never a colour.
 - Square corners, 1px `--line` borders, no shadows, no gradients.
 - Type: JetBrains Mono only inside ASCII art and code blocks. Page titles and
@@ -212,6 +217,10 @@ interface text other than VT323 headings, no uppercase labels).
   (`/lab/pieces/?p=<slug>`) shows each piece with every prop as a control, a frame
   width switch (full, 768, 375) and the fps readout. `src/app/lab/poster/` is the
   full-bleed frame the poster script captures.
+- `src/components/library/Shell.tsx` — `LibraryHero` (both library pages: VT323 title with an accent word,
+  `HeroActions`, facts in a box or an open row, GitHub, Docs and the install command) and `FeatureFrame`
+  (the featured window). `FeaturedPieces` gives each animation its own play bar (clock, a 30 s scrubber like
+  the Studio's, Pause); `SunArt` is the text sun beside the titles.
 - `src/app/animations/` — the grid (job filters with counts, a style row that shows
   every card in one style, search on "/", all in `?j=&s=&q=`) and the static
   `[slug]` pages (`Studio.tsx`: stage with a play bar, fullscreen and Compare, the

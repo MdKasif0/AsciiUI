@@ -13,7 +13,7 @@ const link = "group inline-flex items-baseline gap-[14px] py-[3px] text-ink tran
 function Item({ href, external, children }: { href: string; external?: boolean; children: ReactNode }) {
   const inner = (
     <>
-      <span aria-hidden="true" className="text-ink-2 transition-transform duration-150 group-hover:translate-x-[2px]">›</span>
+      <span aria-hidden="true" className="text-accent transition-transform duration-150 group-hover:translate-x-[2px]">›</span>
       <span>
         {children}
         {external && <span aria-hidden="true"> ↗</span>}
@@ -90,7 +90,7 @@ export function SiteFooter() {
             <p className="mt-2 rounded-[6px] border border-dashed border-ink/70 px-2 py-[14px] text-[13px] leading-[1.85] text-ink sm:text-[14px]">
               Set in Instrument Sans and VT323, with the art in JetBrains Mono. A static site: no sign-up and no cookies. It counts page views and copies, nothing about you.
             </p>
-            <p aria-hidden="true" className="mt-2 flex items-center gap-1 text-[16px] text-ink-2">
+            <p aria-hidden="true" className="mt-2 flex items-center gap-1 text-[16px] text-accent">
               └─&gt;<span className="cursor-blink" />
             </p>
           </div>
@@ -106,7 +106,7 @@ export function SiteFooter() {
           <p className="shrink-0 text-ink">© 2026 Md Kasif Uddin · MIT</p>
           <div aria-hidden="true" className="hidden flex-1 items-center gap-2 text-ink-2 lg:flex">
             <span className="h-px flex-1 bg-ink/50" />
-            <span className="whitespace-nowrap">·:·· <span className="text-ink">&lt;/&gt;</span> ··:·</span>
+            <span className="whitespace-nowrap">·:·· <span className="text-accent">&lt;/&gt;</span> ··:·</span>
             <span className="h-px flex-1 bg-ink/50" />
           </div>
           <p className="flex shrink-0 flex-wrap items-center gap-x-3 gap-y-1 text-ink">

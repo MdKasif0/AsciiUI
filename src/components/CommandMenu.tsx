@@ -168,7 +168,7 @@ function Palette({ pieces, onClose }: { pieces: Item[]; onClose: () => void }) {
             aria-selected={i === active}
             onMouseMove={() => setActive(i)}
             onClick={() => go(item)}
-            className={cn("mx-1 flex cursor-pointer items-center justify-between gap-2 border-l px-1 py-1", i === active ? "border-ink bg-ink text-stage" : "border-transparent text-ink-2")}
+            className={cn("mx-1 flex cursor-pointer items-center justify-between gap-2 border-l px-1 py-1", i === active ? "border-accent bg-accent text-stage" : "border-transparent text-ink-2")}
           >
             <span className="flex min-w-0 items-baseline gap-2">
               <span aria-hidden="true" className={cn("label nums w-3 shrink-0", i === active ? "text-stage" : "text-ink-2")}>

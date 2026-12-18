@@ -9,6 +9,7 @@
   --line: #26262a; /* 1px rules and borders */
   --ink: #e8e5de; /* text; selected and active states invert to ink on stage */
   --ink-2: #8c8982; /* secondary text */
+  --accent: #f6c21c; /* the one accent: primary actions, selected states, cursors */
   --font-ui: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
 
   --duration: 150ms; /* every UI transition stays under 200ms */
@@ -27,6 +28,7 @@
   --color-panel: var(--panel);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
+  --color-accent: var(--accent);
   --color-transparent: transparent;
   --color-current: currentColor;
 
@@ -162,7 +164,7 @@
   width: 0.6em;
   height: 1em;
   vertical-align: -0.12em;
-  background: var(--ink);
+  background: var(--accent);
   animation: cursor-blink 1s steps(1, end) infinite;
 }
 
@@ -193,6 +195,14 @@
 .hero-corner[data-at="tr"] { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
 .hero-corner[data-at="bl"] { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
 .hero-corner[data-at="br"] { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* A thin yellow scrubber: the track fills to --fill, with a narrow upright thumb. */
+.scrub { appearance: none; height: 13px; background: transparent; cursor: pointer; }
+.scrub::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(var(--accent), var(--accent)) 0 / var(--fill, 0%) 100% no-repeat, color-mix(in srgb, var(--ink) 15%, transparent); }
+.scrub::-moz-range-track { height: 3px; border-radius: 2px; background: color-mix(in srgb, var(--ink) 15%, transparent); }
+.scrub::-moz-range-progress { height: 3px; border-radius: 2px; background: var(--accent); }
+.scrub::-webkit-slider-thumb { appearance: none; width: 3px; height: 13px; margin-top: -5px; border-radius: 1px; background: var(--accent); }
+.scrub::-moz-range-thumb { width: 3px; height: 13px; border: 0; border-radius: 1px; background: var(--accent); }
 
 /* A stage whose page gives its own Pause / Play button and clock: hide the stage's copies. */
 .own-controls button[aria-label$=" animation"],

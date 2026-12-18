@@ -35,12 +35,12 @@ export function LiveAnimation({ slug, name, use, note, className }: { slug: stri
     <section aria-label={`Live animation: ${name}`} className={cn("flex flex-col rounded-[8px] border border-ink/60 bg-stage font-mono", className)}>
       <div className="flex h-6 items-center gap-2 border-b border-ink/60 px-2 text-[14px] sm:text-[15px]">
         <span aria-hidden="true" className="hidden shrink-0 gap-[6px] sm:flex">
-          <span className="size-[11px] rounded-full bg-ink-2" />
+          <span className="size-[11px] rounded-full bg-accent" />
           <span className="size-[11px] rounded-full bg-ink-2" />
           <span className="size-[11px] rounded-full border border-ink-2" />
         </span>
         <span className="flex items-center gap-1 whitespace-nowrap text-ink">
-          <span aria-hidden="true" className={cn("size-[6px] rounded-full", paused ? "bg-ink-2" : "bg-ink")} />
+          <span aria-hidden="true" className={cn("size-[6px] rounded-full", paused ? "bg-ink-2" : "bg-accent")} />
           Live Animation
         </span>
         <span className="ml-auto inline-flex items-center gap-[8px] whitespace-nowrap text-ink">
@@ -53,7 +53,7 @@ export function LiveAnimation({ slug, name, use, note, className }: { slug: stri
       <LazyPiece slug={slug} paused={paused} labels={false} onTime={onTime} ariaLabel={`${name}: ${use}`} className="own-controls min-h-[300px] flex-1 sm:min-h-[380px]" />
 
       <div className="mx-2 flex items-center gap-2 border-t border-ink/40 py-[12px] text-[13px] sm:text-[15px]">
-        <span aria-hidden="true" className="text-[12px] text-ink">{paused ? "❚❚" : "▶"}</span>
+        <span aria-hidden="true" className="text-[12px] text-accent">{paused ? "❚❚" : "▶"}</span>
         <span ref={time} aria-hidden="true" className="nums w-[8ch] shrink-0 text-ink">0:00.00</span>
         <span aria-hidden="true" className="text-ink-2">|</span>
         <span className="min-w-0 truncate text-ink">

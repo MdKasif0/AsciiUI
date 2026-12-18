@@ -8,42 +8,48 @@ import { InstallChip } from "./InstallChip";
  * The frame shared by /components and /animations: a split hero (words, numbers and the install line on the
  * left, a live featured piece filling the right), then the sticky filter bar and one numbered section per category.
  */
-export function LibraryHero({ crumb, title, lede, actions, stats, install, feature }: {
+export function LibraryHero({ crumb, title, lede, actions, stats, install, feature, art, open = false, titleClassName }: {
   /** The page's short name, for the breadcrumb. */
   crumb: string;
-  title: string;
+  title: ReactNode;
   lede: ReactNode;
   actions: ReactNode;
   stats: [value: string, label: string][];
   /** Which kind the install command is for, and the item it shows before the featured frame says otherwise. */
   install: { kind: "component" | "animation"; first: string };
   feature: ReactNode;
+  /** A drawing beside the title on wide screens (decoration). */
+  art?: ReactNode;
+  /** Facts in an open row with a rule under it, instead of a box. */
+  open?: boolean;
+  titleClassName?: string;
 }) {
-  const chip = "inline-flex h-5 shrink-0 items-center gap-1 border border-line px-2 text-[14px] text-ink transition-colors duration-150 hover:border-ink-2 active:bg-panel";
+  const chip = "inline-flex h-[44px] shrink-0 items-center gap-1 rounded-[4px] border border-ink/60 px-2 font-mono text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-panel sm:text-[15px]";
   return (
-    <div className="grid gap-5 lg:grid-cols-12 lg:gap-4">
-      <div className="flex min-w-0 flex-col lg:col-span-5">
+    <div className="grid gap-5 lg:grid-cols-12 lg:gap-5">
+      <div className="relative flex min-w-0 flex-col lg:col-span-5">
         <nav aria-label="Breadcrumb">
-          <ol className="flex items-center gap-1 text-small text-ink-2">
+          <ol className="flex items-center gap-1 font-mono text-[14px] text-ink-2 sm:text-[15px]">
             <li><Link href="/" className="transition-colors duration-150 hover:text-ink">Home</Link></li>
             <li aria-hidden="true">/</li>
-            <li aria-current="page" className="text-ink">{crumb}</li>
+            <li aria-current="page" className="font-medium text-ink">{crumb}</li>
           </ol>
         </nav>
-        <h1 className="heading mt-3 text-[clamp(44px,5.6vw,80px)] leading-[0.98] text-balance">{title}</h1>
-        <p className="mt-3 max-w-[46ch] text-lede text-ink-2">{lede}</p>
-        <div className="mt-4 flex flex-wrap gap-1">{actions}</div>
-        <dl className="mt-5 mb-4 grid max-w-[460px] grid-cols-4 gap-x-2">
-          {stats.map(([value, label]) => (
-            <div key={label} className="flex flex-col-reverse justify-end gap-[4px]">
-              <dt className="text-small text-ink-2">{label}</dt>
-              <dd className="nums text-[26px] leading-none tracking-[-0.02em] sm:text-[30px]">{value}</dd>
+        {art}
+        <h1 className={cn("heading relative mt-3 leading-[0.98]", titleClassName ?? "text-[clamp(52px,6.2vw,92px)]")}>{title}</h1>
+        <p className="mt-4 max-w-[48ch] text-[16px] leading-[1.65] text-ink-2 sm:text-[18px]">{lede}</p>
+        <div className="mt-4 flex flex-wrap gap-2">{actions}</div>
+        <dl className={cn("mt-4 grid grid-cols-4", open ? "border-b border-ink/40 pt-1 pb-3" : "rounded-[6px] border border-ink/60 py-2")}>
+          {stats.map(([value, label], n) => (
+            <div key={label} className={cn("flex min-w-0 flex-col-reverse justify-end gap-[6px] px-[8px] sm:px-2", n > 0 && "border-l border-ink/30", open && "py-[6px]")}>
+              <dt className="text-[12px] leading-tight text-ink sm:text-[14px]">{label}</dt>
+              <dd className={cn("nums font-mono text-[24px] leading-none font-medium sm:text-[32px]", (n === 0 || n === stats.length - 1) ? "text-accent" : "text-ink")}>{value}</dd>
             </div>
           ))}
         </dl>
-        <div className="flex flex-col gap-1 border-t border-line pt-3 sm:flex-row sm:items-center lg:mt-auto">
-          <div className="flex gap-1">
-            <a href={site.github} target="_blank" rel="noopener noreferrer" className={chip}>GitHub <span aria-hidden="true" className="text-ink-2">↗</span></a>
+        <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2 lg:mt-auto lg:pt-3">
+          <div className="flex gap-1 sm:gap-2">
+            <a href={site.github} target="_blank" rel="noopener noreferrer" className={chip}>GitHub <span aria-hidden="true">↗</span></a>
             <Link href="/install/" className={chip}>Docs</Link>
           </div>
           <InstallChip kind={install.kind} fallback={install.first} />
@@ -51,6 +57,21 @@ export function LibraryHero({ crumb, title, lede, actions, stats, install, featu
       </div>
       <div className="min-w-0 lg:col-span-7">{feature}</div>
     </div>
+  );
+}
+
+/** The library heroes' two buttons, in the terminal frame: browse the list (the accent), then what's new. */
+export function HeroActions({ href, count }: { href: string; count: number }) {
+  const btn = "inline-flex h-[52px] items-center gap-[10px] rounded-[4px] px-3 font-mono text-[15px] font-semibold transition-colors duration-150 sm:text-[16px]";
+  return (
+    <>
+      <a href={href} className={cn(btn, "bg-accent text-stage hover:bg-accent/85")}>
+        <span aria-hidden="true">[</span> Browse all {count} <span aria-hidden="true">→ ]</span>
+      </a>
+      <Link href="/changelog/" className={cn(btn, "border border-ink/70 text-ink hover:bg-panel")}>
+        <span aria-hidden="true">[</span> What&apos;s new <span aria-hidden="true">]</span>
+      </Link>
+    </>
   );
 }
 

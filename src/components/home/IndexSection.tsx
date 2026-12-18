@@ -50,7 +50,7 @@ function Row({ href, no, sign, title, note, count }: { href: string; no: string;
         href={href}
         className="group grid h-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 rounded-[8px] border border-ink/60 px-2 py-[14px] transition-colors duration-150 hover:bg-panel active:bg-panel sm:grid-cols-[4ch_72px_1px_minmax(0,1fr)_auto] sm:gap-x-3 sm:px-3"
       >
-        <span className="nums text-[15px] text-ink sm:text-[17px]">[{no}]</span>
+        <span className="nums text-[15px] text-accent sm:text-[17px]">[{no}]</span>
         <span aria-hidden="true" className="hidden place-items-center text-ink sm:grid">{sign}</span>
         <span aria-hidden="true" className="hidden h-[36px] w-px bg-ink/40 sm:block" />
         <span className="min-w-0">
@@ -76,7 +76,7 @@ export function IndexSection() {
         <div className="flex items-center gap-2 text-[14px] font-medium tracking-[0.04em] text-ink sm:text-[15px]">
           <span className="inline-flex shrink-0 items-center gap-[12px]">
             <span aria-hidden="true">[</span>
-            <span><span className="nums">04.</span> <span>INDEX</span></span>
+            <span><span className="nums text-accent">04.</span> <span>INDEX</span></span>
             <span aria-hidden="true">]</span>
           </span>
           <span aria-hidden="true" className="h-px flex-1 bg-ink/60" />
@@ -89,7 +89,7 @@ export function IndexSection() {
           <pre aria-hidden="true" className="ascii pointer-events-none absolute right-0 bottom-0 hidden text-[13px] text-ink xl:block">{RIDGE}</pre>
           <div className="relative min-w-0">
             <h2 id="index-title" className="heading text-[clamp(32px,3.4vw,50px)] leading-[1.1]">
-              Component Library Index.<span aria-hidden="true" className="cursor-blink ml-[0.12em]" />
+              Component Library <span className="text-accent">Index</span>.<span aria-hidden="true" className="cursor-blink ml-[0.12em]" />
             </h2>
             <p className="mt-2 max-w-[56ch] text-[15px] leading-[1.7] text-ink sm:text-[16px]">
               A collection of ASCII UI components, organized by category. Copy, customize, and ship.

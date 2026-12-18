@@ -13,7 +13,7 @@ const ITEMS: FeatureItem[] = FEATURED_COMPONENTS.map((slug) => META.find((m) => 
 /** The /components hero: a component live at hero size, with a step-through list. */
 export function FeaturedComponents() {
   return (
-    <FeatureFrame label="Featured components" items={ITEMS}
+    <FeatureFrame caption="Live component" label="Featured components" items={ITEMS}
       stage={(item) => <ArtPreview slug={item.key} maxFont={18} className="absolute inset-0 p-3 sm:p-5" />} />
   );
 }

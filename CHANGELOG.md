@@ -3,6 +3,18 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-18 — Yellow, and a new library front
+
+- **Colour.** Yellow is now the site's accent: primary buttons, the current page in the
+  header, selected filters and tabs, and the block cursors.
+- **Components and Animations.** Both pages open with a larger heading, bracketed buttons,
+  a framed facts box and the featured piece in a window with a title bar. The Components
+  page has a setting sun drawn in text beside its title.
+- **Home.** Yellow carries through every section: the section numbers, one word in each heading,
+  the first dot of each window, the fact icons, the Index numbers and the footer's markers.
+- **Animations.** The featured piece has its own play bar: a clock, a yellow scrubber over the
+  first 30 seconds and Pause. Search and filters are rounded and bracketed, on both libraries.
+
 ## 2026-12-18 — Start here and selected components
 
 - **Home.** The closing section is a framed panel: "Pick one. Copy. Paste." in large type, a

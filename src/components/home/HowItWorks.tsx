@@ -20,7 +20,7 @@ export const RIDGE = [
 function Bar() {
   return (
     <div className="flex h-[26px] items-center gap-[6px] rounded-[3px] border border-ink/70 px-1">
-      {[0, 1, 2].map((i) => <span key={i} className="size-[7px] rounded-full bg-ink" />)}
+      {[0, 1, 2].map((i) => <span key={i} className={`size-[7px] rounded-full ${i === 0 ? "bg-accent" : "bg-ink"}`} />)}
     </div>
   );
 }
@@ -61,7 +61,7 @@ function CopyArt() {
         <p className="overflow-hidden whitespace-nowrap text-ink-2">░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░</p>
         <p>&lt;/source&gt;</p>
       </div>
-      <span className="absolute -right-[12px] -bottom-[16px] inline-flex items-center gap-[8px] rounded-[3px] bg-ink px-1 py-[3px] text-[13px] font-medium text-stage">
+      <span className="absolute -right-[12px] -bottom-[16px] inline-flex items-center gap-[8px] rounded-[3px] bg-accent px-1 py-[3px] text-[13px] font-medium text-stage">
         [ Copied ✓ ]
       </span>
     </div>
@@ -101,7 +101,7 @@ export function HowItWorks({ components, animations }: { components: number; ani
         <div className="flex items-center gap-2 text-[14px] font-medium tracking-[0.04em] text-ink sm:text-[15px]">
           <span className="inline-flex shrink-0 items-center gap-[12px]">
             <span aria-hidden="true">[</span>
-            <span><span className="nums">01.</span> <span id="how-title">HOW IT WORKS</span></span>
+            <span><span className="nums text-accent">01.</span> <span id="how-title">HOW IT WORKS</span></span>
             <span aria-hidden="true">]</span>
           </span>
           <span aria-hidden="true" className="h-px flex-1 bg-ink/60" />
@@ -115,7 +115,7 @@ export function HowItWorks({ components, animations }: { components: number; ani
           <pre aria-hidden="true" className="ascii pointer-events-none absolute right-0 bottom-0 hidden text-[12px] text-ink xl:block">{RIDGE}</pre>
           <div className="relative min-w-0">
             <h2 className="heading text-[clamp(30px,3vw,44px)] leading-[1.1]">
-              From the library to your codebase, <br className="hidden md:block" />without redrawing a character.<span aria-hidden="true" className="cursor-blink ml-[0.12em]" />
+              From the library to your <span className="text-accent">codebase</span>, <br className="hidden md:block" />without redrawing a character.<span aria-hidden="true" className="cursor-blink ml-[0.12em]" />
             </h2>
             <p className="mt-3 max-w-[60ch] text-[15px] leading-[1.7] text-ink-2 sm:text-[16px]">
               Pick a component or animation, copy the prompt, and paste it into your AI coding tool. Get production-ready ASCII UI in seconds.
@@ -147,7 +147,7 @@ export function HowItWorks({ components, animations }: { components: number; ani
           <li aria-hidden="true" className="hidden text-[18px] font-medium text-ink md:block md:pr-3">&gt;_</li>
           {STRIP.map((s) => (
             <li key={s.label} className="flex items-center gap-2 text-[14px] text-ink sm:text-[16px] md:justify-center md:border-l md:border-ink/40">
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 sm:size-5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{s.icon}</svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 text-accent sm:size-5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{s.icon}</svg>
               {counts[s.label] ?? s.label}
             </li>
           ))}

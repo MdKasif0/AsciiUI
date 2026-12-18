@@ -103,15 +103,15 @@ export default function Home() {
               </div>
 
               <div className="mt-4 grid grid-cols-[auto_minmax(0,1fr)] gap-x-[12px] sm:mt-5 sm:gap-x-2">
-                <span aria-hidden="true" className="heading pt-[0.15em] text-[clamp(24px,2.6vw,36px)] leading-[1.15] text-ink-2">&gt;</span>
+                <span aria-hidden="true" className="heading pt-[0.15em] text-[clamp(24px,2.6vw,36px)] leading-[1.15] text-accent">&gt;</span>
                 <h1 className="heading text-[clamp(32px,3.6vw,52px)] leading-[1.12] text-balance">
-                  ASCII art components and animations for your website.<span aria-hidden="true" className="cursor-blink ml-[0.1em]" />
+                  <span className="text-accent">ASCII</span> art components and animations for your website.<span aria-hidden="true" className="cursor-blink ml-[0.1em]" />
                 </h1>
                 <p className="col-start-2 mt-3 max-w-[52ch] text-[15px] leading-[1.75] text-ink-2 sm:text-[16px]">
                   A library of original, ready-to-use ASCII UI components and animations. Copy a prompt, paste it into your AI tool, and ship it in minutes.
                 </p>
                 <div className="col-start-2 mt-4 flex flex-wrap gap-2">
-                  <Link href="/components/" className="hero-btn bg-ink text-stage hover:bg-ink/85">
+                  <Link href="/components/" className="hero-btn bg-accent text-stage hover:bg-accent/85">
                     <span aria-hidden="true">[</span> Browse Components <span aria-hidden="true">→ ]</span>
                   </Link>
                   <Link href="/animations/" className="hero-btn border border-ink text-ink hover:bg-panel">
@@ -136,7 +136,7 @@ export default function Home() {
                   n % 2 === 1 && "sm:border-l sm:pl-2",
                   n === 2 && "lg:border-l lg:pl-2",
                 )}>
-                  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 text-ink sm:size-5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 text-accent sm:size-5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
                     {f.icon}
                   </svg>
                   <div className="min-w-0">
@@ -162,7 +162,7 @@ export default function Home() {
                 <span aria-hidden="true" className="h-px flex-1 bg-ink/60" />
               </div>
               <h2 id="animations-title" className="heading mt-4 text-[clamp(36px,3.6vw,52px)] leading-[1.05]">
-                AsciiUI Components <br className="hidden sm:block" />&amp; Animations<span aria-hidden="true" className="cursor-blink ml-[0.12em]" />
+                AsciiUI Components <br className="hidden sm:block" />&amp; <span className="text-accent">Animations</span><span aria-hidden="true" className="cursor-blink ml-[0.12em]" />
               </h2>
               <p className="mt-3 max-w-[50ch] text-[15px] leading-[1.75] text-ink-2 sm:text-[16px]">
                 Animated pieces for real pages: hero backgrounds, logos, loaders and 404s. Change the look, then copy a prompt with your settings.
@@ -171,7 +171,7 @@ export default function Home() {
                 {WAYS_IN(heroCount, loaderCount, META.length, pieceSlugs().length).map((w) => (
                   <li key={w.title}>
                     <Link href={w.href} className="flex h-full flex-col items-center gap-1 rounded-[6px] border border-ink/60 px-1 pt-2 pb-[12px] text-center transition-colors duration-150 hover:bg-panel active:bg-panel">
-                      <svg aria-hidden="true" viewBox="0 0 32 32" className="size-5 text-ink" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
+                      <svg aria-hidden="true" viewBox="0 0 32 32" className="size-5 text-accent" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round">
                         {w.icon}
                       </svg>
                       <span className="text-[14px] text-ink sm:text-[15px]">{w.title}</span>
@@ -181,7 +181,7 @@ export default function Home() {
                 ))}
               </ul>
               <div className="mt-4 flex flex-wrap gap-2">
-                <Link href="/animations/" className="hero-btn bg-ink text-stage hover:bg-ink/85">
+                <Link href="/animations/" className="hero-btn bg-accent text-stage hover:bg-accent/85">
                   <span aria-hidden="true">[</span> Browse Animations <span aria-hidden="true">→ ]</span>
                 </Link>
                 <Link href="/components/" className="hero-btn border border-ink text-ink hover:bg-panel">
