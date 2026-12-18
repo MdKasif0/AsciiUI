@@ -1,17 +1,17 @@
 import Link from "next/link";
-import { META } from "@/ascii/meta";
+import { CATEGORIES, META, type AsciiCategory } from "@/ascii/meta";
 import { buildPrompt, readSource } from "@/lib/build-prompt";
 import { pieceSlugs, readPieceDefaults, readPieceMeta } from "@/lib/animation-meta";
 import { pageMeta } from "@/lib/site";
 import { cn } from "@/lib/cn";
-import { buttonClasses } from "@/components/ui/Button";
-import { ComponentCard, hairlineGrid } from "@/components/library/ComponentCard";
 import { HeroSpecimen } from "@/components/home/HeroSpecimen";
 import { LiveAnimation } from "@/components/home/LiveAnimation";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { IndexSection } from "@/components/home/IndexSection";
 import { PromptProof } from "@/components/home/PromptProof";
-import { GridLines, SectionRail } from "@/components/editorial/Editorial";
+import { StartHere } from "@/components/home/StartHere";
+import { SelectedComponents } from "@/components/home/SelectedComponents";
+import { catalogueNo } from "@/components/editorial/Editorial";
 import { Masthead } from "@/components/editorial/Masthead";
 
 export const metadata = pageMeta({
@@ -22,9 +22,15 @@ export const metadata = pageMeta({
 });
 
 const SHOWCASE = "wave-bars";
-/** Bento order: one tall feature, then five. */
-const FEATURED = ["orbiting-box", "scramble-reveal", "ticket-stub", "box-card", "loading-button", "terminal-window"];
-const BENTO = ["lg:col-span-7 lg:row-span-2", "lg:col-span-5", "lg:col-span-5", "lg:col-span-4", "lg:col-span-4", "lg:col-span-4"];
+/** "Selected components": the strongest pieces, picked by hand. "All" first, then five categories, best first. */
+const PICKS: { id: "all" | AsciiCategory; label: string; slugs: string[] }[] = [
+  { id: "all", label: "All", slugs: ["orbiting-box", "scramble-reveal", "ticket-stub", "box-card", "loading-button", "terminal-window"] },
+  { id: "loaders", label: "Loaders", slugs: ["orbiting-box", "wave-bars", "block-progress-bar", "bouncing-ball", "line-spinner", "typing-dots"] },
+  { id: "text", label: "Text effects", slugs: ["scramble-reveal", "glitch-text", "typewriter", "block-banner"] },
+  { id: "buttons", label: "Buttons", slugs: ["loading-button", "bracket-button", "boxed-button"] },
+  { id: "cards", label: "Cards", slugs: ["ticket-stub", "terminal-window", "box-card", "terminal-demo"] },
+  { id: "interface", label: "Interface", slugs: ["file-tree", "toast-stack", "keycaps", "diff-view", "stepper"] },
+];
 
 
 /** The hero's facts row. Icons are drawn here on a 24-unit grid: brackets, a spark, a stack, a bolt. */
@@ -68,6 +74,10 @@ export default function Home() {
   const loaderCount = META.filter((m) => m.category === "loaders").length + pieces.filter((m) => m.job === "Transitions and loaders").length;
   const showcaseSource = readSource(SHOWCASE);
   const showcasePrompt = buildPrompt(showcase, showcaseSource);
+  const selected = PICKS.map((p) => ({ ...p, count: p.id === "all" ? META.length : META.filter((m) => m.category === p.id).length }));
+  const selectedSlugs = [...new Set(PICKS.flatMap((p) => p.slugs))];
+  const selectedCards = Object.fromEntries(selectedSlugs.map((slug) => [slug, { slug, name: meta(slug).name, no: catalogueNo(META.findIndex((m) => m.slug === slug)), category: CATEGORIES[meta(slug).category] }]));
+  const selectedPrompts = Object.fromEntries(selectedSlugs.map((slug) => [slug, buildPrompt(meta(slug))]));
 
   return (
     <>
@@ -215,58 +225,15 @@ export default function Home() {
 
 
         {/* ── 03 Selected ──────────────────────────────────────────────── */}
-        <section aria-labelledby="featured-title" className="pt-10 sm:pt-14">
-          <SectionRail
-            index="03"
-            id="featured-title"
-            title="Selected components"
-            meta={
-              <Link href="/components/" className="transition-colors duration-150 hover:text-ink">
-                All {META.length}
-              </Link>
-            }
-          />
-          <ul className={hairlineGrid("mt-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-12")}>
-            {FEATURED.map((slug, i) => (
-              <li key={slug} className={cn("min-w-0", BENTO[i], i === 0 && "sm:col-span-2")}>
-                <ComponentCard meta={meta(slug)} prompt={buildPrompt(meta(slug))} headingLevel="h3" size={i === 0 ? "feature" : "default"} />
-              </li>
-            ))}
-          </ul>
-        </section>
+        <div className="pt-10 sm:pt-14">
+          <SelectedComponents total={META.length} groups={selected} cards={selectedCards} prompts={selectedPrompts} />
+        </div>
 
       </div>
 
       <IndexSection />
 
-      {/* ── 05 Closing statement ──────────────────────────────────────── */}
-      <section aria-labelledby="cta-title" className="relative mt-10 overflow-hidden border-t border-line sm:mt-14">
-        <GridLines />
-        <div className="relative mx-auto max-w-content px-2 py-10 sm:px-3 sm:py-14">
-          <p className="label text-ink-2">
-            <span className="nums">05</span>
-            <span className="ml-2 text-ink">Start here</span>
-          </p>
-          <h2 id="cta-title" className="heading mt-4 text-mega">
-            Pick one.
-            <br />
-            Copy.
-            <br />
-            <span className="font-medium">Paste.</span>
-            <span aria-hidden="true" className="ml-[0.06em] inline-block h-[0.74em] w-[0.5em] translate-y-[0.04em] bg-ink" />
-          </h2>
-          <div className="mt-6 flex flex-col gap-3 border-t border-line pt-3 lg:flex-row lg:items-end lg:justify-between">
-            <p className="max-w-[52ch] text-lede text-ink-2">
-              {META.length} components. Free, no sign-up. Each prompt carries the full source, so your AI tool adds the component without redrawing it.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Link href="/components/" className={buttonClasses({ variant: "primary", size: "lg" })}>
-                Browse components
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <StartHere components={META.length} animations={pieceSlugs().length} prompt={showcasePrompt} promptName={showcase.name} promptSlug={SHOWCASE} />
     </>
   );
 }
