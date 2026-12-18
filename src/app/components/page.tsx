@@ -1,9 +1,8 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { CATEGORIES, META } from "@/ascii/meta";
 import { FEATURED_COMPONENTS, FeaturedComponents } from "@/components/library/FeaturedComponents";
-import { LibraryHero } from "@/components/library/Shell";
-import { buttonClasses } from "@/components/ui/Button";
+import { HeroActions, LibraryHero } from "@/components/library/Shell";
+import { SunArt } from "@/components/library/SunArt";
 import { buildPrompt } from "@/lib/build-prompt";
 import { CHANNELS } from "@/lib/install";
 import { pageMeta } from "@/lib/site";
@@ -24,12 +23,10 @@ export default function ComponentsPage() {
     <section className="mx-auto max-w-content px-2 pt-4 pb-10 sm:px-3 sm:pt-6 sm:pb-14">
       <LibraryHero
         crumb="Components"
-        title="Original ASCII components"
+        title={<>Original<br /><span className="text-accent">ASCII</span><br />components<span className="text-accent">.</span></>}
+        art={<SunArt className="pointer-events-none absolute top-[clamp(80px,6.6vw,104px)] -right-[12px] hidden xl:block" />}
         lede={<>{META.length} components drawn in text characters, every one running live: loaders, live data, diagrams, lettering and interface parts. Copy a prompt for your AI coding tool, or install one in a single command.</>}
-        actions={<>
-          <a href="#library" className={buttonClasses({ variant: "primary", size: "md" })}>Browse all {META.length}</a>
-          <Link href="/changelog/" className={buttonClasses({ size: "md" })}>What&apos;s new</Link>
-        </>}
+        actions={<HeroActions href="#library" count={META.length} />}
         stats={[[String(META.length), "components"], [String(Object.keys(CATEGORIES).length), "categories"], [String(ways), "ways to install"], ["MIT", "licence"]]}
         install={{ kind: "component", first: FEATURED_COMPONENTS[0] }}
         feature={<FeaturedComponents />}

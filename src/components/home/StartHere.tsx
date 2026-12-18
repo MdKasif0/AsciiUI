@@ -12,7 +12,7 @@ const FRAME = ["tl", "tr", "bl", "br"] as const;
 function Dots() {
   return (
     <div className="flex h-[22px] items-center gap-[5px] border-b border-ink/40 px-[10px]">
-      {[0, 1, 2].map((i) => <span key={i} className="size-[5px] rounded-full bg-ink" />)}
+      {[0, 1, 2].map((i) => <span key={i} className={`size-[5px] rounded-full ${i === 0 ? "bg-accent" : "bg-ink"}`} />)}
     </div>
   );
 }
@@ -43,7 +43,7 @@ function CopyWindow() {
       <div className="space-y-[7px] px-[14px] pt-[14px] pb-[40px]">
         {["w-[70%]", "w-[85%]", "w-[60%]", "w-[78%]", "w-[40%]"].map((w, i) => <div key={i} className={`h-[3px] rounded-full bg-ink/45 ${w}`} />)}
       </div>
-      <span className="absolute right-[12px] bottom-[10px] rounded-[3px] bg-ink px-[8px] py-[3px] text-[12px] leading-none text-stage">[ Copy ]</span>
+      <span className="absolute right-[12px] bottom-[10px] rounded-[3px] bg-accent px-[8px] py-[3px] text-[12px] leading-none text-stage">[ Copy ]</span>
       <svg viewBox="0 0 16 20" className="absolute -right-[6px] -bottom-[16px] h-[22px] w-[18px]" fill="var(--stage)" stroke="var(--ink)" strokeWidth="1.3" strokeLinejoin="round">
         <path d="M2 1.5v15l4-3.5 2.6 5.5 2.6-1.2-2.5-5.4H14z" />
       </svg>
@@ -60,7 +60,7 @@ function PasteWindow() {
         <p><span className="text-ink-2">&gt;</span> paste prompt</p>
         <p><span className="text-ink-2">&gt;</span> adding…</p>
         <p><span className="text-ink-2">✓</span> done.</p>
-        <p><span className="inline-block h-[13px] w-[7px] bg-ink align-middle" /></p>
+        <p><span className="inline-block h-[13px] w-[7px] bg-accent align-middle" /></p>
       </div>
     </div>
   );
@@ -93,7 +93,7 @@ export function StartHere({ components, animations, prompt, promptName, promptSl
             <div className="min-w-0">
               <div className="flex items-center gap-2">
                 <p className="shrink-0 rounded-[4px] border border-ink/70 px-[14px] py-[8px] text-[14px] font-medium tracking-[0.04em] text-ink sm:text-[16px]">
-                  <span aria-hidden="true">[ </span><span className="nums">05</span> · START HERE<span aria-hidden="true"> ]</span>
+                  <span aria-hidden="true">[ </span><span className="nums text-accent">05</span> · START HERE<span aria-hidden="true"> ]</span>
                 </p>
                 <span aria-hidden="true" className="h-px flex-1 bg-ink/60" />
                 <span aria-hidden="true" className="size-[6px] bg-ink lg:mr-6" />
@@ -104,7 +104,7 @@ export function StartHere({ components, animations, prompt, promptName, promptSl
                 <br />
                 Copy.
                 <br />
-                Paste.<span aria-hidden="true" className="cursor-blink ml-[0.12em]" />
+                <span className="text-accent">Paste.</span><span aria-hidden="true" className="cursor-blink ml-[0.12em]" />
               </h2>
 
               <div className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3">
@@ -117,7 +117,7 @@ export function StartHere({ components, animations, prompt, promptName, promptSl
               <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2">
                 <span className="relative inline-flex">
                   <span aria-hidden="true" className="absolute inset-0 translate-x-[7px] translate-y-[7px] rounded-[6px] border border-dashed border-ink/50" />
-                  <Link href="/components/" className="relative inline-flex h-[52px] items-center gap-2 rounded-[6px] bg-ink px-3 text-[16px] font-medium whitespace-nowrap text-stage transition-colors duration-150 hover:bg-ink/85 sm:text-[17px]">
+                  <Link href="/components/" className="relative inline-flex h-[52px] items-center gap-2 rounded-[6px] bg-accent px-3 text-[16px] font-medium whitespace-nowrap text-stage transition-colors duration-150 hover:bg-accent/85 sm:text-[17px]">
                     Browse components
                     <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
                   </Link>
@@ -159,7 +159,7 @@ export function StartHere({ components, animations, prompt, promptName, promptSl
                 <div className="flex items-center justify-between gap-2 border-t border-ink/40 px-2 py-[10px] text-[12px] whitespace-nowrap sm:text-[14px]">
                   <span className="text-ink-2"><span className="hidden sm:inline">asciiui / </span>live preview</span>
                   <Link href="/animations/aurora-range/" className="inline-flex items-center gap-[8px] rounded-[4px] border border-ink/50 px-[10px] py-[3px] text-ink transition-colors duration-150 hover:bg-panel">
-                    <span aria-hidden="true" className="size-[6px] rounded-full bg-ink" /> Aurora range
+                    <span aria-hidden="true" className="size-[6px] rounded-full bg-accent" /> Aurora range
                   </Link>
                 </div>
               </div>
@@ -169,7 +169,7 @@ export function StartHere({ components, animations, prompt, promptName, promptSl
           <ul className="mx-2 grid border-t border-ink/40 sm:mx-5 sm:grid-cols-2 lg:grid-cols-4">
             {FACTS(components, animations).map((f, n) => (
               <li key={f.title} className={`flex items-center gap-2 py-3 lg:justify-center lg:py-4 ${n > 0 ? "border-t border-ink/30 sm:border-t-0" : ""} ${n % 2 === 1 ? "sm:border-l sm:border-ink/30 sm:pl-3" : ""} ${n === 2 ? "lg:border-l lg:border-ink/30 lg:pl-3" : ""} ${n >= 2 ? "sm:border-t sm:border-ink/30 lg:border-t-0" : ""}`}>
-                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[32px] shrink-0 text-ink" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+                <svg aria-hidden="true" viewBox="0 0 24 24" className="size-[32px] shrink-0 text-accent" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
                   {f.icon}
                 </svg>
                 <div className="min-w-0">

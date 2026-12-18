@@ -23,13 +23,13 @@ const sizes: Record<Size, string> = {
 };
 
 const variants: Record<Variant, string> = {
-  primary: "border-ink bg-ink text-stage hover:bg-stage hover:text-ink active:bg-panel active:text-ink",
+  primary: "border-accent bg-accent text-stage hover:bg-accent/85 active:bg-accent/75",
   secondary: "border-line bg-panel text-ink hover:border-ink-2 active:bg-stage",
   ghost: "border-transparent bg-transparent text-ink-2 hover:text-ink active:text-ink active:bg-panel",
   quiet: "",
 };
 
-const activeStyles = "border-ink bg-ink text-stage hover:bg-ink hover:text-stage";
+const activeStyles = "border-accent bg-accent text-stage hover:bg-accent hover:text-stage";
 
 export function buttonClasses({
   variant = "secondary",
@@ -40,7 +40,7 @@ export function buttonClasses({
   if (variant === "quiet") {
     return cn(
       "inline-flex h-[32px] items-center justify-center gap-1 border px-[12px] font-ui text-[14px] whitespace-nowrap select-none transition-colors duration-150 disabled:pointer-events-none disabled:opacity-40",
-      active ? "border-ink bg-ink text-stage" : "border-line bg-panel text-ink hover:border-ink-2",
+      active ? "border-accent bg-accent text-stage" : "border-line bg-panel text-ink hover:border-ink-2",
       className,
     );
   }

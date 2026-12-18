@@ -31,7 +31,7 @@ function Corners() {
 function Dots() {
   return (
     <span aria-hidden="true" className="hidden shrink-0 gap-[6px] sm:flex">
-      {[0, 1, 2].map((i) => <span key={i} className="size-[11px] rounded-full bg-ink" />)}
+      {[0, 1, 2].map((i) => <span key={i} className={`size-[11px] rounded-full ${i === 0 ? "bg-accent" : "bg-ink"}`} />)}
     </span>
   );
 }
@@ -56,7 +56,7 @@ export function PromptProof({ slug, name, prompt, bytes }: { slug: string; name:
         <div className="flex items-center gap-2 text-[14px] font-medium tracking-[0.04em] text-ink sm:text-[15px]">
           <span className="inline-flex shrink-0 items-center gap-[12px]">
             <span aria-hidden="true">[</span>
-            <span><span className="nums">02.</span> <span id="proof-title">THE PROMPT</span></span>
+            <span><span className="nums text-accent">02.</span> <span id="proof-title">THE PROMPT</span></span>
             <span aria-hidden="true">]</span>
           </span>
           <span aria-hidden="true" className="h-px flex-1 bg-ink/60" />
@@ -67,7 +67,7 @@ export function PromptProof({ slug, name, prompt, bytes }: { slug: string; name:
           <pre aria-hidden="true" className="ascii pointer-events-none absolute right-0 bottom-0 hidden text-[11px] leading-[0.9] text-ink xl:block">{WAVE}</pre>
           <div className="relative min-w-0">
             <h2 className="heading text-[clamp(32px,3.4vw,50px)] leading-[1.1]">
-              What you copy is what ships.<span aria-hidden="true" className="cursor-blink ml-[0.12em]" />
+              What you copy is what <span className="text-accent">ships</span>.<span aria-hidden="true" className="cursor-blink ml-[0.12em]" />
             </h2>
             <p className="mt-2 max-w-[60ch] text-[15px] leading-[1.7] text-ink-2 sm:text-[16px]">
               The exact prompt “Copy prompt” gives you for {name}, next to the component built from the same source file.
@@ -125,7 +125,7 @@ export function PromptProof({ slug, name, prompt, bytes }: { slug: string; name:
         <ul className="mt-5 grid gap-y-2 sm:grid-cols-2 rounded-[10px] border border-ink/60 px-2 py-2 sm:px-3 md:grid-cols-4 md:py-3">
           {facts.map((f, i) => (
             <li key={f.icon} className={`flex min-w-0 items-center gap-2 md:justify-center ${i > 0 ? "md:border-l md:border-ink/40" : ""}`}>
-              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 text-ink sm:size-5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{FACT_ICONS[f.icon]}</svg>
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4 shrink-0 text-accent sm:size-5" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">{FACT_ICONS[f.icon]}</svg>
               <div className="min-w-0">
                 <p className="truncate text-[14px] text-ink sm:text-[16px]">{f.title}</p>
                 <p className="text-[12px] text-ink-2 sm:text-[14px]">{f.note}</p>

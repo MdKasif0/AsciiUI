@@ -1,8 +1,7 @@
-import Link from "next/link";
 import { Suspense } from "react";
 import { FeaturedPieces } from "@/components/animations/FeaturedPieces";
-import { LibraryHero } from "@/components/library/Shell";
-import { buttonClasses } from "@/components/ui/Button";
+import { HeroActions, LibraryHero } from "@/components/library/Shell";
+import { SunArt } from "@/components/library/SunArt";
 import { pieceSlugs, readCatalog } from "@/lib/animation-meta";
 import { STYLE_SWATCHES } from "@/lib/library-notes";
 import { pageMeta } from "@/lib/site";
@@ -27,12 +26,12 @@ export default function AnimationsPage() {
     <section className="mx-auto max-w-content px-2 pt-4 pb-10 font-ui text-ink sm:px-3 sm:pt-6 sm:pb-14">
       <LibraryHero
         crumb="Animations"
-        title="Animated ASCII pieces"
+        title={<>Animated<br /><span className="whitespace-nowrap"><span className="text-accent">ASCII</span> pieces<span className="text-accent">.</span></span></>}
+        titleClassName="text-[clamp(44px,4.6vw,68px)]"
+        art={<SunArt text="text-[8px] leading-[1.1]" className="pointer-events-none absolute top-[clamp(40px,3.4vw,56px)] -right-[8px] hidden xl:block" />}
+        open
         lede={<>{catalog.length} pieces made for real jobs on a website: hero backgrounds, logos, loaders and error pages. Change the look, then copy a prompt that carries your settings, or install one in a single command.</>}
-        actions={<>
-          <a href="#gallery" className={buttonClasses({ variant: "primary", size: "md" })}>Browse all {catalog.length}</a>
-          <Link href="/changelog/" className={buttonClasses({ size: "md" })}>What&apos;s new</Link>
-        </>}
+        actions={<HeroActions href="#gallery" count={catalog.length} />}
         stats={[[String(catalog.length), "pieces"], [String(new Set(catalog.map((e) => e.meta.job)).size), "jobs"], [String(Object.keys(STYLE_SWATCHES).length), "looks"], ["MIT", "licence"]]}
         install={{ kind: "animation", first: features[0].key }}
         feature={<FeaturedPieces items={features} />}

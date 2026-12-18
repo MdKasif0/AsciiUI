@@ -62,7 +62,7 @@ export function SelectedComponents({ total, groups, cards, prompts }: { total: n
       <div className="flex items-center gap-2 text-[14px] font-medium tracking-[0.04em] text-ink sm:text-[15px]">
         <span className="inline-flex shrink-0 items-center gap-[12px]">
           <span aria-hidden="true">[</span>
-          <span><span className="nums">03.</span> SELECTED<span className="hidden sm:inline"> COMPONENTS</span></span>
+          <span><span className="nums text-accent">03.</span> SELECTED<span className="hidden sm:inline"> COMPONENTS</span></span>
           <span aria-hidden="true">]</span>
         </span>
         <span aria-hidden="true" className="h-px flex-1 bg-ink/60" />
@@ -74,7 +74,7 @@ export function SelectedComponents({ total, groups, cards, prompts }: { total: n
       <div className="relative mt-4">
         <pre aria-hidden="true" className="ascii pointer-events-none absolute right-0 bottom-0 hidden text-[12px] text-ink xl:block">{RIDGE}</pre>
         <h2 id="featured-title" className="heading relative text-[clamp(32px,3.4vw,50px)] leading-[1.1]">
-          Selected <span className="whitespace-nowrap">Components.<span aria-hidden="true" className="cursor-blink ml-[0.12em]" /></span>
+          <span className="text-accent">Selected</span> <span className="whitespace-nowrap">Components.<span aria-hidden="true" className="cursor-blink ml-[0.12em]" /></span>
         </h2>
         <p className="relative mt-2 max-w-[56ch] text-[15px] leading-[1.7] text-ink sm:text-[16px]">
           The strongest pieces of the library, picked by hand. Filter by category.
@@ -92,7 +92,7 @@ export function SelectedComponents({ total, groups, cards, prompts }: { total: n
               onClick={() => setActive(g.id)}
               className={cn(
                 "h-[36px] shrink-0 rounded-[4px] border px-2 text-[13px] whitespace-nowrap transition-colors duration-150 sm:text-[14px]",
-                on ? "border-ink bg-ink text-stage" : "border-ink/60 text-ink hover:bg-panel",
+                on ? "border-accent bg-accent text-stage" : "border-ink/60 text-ink hover:bg-panel",
               )}
             >
               <span aria-hidden="true">[ </span>

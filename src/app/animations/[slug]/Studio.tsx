@@ -330,7 +330,7 @@ function PresetTile({ name, on, aspect, onPick, children }: { name: PresetName; 
     <button ref={box} type="button" aria-pressed={on} onClick={onPick} className={cn("group flex flex-col border text-left transition-colors duration-150", on ? "border-ink" : "border-line hover:border-ink-2")}>
       {/* Printed page is made for light pages, so its tile shows it on white. */}
       <div inert className={cn("piece-card-live relative w-full overflow-hidden", name !== "printedPage" && "bg-stage")} style={{ aspectRatio: aspect, ...(name === "printedPage" ? stageStyle("white") : {}) }}>{near && children}</div>
-      <span className={cn("px-1 py-[6px] text-[13px]", on ? "bg-ink text-stage" : "text-ink")}>{PRESETS[name].name}</span>
+      <span className={cn("px-1 py-[6px] text-[13px]", on ? "bg-accent text-stage" : "text-ink")}>{PRESETS[name].name}</span>
     </button>
   );
 }
