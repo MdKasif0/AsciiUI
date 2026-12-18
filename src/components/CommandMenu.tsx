@@ -59,10 +59,12 @@ export function CommandMenu({ pieces = [] }: { pieces?: Item[] }) {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
-        className="flex h-4 items-center gap-1 border border-line px-1 text-ink-2 transition-colors duration-150 hover:border-ink hover:text-ink active:bg-panel"
+        className="flex h-5 items-center gap-1 rounded-[6px] border border-ink-2 px-[8px] font-mono text-[12px] sm:px-[12px] text-ink transition-colors duration-150 hover:border-ink hover:bg-panel active:bg-panel sm:text-[14px]"
       >
-        <span className="label">Search</span>
-        <kbd className="hidden text-[12px] sm:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
+        <span aria-hidden="true" className="hidden text-ink-2 sm:inline">[</span>
+        <span>Search</span>
+        <kbd className="hidden font-mono text-[13px] sm:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
+        <span aria-hidden="true" className="hidden text-ink-2 sm:inline">]</span>
       </button>
       {open && <Palette pieces={pieces} onClose={() => setOpen(false)} />}
     </>

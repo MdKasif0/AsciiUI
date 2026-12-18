@@ -35,7 +35,7 @@ export default function CustomPage() {
         </div>
         <div className="grid grid-cols-1 gap-4 pt-4 lg:grid-cols-12 lg:gap-3">
           <div className="lg:col-span-7">
-            <h1 className="text-title text-balance">Custom ASCII hero for your brand</h1>
+            <h1 className="heading text-title text-balance">Custom ASCII hero for your brand</h1>
             <p className="mt-2 max-w-[56ch] text-lede text-ink-2">
               The library is free. When you want something no one else has, we can make a hero just for you.
             </p>

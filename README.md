@@ -215,8 +215,9 @@ Want to add one? See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## Stack
 
 Next.js 16 (App Router, static export), React 19, TypeScript, Tailwind CSS v4.
-Type: JetBrains Mono, self-hosted from the official release
-(SIL Open Font License, see `src/fonts/jetbrains-mono/OFL.txt`).
+Type: JetBrains Mono for ASCII art and code, VT323 for headings and Instrument Sans
+for everything else, all self-hosted (SIL Open Font License, see each folder's `OFL.txt`
+in `src/fonts/`).
 
 ## Licence
 

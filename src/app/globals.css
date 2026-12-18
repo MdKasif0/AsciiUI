@@ -30,7 +30,8 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* JetBrains Mono only for ASCII art and code; everything else is Instrument Sans. */
+  /* JetBrains Mono only for ASCII art and code; VT323 for headings (the heading utility); everything else is Instrument Sans. */
+  --font-display: var(--font-vt323), ui-monospace, monospace;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --font-sans: var(--font-ui);
   --font-ui: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
@@ -122,6 +123,18 @@
 }
 
 /*
+ * Page and section headings in VT323. It has one weight, so nothing synthetic, and a pixel face reads
+ * best untracked: --tw-tracking overrides the tight letter-spacing the display sizes carry.
+ */
+@utility heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-synthesis: none;
+  --tw-tracking: 0;
+  letter-spacing: 0;
+}
+
+/*
  * ASCII art block. line-height 1 plus no ligatures, no kerning and no
  * synthetic styles so box-drawing characters join with no gaps or drift.
  */
@@ -156,6 +169,52 @@
 @keyframes cursor-blink {
   50% {
     opacity: 0;
+  }
+}
+
+/* ── Home hero ─────────────────────────────────────────────────────────── */
+
+/* A faint dot field in the margins beside the content column (the column itself is solid --stage). */
+.hero-dots {
+  background-color: var(--stage);
+  background-image: radial-gradient(circle, var(--line) 1px, transparent 1.2px);
+  background-size: 16px 16px;
+}
+
+/* Corner brackets outside the masthead's dashed frame. */
+.hero-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border: 0 solid var(--ink-2);
+  pointer-events: none;
+}
+.hero-corner[data-at="tl"] { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.hero-corner[data-at="tr"] { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.hero-corner[data-at="bl"] { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.hero-corner[data-at="br"] { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+
+/* A stage whose page gives its own Pause / Play button and clock: hide the stage's copies. */
+.own-controls button[aria-label$=" animation"],
+.own-controls div:has(> [data-clock]) {
+  display: none;
+}
+
+/* The hero's bracketed buttons: mono, 48px tall, square. */
+@utility hero-btn {
+  display: inline-flex;
+  height: 48px;
+  align-items: center;
+  gap: 0.6ch;
+  padding-inline: 24px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background-color var(--duration), color var(--duration);
+  @media (width >= 40rem) {
+    height: 56px;
+    font-size: 17px;
   }
 }
 
