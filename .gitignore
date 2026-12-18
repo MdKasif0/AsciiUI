@@ -49,6 +49,8 @@ next-env.d.ts
 /public/animations/
 # Built by `pnpm embed` (prebuild): the <ascii-piece> script tag
 /public/v1/
+# Built by `pnpm templates` (prebuild, predev) from the sources
+/public/templates/
 # The MCP package's build output (npm publish builds it)
 /packages/*/dist/
 /packages/*/node_modules/

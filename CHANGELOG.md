@@ -3,6 +3,71 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-18 — Templates, with twenty-two heroes
+
+- **Templates.** A new section for whole parts of a page over an animated ASCII scene. Each one
+  has a live preview at desktop and phone size, a Copy prompt that carries every file, and a zip
+  download with the same files, a README and the licence. The first is **Meadow hero**: a landing
+  hero for a friendly AI product, with navigation, a release badge, a serif headline with an
+  underlined accent word, a call to action and two corner notes.
+- **Meadow wall** (hero backgrounds), the scene behind it: three furry friends peek over a sunlit
+  stone wall in fine, colourful glyphs on cream paper. They blink and follow your pointer, a cat
+  looks out of a hole, and leaves, vines and grass sway while pollen drifts.
+- **Lakeside hero**, a calm wellness hero with pill navigation and an italic serif accent, over
+  **Panda lake** (hero backgrounds): a panda in a straw hat fishes from a wooden boat with a rabbit
+  friend on a misty lake. The boat bobs, the water mirrors the hills, the float sends out rings,
+  lotus flowers sway and blossom petals drift.
+- **Galleon hero**, a bold game studio hero with a huge rounded headline and a glowing call to
+  action, over **Galleon cove** (hero backgrounds): a tall ship with lit windows rides a sunset sea,
+  seen from a cave with waterfalls, drifting mist, swaying vines, glowing mushrooms, a gull and
+  fireflies that gather round your pointer.
+- **Branch hero**, a warm natural-product hero, over **Bloom branch**: a little white cabinet with
+  a wooden door sits on a mossy, flowering branch while leaves sway, sun rays shimmer, dust drifts
+  towards your pointer and a butterfly loops around.
+- **Dusk hero**, a dreamy centred hero, over **Lantern isle**: a ruined arch and a lantern tree on a
+  small island at dusk, with stars, a crescent moon, lantern light trembling on the water, a rocking
+  boat and fireflies.
+- **Trail hero**, an outdoors hero with a slide counter, over **Redwood trail**: a hiker walks a
+  sunlit trail between giant redwoods as shafts of light and glittering dust follow your pointer.
+- **Podium hero**, a playful product hero, over **Snack podium**: seven snack bars in bright
+  wrappers float over a podium, catch a sweeping gloss and rise when your pointer comes near.
+- **Agency hero**, a creative studio hero with a centred three-line headline, over **Reaching hands**:
+  a plated robot hand and a human hand reach for each other under an orbit ring while sparks jump
+  the gap, and both lean in when your pointer comes between them.
+- **Studio hero**, a 3D tool hero with frosted feature cards, over **Glass torus**: a glass ring with
+  an orange glow inside turns over silk waves on peach and leans towards your pointer.
+- **Market hero**, an art marketplace hero with stats and currencies, over **Lotus camera**: a girl
+  in a pink sun hat takes photos on a lotus pond, with a bee, a butterfly, a cat and a bunny.
+- **Ride hero**, an e-bike launch hero with spec cards, over **Studio bike**: an e-bike with a
+  lime-lit battery turns its wheels on a wet studio floor under a glowing arc.
+- **Motion hero**, a performance car hero, over **Neon coupe**: a silver coupe on a wet floor ringed
+  by running lime light trails, with smoke at the edges.
+- **Launch hero**, a product launch hero with stats and feature cards, over **Rocket launch**: a
+  green and gold rocket lifts off inside a gold orbit, its smoke lit by the fire.
+- **Fizz hero**, a drinks brand hero, over **Soda splash**: four fruit soda cans on royal blue with
+  flying ice and fruit, rising bubbles, and a can that lifts towards your pointer.
+- **Series hero**, an editorial hero with a huge headline, over **Tuna wave**: a print of great fish
+  passing an orange sun, eyes following your pointer, with curling waves and a startled girl.
+- **Editor hero**, a creative tool hero with feature pills, over **Balloon canopy**: a striped hot air
+  balloon drifts over a forest seen from above while mist flows between the trees.
+- **Ink hero**, an independent studio hero with a band of services, over **Ink cloud**: an engraved
+  cloud of turning ink swirls, an orange sun, birds, mountains, pines and a shaggy figure.
+- **Kitchen hero**, a restaurant hero, over **Smash burger**: a sesame cheeseburger with dripping
+  cheese steams on a wooden board in warm shafts of light.
+- **Flock hero**, an art studio hero on cream paper with an italic serif headline, over **Sheep hill**: a
+  painter in a striped jumper at an easel on a round green hill full of grazing sheep, under an oak.
+- **Koi hero**, a Japanese art hero with a red italic accent word, over **Koi sun**: two red and white koi
+  with long fins circle a painted red sun, with pink mist, a maple branch, petals and rings on the water.
+- **Cinema hero**, a film hero with a synopsis and previous and next titles, over **Lantern bridge**: a
+  traveller in a teal coat and a yellow scarf at a red bridge rail at dusk, looking at a lit inn on a hill.
+- **Standout hero**, a portfolio hero with a brush-script headline, over **Tentacle field**: three red
+  tentacles rise and curl out of a misty meadow at golden dawn, among pines fading into fog.
+- Template cards hold one still frame; only the featured preview and detail pages run live.
+- A new logo in the header: heavy letters with a prompt and a blinking cursor in the A, code braces
+  in the c, yellow dots on the i's and a selection box in the U.
+- The header has a Templates link; on phones its links are a little smaller and Search is an icon,
+  so the bar stays on one line.
+
 ## 2026-12-18 — Yellow on every page
 
 - Every page title has one yellow word, and section numbers are yellow: Changelog, Install, MCP,

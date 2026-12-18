@@ -12,13 +12,14 @@ export const metadata: Metadata = pageMeta({
 
 // One line per event the site sends (src/lib/analytics.ts). The `satisfies` keeps this list and the code in step.
 const WHEN = {
-  copy_prompt: "You click Copy prompt on a component or animation.",
+  copy_prompt: "You click Copy prompt on a component, animation or template.",
   copy_install: "You copy an install command from an Install tab.",
   copy_html: "You copy the script-tag HTML for an animation.",
   install_mcp: "You copy the setup for the MCP server. The name sent is the tool (Claude Code, Cursor or VS Code), not a piece.",
   export_png: "You save a frame of an animation as a PNG.",
   export_webm: "You record an animation as a video.",
   convert_used: "You try your own image or video in a piece. Only the fact that you did: your file never leaves your browser.",
+  download_template: "You download a template as a zip.",
 } satisfies Record<EventName, string>;
 
 const SENT: [string, string][] = [

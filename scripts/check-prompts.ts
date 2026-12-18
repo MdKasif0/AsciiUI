@@ -8,6 +8,9 @@ import { CONTROLS } from "../src/animations/controls.ts";
 import { pieceFiles } from "../src/lib/animation-files.ts";
 import { buildAnimationPrompt, parseUsage, usage } from "../src/lib/animation-prompt.ts";
 import { MOVED } from "../src/lib/moved.ts";
+import { TEMPLATES } from "../src/lib/templates.ts";
+import { templateFiles } from "../src/lib/template-files.ts";
+import { buildTemplatePrompt, templateUsage } from "../src/lib/template-prompt.ts";
 import { execFileSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { headerFiles, headerProblems } from "./license-headers.ts";
@@ -95,6 +98,21 @@ for (const slug of pieces) {
     if (!header || !prompt.includes(header)) failures.push(`${slug}: prompt's ${f.path} has no licence header`);
   }
 }
+// Templates: the prompt carries every file byte for byte (the runtime, the piece, the template), each with its licence
+// header, plus the usage; the piece is a real one and the template file has the name it claims.
+for (const t of TEMPLATES) {
+  if (!pieces.includes(t.piece)) { failures.push(`template ${t.slug}: no piece ${t.piece}`); continue; }
+  const files = templateFiles(t), prompt = Buffer.from(buildTemplatePrompt(t, files), "utf8");
+  for (const f of files) {
+    if (prompt.indexOf(Buffer.concat([Buffer.from(`<file path="${f.path}">\n`), Buffer.from(f.source, "utf8")])) < 0) failures.push(`template ${t.slug}: prompt does not carry ${f.path} byte for byte`);
+    const header = headerOf.get(f.path.replace(/^ascii\/(pieces|runtime|templates)\//, "src/animations/$1/"));
+    if (!header || !f.source.includes(header)) failures.push(`template ${t.slug}: ${f.path} has no licence header`);
+  }
+  if (!prompt.includes(Buffer.from(templateUsage(t)))) failures.push(`template ${t.slug}: usage missing from the prompt`);
+  if (!files[files.length - 1].source.includes(`export default function ${t.component}(`)) failures.push(`template ${t.slug}: default export is not ${t.component}`);
+  console.log(`ok  template ${t.slug.padEnd(11)} ${files.map((f) => f.path.split("/").pop()).join(" + ")}`);
+}
+
 const built: string[] = [];
 const registry = JSON.parse(readFileSync(join(process.cwd(), "registry.json"), "utf8")) as { items: { name: string; files: { path: string }[] }[] };
 if (existsSync(join(process.cwd(), "public", "r"))) {

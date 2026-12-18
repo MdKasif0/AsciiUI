@@ -85,6 +85,40 @@
         "aurora-ribbon-light.webp"
       ]
     },
+    "balloon-canopy": {
+      "source": "f906543bdcaf8340",
+      "files": [
+        "balloon-canopy.webp",
+        "balloon-canopy-classic.webp",
+        "balloon-canopy-detailed.webp",
+        "balloon-canopy-blocks.webp",
+        "balloon-canopy-braille.webp",
+        "balloon-canopy-dots.webp",
+        "balloon-canopy-dither.webp",
+        "balloon-canopy-tiles.webp",
+        "balloon-canopy-bricks.webp",
+        "balloon-canopy-phosphor.webp",
+        "balloon-canopy-sparse.webp",
+        "balloon-canopy-light.webp"
+      ]
+    },
+    "bloom-branch": {
+      "source": "8200aa75b2446a3d",
+      "files": [
+        "bloom-branch.webp",
+        "bloom-branch-classic.webp",
+        "bloom-branch-detailed.webp",
+        "bloom-branch-blocks.webp",
+        "bloom-branch-braille.webp",
+        "bloom-branch-dots.webp",
+        "bloom-branch-dither.webp",
+        "bloom-branch-tiles.webp",
+        "bloom-branch-bricks.webp",
+        "bloom-branch-phosphor.webp",
+        "bloom-branch-sparse.webp",
+        "bloom-branch-light.webp"
+      ]
+    },
     "campfire": {
       "source": "da6229875c7a5e30",
       "files": [
@@ -221,6 +255,40 @@
         "fluid-hero-light.webp"
       ]
     },
+    "galleon-cove": {
+      "source": "f08cc62dce8dc130",
+      "files": [
+        "galleon-cove.webp",
+        "galleon-cove-classic.webp",
+        "galleon-cove-detailed.webp",
+        "galleon-cove-blocks.webp",
+        "galleon-cove-braille.webp",
+        "galleon-cove-dots.webp",
+        "galleon-cove-dither.webp",
+        "galleon-cove-tiles.webp",
+        "galleon-cove-bricks.webp",
+        "galleon-cove-phosphor.webp",
+        "galleon-cove-sparse.webp",
+        "galleon-cove-light.webp"
+      ]
+    },
+    "glass-torus": {
+      "source": "be93790b31fd8f36",
+      "files": [
+        "glass-torus.webp",
+        "glass-torus-classic.webp",
+        "glass-torus-detailed.webp",
+        "glass-torus-blocks.webp",
+        "glass-torus-braille.webp",
+        "glass-torus-dots.webp",
+        "glass-torus-dither.webp",
+        "glass-torus-tiles.webp",
+        "glass-torus-bricks.webp",
+        "glass-torus-phosphor.webp",
+        "glass-torus-sparse.webp",
+        "glass-torus-light.webp"
+      ]
+    },
     "globe": {
       "source": "c981a7a3a0b7e6eb",
       "files": [
@@ -306,6 +374,23 @@
         "image-dissolve-light.webp"
       ]
     },
+    "ink-cloud": {
+      "source": "280875e45502d9b7",
+      "files": [
+        "ink-cloud.webp",
+        "ink-cloud-classic.webp",
+        "ink-cloud-detailed.webp",
+        "ink-cloud-blocks.webp",
+        "ink-cloud-braille.webp",
+        "ink-cloud-dots.webp",
+        "ink-cloud-dither.webp",
+        "ink-cloud-tiles.webp",
+        "ink-cloud-bricks.webp",
+        "ink-cloud-phosphor.webp",
+        "ink-cloud-sparse.webp",
+        "ink-cloud-light.webp"
+      ]
+    },
     "koi-pond": {
       "source": "bc8ad0097ba405e2",
       "files": [
@@ -321,6 +406,57 @@
         "koi-pond-phosphor.webp",
         "koi-pond-sparse.webp",
         "koi-pond-light.webp"
+      ]
+    },
+    "koi-sun": {
+      "source": "6a4cf49534cc25b7",
+      "files": [
+        "koi-sun.webp",
+        "koi-sun-classic.webp",
+        "koi-sun-detailed.webp",
+        "koi-sun-blocks.webp",
+        "koi-sun-braille.webp",
+        "koi-sun-dots.webp",
+        "koi-sun-dither.webp",
+        "koi-sun-tiles.webp",
+        "koi-sun-bricks.webp",
+        "koi-sun-phosphor.webp",
+        "koi-sun-sparse.webp",
+        "koi-sun-light.webp"
+      ]
+    },
+    "lantern-bridge": {
+      "source": "e3d4d633ee80565c",
+      "files": [
+        "lantern-bridge.webp",
+        "lantern-bridge-classic.webp",
+        "lantern-bridge-detailed.webp",
+        "lantern-bridge-blocks.webp",
+        "lantern-bridge-braille.webp",
+        "lantern-bridge-dots.webp",
+        "lantern-bridge-dither.webp",
+        "lantern-bridge-tiles.webp",
+        "lantern-bridge-bricks.webp",
+        "lantern-bridge-phosphor.webp",
+        "lantern-bridge-sparse.webp",
+        "lantern-bridge-light.webp"
+      ]
+    },
+    "lantern-isle": {
+      "source": "6b0b9b955d6e8816",
+      "files": [
+        "lantern-isle.webp",
+        "lantern-isle-classic.webp",
+        "lantern-isle-detailed.webp",
+        "lantern-isle-blocks.webp",
+        "lantern-isle-braille.webp",
+        "lantern-isle-dots.webp",
+        "lantern-isle-dither.webp",
+        "lantern-isle-tiles.webp",
+        "lantern-isle-bricks.webp",
+        "lantern-isle-phosphor.webp",
+        "lantern-isle-sparse.webp",
+        "lantern-isle-light.webp"
       ]
     },
     "lighthouse-coast": {
@@ -357,6 +493,23 @@
         "logo-3d-light.webp"
       ]
     },
+    "lotus-camera": {
+      "source": "cef4eb65f54f6841",
+      "files": [
+        "lotus-camera.webp",
+        "lotus-camera-classic.webp",
+        "lotus-camera-detailed.webp",
+        "lotus-camera-blocks.webp",
+        "lotus-camera-braille.webp",
+        "lotus-camera-dots.webp",
+        "lotus-camera-dither.webp",
+        "lotus-camera-tiles.webp",
+        "lotus-camera-bricks.webp",
+        "lotus-camera-phosphor.webp",
+        "lotus-camera-sparse.webp",
+        "lotus-camera-light.webp"
+      ]
+    },
     "magnetic-field": {
       "source": "8a1f9e8f190ff199",
       "files": [
@@ -391,6 +544,23 @@
         "matrix-rain-light.webp"
       ]
     },
+    "meadow-wall": {
+      "source": "91f4c30cb427dcab",
+      "files": [
+        "meadow-wall.webp",
+        "meadow-wall-classic.webp",
+        "meadow-wall-detailed.webp",
+        "meadow-wall-blocks.webp",
+        "meadow-wall-braille.webp",
+        "meadow-wall-dots.webp",
+        "meadow-wall-dither.webp",
+        "meadow-wall-tiles.webp",
+        "meadow-wall-bricks.webp",
+        "meadow-wall-phosphor.webp",
+        "meadow-wall-sparse.webp",
+        "meadow-wall-light.webp"
+      ]
+    },
     "medusa": {
       "source": "251f75cd46e522f2",
       "files": [
@@ -423,6 +593,23 @@
         "murmuration-phosphor.webp",
         "murmuration-sparse.webp",
         "murmuration-light.webp"
+      ]
+    },
+    "neon-coupe": {
+      "source": "cfb01336099dd678",
+      "files": [
+        "neon-coupe.webp",
+        "neon-coupe-classic.webp",
+        "neon-coupe-detailed.webp",
+        "neon-coupe-blocks.webp",
+        "neon-coupe-braille.webp",
+        "neon-coupe-dots.webp",
+        "neon-coupe-dither.webp",
+        "neon-coupe-tiles.webp",
+        "neon-coupe-bricks.webp",
+        "neon-coupe-phosphor.webp",
+        "neon-coupe-sparse.webp",
+        "neon-coupe-light.webp"
       ]
     },
     "night-city": {
@@ -476,6 +663,23 @@
         "pagoda-dusk-light.webp"
       ]
     },
+    "panda-lake": {
+      "source": "d2d436b0f2e6bff6",
+      "files": [
+        "panda-lake.webp",
+        "panda-lake-classic.webp",
+        "panda-lake-detailed.webp",
+        "panda-lake-blocks.webp",
+        "panda-lake-braille.webp",
+        "panda-lake-dots.webp",
+        "panda-lake-dither.webp",
+        "panda-lake-tiles.webp",
+        "panda-lake-bricks.webp",
+        "panda-lake-phosphor.webp",
+        "panda-lake-sparse.webp",
+        "panda-lake-light.webp"
+      ]
+    },
     "pulse-wave": {
       "source": "df2f141f8e91a703",
       "files": [
@@ -510,6 +714,23 @@
         "rain-glass-light.webp"
       ]
     },
+    "reaching-hands": {
+      "source": "114b5b8c4d9472b5",
+      "files": [
+        "reaching-hands.webp",
+        "reaching-hands-classic.webp",
+        "reaching-hands-detailed.webp",
+        "reaching-hands-blocks.webp",
+        "reaching-hands-braille.webp",
+        "reaching-hands-dots.webp",
+        "reaching-hands-dither.webp",
+        "reaching-hands-tiles.webp",
+        "reaching-hands-bricks.webp",
+        "reaching-hands-phosphor.webp",
+        "reaching-hands-sparse.webp",
+        "reaching-hands-light.webp"
+      ]
+    },
     "reaction-diffusion": {
       "source": "f3db042298cd71d9",
       "files": [
@@ -525,6 +746,23 @@
         "reaction-diffusion-phosphor.webp",
         "reaction-diffusion-sparse.webp",
         "reaction-diffusion-light.webp"
+      ]
+    },
+    "redwood-trail": {
+      "source": "08370b1721515b08",
+      "files": [
+        "redwood-trail.webp",
+        "redwood-trail-classic.webp",
+        "redwood-trail-detailed.webp",
+        "redwood-trail-blocks.webp",
+        "redwood-trail-braille.webp",
+        "redwood-trail-dots.webp",
+        "redwood-trail-dither.webp",
+        "redwood-trail-tiles.webp",
+        "redwood-trail-bricks.webp",
+        "redwood-trail-phosphor.webp",
+        "redwood-trail-sparse.webp",
+        "redwood-trail-light.webp"
       ]
     },
     "ringed-planet": {
@@ -561,6 +799,23 @@
         "ripple-field-light.webp"
       ]
     },
+    "rocket-launch": {
+      "source": "a98dab2d24b6f85a",
+      "files": [
+        "rocket-launch.webp",
+        "rocket-launch-classic.webp",
+        "rocket-launch-detailed.webp",
+        "rocket-launch-blocks.webp",
+        "rocket-launch-braille.webp",
+        "rocket-launch-dots.webp",
+        "rocket-launch-dither.webp",
+        "rocket-launch-tiles.webp",
+        "rocket-launch-bricks.webp",
+        "rocket-launch-phosphor.webp",
+        "rocket-launch-sparse.webp",
+        "rocket-launch-light.webp"
+      ]
+    },
     "scramble-reveal": {
       "source": "aedc0ae4e9107e13",
       "files": [
@@ -595,6 +850,23 @@
         "scroll-morph-light.webp"
       ]
     },
+    "sheep-hill": {
+      "source": "a16d6c232981835f",
+      "files": [
+        "sheep-hill.webp",
+        "sheep-hill-classic.webp",
+        "sheep-hill-detailed.webp",
+        "sheep-hill-blocks.webp",
+        "sheep-hill-braille.webp",
+        "sheep-hill-dots.webp",
+        "sheep-hill-dither.webp",
+        "sheep-hill-tiles.webp",
+        "sheep-hill-bricks.webp",
+        "sheep-hill-phosphor.webp",
+        "sheep-hill-sparse.webp",
+        "sheep-hill-light.webp"
+      ]
+    },
     "signal-lost": {
       "source": "208c0b79a57cf821",
       "files": [
@@ -610,6 +882,57 @@
         "signal-lost-phosphor.webp",
         "signal-lost-sparse.webp",
         "signal-lost-light.webp"
+      ]
+    },
+    "smash-burger": {
+      "source": "3839b918a67449b7",
+      "files": [
+        "smash-burger.webp",
+        "smash-burger-classic.webp",
+        "smash-burger-detailed.webp",
+        "smash-burger-blocks.webp",
+        "smash-burger-braille.webp",
+        "smash-burger-dots.webp",
+        "smash-burger-dither.webp",
+        "smash-burger-tiles.webp",
+        "smash-burger-bricks.webp",
+        "smash-burger-phosphor.webp",
+        "smash-burger-sparse.webp",
+        "smash-burger-light.webp"
+      ]
+    },
+    "snack-podium": {
+      "source": "126b4cf85639d377",
+      "files": [
+        "snack-podium.webp",
+        "snack-podium-classic.webp",
+        "snack-podium-detailed.webp",
+        "snack-podium-blocks.webp",
+        "snack-podium-braille.webp",
+        "snack-podium-dots.webp",
+        "snack-podium-dither.webp",
+        "snack-podium-tiles.webp",
+        "snack-podium-bricks.webp",
+        "snack-podium-phosphor.webp",
+        "snack-podium-sparse.webp",
+        "snack-podium-light.webp"
+      ]
+    },
+    "soda-splash": {
+      "source": "878fe0bbea86acdc",
+      "files": [
+        "soda-splash.webp",
+        "soda-splash-classic.webp",
+        "soda-splash-detailed.webp",
+        "soda-splash-blocks.webp",
+        "soda-splash-braille.webp",
+        "soda-splash-dots.webp",
+        "soda-splash-dither.webp",
+        "soda-splash-tiles.webp",
+        "soda-splash-bricks.webp",
+        "soda-splash-phosphor.webp",
+        "soda-splash-sparse.webp",
+        "soda-splash-light.webp"
       ]
     },
     "solar-eclipse": {
@@ -644,6 +967,40 @@
         "starfield-phosphor.webp",
         "starfield-sparse.webp",
         "starfield-light.webp"
+      ]
+    },
+    "studio-bike": {
+      "source": "8e8b935a58e12065",
+      "files": [
+        "studio-bike.webp",
+        "studio-bike-classic.webp",
+        "studio-bike-detailed.webp",
+        "studio-bike-blocks.webp",
+        "studio-bike-braille.webp",
+        "studio-bike-dots.webp",
+        "studio-bike-dither.webp",
+        "studio-bike-tiles.webp",
+        "studio-bike-bricks.webp",
+        "studio-bike-phosphor.webp",
+        "studio-bike-sparse.webp",
+        "studio-bike-light.webp"
+      ]
+    },
+    "tentacle-field": {
+      "source": "ba7f8fa495482e5a",
+      "files": [
+        "tentacle-field.webp",
+        "tentacle-field-classic.webp",
+        "tentacle-field-detailed.webp",
+        "tentacle-field-blocks.webp",
+        "tentacle-field-braille.webp",
+        "tentacle-field-dots.webp",
+        "tentacle-field-dither.webp",
+        "tentacle-field-tiles.webp",
+        "tentacle-field-bricks.webp",
+        "tentacle-field-phosphor.webp",
+        "tentacle-field-sparse.webp",
+        "tentacle-field-light.webp"
       ]
     },
     "terrain-wave": {
@@ -685,6 +1042,23 @@
         "torus-knot-phosphor.webp",
         "torus-knot-sparse.webp",
         "torus-knot-light.webp"
+      ]
+    },
+    "tuna-wave": {
+      "source": "bcab4e7df870e8d1",
+      "files": [
+        "tuna-wave.webp",
+        "tuna-wave-classic.webp",
+        "tuna-wave-detailed.webp",
+        "tuna-wave-blocks.webp",
+        "tuna-wave-braille.webp",
+        "tuna-wave-dots.webp",
+        "tuna-wave-dither.webp",
+        "tuna-wave-tiles.webp",
+        "tuna-wave-bricks.webp",
+        "tuna-wave-phosphor.webp",
+        "tuna-wave-sparse.webp",
+        "tuna-wave-light.webp"
       ]
     },
     "wordmark-assemble": {

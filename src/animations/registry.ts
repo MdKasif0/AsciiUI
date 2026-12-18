@@ -44,6 +44,28 @@ import ReactionDiffusion, { defaults as reactionDiffusionDefaults, meta as react
 import IgniteTitle, { defaults as igniteTitleDefaults, meta as igniteTitleMeta } from "./pieces/ignite-title";
 import ImageDissolve, { defaults as imageDissolveDefaults, meta as imageDissolveMeta } from "./pieces/image-dissolve";
 import ScrollMorph, { defaults as scrollMorphDefaults, meta as scrollMorphMeta } from "./pieces/scroll-morph";
+import MeadowWall, { defaults as meadowWallDefaults, meta as meadowWallMeta } from "./pieces/meadow-wall";
+import PandaLake, { defaults as pandaLakeDefaults, meta as pandaLakeMeta } from "./pieces/panda-lake";
+import GalleonCove, { defaults as galleonCoveDefaults, meta as galleonCoveMeta } from "./pieces/galleon-cove";
+import BloomBranch, { defaults as bloomBranchDefaults, meta as bloomBranchMeta } from "./pieces/bloom-branch";
+import LanternIsle, { defaults as lanternIsleDefaults, meta as lanternIsleMeta } from "./pieces/lantern-isle";
+import RedwoodTrail, { defaults as redwoodTrailDefaults, meta as redwoodTrailMeta } from "./pieces/redwood-trail";
+import SnackPodium, { defaults as snackPodiumDefaults, meta as snackPodiumMeta } from "./pieces/snack-podium";
+import ReachingHands, { defaults as reachingHandsDefaults, meta as reachingHandsMeta } from "./pieces/reaching-hands";
+import GlassTorus, { defaults as glassTorusDefaults, meta as glassTorusMeta } from "./pieces/glass-torus";
+import LotusCamera, { defaults as lotusCameraDefaults, meta as lotusCameraMeta } from "./pieces/lotus-camera";
+import StudioBike, { defaults as studioBikeDefaults, meta as studioBikeMeta } from "./pieces/studio-bike";
+import NeonCoupe, { defaults as neonCoupeDefaults, meta as neonCoupeMeta } from "./pieces/neon-coupe";
+import RocketLaunch, { defaults as rocketLaunchDefaults, meta as rocketLaunchMeta } from "./pieces/rocket-launch";
+import SodaSplash, { defaults as sodaSplashDefaults, meta as sodaSplashMeta } from "./pieces/soda-splash";
+import TunaWave, { defaults as tunaWaveDefaults, meta as tunaWaveMeta } from "./pieces/tuna-wave";
+import BalloonCanopy, { defaults as balloonCanopyDefaults, meta as balloonCanopyMeta } from "./pieces/balloon-canopy";
+import InkCloud, { defaults as inkCloudDefaults, meta as inkCloudMeta } from "./pieces/ink-cloud";
+import SmashBurger, { defaults as smashBurgerDefaults, meta as smashBurgerMeta } from "./pieces/smash-burger";
+import SheepHill, { defaults as sheepHillDefaults, meta as sheepHillMeta } from "./pieces/sheep-hill";
+import KoiSun, { defaults as koiSunDefaults, meta as koiSunMeta } from "./pieces/koi-sun";
+import LanternBridge, { defaults as lanternBridgeDefaults, meta as lanternBridgeMeta } from "./pieces/lantern-bridge";
+import TentacleField, { defaults as tentacleFieldDefaults, meta as tentacleFieldMeta } from "./pieces/tentacle-field";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
@@ -102,6 +124,28 @@ export const PIECES: Piece[] = [
   piece(igniteTitleMeta, IgniteTitle, igniteTitleDefaults),
   piece(imageDissolveMeta, ImageDissolve, imageDissolveDefaults),
   piece(scrollMorphMeta, ScrollMorph, scrollMorphDefaults),
+  piece(meadowWallMeta, MeadowWall, meadowWallDefaults),
+  piece(pandaLakeMeta, PandaLake, pandaLakeDefaults),
+  piece(galleonCoveMeta, GalleonCove, galleonCoveDefaults),
+  piece(bloomBranchMeta, BloomBranch, bloomBranchDefaults),
+  piece(lanternIsleMeta, LanternIsle, lanternIsleDefaults),
+  piece(redwoodTrailMeta, RedwoodTrail, redwoodTrailDefaults),
+  piece(snackPodiumMeta, SnackPodium, snackPodiumDefaults),
+  piece(reachingHandsMeta, ReachingHands, reachingHandsDefaults),
+  piece(glassTorusMeta, GlassTorus, glassTorusDefaults),
+  piece(lotusCameraMeta, LotusCamera, lotusCameraDefaults),
+  piece(studioBikeMeta, StudioBike, studioBikeDefaults),
+  piece(neonCoupeMeta, NeonCoupe, neonCoupeDefaults),
+  piece(rocketLaunchMeta, RocketLaunch, rocketLaunchDefaults),
+  piece(sodaSplashMeta, SodaSplash, sodaSplashDefaults),
+  piece(tunaWaveMeta, TunaWave, tunaWaveDefaults),
+  piece(balloonCanopyMeta, BalloonCanopy, balloonCanopyDefaults),
+  piece(inkCloudMeta, InkCloud, inkCloudDefaults),
+  piece(smashBurgerMeta, SmashBurger, smashBurgerDefaults),
+  piece(sheepHillMeta, SheepHill, sheepHillDefaults),
+  piece(koiSunMeta, KoiSun, koiSunDefaults),
+  piece(lanternBridgeMeta, LanternBridge, lanternBridgeDefaults),
+  piece(tentacleFieldMeta, TentacleField, tentacleFieldDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);
