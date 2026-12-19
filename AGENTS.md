@@ -75,9 +75,8 @@ other than VT323 headings, no uppercase labels).
   site's main colour, used sparingly: primary buttons, the current page in the header,
   anything on, selected or active (chips, filters, tabs, menu rows: `--stage` text on
   `--accent`), the block cursors, and one highlighted word or number in a heading.
-  On the home page also: the section numbers in the rails, the first of a window's three dots, the
-  fact icons, the Index numbers, the hero's `>` and the footer's `›` markers. Body text stays ink.
-  Every other page: one yellow word in its title, yellow section numbers (`SectionRail`), and
+  On the home page also: the hero's fact icons, its `>` and the first of its window's three dots. Body text stays ink.
+  Every other page: one yellow word in its title, yellow section numbers where it has them (`SectionRail`), and
   Copy prompt as the yellow button on detail pages (`quiet-primary` in the Studio's compact size).
   Components and pieces keep their own palettes (`currentColor`, presets).
   Copy success is a check mark and the word: "✓ Copied", never a colour.
@@ -99,27 +98,46 @@ other than VT323 headings, no uppercase labels).
 - The terminal frame (owner's mockup, 2026-12-18): the site header and the home
   hero speak in JetBrains Mono, as a terminal. Header links and the hero's buttons
   sit in square brackets (`[ Components (50) ]`, the brackets `aria-hidden`), the
-  logo is `src/components/Logo.tsx` (the owner's design, 2026-12-19: heavy letters, a yellow `>` and a
-  blinking `_` cut into the A, braces in the c, yellow dots on the i's, a dashed box in the U), and the hero uses the mockup's Title Case labels and
-  "→" on its main button. Its corners follow the scale above. The home page's animations section under it
-  follows the same frame (a second mockup): an all-caps `[ ANIMATIONS ]` label, four
-  rounded tiles whose counts come from the sources, the live window and the converter card.
-  "How it works" (a third mockup) follows it too: a `[ 01. HOW IT WORKS ]` rail, three
-  rounded step cards with arrows between them, and a facts strip. "The prompt" (a fourth
-  mockup, `PromptProof`) too: a `[ 02. THE PROMPT ]` rail with the file name, the real prompt
-  and the component in two windows with an arrow between, and a facts strip. The "Index"
-  (a fifth mockup, `IndexSection`) too: a `[ 04. INDEX ]` rail, a ridge drawing, and a rounded
-  row per category with a drawn sign, as many real names as fit one line, and the real count.
-  The site footer (`SiteFooter`, a halftone wordmark footer, 2026-12-19) too: the brand line and three bracketed
-  mono link columns (Library, Project, More) with real counts, a hairline with the colophon and Back to top, then
-  the logo printed in dots across the full width and cropped by the bottom edge (`HalftoneLogo`: dots sampled from
-  `Logo`, ink and yellow; the pointer parts them on springs and they warm to yellow, a click sends a ring; it draws
-  only while something moves, and is a still print under reduced motion). Custom work and Pro stay in it. "Start here" (a seventh mockup, `StartHere`) too: a framed panel with a `[ 05 · START HERE ]`
-  chip, "Pick one. Copy. Paste." in large VT323, Browse components and Copy sample prompt, three
-  step windows, Aurora range live in mono, and a facts strip. "Selected components" (an eighth mockup,
-  `SelectedComponents`) too: a `[ 03. SELECTED COMPONENTS ]` rail, filter chips for All and five
-  categories with real counts, six hand-picked live cards per filter (`PICKS` in page.tsx), and a
-  "View all" button. Everything else keeps the rules above.
+  logo is `Logo` in `src/components/Logo.tsx` (the owner's design, 2026-12-19: a pixel A in yellow brackets, inside a
+  dashed box with crosses at its corners; `compact`, without the box, under about 80px tall, so in the header and the
+  favicon). In the header the name stands beside it in VT323. `Wordmark`, in the same file, is the name in heavy letters,
+  as on the social image; the footer prints it in dots. And the hero uses the mockup's Title Case labels and
+  "→" on its main button. Its corners follow the scale above. The home page's animations section, after the templates,
+  is deliberately bare (the owner's choice, 2026-12-19: clean, minimal): a short VT323 line, one sentence, one
+  button, Medusa swimming on the black with no window around it, and the tools as a single row. Don't add
+  tiles, frames or a second button back.
+- The home page below the hero (the owner's choice, 2026-12-19: clean, minimal, less dense): one idea per screen,
+  big VT323 type and real art on bare black, held by 1px `--line` hairlines. No drawings of windows, no facts strips,
+  no numbered rails, no icons, one button at most per section, and nothing said twice on the page. In order:
+  `TemplateShowcase`: `HeroCompare`, Dusk hero as a before and after (the owner's picture, then the
+  same picture drawn live by the engine in any of its ten styles, `HeroAscii`, under one set of words; drag, tap or
+  arrow keys), then two whole heroes (`SHOWN_TEMPLATES` in page.tsx), each its preview page in a frame with
+  `?still=1&embed=1`, run by the message in `src/lib/preview-message.ts` while pointed at or focused; the
+  animations section; `HowItWorks` ("Pick one. Copy. Paste.", done instead of described: nine real
+  animations to press (`HOW` in page.tsx), the chosen one drawn in its own source code, then running; on phones the last
+  two sit side by side under the tiles, so a press shows its result); `PromptProof`
+  (Network globe turning inside its own prompt: the prompt the button copies, `SHOWCASE_SETTINGS` included, set in two
+  columns that wrap around the globe with `shape-outside`; three phrases stay lit, and no line is cut); `SelectedComponents` (six live tiles, `PICKS` in page.tsx, the first large; five on tablets, four on
+  phones); `IndexSection` (a hairline list of every category with its real count; on wide screens the hovered or
+  focused one shows a live component, `INDEX_SHOW`); `StartHere` (one line, one button, Cabin sunset edge to edge).
+- The supporting pages (About, Install, Changelog, Showcase, Custom work, Pro, Licence; the owner's request, 2026-12-19:
+  professional, premium) share one frame, `src/components/page/Page.tsx`: a breadcrumb, one very large VT323 line, a
+  sentence and one button, then sections under a hairline (`PageSection`, `Rows`, `Columns`). Each makes its point with
+  one real piece, never a drawing: Install shows Ringed planet beside the three ways to get it (`InstallWays`, the real
+  prompt, command and tag); Changelog groups releases by day, folds long ones and gives each the posters of the
+  animations it names in bold (`src/lib/release-art.ts`: a bold name in CHANGELOG.md also links to its page); Showcase
+  is one open place until `showcase.json` has a site; Custom draws the name a visitor types (`BrandStage`, never sent);
+  Pro sits in the dark disc of Solar eclipse; Licence has MIT turning in 3D. Canvas text can't read a CSS variable:
+  give a piece's `font` a real family, not `var(--…)`.
+  About opens on one screen: the title on the left, the two people on the right at equal size (the owner's choice,
+  2026-12-19), and never says how many pieces anyone made. Names, roles and accounts are in `src/lib/people.ts`. Their pictures (`public/people/`) dissolve into characters and are drawn whole in them
+  when pointed at or pressed (`Portrait`, on `PictureAscii`, which the Tools page also uses). Add a person only when
+  the owner asks, with accounts that person lists publicly.
+- The site footer (`SiteFooter`, a halftone wordmark footer, 2026-12-19): the brand line and three plain mono link
+  columns (Library, Project, More) with real counts, a row with the copyright and Back to top, then
+  the name (`Wordmark`) printed in dots across the full width and cropped by the bottom edge (`HalftoneLogo`: dots sampled from
+  `Wordmark`, ink and yellow; the pointer parts them on springs and they warm to yellow, a click sends a ring; it draws
+  only while something moves, and is a still print under reduced motion). About, Custom work and Pro stay in it.
 - Motion: pieces may move; page chrome barely does. Chrome responds to user
   actions and does not decorate. UI transitions under 200ms. Respect
   `prefers-reduced-motion`.
@@ -153,24 +171,22 @@ other than VT323 headings, no uppercase labels).
 
 ## Layout of the code
 
-- `src/app/layout.tsx` — root layout: header (`SiteHeader`: the logo, bracketed Components, Animations, Templates, GitHub, Search) and footer
+- `src/app/layout.tsx` — root layout: header (`SiteHeader`: the logo, bracketed Components, Animations, Templates, Tools, About, GitHub, Search; below 768px the links are in `HeaderMenu`) and footer
 - `src/components/ui/` — reusable `Button`, `Chip`, `Panel`
-- `src/app/page.tsx` — home page. The hero: an index strip, the logo (`Logo`) in a
-  dashed frame with corner brackets, a `>` prompt headline in VT323 with a cursor, two
+- `src/app/page.tsx` — home page. The hero: an index strip, a large `>` prompt
+  headline in VT323 with a cursor (no logo: the header has it, the owner's choice, 2026-12-19), two
   bracketed buttons, and a facts row whose counts come from the sources (a dot field sits
-  only in the margins, `.hero-dots`). `src/components/home/` holds `HowItWorks` (three step
-  cards whose window drawings are HTML, decorative and inert, and a facts strip),
+  only in the margins, `.hero-dots`). `src/components/home/` holds its sections, with
   `HeroSpecimen` (the "Live Preview" window: real templates, an animation and a component from `ON_STAGE` in
   page.tsx, each with its own line and page, a menu of their names; pauses on hover, focus, button and reduced motion),
-  `LiveAnimation` (the animations section's window: Medusa with its own play bar, clock and
-  Pause button; `.own-controls` hides the stage's copies, and it starts paused under reduced
-  motion) and
-  `PromptLines` (a prompt with CSS line numbers, so copying never picks them up; `wrap` hangs
-  long lines under their own text)
+  `LiveAnimation` (an unframed piece, Medusa and Cabin sunset, with its name and a quiet
+  Pause button; `.own-controls` hides the stage's own, and it starts paused under reduced
+  motion). Any button that replaces the stage's own needs `useStagePlay` (`src/lib/use-stage-play.ts`), or Play does
+  nothing under reduced motion
 - `src/app/not-found.tsx`, `sitemap.ts`, `robots.ts`, `icon.svg` — 404, SEO files and
-  favicon, all built statically. The social image is `src/app/og/opengraph-image.tsx`;
-  `scripts/postbuild.ts` (run by `pnpm build`) copies it to `out/og.png`, which
-  `src/lib/site.ts` points every page at.
+  favicon, all built statically. `icon.svg` and `apple-icon.png` are the logo. The social image is `public/og.jpg`,
+  the owner's picture (2026-12-19), 1200 × 630; the full-size one is `.github/readme/banner.webp`. Never redraw it: if
+  the owner sends another, replace both and raise the `v` in `src/lib/site.ts`.
 - `src/lib/animation-budget.ts` — at most 7 ASCII animations run at once (8 with the
   header cursor); route new animated previews through `useAnimationSlot`
 - `src/animations/runtime/core.ts` — the canvas engine for `/animations` pieces, with
@@ -218,7 +234,8 @@ other than VT323 headings, no uppercase labels).
   piece needs an entry in `LOADERS`, the registry, controls and `ORDER` in
   `animation-meta.ts`.
 - `public/media/` — demo media the pieces use by default, all rendered for AsciiUI
-  (no third-party footage).
+  (no third-party footage), and two pictures from the owner for the before and
+  afters: `lantern-isle-photo.webp` (home) and `kind-creatures.webp` (Tools).
 - `src/app/lab/` — engine test bench (not linked, `noindex`, not in the sitemap):
   a raymarched test field with callouts, a live fps/ms/cols/rows readout, a control
   panel for every prop (style grid, font, detail, colour, finishing), a presets row
@@ -262,11 +279,28 @@ other than VT323 headings, no uppercase labels).
   in `templates.ts` gives its class prefix, usage example, props, CSS variables and scene props for the prompt and
   README. Every template takes `scene` (the piece's props); cards load the preview with `?still=1` (`PreviewHost`),
   which pauses it.
-- `src/app/convert/` — the image to ASCII converter: the animation Studio in convert mode
-  (`DropZone.tsx`: drop, paste, samples, the 60 s / 1080p limits) on the ASCII video
-  piece. Files stay in the browser. Samples in `public/convert/` are drawn by
-  `scripts/convert-samples.ts`. `src/components/StageBackground.tsx` is the stage
-  background switch both detail pages share.
+- Tools (`/tools/`, the owner's request, 2026-12-19): free pages that turn a visitor's own material into ASCII, all in
+  the browser; nothing typed or dropped is ever sent, not even in an analytics event. `src/lib/tools.ts` is the one
+  list: the hub, header count, footer, search, sitemap and llms.txt read it. A new tool is an entry there, a page in
+  `src/app/tools/<slug>/` inside `ToolPage` (`src/components/tools/`), and its entry in the
+  hub's `SHOW`.
+  - The hub (the owner's request, 2026-12-19: professional, premium) shows each tool working, not described: the name,
+    one line and one button on one side, the live stage with ten chips under it on the other, sides swapping. Image to
+    ASCII is the owner's picture before and after (`ImageShow`: the converter's own piece, with settings its panel
+    offers); Text to ASCII draws what is typed (`TextShow`). `src/components/Compare.tsx` is the one before and after
+    slider, shared with the home page's hero; `src/lib/whole-cells.ts` sizes a stage so no seams show.
+  - Image to ASCII is the one converter, for images and short videos: the animation Studio in convert mode on the ASCII
+    video piece, with `DropZone` (drop, paste, samples, the 60 s / 1080p limits). Don't build a second one (the owner's
+    choice, 2026-12-19). Samples in `public/convert/` are drawn by `scripts/convert-samples.ts`; `/convert/` only redirects.
+  - Text to ASCII is `TextTool`. Its engine is in `src/tools/`, with no React, and all but `typeface.ts` runs in plain
+    Node (so it imports with `.ts`): `art.ts` (the `Art` grid: characters, colours, line height; frames and gradients),
+    `letters.ts` (the hand-drawn alphabets; original, never a FIGlet font), `fonts.ts` (`FONTS`, most of them one
+    alphabet drawn another way), `render.ts` (text to art), `typeface.ts` (real typefaces through a canvas),
+    `shapes.ts` (blocks, box lines and braille as geometry) and `export.ts` (text formats, ANSI, HTML, React, SVG, and
+    `paint`, which draws both the PNG and the stage, so they match).
+  - A new export format goes in `TEXT_FORMATS`; `tests/tools.spec.ts` runs the exports and compares what comes back.
+  - Braille characters come from another font, a little wider: such art has `blank` U+2800 and takes no frame.
+- `src/components/StageBackground.tsx` is the stage background switch both detail pages share.
 - `public/posters/` — one WebP per piece and style (1200 wide at the piece's aspect,
   960 × 1200 for 4 / 5, quality 80), drawn paused at posterT, a `-light` one drawn
   transparent on white (its ink contrast is checked), plus `manifest.json`
@@ -290,8 +324,10 @@ other than VT323 headings, no uppercase labels).
   file byte for byte; run it after touching a component or the template.
 - `src/app/components/` — library (search and category in `?q=&c=`) and
   `[slug]` detail pages (playground, Prompt / Code / Usage tabs).
-- `README.md` — what AsciiUI is, running it, adding a component; keep it in step with
-  these rules. Code is MIT (`LICENSE`); the font keeps its OFL licence.
+- `README.md` — the front page on GitHub: what AsciiUI is, in real pictures, how to get it and how to run it. The long
+  how-it-works text is in `docs/INTERNALS.md`; keep both in step with these rules. Its pictures (`.github/readme/`, not on
+  the website) are drawn from the site by `pnpm readme` (`scripts/readme.ts`, the charts on `/lab/readme`), except the owner's logo and banner;
+  check:prompts fails when its numbers are out of date. Never claim an install channel that isn't live (`CHANNELS`). Code is MIT (`LICENSE`); the font keeps its OFL licence.
 - `src/components/CopyButton.tsx` — clipboard write inside the click handler,
   falling back to a dialog with the text selected.
 

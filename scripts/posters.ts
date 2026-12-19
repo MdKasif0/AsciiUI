@@ -8,6 +8,7 @@
 //
 // Then a 1200 × 630 social card per piece (public/social/animations/<slug>.jpg) and, where motion is the point and ffmpeg
 // is installed, a 4 s muted clip for og:video (<slug>.mp4). --og makes only those.
+// The site's own card (public/og.jpg) is the owner's picture, not made here.
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";

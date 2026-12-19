@@ -1,10 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { Logo } from "./Logo";
+import { Wordmark } from "./Logo";
 
 /**
- * The footer's wordmark: the AsciiUI logo set across the full width and cropped by the bottom edge, printed as a
+ * The footer's wordmark: the AsciiUI name set across the full width and cropped by the bottom edge, printed as a
  * field of dots. Each dot is sized by how much of the logo covers its cell (area-true, so the tone stays even), and
  * takes the logo's colour there, ink or the yellow of the prompt and the i's. The pointer pushes the dots aside on
  * springs and they warm to yellow while they are off their place; a click sends a ring through them. It draws only
@@ -220,9 +220,9 @@ export function HalftoneLogo({ className }: { className?: string }) {
   return (
     <div ref={box} role="img" aria-label="AsciiUI" className={className}>
       <canvas ref={canvas} aria-hidden="true" className="block h-full w-full" />
-      {/* The logo the dots are sampled from; never shown. */}
+      {/* The letters the dots are sampled from; never shown. */}
       <div ref={source} hidden>
-        <Logo blink={false} />
+        <Wordmark />
       </div>
     </div>
   );

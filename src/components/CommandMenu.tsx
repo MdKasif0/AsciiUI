@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { CATEGORIES, META, type AsciiCategory } from "@/ascii/meta";
 import { PIECES } from "@/animations/registry";
 import { cn } from "@/lib/cn";
+import { TOOLS } from "@/lib/tools";
 import { BLUEPRINT_MS, SearchBlueprint, type Box } from "@/components/SearchBlueprint";
 
 export type Item = { id: string; label: string; hint: string; href: string; keywords: string };
@@ -13,9 +14,12 @@ const ITEMS: Item[] = [
   ...PIECES.map((p) => ({ id: `a-${p.meta.slug}`, label: p.meta.name, hint: `Animation · ${p.meta.job}`, href: `/animations/${p.meta.slug}/`, keywords: [p.meta.use, p.meta.description, ...p.meta.tags].join(" ") })),
   ...META.map((m) => ({ id: m.slug, label: m.name, hint: CATEGORIES[m.category], href: `/components/${m.slug}/`, keywords: [m.description, ...m.tags].join(" ") })),
   ...(Object.entries(CATEGORIES) as [AsciiCategory, string][]).map(([id, label]) => ({ id: `c-${id}`, label, hint: "Category", href: `/components/?c=${id}`, keywords: "" })),
+  ...TOOLS.map((t) => ({ id: `tool-${t.slug}`, label: t.name, hint: "Tool", href: `/tools/${t.slug}/`, keywords: [t.use, t.description, ...t.tags].join(" ") })),
   { id: "p-components", label: "All components", hint: "Page", href: "/components/", keywords: "library browse" },
   { id: "p-animations", label: "All animations", hint: "Page", href: "/animations/", keywords: "animated pieces studio backgrounds" },
   { id: "p-templates", label: "All templates", hint: "Page", href: "/templates/", keywords: "hero sections landing page zip" },
+  { id: "p-tools", label: "All tools", hint: "Page", href: "/tools/", keywords: "free generator converter text image video" },
+  { id: "p-about", label: "About", hint: "Page", href: "/about/", keywords: "people team founder contributor kasif sarthak contact" },
   { id: "p-home", label: "Home", hint: "Page", href: "/", keywords: "start" },
 ];
 

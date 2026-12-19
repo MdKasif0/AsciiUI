@@ -45,7 +45,7 @@ function TemplateStage({ slug, still }: { slug: string; still: boolean }) {
     return () => ro.disconnect();
   }, []);
   return (
-    <div ref={box} inert className="relative min-h-[220px] flex-1 overflow-hidden bg-stage sm:min-h-[260px]">
+    <div ref={box} inert className="relative min-h-[220px] flex-1 overflow-hidden bg-stage sm:min-h-[260px] lg:min-h-[min(29vw,372px)]">
       {scale > 0 && (
         <iframe
           src={`/templates/${slug}/preview/${still ? "?still=1" : ""}`}
@@ -79,7 +79,7 @@ export function HeroSpecimen({ items, className }: { items: SpecimenItem[]; clas
   }, [auto, items.length]);
 
   const item = items[i];
-  const stage = "min-h-[220px] flex-1 sm:min-h-[260px]";
+  const stage = "min-h-[220px] flex-1 sm:min-h-[260px] lg:min-h-[min(29vw,372px)]";
 
   return (
     <section

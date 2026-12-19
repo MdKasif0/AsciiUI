@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { GridLines, SectionRail } from "@/components/editorial/Editorial";
+import { META } from "@/ascii/meta";
+import { LiveAnimation } from "@/components/home/LiveAnimation";
+import { Breadcrumb, PageBody, PageSection, TextLink } from "@/components/page/Page";
+import { pieceSlugs, readPieceMeta } from "@/lib/animation-meta";
 import { pageMeta } from "@/lib/site";
+import { TEMPLATES } from "@/lib/templates";
 
 export const metadata: Metadata = pageMeta({
   title: "Pro (planned)",
@@ -9,52 +12,63 @@ export const metadata: Metadata = pageMeta({
   path: "/pro/",
 });
 
-const PLANNED: [string, string][] = [
+const PLANNED = [
   ["Premium pieces", "Larger, more detailed scenes made for hero sections and launches, in the same one-file format as the free ones."],
   ["4K MP4 export", "Record any piece as a 4K MP4 for videos, decks and social posts, beyond the browser recording the site offers today."],
   ["Priority requests", "Ask for a piece or a change and have it made first."],
-];
+] as const;
 
 export default function ProPage() {
+  const eclipse = readPieceMeta("solar-eclipse");
+  const free = [
+    [`${META.length} components`, "Static art and small moving parts, one React file each."],
+    [`${pieceSlugs().length} animations`, "Every piece and glyph style, with PNG and WebM export in the browser."],
+    [`${TEMPLATES.length} templates`, "Whole heroes, as a prompt or a zip."],
+    ["MIT licence", "Personal and commercial use, with no sign-up and no credit needed."],
+  ];
+  const list = "divide-y divide-line border-t border-line";
   return (
-    <section className="relative overflow-hidden">
-      <GridLines />
-      <div className="relative mx-auto max-w-content px-2 pt-6 pb-10 sm:px-3 sm:pt-8 sm:pb-14">
-        <div className="label flex items-center justify-between gap-2 border-b border-line pb-2 text-ink-2">
-          <span>Pro</span>
-          <span>Planned</span>
-        </div>
-        <div className="grid grid-cols-1 gap-4 pt-4 lg:grid-cols-12 lg:gap-3">
-          <div className="lg:col-span-7">
-            <h1 className="heading text-title text-balance">A <span className="text-accent">Pro</span> pack, maybe</h1>
-            <p className="mt-2 max-w-[56ch] text-lede text-ink-2">
-              We&apos;re thinking about a paid pack on top of the free library. It&apos;s planned, not built: there is nothing to buy and no date yet.
-            </p>
-          </div>
-          <p className="text-small text-ink-2 lg:col-span-5 lg:pt-1">
-            Everything on AsciiUI today stays free and MIT, and new free pieces keep coming. A Pro pack would only ever add to that.
-          </p>
-        </div>
+    <PageBody>
+      <Breadcrumb page="Pro" />
 
-        <div className="mt-6">
-          <SectionRail index="01" title="What it might include" meta="Planned" />
-          <dl className="mt-3 grid grid-cols-1 overflow-hidden rounded-lg border border-line sm:grid-cols-3">
-            {PLANNED.map(([k, v]) => (
-              <div key={k} className="border-b border-line p-2 last:border-b-0 sm:border-r sm:border-b-0 sm:last:border-r-0">
-                <dt className="text-body text-ink">{k}</dt>
-                <dd className="mt-1 text-small text-ink-2">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="mt-6">
-          <SectionRail index="02" title="Hear when it's ready" />
-          <p className="mt-3 max-w-[64ch] text-body text-ink-2">
-            Any news about Pro goes in the <Link href="/changelog/" className="text-ink underline underline-offset-2 hover:no-underline">changelog</Link>, which has an <a href="/changelog.xml" className="text-ink underline underline-offset-2 hover:no-underline">RSS feed</a>. Need something made for your brand now? That&apos;s <Link href="/custom/" className="text-ink underline underline-offset-2 hover:no-underline">custom work</Link>.
-          </p>
+      {/* The headline sits in the dark disc of the eclipse: here, but not showing yet. */}
+      <div className="relative mt-2 grid h-[clamp(360px,58vw,700px)] place-items-center">
+        <LiveAnimation slug="solar-eclipse" name={eclipse.name} use={eclipse.use} focus={0.5} settings={{ coronaColor: "#F6C21C" }} controls="right-0 bottom-0" className="absolute inset-0" />
+        <div className="pointer-events-none relative text-center">
+          <h1 className="heading text-[clamp(72px,12vw,160px)] leading-[0.8]">Pro</h1>
+          <p className="mt-1 text-[14px] text-ink-2 sm:mt-2 sm:text-[17px]">Planned<span className="max-sm:hidden">, not on sale</span></p>
         </div>
       </div>
-    </section>
+      <p className="mx-auto mt-4 max-w-[58ch] text-center text-[17px] leading-[1.65] text-balance text-ink-2 sm:text-[19px]">
+        We&apos;re thinking about a paid pack on top of the free library. There is nothing to buy and no date yet. Everything here today <span className="text-ink">stays free</span>, and new free pieces keep coming.
+      </p>
+
+      <PageSection id="compare" wide title={<>Free now. Maybe <span className="text-accent">more</span> later.</>} lede="A Pro pack would only ever add to what is free.">
+        <div className="grid gap-4 md:grid-cols-2 lg:gap-6">
+          {([["Free, today", free], ["Pro, planned", PLANNED]] as const).map(([name, rows], i) => (
+            <div key={name}>
+              <h3 className="flex items-center gap-1 pb-2 text-[16px] font-medium text-ink">
+                <span aria-hidden="true" className={i === 0 ? "size-1 rounded-full bg-accent" : "size-1 rounded-full border border-ink-2"} />
+                {name}
+              </h3>
+              <dl className={list}>
+                {rows.map(([k, v]) => (
+                  <div key={k} className="py-3">
+                    <dt className={`heading text-[clamp(28px,2.6vw,36px)] leading-[1] ${i === 0 ? "text-ink" : "text-ink-2"}`}>{k}</dt>
+                    <dd className="mt-1 max-w-[52ch] text-[15px] leading-[1.7] text-pretty text-ink-2 sm:text-[16px]">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+      </PageSection>
+
+      <PageSection id="news" title="Hear when it's ready">
+        <p className="max-w-[58ch] text-[17px] leading-[1.7] text-pretty text-ink-2 sm:text-[19px]">
+          Any news about Pro goes in the <TextLink href="/changelog/">changelog</TextLink>, which has an <TextLink href="/changelog.xml">RSS feed</TextLink>. Need something made for your brand now? That&apos;s <TextLink href="/custom/">custom work</TextLink>.
+        </p>
+      </PageSection>
+    </PageBody>
   );
 }

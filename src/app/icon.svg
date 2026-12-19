@@ -1,8 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- The A of the AsciiUI logo (src/components/Logo.tsx), scaled from its coordinates: off-white on black, with the
-       yellow prompt ">" and the "_" cursor cut through it, both a little bolder so they still read at 16 px. -->
-  <rect width="32" height="32" fill="#000000"/>
-  <path fill="#E8E5DE" d="M1.5 29.5 10.3 3.7C10.6 3 11 2.5 11.7 2.5H19.6C20.3 2.5 20.8 3 21.1 3.7L30.5 29.5H22.1L19.7 22.8H11.9L9.8 29.5Z"/>
-  <rect x="16.2" y="15.3" width="6.2" height="2.9" rx=".5" fill="#000000"/>
-  <path d="M12.1 10.1 15.3 13.1 12.1 16.1" fill="none" stroke="#F6C21C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="125 79 1071 1071">
+  <!-- The AsciiUI logo (src/components/Logo.tsx) in its own colours, without its dashed box, which is too fine for a tab. -->
+  <rect x="125" y="79" width="1071" height="1071" rx="190" fill="#000"/>
+  <path fill="#FFCD03" d="M378 239H218A46 46 0 0 0 172 285V944A46 46 0 0 0 218 990H378V909H261V320H378ZM947 239H1103A46 46 0 0 1 1149 285V944A46 46 0 0 1 1103 990H947V909H1059V320H947Z"/>
+  <path fill="#FFF6E9" fill-rule="evenodd" d="M563 359H764V447H824V551H878V770H923V857H788V748H539V857H403V770H449V551H503V447H563ZM592 447V551H539V661H788V551H735V447Z"/>
 </svg>

@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import { GridLines, SectionRail } from "@/components/editorial/Editorial";
-import { LICENSE_SENTENCE } from "@/lib/license";
-import { pageMeta } from "@/lib/site";
+import { Snippet } from "@/components/Snippet";
+import { LiveAnimation } from "@/components/home/LiveAnimation";
+import { Breadcrumb, Columns, PageBody, PageSection, TextLink } from "@/components/page/Page";
+import { readPieceMeta } from "@/lib/animation-meta";
+import { licenseHeader } from "@/lib/license";
+import { pageMeta, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
   title: "Licence",
@@ -14,12 +17,12 @@ export const metadata: Metadata = pageMeta({
 // The root LICENSE file, read at build time, so this page always shows the exact text.
 const MIT = readFileSync(join(process.cwd(), "LICENSE"), "utf8").trim();
 
-const CAN: [string, string][] = [
-  ["Use it anywhere", "Personal sites, client work, products you sell, internal tools. No fee and no sign-up."],
+const CAN = [
+  ["Use it", "Personal sites, client work, products you sell, internal tools. No fee and no sign-up."],
   ["Change it", "Edit the code, restyle it, cut it down, mix it with your own."],
   ["Share it", "Pass the files on, in your own projects or as part of a template."],
   ["Skip the credit", "You don't need to mention AsciiUI on your site or in your app."],
-];
+] as const;
 
 const THIRD: { name: string; what: string; licence: string; href: string }[] = [
   { name: "JetBrains Mono", what: "The font the ASCII art and code are drawn in, on this site and in the script tag's optional font file.", licence: "SIL Open Font License 1.1", href: "https://github.com/JetBrains/JetBrainsMono/blob/master/OFL.txt" },
@@ -30,78 +33,57 @@ const THIRD: { name: string; what: string; licence: string; href: string }[] = [
 ];
 
 export default function LicensePage() {
+  const logo = readPieceMeta("logo-3d");
   return (
-    <section className="relative overflow-hidden">
-      <GridLines />
-      <div className="relative mx-auto max-w-content px-2 pt-6 pb-10 sm:px-3 sm:pt-8 sm:pb-14">
-        <div className="label flex items-center justify-between gap-2 border-b border-line pb-2 text-ink-2">
-          <span>Licence</span>
-          <span>MIT</span>
-        </div>
-        <div className="grid grid-cols-1 gap-4 pt-4 lg:grid-cols-12 lg:gap-3">
-          <div className="lg:col-span-7">
-            <h1 className="heading text-title text-balance">{LICENSE_SENTENCE.split(/(Free)/).map((part, i) => (part === "Free" ? <span key={i} className="text-accent">{part}</span> : part))}</h1>
-            <p className="mt-2 max-w-[56ch] text-lede text-ink-2">
-              Every component and animation on AsciiUI, and the engine they run on, is under the MIT licence. Copy it, install it, change it and ship it.
-            </p>
-          </div>
-          <p className="text-small text-ink-2 lg:col-span-5 lg:pt-1">
-            All the art is original to AsciiUI, and so are the demo images and video the pieces show by default.
+    <PageBody>
+      {/* The answer and the three letters that give it, side by side. */}
+      <div className="grid gap-4 lg:grid-cols-12">
+        <header className="lg:col-span-7">
+          <Breadcrumb page="Licence" />
+          <h1 className="heading mt-4 text-[clamp(52px,7.6vw,108px)] leading-[0.92] lg:mt-5">Free for <span className="text-accent">anything</span>.</h1>
+          <p className="mt-3 max-w-[50ch] text-[17px] leading-[1.65] text-pretty text-ink-2 sm:text-[19px] lg:mt-4">
+            Every component, animation and template on AsciiUI, and the engine they run on, is under the <span className="text-ink">MIT licence</span>. Personal or commercial, with no credit needed.
           </p>
-        </div>
-
-        <div className="mt-6">
-          <SectionRail index="01" title="What you can do" />
-          <dl className="mt-3 grid grid-cols-1 overflow-hidden rounded-lg border border-line sm:grid-cols-2 lg:grid-cols-4">
-            {CAN.map(([k, v]) => (
-              <div key={k} className="border-b border-line p-2 last:border-b-0 sm:[&:nth-child(odd)]:border-r lg:border-r lg:border-b-0 lg:last:border-r-0">
-                <dt className="text-body text-ink">{k}</dt>
-                <dd className="mt-1 text-small text-ink-2">{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-
-        <div className="mt-6">
-          <SectionRail index="02" title="The one thing to keep" />
-          <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-12">
-            <p className="text-body lg:col-span-5">
-              The MIT licence asks that its notice stays with the code. Each file you get from AsciiUI has a two-line comment at the top that names it and its licence: leave that comment in the file and you are done. It never shows on your page.
-            </p>
-            <pre className="overflow-auto rounded-md border border-line bg-stage p-2 font-mono text-[12px] leading-[1.6] whitespace-pre text-ink [font-variant-ligatures:none] lg:col-span-7">
-              {"// AsciiUI · Box card · https://asciiui.site/components/box-card\n// MIT licence. Free for personal and commercial use. No credit needed."}
-            </pre>
-          </div>
-          <p className="mt-3 max-w-[70ch] text-small text-ink-2">
-            The code comes as it is, with no warranty: if something breaks, AsciiUI isn&apos;t liable for it. This page explains the licence in plain words; the licence text below is what counts.
-          </p>
-        </div>
-
-        <div className="mt-6">
-          <SectionRail index="03" title="Other people's work in AsciiUI" meta={`${THIRD.length} licences`} />
-          <ul className="mt-3 overflow-hidden rounded-lg border border-line">
-            {THIRD.map((t) => (
-              <li key={t.name} className="grid grid-cols-1 gap-1 border-b border-line p-2 last:border-b-0 sm:grid-cols-12 sm:gap-3">
-                <span className="text-body text-ink sm:col-span-3">{t.name}</span>
-                <span className="text-small text-ink-2 sm:col-span-6">{t.what}</span>
-                <a href={t.href} target="_blank" rel="noopener noreferrer" className="text-small text-ink underline underline-offset-2 hover:no-underline sm:col-span-3">
-                  {t.licence} ↗
-                </a>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-3 max-w-[70ch] text-small text-ink-2">
-            The Open Font License lets you use, embed and share the fonts freely, including in commercial work. You can&apos;t sell the font files on their own.
-          </p>
-        </div>
-
-        <div className="mt-6">
-          <SectionRail index="04" title="The licence text" />
-          <pre tabIndex={0} className="mt-3 overflow-auto rounded-md border border-line bg-stage p-2 font-mono text-[12px] leading-[1.6] whitespace-pre-wrap text-ink [font-variant-ligatures:none] focus-visible:outline-offset-[-2px]">
-            {MIT}
-          </pre>
-        </div>
+        </header>
+        <LiveAnimation
+          slug="logo-3d" name={logo.name} use={logo.use}
+          settings={{ text: "MIT", ariaLabel: "MIT", depth: 0.5, reflection: false }}
+          stage="h-full bg-none!" controls="right-0 bottom-0"
+          className="relative h-[260px] self-center sm:h-[360px] lg:col-span-5 lg:h-[440px]"
+        />
       </div>
-    </section>
+
+      <PageSection id="can" wide title="What you can do">
+        <Columns items={CAN} />
+      </PageSection>
+
+      <PageSection id="keep" title={<>The <span className="text-accent">one</span> thing to keep</>} lede="MIT asks that its notice stays with the code.">
+        <Snippet title="At the top of every file you get" text={licenseHeader("Box card", "https://asciiui.site/components/box-card").trimEnd()} />
+        <p className="mt-3 max-w-[64ch] text-[17px] leading-[1.7] text-pretty text-ink">
+          Leave these two lines in the file and you are done. They never show on your page.
+        </p>
+      </PageSection>
+
+      <PageSection id="third" title="Other people's work" lede="The fonts and libraries AsciiUI ships with, and their licences. The Open Font License lets you use, embed and share the fonts, but not sell the font files on their own.">
+        <ul className="divide-y divide-line border-y border-line lg:-mt-1 lg:border-t-0">
+          {THIRD.map((t) => (
+            <li key={t.name} className="grid gap-[4px] py-2 sm:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] sm:gap-3 sm:py-3">
+              <h3 className="text-[17px] leading-[1.5] font-medium text-ink">{t.name}</h3>
+              <div>
+                <p className="max-w-[62ch] text-[15px] leading-[1.7] text-pretty text-ink-2 sm:text-[16px]">{t.what}</p>
+                <p className="mt-[4px] text-[15px] leading-[1.7]"><TextLink href={t.href}>{t.licence} ↗</TextLink></p>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </PageSection>
+
+      <PageSection id="text" title="The licence itself" lede="This page explains it in plain words. This text is what counts.">
+        <pre tabIndex={0} className="overflow-auto rounded-lg border border-line p-2 font-mono text-[13px] leading-[1.75] whitespace-pre-wrap text-ink focus-visible:outline-offset-[-2px] sm:p-4 sm:text-[14px]">{MIT}</pre>
+        <p className="mt-3 max-w-[64ch] text-[15px] leading-[1.7] text-ink-2 sm:text-[16px]">
+          In short, the last part says the code comes as it is, with no warranty: if something breaks, AsciiUI isn&apos;t liable for it. Questions? <TextLink href={`${site.github}/issues`}>Ask on GitHub</TextLink>.
+        </p>
+      </PageSection>
+    </PageBody>
   );
 }

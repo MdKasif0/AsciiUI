@@ -29,6 +29,8 @@ export type AsciiMeta = {
   /** Size of the default render in character cells (text below the art counts at 1 row per line). */
   cols: number;
   rows: number;
+  /** Drawn with characters half the font size, so there are twice as many each way as cols and rows say. */
+  fine?: true;
   /** Animated components also take speed and paused. */
   animated: boolean;
   /** Example JSX, shown next to the preview and in the prompt. */
@@ -152,10 +154,11 @@ const ENTRIES: AsciiMeta[] = [
     slug: "orbiting-box",
     name: "Orbiting box",
     category: "loaders",
-    description: "A wireframe cube turning in 3D, shaded by depth, with a satellite that slips behind it on a dotted orbit.",
-    tags: ["cube", "3d", "loading", "wireframe"],
+    description: "A solid cube turning in 3D under one light, with a small moon that trails round it and slips behind.",
+    tags: ["cube", "3d", "loading", "shaded"],
     cols: 33,
     rows: 15,
+    fine: true,
     animated: true,
     usage: `<OrbitingBox label="Loading" />`,
   },

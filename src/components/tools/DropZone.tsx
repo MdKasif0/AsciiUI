@@ -78,7 +78,7 @@ export function DropZone({ samples, current, onPick }: { samples: Sample[]; curr
   }, []);
 
   return (
-    <section aria-label="Your file" className="mt-4">
+    <section aria-label="Your file" className="mt-4 mb-2">
       <label
         onDragOver={(e) => { e.preventDefault(); setOver(true); }}
         onDragLeave={() => setOver(false)}

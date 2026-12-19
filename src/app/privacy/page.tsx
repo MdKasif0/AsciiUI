@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SectionRail } from "@/components/editorial/Editorial";
+import { Breadcrumb } from "@/components/page/Page";
 import { EVENTS, type EventName } from "@/lib/analytics";
 import { buttonClasses } from "@/components/ui/Button";
 import { pageMeta, site } from "@/lib/site";
@@ -23,8 +24,9 @@ const WHEN = {
   install_mcp: "You copy the setup for the MCP server. The name sent is the tool (Claude Code, Cursor or VS Code), not a piece.",
   export_png: "You save a frame of an animation as a PNG.",
   export_webm: "You record an animation as a video.",
-  convert_used: "You try your own image or video in a piece. Only the fact that you did: your file never leaves your browser.",
+  convert_used: "You try your own image or video in a piece or a tool. Only the fact that you did: your file never leaves your browser.",
   download_template: "You download a template as a zip.",
+  tool_export: "You copy or save what a tool made. Only the tool and the kind of file, such as text-to-ascii-png: never your words or your picture.",
 } satisfies Record<EventName, string>;
 
 const SENT: [string, string][] = [
@@ -38,7 +40,7 @@ const NEVER = [
   "Cookies, or anything stored on your device.",
   "Your name, email or any account: there are no accounts.",
   "What you type, search for or copy. Only that you clicked copy, and which piece.",
-  "The images or videos you try in a piece. They stay in your browser.",
+  "The words, images or videos you try in a tool or a piece. They stay in your browser.",
   "Anything at all if your browser asks sites not to track you (Do Not Track).",
   "Ads, ad trackers, or data sold or shared with anyone.",
 ];
@@ -72,13 +74,7 @@ function Section({ n, children }: { n: number; children: ReactNode }) {
 export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-content px-2 pt-4 pb-10 sm:px-3 sm:pt-6 sm:pb-14">
-      <nav aria-label="Breadcrumb">
-        <ol className="flex items-center gap-1 font-mono text-[14px] text-ink-2 sm:text-[15px]">
-          <li><Link href="/" className="transition-colors duration-150 hover:text-ink">Home</Link></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page" className="font-medium text-ink">Privacy</li>
-        </ol>
-      </nav>
+      <Breadcrumb page="Privacy" />
 
       <header className="mt-4 grid gap-4 lg:grid-cols-12 lg:gap-6">
         <div className="lg:col-span-8">

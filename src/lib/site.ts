@@ -13,8 +13,8 @@ export const site = {
  * Title, description, canonical URL and Open Graph for one page.
  * `path` is the site path with its trailing slash, e.g. "/components/".
  */
-/** Built from src/app/og/opengraph-image.tsx and copied to /og.png after the build. */
-export const ogImage = { url: "/og.png", width: 1200, height: 630, alt: "AsciiUI: ASCII art components for your website" };
+/** The site's social card: public/og.jpg, the owner's picture (the full-size one is .github/readme/banner.webp). Raise v when it changes: apps keep the old one for weeks. */
+export const ogImage = { url: "/og.jpg?v=3", width: 1200, height: 630, alt: "AsciiUI: ASCII art for your website. Below the name, a yellow sun sets behind mountains and a lit cabin by a lake, all drawn in characters." };
 
 type OgImage = { url: string; width: number; height: number; alt: string };
 type OgVideo = { url: string; width: number; height: number; type: string };
