@@ -1,0 +1,27 @@
+// What a visitor types in a library's search box is kept after the # of the address (/components/#q=box), not in ?q=:
+// a link to a search still works, but that part never leaves the browser, so no analytics tool can read it.
+
+const hashParams = () => new URLSearchParams(window.location.hash.slice(1));
+
+/** The search in the address: after the #, or in ?q= on an older link. `path` is the page asking, which may not be in the address yet. */
+export function readSearch(path: string, old: string | null) {
+  if (old) return old;
+  return typeof window !== "undefined" && window.location.pathname === path ? hashParams().get("q") ?? "" : "";
+}
+
+/** Replace the filters in place: no history entry per keystroke. Empty values are dropped. */
+export function writeParams({ q, ...filters }: Record<string, string>) {
+  const url = new URL(window.location.href);
+  url.searchParams.delete("q");
+  for (const [k, v] of Object.entries(filters)) {
+    if (v) url.searchParams.set(k, v);
+    else url.searchParams.delete(k);
+  }
+  window.history.replaceState(null, "", url.pathname + url.search + (q ? `#${new URLSearchParams({ q })}` : ""));
+}
+
+/** Moves an older link's ?q= behind the #. */
+export function tuckSearch() {
+  const params = new URLSearchParams(window.location.search), q = params.get("q");
+  if (q !== null) writeParams({ q });
+}

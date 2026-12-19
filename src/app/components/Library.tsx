@@ -1,17 +1,18 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "@/ascii/meta";
 import EmptyInbox from "@/ascii/empty-inbox";
 import { CopyButton } from "@/components/CopyButton";
 import { ArtPreview } from "@/components/library/ArtPreview";
-import { ChipRow, FilterBar, FilterChip, SearchBox, scrollToResults, useSlashFocus, writeParams } from "@/components/library/Filters";
+import { ChipRow, FilterBar, FilterChip, SearchBox, scrollToResults, useSlashFocus } from "@/components/library/Filters";
 import { CardFrame, SectionHead, Tag, cardGrid } from "@/components/library/Shell";
 import { buttonClasses } from "@/components/ui/Button";
 import { CATEGORY_NOTES } from "@/lib/library-notes";
 import { isNew } from "@/lib/new";
 import { POPULARITY_READY, byCopies, isPopular } from "@/lib/popularity";
+import { readSearch, writeParams } from "@/lib/search-url";
 
 type Category = AsciiCategory | "all";
 type LibraryProps = { prompts: Record<string, string> };
@@ -20,11 +21,11 @@ const ORDER = Object.keys(CATEGORIES) as AsciiCategory[];
 const isCategory = (c: string | null): c is AsciiCategory => !!c && c in CATEGORIES;
 const plural = (n: number) => `${n} ${n === 1 ? "component" : "components"}`;
 
-/** Reads ?q=, ?c= and ?sort= once; after that the view owns them and writes them back. */
+/** Reads the search (#q=), ?c= and ?sort= once; after that the view owns them and writes them back. */
 export function Library({ prompts }: LibraryProps) {
-  const params = useSearchParams();
+  const params = useSearchParams(), path = usePathname();
   const c = params.get("c");
-  return <LibraryView prompts={prompts} initialQuery={params.get("q") ?? ""} initialCategory={isCategory(c) ? c : "all"} initialCopied={POPULARITY_READY && params.get("sort") === "copied"} />;
+  return <LibraryView prompts={prompts} initialQuery={readSearch(path, params.get("q"))} initialCategory={isCategory(c) ? c : "all"} initialCopied={POPULARITY_READY && params.get("sort") === "copied"} />;
 }
 
 /** Every word must appear in the name, description, category or tags. */

@@ -214,5 +214,6 @@ The code and art are [MIT](LICENSE): use them in any project, commercial or not,
 header in each file. The fonts (JetBrains Mono, VT323 and Instrument Sans) keep their own open licence, OFL 1.1.
 [Read it in plain English](https://asciiui.site/license/).
 
-The website counts page views and a few clicks with Umami: no cookies and no personal data.
+The website counts page views and a few clicks with Google Analytics, which sets two cookies. You can turn it off on the
+privacy page, and it stays off if your browser asks sites not to track you.
 [See exactly what is sent](https://asciiui.site/privacy/).
