@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { GridLines, SectionRail } from "@/components/editorial/Editorial";
+import { InstallWays, type Way } from "@/components/page/InstallWays";
+import { PageBody, PageButton, PageHead, PageSection, Rows, TextLink } from "@/components/page/Page";
 import { Snippet } from "@/components/Snippet";
-import { CHILDREN } from "@/lib/animation-prompt";
-import { SCRIPT_URL, SITE, scriptTag } from "@/lib/install";
-import { pageMeta } from "@/lib/site";
+import { pieceFiles } from "@/lib/animation-files";
+import { readPieceDefaults, readPieceMeta } from "@/lib/animation-meta";
+import { buildAnimationPrompt, CHILDREN } from "@/lib/animation-prompt";
+import { installCommand, PACKAGE_MANAGERS, registryName, SCRIPT_URL, SITE, scriptTag } from "@/lib/install";
+import { pageMeta, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Script tag for any website",
-  description: "Put an AsciiUI animation on Webflow, Framer, WordPress or plain HTML with one script tag: no build step, no React.",
+  title: "Install: prompt, shadcn or script tag",
+  description: "Three ways to put AsciiUI on your site: a prompt for your AI coding tool, the shadcn command for React, or one script tag for Webflow, Framer, WordPress and plain HTML.",
   path: "/install/",
 });
 
-const ATTRIBUTES: [string, string][] = [
+/** The animation the three ways install, and its one changed setting (no labels): each way gives exactly what is on screen. */
+const PIECE = "ringed-planet";
+const SETTINGS = { callouts: false };
+
+const ATTRIBUTES = [
   ["name", "Which piece: the last part of its address, as in medusa for /animations/medusa/. Required."],
   ["preset", "The look: signal, mono, oldMonitor, amber, digitalRain, printedPage, halftone, trueColour, brickMosaic or specimen."],
   ["palette", 'A palette name (source, mono, amber, phosphor, ice, bloom) or colour stops as JSON: palette=\'["#3B6CFF","#9EE7FF"]\'.'],
@@ -22,18 +28,11 @@ const ATTRIBUTES: [string, string][] = [
   ["glow", "0 to 2: the soft light around bright glyphs."],
   ["paused", "Starts still, at the piece's poster frame."],
   ["src", "Your own image or video, for pieces that show one. It is read in the browser and never uploaded."],
-  ["text", "The words, for pieces that draw text (Logo 3D, Wordmark assemble, Text effects)."],
+  ["text", "The words, for pieces that draw text (3D logo, Wordmark assemble, Text effects)."],
   ["transparent", "No black behind the piece, so your page shows through."],
   ["fill", "Fill the box you give the element (a height in CSS, or the embed's size) instead of keeping the piece's own shape."],
   ["props", "Any other setting the piece has, as JSON: props='{\"tentacles\":16}'. Each piece's settings are on its page, under Usage."],
-];
-
-const HTML = `<!doctype html>
-<html lang="en">
-  <body style="margin:0;background:#000">
-    ${scriptTag("medusa", { preset: "amber" }, {}).replace("\n", "\n    ")}
-  </body>
-</html>`;
+] as const;
 
 const FONT = `<style>
   @font-face {
@@ -78,98 +77,85 @@ const GUIDES: { id: string; name: string; steps: string[]; snippet: string; note
   },
 ];
 
+const KNOW = [
+  ["It rests when unseen", "Every piece pauses off screen and in hidden tabs, and shows a still frame with a Play button when the visitor asks for reduced motion."],
+  ["It loads what it needs", <>The <a key="s" href={SCRIPT_URL} className="text-ink underline decoration-ink-2 underline-offset-[3px] hover:decoration-ink">script</a> is a small loader. It fetches nothing more until a piece appears, then the engine and that piece only.</>],
+  ["It updates in place", "Change an attribute from your own script and the piece follows."],
+  ["It won't break your page", "The address is versioned. Nothing under /v1/ will change in a way that breaks your page."],
+  ["It doesn't track anyone", "No cookies and no tracking. If your site sets a Content Security Policy, allow scripts and fonts from asciiui.site."],
+] as const;
+
 export default function InstallPage() {
+  const meta = readPieceMeta(PIECE), files = pieceFiles(PIECE);
+  const ways: Way[] = [
+    {
+      id: "prompt", name: "Prompt", who: "For AI coding tools", copy: "Copy prompt", event: "copy_prompt",
+      hint: "Paste it into your AI coding tool. It carries the full source, so the files arrive exactly as they are here.",
+      text: buildAnimationPrompt({ slug: PIECE, name: meta.name, job: meta.job, ...files, settings: SETTINGS, defaults: { ...readPieceDefaults(PIECE), preset: meta.defaultPreset } }),
+    },
+    {
+      id: "shadcn", name: "shadcn", who: "For React projects", copy: "Copy command", event: "copy_install",
+      hint: "Run it in your project. The files land in your components folder, yours to change.",
+      text: installCommand(registryName("animation", PIECE)),
+      variants: PACKAGE_MANAGERS.map((p) => ({ id: p.id, text: installCommand(registryName("animation", PIECE), p.id) })),
+      after: `import RingedPlanet from "@/components/ascii/pieces/${PIECE}";\n\n<RingedPlanet callouts={false} />`,
+    },
+    {
+      id: "script", name: "Script tag", who: "For any other website", copy: "Copy HTML", event: "copy_html",
+      hint: "Paste it into your page where the art goes. No React and no build step.",
+      text: scriptTag(PIECE, SETTINGS),
+    },
+  ];
   return (
-    <section className="relative overflow-hidden">
-      <GridLines />
-      <div className="relative mx-auto max-w-content px-2 pt-6 pb-10 sm:px-3 sm:pt-8 sm:pb-14">
-        <div className="label flex items-center justify-between gap-2 border-b border-line pb-2 text-ink-2">
-          <span>Install</span>
-          <span>Script tag · v1</span>
-        </div>
-        <div className="grid grid-cols-1 gap-4 pt-4 lg:grid-cols-12 lg:gap-3">
-          <div className="lg:col-span-7">
-            <h1 className="heading text-title text-balance">Any website, one <span className="text-accent">script tag</span>.</h1>
-            <p className="mt-2 max-w-[56ch] text-lede text-ink-2">
-              For sites with no React and no build step. The tag runs the same piece files as the site&apos;s previews and the shadcn registry, so it looks the same everywhere.
-            </p>
-          </div>
-          <p className="text-small text-ink-2 lg:col-span-5 lg:pt-1">
-            On a React project, use the Install tab on a piece&apos;s page instead: the files go into your components folder. Every piece&apos;s HTML tab gives this tag with your settings.
-          </p>
-        </div>
+    <PageBody>
+      <PageHead
+        page="Install"
+        title={<>Three ways <span className="text-accent">in</span>.</>}
+        lede="Use a prompt, a command or a script tag. All three carry the same source files, so you get what you see here."
+      >
+        <PageButton href="/animations/" quiet>Pick a Piece</PageButton>
+      </PageHead>
 
-        <div className="mt-6">
-          <SectionRail index="01" title="The tag" meta="Plain HTML" />
-          <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <Snippet title="index.html" text={HTML} />
-              <p className="mt-2 text-small text-ink-2">
-                The script is a small loader. It fetches nothing more until a piece appears, then the engine and that piece only: <code className="font-mono text-[12px] text-ink">{SCRIPT_URL}</code>
-              </p>
-            </div>
-            <dl className="overflow-hidden rounded-lg border border-line lg:col-span-5">
-              {ATTRIBUTES.map(([k, v]) => (
-                <div key={k} className="grid grid-cols-[96px_1fr] gap-2 border-b border-line px-2 py-1 last:border-b-0">
-                  <dt className="font-mono text-[12px] leading-[1.6] text-ink">{k}</dt>
-                  <dd className="text-small text-ink-2">{v}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-        </div>
+      <div className="mt-5 lg:mt-7"><InstallWays ways={ways} piece={{ slug: PIECE, name: meta.name, use: meta.use }} settings={SETTINGS} /></div>
+      <p className="mt-2 max-w-[70ch] text-[15px] leading-[1.7] text-ink-2">
+        Every component and animation page has these same choices. On an animation, your settings are already filled in.
+      </p>
 
-        {GUIDES.map((g, i) => (
-          <div key={g.id} className="mt-6">
-            <SectionRail index={String(i + 2).padStart(2, "0")} id={g.id} title={g.name} meta={`${g.steps.length} steps`} />
-            <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-12">
-              <ol className="flex flex-col gap-1 lg:col-span-5">
+      <PageSection id="builders" wide title={<>On your site <span className="text-accent">builder</span></>} lede="The script tag, step by step.">
+        <div className="grid border-y border-line max-lg:divide-y max-lg:divide-line lg:grid-cols-3 lg:divide-x lg:divide-line">
+          {GUIDES.map((g) => (
+            <article key={g.id} aria-labelledby={g.id} className="flex min-w-0 flex-col gap-3 py-4 lg:px-3 lg:first:pl-0 lg:last:pr-0">
+              <h3 id={g.id} className="heading scroll-mt-12 text-[clamp(30px,2.9vw,40px)] leading-[1]">{g.name}</h3>
+              <ol className="flex flex-col gap-[12px]">
                 {g.steps.map((s, k) => (
-                  <li key={k} className="grid grid-cols-[24px_1fr] gap-1 text-body">
-                    <span aria-hidden="true" className="label nums pt-[3px] text-ink-2">{k + 1}</span>
+                  <li key={k} className="grid grid-cols-[16px_1fr] gap-1 text-[15px] leading-[1.65] text-ink">
+                    <span aria-hidden="true" className="font-mono text-[14px] leading-[1.75] text-accent">{k + 1}</span>
                     <span>{s}</span>
                   </li>
                 ))}
-                <li className="mt-1 list-none text-small text-ink-2">{g.note}</li>
               </ol>
-              <Snippet className="lg:col-span-7" title={`${g.name} snippet`} text={g.snippet} />
-            </div>
-          </div>
-        ))}
-
-        <div className="mt-6">
-          <SectionRail index="05" title="Your content inside" meta="Fluid hero, Signal lost" />
-          <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-12">
-            <p className="text-body lg:col-span-5">
-              Pieces that wrap your content take it between the tags: a headline and buttons over Fluid hero, a link under Signal lost. It stays your HTML, styled by your page.
-            </p>
-            <Snippet className="lg:col-span-7" title="Fluid hero with a headline" text={scriptTag("fluid-hero", {}, {}, CHILDREN["fluid-hero"]).replace("<!-- your headline, text and buttons -->", "<h1>Ship the thing people remember.</h1>\n  <a href=\"/start\">Get started</a>")} />
-          </div>
+              <Snippet wrap className="mt-auto" title={`${g.name} snippet`} text={g.snippet} />
+              <p className="text-[14px] leading-[1.65] text-ink-2 lg:min-h-[96px]">{g.note}</p>
+            </article>
+          ))}
         </div>
+      </PageSection>
 
-        <div className="mt-6">
-          <SectionRail index="06" title="The glyph font" meta="Optional" />
-          <div className="mt-3 grid grid-cols-1 gap-3 lg:grid-cols-12">
-            <p className="text-body lg:col-span-5">
-              Pieces draw with the font in your page&apos;s <code className="font-mono text-[13px]">--ascii-font</code>, or the system monospace font without it. For the look on this site, load JetBrains Mono (OFL licence) from AsciiUI, or from your own server.
-            </p>
-            <Snippet className="lg:col-span-7" title="In your page's head" text={FONT} />
-          </div>
-        </div>
+      <PageSection id="attributes" title="Settings" lede={<>Attributes for the <code className="font-mono text-[0.9em] text-ink">&lt;ascii-piece&gt;</code> tag. Only the name is required.</>}>
+        <Rows rows={ATTRIBUTES} mono />
+      </PageSection>
 
-        <div className="mt-6">
-          <SectionRail index="07" title="Good to know" />
-          <ul className="mt-3 grid grid-cols-1 gap-2 text-small text-ink-2 sm:grid-cols-2 lg:grid-cols-4">
-            <li>Every piece pauses off screen and in hidden tabs, and shows a still frame with a Play button when the visitor asks for reduced motion.</li>
-            <li>Change an attribute from your own script and the piece updates in place.</li>
-            <li>The address is versioned. Nothing under /v1/ will change in a way that breaks your page.</li>
-            <li>No cookies and no tracking. If your site sets a Content Security Policy, allow scripts and fonts from asciiui.site.</li>
-          </ul>
-          <p className="mt-3 text-small text-ink-2">
-            Want your AI coding tool to do it? <Link href="/animations/" className="text-ink underline underline-offset-2">Pick a piece</Link> and use Copy prompt: it says to use this tag when your project is not React.
-          </p>
-        </div>
-      </div>
-    </section>
+      <PageSection id="content" title="Your content inside" lede="Pieces that wrap your content take it between the tags: a headline and buttons over Fluid hero, a link under Signal lost. It stays your HTML, styled by your page.">
+        <Snippet title="Fluid hero with a headline" text={scriptTag("fluid-hero", {}, {}, CHILDREN["fluid-hero"]).replace("<!-- your headline, text and buttons -->", "<h1>Ship the thing people remember.</h1>\n  <a href=\"/start\">Get started</a>")} />
+      </PageSection>
+
+      <PageSection id="font" title="The glyph font" lede={<>Optional. Pieces draw with the font in your page&apos;s <code className="font-mono text-[0.9em] whitespace-nowrap text-ink">--ascii-font</code>, or the system monospace font without it. For the look on this site, load JetBrains Mono (OFL licence) from AsciiUI or your own server.</>}>
+        <Snippet title="In your page's head" text={FONT} />
+      </PageSection>
+
+      <PageSection id="know" title="Good to know" lede={<>Something not working? <TextLink href={`${site.github}/issues`}>Open an issue</TextLink> on GitHub.</>}>
+        <Rows rows={KNOW} />
+      </PageSection>
+    </PageBody>
   );
 }

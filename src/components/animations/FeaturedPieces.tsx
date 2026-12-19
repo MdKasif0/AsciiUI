@@ -3,6 +3,7 @@
 import { useCallback, useRef, useState, useSyncExternalStore } from "react";
 import { PREVIEWS } from "@/animations/catalog";
 import { FeatureFrame, type FeatureItem } from "@/components/library/FeatureFrame";
+import { useStagePlay } from "@/lib/use-stage-play";
 import { LazyPiece } from "./LazyPiece";
 
 const REDUCE = "(prefers-reduced-motion: reduce)";
@@ -29,6 +30,8 @@ function PlayingPiece({ item }: { item: FeatureItem }) {
   const [choice, setChoice] = useState<boolean | null>(null);
   const [seek, setSeek] = useState<number | undefined>(undefined);
   const paused = choice ?? still;
+  const box = useRef<HTMLDivElement>(null);
+  useStagePlay(box, choice === false);
   const time = useRef<HTMLSpanElement>(null), scrub = useRef<HTMLInputElement>(null), dragging = useRef(false);
   // Written straight to the DOM: a state update every frame would re-render the piece.
   const onTime = useCallback((t: number) => {
@@ -40,7 +43,7 @@ function PlayingPiece({ item }: { item: FeatureItem }) {
   }, []);
 
   return (
-    <div className="absolute inset-0 flex flex-col">
+    <div ref={box} className="absolute inset-0 flex flex-col">
       <LazyPiece slug={item.key} {...(PREVIEWS[item.key] ?? {})} paused={paused} seek={seek} onTime={onTime} className="own-controls min-h-0 w-full flex-1" />
       <div className="px-2 pt-[10px] pb-2 sm:px-3">
         <div className="flex items-center gap-[10px] text-[13px] sm:text-[15px]">

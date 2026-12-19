@@ -8,6 +8,7 @@ import { CHILDREN, usage as pieceUsage } from "./animation-prompt.ts";
 import { pieceFiles } from "./animation-files.ts";
 import { pieceSlugs, readPieceDefaults, readPieceMeta } from "./animation-meta.ts";
 import { CHANNELS, FONT_NOTE, PACKAGE_MANAGERS, SCRIPT_ATTRS, SITE, componentScriptName, installCommand, itemUrl, registryName, scriptTag, usageProps } from "./install.ts";
+import { TOOLS } from "./tools.ts";
 
 export type Prop = { name: string; type: string; optional: boolean; doc?: string; default?: string };
 
@@ -250,6 +251,12 @@ export function llmsTxt(docs = allDocs()): string {
     "## Animations",
     "",
     ...docs.filter((d) => d.kind === "animation").map(line),
+    "",
+    "## Tools",
+    "",
+    "Free pages that run in the browser. Nothing a visitor types or drops is uploaded.",
+    "",
+    ...TOOLS.map((t) => `- [${t.name}](${SITE}/tools/${t.slug}/): ${t.description}`),
     "",
   ].join("\n");
 }

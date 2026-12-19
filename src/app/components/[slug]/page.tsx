@@ -45,6 +45,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
   const prev = META[(index - 1 + META.length) % META.length];
   const next = META[(index + 1) % META.length];
   const more = related(meta);
+  const size = meta.fine ? 2 : 1, cols = meta.cols * size, rows = meta.rows * size;
 
   // The preview renders src/ascii/<slug>.tsx; the prompt and Code tab read that same file.
   const source = readSource(slug);
@@ -52,7 +53,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
 
   const facts: [string, string][] = [
     ["Category", CATEGORIES[meta.category]],
-    ["Grid", `${meta.cols} × ${meta.rows} characters`],
+    ["Grid", `${cols} × ${rows} characters`],
     ["Motion", meta.animated ? "Animated, pauses for reduced motion" : "Static"],
     ["Dependencies", "React only"],
     ["File", `${slug}.tsx`],
@@ -99,7 +100,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
         </dl>
       </header>
 
-      <Playground slug={slug} name={meta.name} animated={meta.animated} interactive={/<button|<a\s|href=|tabIndex=/.test(source)} cols={meta.cols} rows={meta.rows} className="mt-6 sm:mt-8" />
+      <Playground slug={slug} name={meta.name} animated={meta.animated} interactive={/<button|<a\s|href=|tabIndex=/.test(source)} cols={cols} rows={rows} className="mt-6 sm:mt-8" />
       <CodeTabs
         className="mt-3"
         name={meta.name}

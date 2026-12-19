@@ -1,19 +1,45 @@
 import { useId } from "react";
 
+/** The logo's shapes, measured from the owner's artwork. src/app/icon.svg and .github/readme/logo.svg repeat them. */
+const A = "M563 359H764V447H824V551H878V770H923V857H788V748H539V857H403V770H449V551H503V447H563ZM592 447V551H539V661H788V551H735V447Z";
+const BRACKETS = "M378 239H218A46 46 0 0 0 172 285V944A46 46 0 0 0 218 990H378V909H261V320H378ZM947 239H1103A46 46 0 0 1 1149 285V944A46 46 0 0 1 1103 990H947V909H1059V320H947Z";
+
 /**
- * The AsciiUI wordmark: heavy letters with a terminal prompt in the A (a yellow ">" and a "_" cursor that blinks),
- * code braces cut into the c, two yellow keys for the dots on the i's, and a dashed selection box inside the U.
+ * The AsciiUI logo (the owner's design, 2026-12-19): a pixel A in yellow brackets, inside a dashed selection box with a
+ * cross at each corner. The box's lines need about 80px of height to read; `compact` leaves it out below that (the
+ * header, the favicon). The A and the box are currentColor, the brackets --accent.
+ */
+export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
+  return (
+    <svg viewBox={compact ? "172 239 977 751" : "23 28 1277 1125"} className={className} aria-hidden="true" focusable="false">
+      {!compact && (
+        <g fill="none" stroke="currentColor">
+          <path d="M151 68.5H1171M151 1112.5H1171" strokeWidth="9" strokeDasharray="37 33.14" />
+          <path d="M27.5 127V1054M1294.5 127V1054" strokeWidth="9" strokeDasharray="40 33.92" />
+          <path d="M47 93Q37 99 33 109M1275 93Q1285 99 1289 109M47 1088Q37 1082 33 1072M1275 1088Q1285 1082 1289 1072" strokeWidth="9" />
+          <path d="M57 68H119M88 36V100M1204 68H1266M1235 36V100M57 1112H119M88 1080V1144M1204 1112H1266M1235 1080V1144" strokeWidth="16" strokeLinecap="round" />
+        </g>
+      )}
+      <path className="text-accent" fill="currentColor" d={BRACKETS} />
+      <path fill="currentColor" fillRule="evenodd" d={A} />
+    </svg>
+  );
+}
+
+/**
+ * The AsciiUI name in letters: heavy letters with a terminal prompt in the A (a yellow ">" and a "_" cursor),
+ * code braces cut into the c, two round yellow dots on the i's, and a dashed selection box inside the U.
  * Letters are currentColor and the cut-outs are holes, so it works on any background; the yellow is --accent.
  */
-export function Logo({ className, blink = true }: { className?: string; blink?: boolean }) {
-  const id = useId(), mask = `logo-cut-${id}`;
+export function Wordmark({ className }: { className?: string }) {
+  const id = useId(), mask = `wordmark-cut-${id}`;
   return (
     <svg viewBox="170 150 1652 360" className={className} aria-hidden="true" focusable="false">
       <defs>
         <mask id={mask} maskUnits="userSpaceOnUse" x="170" y="150" width="1652" height="360">
           <rect x="170" y="150" width="1652" height="360" fill="#fff" />
           {/* The prompt's cursor in the A. */}
-          <rect className={blink ? "logo-cursor" : undefined} x="407" y="325" width="84" height="22" rx="5" fill="#000" />
+          <rect x="407" y="325" width="84" height="22" rx="5" fill="#000" />
           {/* Code braces in the c. */}
           <g fill="none" stroke="#000" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round">
             <path d="M940 300C918 300 914 310 914 330V350C914 360 908 366 893 366C908 366 914 372 914 382V402C914 422 918 432 940 432" />
@@ -44,8 +70,8 @@ export function Logo({ className, blink = true }: { className?: string; blink?: 
       {/* The yellow: the prompt's chevron and the two dots. */}
       <g className="text-accent" fill="currentColor">
         <path d="M341 255 386 292 341 330" fill="none" stroke="currentColor" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" />
-        <rect x="1083" y="157" width="90" height="81" rx="20" />
-        <rect x="1188" y="157" width="92" height="81" rx="20" />
+        <circle cx="1128" cy="199" r="43" />
+        <circle cx="1234" cy="199" r="43" />
       </g>
     </svg>
   );

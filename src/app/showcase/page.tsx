@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { META } from "@/ascii/meta";
-import { GridLines, SectionRail } from "@/components/editorial/Editorial";
-import { buttonClasses } from "@/components/ui/Button";
-import { readCatalog } from "@/lib/animation-meta";
-import { SHOWCASE, SUBMIT_URL } from "@/lib/showcase";
+import { LiveAnimation } from "@/components/home/LiveAnimation";
+import { Columns, PageBody, PageButton, PageHead, PageSection, TextLink } from "@/components/page/Page";
+import { pieceSlugs, readCatalog, readPieceMeta } from "@/lib/animation-meta";
+import { SHOWCASE, SUBMIT_URL, type ShowcaseEntry } from "@/lib/showcase";
 import { pageMeta } from "@/lib/site";
+import { TEMPLATES } from "@/lib/templates";
 
 export const metadata: Metadata = pageMeta({
   title: "Made with AsciiUI",
@@ -24,65 +25,83 @@ function pieceLink(ref: string) {
   return m && { name: m.meta.name, href: `/animations/${slug}/` };
 }
 
-export default function ShowcasePage() {
-  return (
-    <section className="relative overflow-hidden">
-      <GridLines />
-      <div className="relative mx-auto max-w-content px-2 pt-6 pb-10 sm:px-3 sm:pt-8 sm:pb-14">
-        <div className="label flex items-center justify-between gap-2 border-b border-line pb-2 text-ink-2">
-          <span>Showcase</span>
-          <span className="nums">{SHOWCASE.length} {SHOWCASE.length === 1 ? "site" : "sites"}</span>
-        </div>
-        <div className="grid grid-cols-1 gap-4 pt-4 lg:grid-cols-12 lg:gap-3">
-          <div className="lg:col-span-7">
-            <h1 className="heading text-title text-balance">Made with <span className="text-accent">AsciiUI</span></h1>
-            <p className="mt-2 max-w-[56ch] text-lede text-ink-2">
-              Real sites that use AsciiUI components and animations, each shown with its owner&apos;s permission.
-            </p>
-          </div>
-          <div className="flex flex-col items-start gap-2 lg:col-span-5 lg:pt-1">
-            <p className="text-small text-ink-2">
-              Submitting opens a short form on GitHub: the page, the pieces it uses and your permission to show a screenshot.
-            </p>
-            <a href={SUBMIT_URL} target="_blank" rel="noopener noreferrer" className={buttonClasses({ variant: "primary" })}>Submit your site ↗</a>
-          </div>
-        </div>
+const STEPS = [
+  ["Send it", "A short form on GitHub asks for the page, the pieces it uses and your permission to show a screenshot."],
+  ["We check it", "The page has to be live, public and using an AsciiUI component or animation."],
+  ["It's up", "Your site appears here with a screenshot, a link to it and the pieces it uses. Ask any time to be taken off."],
+] as const;
 
-        <div className="mt-6">
-          <SectionRail index="01" title="Sites" />
-          {SHOWCASE.length === 0 ? (
-            <div className="mt-3 grid place-items-center gap-2 rounded-lg border border-line bg-stage px-2 py-8 text-center">
-              <p className="text-lede text-ink">Using AsciiUI on your site? Submit it to be featured.</p>
-              <a href={SUBMIT_URL} target="_blank" rel="noopener noreferrer" className={buttonClasses()}>Submit your site ↗</a>
-            </div>
-          ) : (
-            <ul className="mt-3 grid grid-cols-1 gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-              {SHOWCASE.map((e) => (
-                <li key={e.id} className="flex flex-col bg-stage">
-                  <a href={e.url} target="_blank" rel="nofollow ugc noopener noreferrer" className="block border-b border-line" tabIndex={-1} aria-hidden="true">
-                    {/* eslint-disable-next-line @next/next/no-img-element -- a static export: images aren't optimised at request time */}
-                    <img src={`/showcase/${e.id}.webp`} alt="" width={1440} height={900} loading="lazy" className="block aspect-[16/10] h-auto w-full object-cover object-top" />
-                  </a>
-                  <div className="flex flex-1 flex-col gap-1 p-2">
-                    <h2 className="text-[15px] leading-snug text-ink">
-                      <a href={e.url} target="_blank" rel="nofollow ugc noopener noreferrer" className="hover:underline">{e.name} ↗</a>
-                    </h2>
-                    <p className="text-[13px] leading-snug text-ink-2">
-                      Uses{" "}
-                      {e.pieces.map(pieceLink).filter((p) => p !== undefined).map((p, i, all) => (
-                        <span key={p.href}>
-                          <Link href={p.href} className="text-ink underline underline-offset-2 hover:no-underline">{p.name}</Link>
-                          {i < all.length - 2 ? ", " : i === all.length - 2 ? " and " : ""}
-                        </span>
-                      ))}
-                    </p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </div>
-    </section>
+function Site({ e }: { e: ShowcaseEntry }) {
+  const pieces = e.pieces.map(pieceLink).filter((p) => p !== undefined);
+  return (
+    <li className="min-w-0 first:sm:col-span-2">
+      <a href={e.url} target="_blank" rel="nofollow ugc noopener noreferrer" tabIndex={-1} aria-hidden="true" className="block">
+        {/* eslint-disable-next-line @next/next/no-img-element -- a static export: images aren't optimised at request time */}
+        <img src={`/showcase/${e.id}.webp`} alt="" width={1440} height={900} loading="lazy" className="block aspect-[16/10] h-auto w-full rounded-lg border border-line object-cover object-top transition-colors duration-150 hover:border-ink-2" />
+      </a>
+      <h3 className="heading mt-2 text-[clamp(28px,2.6vw,36px)] leading-[1]">
+        <a href={e.url} target="_blank" rel="nofollow ugc noopener noreferrer" className="transition-colors duration-150 hover:text-accent">{e.name} <span aria-hidden="true">↗</span></a>
+      </h3>
+      <p className="mt-1 text-[15px] leading-[1.7] text-ink-2">
+        Uses{" "}
+        {pieces.map((p, i, all) => (
+          <span key={p.href}>
+            <TextLink href={p.href}>{p.name}</TextLink>
+            {i < all.length - 2 ? ", " : i === all.length - 2 ? " and " : ""}
+          </span>
+        ))}
+      </p>
+    </li>
+  );
+}
+
+export default function ShowcasePage() {
+  const wordmark = readPieceMeta("wordmark-assemble"), empty = SHOWCASE.length === 0;
+  const start: [string, string, number][] = [
+    ["Components", "/components/", META.length],
+    ["Animations", "/animations/", pieceSlugs().length],
+    ["Templates", "/templates/", TEMPLATES.length],
+  ];
+  return (
+    <PageBody>
+      <PageHead
+        page="Showcase"
+        title={<>Made with <span className="text-accent">AsciiUI</span>.</>}
+        lede={empty ? "Real sites that use AsciiUI go here, each with its owner's permission. The first place is open." : "Real sites that use AsciiUI components and animations, each shown with its owner's permission."}
+      >
+        <PageButton href={SUBMIT_URL}>Submit Your Site</PageButton>
+      </PageHead>
+
+      {empty ? (
+        <LiveAnimation
+          slug="wordmark-assemble" name={wordmark.name} use={wordmark.use}
+          settings={{ text: "Your site", ariaLabel: "Your site" }}
+          stage="h-full bg-none!" controls="right-2 bottom-1 sm:right-3"
+          className="relative mt-5 h-[260px] overflow-hidden rounded-xl border border-dashed border-ink-2/60 sm:h-[440px] lg:mt-7 lg:h-[600px]"
+        />
+      ) : (
+        <section aria-labelledby="sites" className="mt-5 lg:mt-7">
+          <h2 id="sites" className="sr-only">Sites</h2>
+          <ul className="grid gap-x-3 gap-y-5 sm:grid-cols-2">{SHOWCASE.map((e) => <Site key={e.id} e={e} />)}</ul>
+        </section>
+      )}
+
+      <PageSection id="how" wide title="How to get listed" lede="It's free, and so is everything you would use.">
+        <Columns items={STEPS} ordered />
+      </PageSection>
+
+      <PageSection id="start" title={<>Nothing to show <span className="text-accent">yet</span>?</>} lede="Start with a piece, or take a whole hero.">
+        <ul className="divide-y divide-line border-b border-line lg:-mt-2">
+          {start.map(([name, href, n]) => (
+            <li key={href}>
+              <Link href={href} className="group flex items-baseline justify-between gap-2 py-2 transition-colors duration-150 hover:text-accent sm:py-3">
+                <span className="heading text-[clamp(34px,4.2vw,60px)] leading-[1]">{name}</span>
+                <span className="nums font-mono text-[15px] text-ink-2">{n}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </PageSection>
+    </PageBody>
   );
 }

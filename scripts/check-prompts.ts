@@ -2,13 +2,15 @@
 // Runs under plain Node (type stripping), using the same buildPrompt the site uses.
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { META } from "../src/ascii/meta.ts";
+import { CATEGORIES, META } from "../src/ascii/meta.ts";
 import { buildPrompt, sourcePath } from "../src/lib/build-prompt.ts";
 import { CONTROLS } from "../src/animations/controls.ts";
 import { pieceFiles } from "../src/lib/animation-files.ts";
 import { buildAnimationPrompt, parseUsage, usage } from "../src/lib/animation-prompt.ts";
 import { MOVED } from "../src/lib/moved.ts";
 import { TEMPLATES } from "../src/lib/templates.ts";
+import { TOOLS } from "../src/lib/tools.ts";
+import { FONTS } from "../src/tools/fonts.ts";
 import { templateFiles } from "../src/lib/template-files.ts";
 import { buildTemplatePrompt, templateUsage } from "../src/lib/template-prompt.ts";
 import { execFileSync } from "node:child_process";
@@ -144,6 +146,13 @@ for (const k of Object.keys(credits)) if (!items.has(k)) failures.push(`src/data
 for (const handle of new Set(Object.values(credits))) {
   if (!readme.includes(`[@${handle}](https://github.com/${handle})`)) failures.push(`README.md: add [@${handle}](https://github.com/${handle}) to Contributors`);
 }
+// The README's numbers, in its table and in the chart's description (the chart itself: pnpm readme charts how).
+const groups = (keys: string[]) => Object.entries(keys.reduce<Record<string, number>>((n, k) => ({ ...n, [k]: (n[k] ?? 0) + 1 }), {})).map(([k, n]) => `${k} ${n}`);
+for (const claim of [
+  `[**${META.length} components**]`, `[**${pieces.length} animations**]`, `[**${TEMPLATES.length} templates**]`, `[**${TOOLS.length} tools**]`,
+  `alt="${META.length} components:`, ` ${pieces.length} animations:`, `${TEMPLATES.length} page templates`, `${FONTS.length} text styles`,
+  ...groups(META.map((m) => CATEGORIES[m.category])), ...groups(pieces.map((p) => /^ {2}job: "([^"]+)"/m.exec(readFileSync(join(process.cwd(), "src/animations/pieces", `${p}.tsx`), "utf8"))![1])),
+]) if (!readme.includes(claim)) failures.push(`README.md: should say "${claim}". Correct it, then run pnpm readme charts how`);
 const showcase = json<{ id: string; name: string; url: string; pieces: string[]; issue: number; added: string }[]>("src/data/showcase.json");
 for (const e of showcase) {
   const where = `src/data/showcase.json: ${e.id ?? "an entry"}`;

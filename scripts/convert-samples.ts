@@ -1,4 +1,4 @@
-// node scripts/convert-samples.ts — draws the three sample images on /convert (public/convert/), on your machine, once.
+// node scripts/convert-samples.ts — draws the sample images of Image to ASCII (public/convert/), on your machine, once.
 // Every pixel is drawn here with canvas code: no photos, no stock, nothing traced. Chrome (via Playwright, a dev
 // dependency that downloads no browsers) encodes them, one per format the page accepts: JPEG, PNG and WebP.
 import { mkdirSync, writeFileSync } from "node:fs";

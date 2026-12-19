@@ -185,7 +185,7 @@
       "name": "orbiting-box",
       "type": "registry:component",
       "title": "Orbiting box",
-      "description": "A wireframe cube turning in 3D, shaded by depth, with a satellite that slips behind it on a dotted orbit.",
+      "description": "A solid cube turning in 3D under one light, with a small moon that trails round it and slips behind.",
       "categories": [
         "component",
         "loaders"
@@ -206,7 +206,7 @@
           "cube",
           "3d",
           "loading",
-          "wireframe"
+          "shaded"
         ],
         "usage": "<OrbitingBox label=\"Loading\" />",
         "page": "https://asciiui.site/components/orbiting-box/"

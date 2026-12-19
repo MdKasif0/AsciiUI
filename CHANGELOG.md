@@ -3,6 +3,63 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-19 — A new logo and share image
+
+- AsciiUI has a new logo: a pixel A in yellow brackets, inside a dashed box. It's in the header beside the name, in the
+  browser tab and on phone home screens.
+- Links to asciiui.site now show the name over a sunset drawn in characters, in place of the old block lettering.
+
+## 2026-12-19 — Pick one, copy, paste
+
+- The home page now shows how AsciiUI works with real animations: press one of nine, see it drawn in its own source code,
+  and watch it run.
+
+## 2026-12-19 — About
+
+- New page, [About](/about/), with the people behind AsciiUI, what they do and where to find them. Point at a
+  portrait to see it drawn in characters. It is in the header too.
+
+## 2026-12-19 — Tools
+
+- New section, [Tools](/tools/), for making ASCII art from your own material. Everything runs in your browser and
+  nothing is uploaded.
+- Text to ASCII draws what you type in 50 styles at once, next to each other: letters from keyboard characters, blocks,
+  box lines, shadows, dots and braille, seven real typefaces for any language, and binary, hex and Morse. The 39 ASCII
+  fonts are original. Set the spacing, width, alignment, a frame and one colour or a blend.
+- Copy it as plain text, Markdown, five kinds of code comment, JavaScript, Python, shell, HTML or a React component, or
+  save it as TXT, PNG, SVG, HTML or a coloured terminal file.
+- The Tools page shows both at work: drag a line across a picture to turn it into characters, or type a word and pick a font.
+- The image and video converter moved here from `/convert/`, which now sends you on. It works as it did.
+- On phones the header's links are behind a Menu button, with full-size rows in place of tiny text.
+
+## 2026-12-19 — New pages for install, changelog, showcase, custom work, Pro and licence
+
+- Install covers all three ways in, side by side: the prompt, the shadcn command and the script tag, each with the same
+  animation running next to it. The Webflow, Framer and WordPress steps follow, then every setting.
+- This changelog is grouped by day, shows the animations each release brought, links their names and folds long lists.
+- Custom work draws your brand name in 3D as you type it. The name stays in the page and is never sent.
+- Showcase explains how to get listed, Pro sets what is free today beside what is planned, and Licence gives the answer
+  first and the full text last.
+- Fixed: the header no longer makes pages scroll sideways on tablets and the smallest phones, and headings no longer
+  squeeze "fi" and "fl" into one letter.
+
+## 2026-12-19 — A simpler home page
+
+- The large framed logo is gone from the home page's hero. The headline takes its place, larger and centred beside
+  the Live Preview; the logo stays in the header and the footer.
+- Whole heroes come first, in a section of their own. Dusk hero is a before and after: drag the line between the picture and its
+  ASCII version, and switch between ten styles. Standout hero and Ride hero come alive when you point at them.
+- The animations section after that is pared back to one line, one button and Medusa swimming on the bare page, with no
+  window around it. The four tiles and the second button are gone, and the tools are a single quiet row.
+- Everything below that is rebuilt around one idea per screen. How it works is three words, "Pick one. Copy. Paste.",
+  set like a poster. In the prompt section, Network globe turns inside its own prompt, whose words wrap around it. Six
+  selected components share a grid with the first one large. The index is a list of every category, and pointing at one
+  shows a component from it running beside the list. The page ends on Cabin sunset, edge to edge, and a single button.
+- Orbiting box is redrawn. It was a wireframe whose edges broke into loose dashes; it is now a solid cube under one
+  light, with closed edges, shaded faces and a small moon that leaves a trail. The props are the same.
+- Fixed: with reduced motion on, the Play buttons on the home page and the Animations page now start the animation.
+- The footer is quieter: plain link columns and one line of small print above the halftone logo.
+
 ## 2026-12-19 — Cabin sunset
 
 - A new hero background, Cabin sunset: mountains, pines and a log cabin drawn in pale line glyphs, with a striped

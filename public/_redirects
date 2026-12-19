@@ -6,3 +6,10 @@
 /components/starfield /animations/starfield/ 301
 /components/ripple-field /animations/ripple-field/ 301
 /components/drifting-dunes /animations/drifting-dunes/ 301
+
+# The converter is now one of the tools. Only the page itself: the sample pictures still live under /convert/.
+/convert /tools/image-to-ascii/ 301
+/convert/ /tools/image-to-ascii/ 301
+
+# The social image's old address: apps that saved it still find the picture.
+/og.png /og.jpg 301

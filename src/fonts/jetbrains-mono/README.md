@@ -12,9 +12,3 @@
 
 Do not replace this with the Google Fonts build: its subsets can drop
 box-drawing characters, which breaks ASCII alignment.
-
-## og/JetBrainsMono-Medium.ttf
-
-`fonts/ttf/JetBrainsMono-Medium.ttf` from the same release, unchanged. Used only
-at build time by `src/app/og/opengraph-image.tsx` (the image renderer needs a static
-TTF; it cannot read variable WOFF2). It is never sent to browsers.

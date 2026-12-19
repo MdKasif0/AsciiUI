@@ -12,7 +12,7 @@ import { CHILDREN, buildAnimationPrompt, usage, type PromptFile } from "@/lib/an
 import { PACKAGE_MANAGERS, installCommand, registryName, scriptTag, type PackageManager } from "@/lib/install";
 import { cn } from "@/lib/cn";
 import { BackgroundSwitch, stageStyle, type StageBg } from "@/components/StageBackground";
-import { DropZone, type Picked, type Sample } from "@/app/convert/DropZone";
+import { DropZone, type Picked, type Sample } from "@/components/tools/DropZone";
 import { stageOf } from "@/animations/runtime/core";
 
 const PRESET_NAMES = Object.keys(PRESETS) as PresetName[];
@@ -45,7 +45,7 @@ function Row({ label, value, children }: { label: string; value?: string; childr
   );
 }
 
-/** convert: the /convert page. The piece (ASCII video) shows the visitor's own file, dropped or pasted, or a sample. */
+/** convert: the Image to ASCII tool. The piece (ASCII video) shows the visitor's own file, dropped or pasted, or a sample. */
 export function Studio({ entry, component, files, convert }: { entry: { meta: PieceMeta; defaults: Record<string, unknown> }; component: string; files: PromptFile[]; convert?: { samples: Sample[] } }) {
   // The piece's code loads with next/dynamic: the page ships without it, and the poster shows until it draws.
   const piece = useMemo(() => lazyPiece(entry), [entry]), slug = entry.meta.slug;
@@ -260,8 +260,8 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
           </div>
         )}
         <div className="mt-3 overflow-hidden rounded-lg border border-line">
-          <div role="tablist" aria-label="Get it" className="flex flex-wrap items-center gap-1 border-b border-line bg-panel p-1">
-            {TABS.map(([t, label]) => <button key={t} role="tab" aria-selected={tab === t} type="button" className={quiet(tab === t)} onClick={() => setTab(t)}>{label}</button>)}
+          <div className="flex flex-wrap items-center gap-1 border-b border-line bg-panel p-1">
+            <div role="tablist" aria-label="Get it" className="contents">{TABS.map(([t, label]) => <button key={t} role="tab" aria-selected={tab === t} type="button" className={quiet(tab === t)} onClick={() => setTab(t)}>{label}</button>)}</div>
             {/* ml-auto: the copy button sits at the end, and on its own line when the tabs fill a phone's width */}
             <span className="ml-auto flex">
               {tab === "install" && <CopyButton variant="quiet" text={install} label="Copy command" announce="Install command copied" dialogTitle="Copy this command" event={{ name: "copy_install", slug: eventSlug }} />}
@@ -287,7 +287,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
           {tab === "code" && files.length > 1 && (
             <div className="flex gap-1 border-b border-line px-1 py-[6px]">{files.map((f, i) => <button key={f.path} type="button" aria-pressed={file === i} className={quiet(file === i, "h-[28px] font-mono text-[12px]")} onClick={() => setFile(i)}>{f.path.split("/").pop()}</button>)}</div>
           )}
-          <pre className="max-h-[420px] overflow-auto bg-stage p-2 font-mono text-[12px] leading-[1.55] whitespace-pre text-ink [font-variant-ligatures:none]">
+          <pre tabIndex={0} className="max-h-[420px] overflow-auto bg-stage p-2 font-mono text-[12px] leading-[1.55] whitespace-pre text-ink [font-variant-ligatures:none]">
             {tab === "install" ? install : tab === "html" ? html : tab === "prompt" ? prompt : tab === "code" ? files[file].source : snippet}
           </pre>
           {convert ? (

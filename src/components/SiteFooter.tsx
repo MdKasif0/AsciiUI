@@ -4,21 +4,19 @@ import { META } from "@/ascii/meta";
 import { pieceSlugs } from "@/lib/animation-meta";
 import { site } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
+import { TOOLS } from "@/lib/tools";
 import { BackToTop, HalftoneLogo } from "./HalftoneLogo";
 
-// The site footer: the brand line and three bracketed link columns, a hairline with the colophon and Back to top,
-// then the logo printed in halftone dots across the full width, cropped by the bottom edge. Every link and count is real.
+// The site footer: the brand line and three plain link columns, a row with the copyright and Back to top,
+// then the name printed in halftone dots across the full width, cropped by the bottom edge. Every link and count is real.
 
-const link = "group inline-flex items-baseline gap-[14px] py-[3px] text-ink transition-colors duration-150 hover:text-ink-2";
+const link = "inline-block py-[4px] text-ink transition-colors duration-150 hover:text-accent";
 
 function Item({ href, external, children }: { href: string; external?: boolean; children: ReactNode }) {
   const inner = (
     <>
-      <span aria-hidden="true" className="text-accent transition-transform duration-150 group-hover:translate-x-[2px]">›</span>
-      <span>
-        {children}
-        {external && <span aria-hidden="true"> ↗</span>}
-      </span>
+      {children}
+      {external && <span aria-hidden="true"> ↗</span>}
     </>
   );
   return (
@@ -38,11 +36,7 @@ function Item({ href, external, children }: { href: string; external?: boolean; 
 
 function Title({ children }: { children: ReactNode }) {
   return (
-    <h2 className="flex items-center gap-[12px] text-[19px] font-semibold text-ink sm:text-[21px]">
-      <span aria-hidden="true" className="font-normal">[</span>
-      {children}
-      <span aria-hidden="true" className="font-normal">]</span>
-    </h2>
+    <h2 className="text-[14px] text-ink-2 sm:text-[15px]">{children}</h2>
   );
 }
 
@@ -57,9 +51,8 @@ export function SiteFooter() {
           <div className="col-span-2 min-w-0 sm:col-span-3 lg:col-span-1 lg:pr-4">
             <Title>{site.name}</Title>
             <p className="mt-2 max-w-[46ch] text-[14px] leading-[1.75] text-ink-2 sm:text-[15px]">
-              Original ASCII art components. Copy a prompt, paste it into your AI coding tool, ship the exact component.
+              Original ASCII art for the web. Free and open source.
             </p>
-            <p className="mt-2 text-[14px] text-ink sm:text-[15px]">© 2026 Md Kasif Uddin · MIT</p>
           </div>
 
           <nav aria-label="Library" className={col}>
@@ -68,7 +61,7 @@ export function SiteFooter() {
               <Item href="/components/">Components ({META.length})</Item>
               <Item href="/animations/">Animations ({animations})</Item>
               <Item href="/templates/">Templates ({TEMPLATES.length})</Item>
-              <Item href="/convert/">Image to ASCII</Item>
+              <Item href="/tools/">Tools ({TOOLS.length})</Item>
               <Item href="/install/">Install</Item>
             </ul>
           </nav>
@@ -86,6 +79,7 @@ export function SiteFooter() {
           <nav aria-label="More" className={col}>
             <Title>More</Title>
             <ul className="mt-2 text-[14px] sm:text-[15px]">
+              <Item href="/about/">About</Item>
               <Item href="/custom/">Custom work</Item>
               <Item href="/pro/">Pro</Item>
               <Item href="/license/">Licence</Item>
@@ -94,14 +88,9 @@ export function SiteFooter() {
           </nav>
         </div>
 
-        <div className="mt-6 flex flex-col gap-2 border-t border-ink/30 pt-3 text-[13px] sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-[14px]">
-          <p className="max-w-[72ch] leading-[1.7] text-ink-2">
-            Set in Instrument Sans and VT323, with the art in JetBrains Mono. A static site: no sign-up and no cookies. It counts page views and copies, nothing about you.
-          </p>
-          <p className="flex shrink-0 items-center gap-3 text-ink">
-            <span>{site.domain}</span>
-            <BackToTop className="transition-colors duration-150 hover:text-accent" />
-          </p>
+        <div className="mt-6 flex flex-col gap-2 pt-3 text-[13px] sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-[14px]">
+          <p className="text-ink-2">© 2026 Md Kasif Uddin · MIT licence</p>
+          <BackToTop className="self-start text-ink-2 transition-colors duration-150 hover:text-ink sm:self-auto" />
         </div>
       </div>
 

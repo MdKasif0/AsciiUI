@@ -2,7 +2,7 @@
 // page views, and these events, each with the slug of what was copied or exported. Nothing else is ever sent.
 // The tracker only loads when NEXT_PUBLIC_UMAMI_WEBSITE_ID is set at build time, and only counts on asciiui.site.
 
-export const EVENTS = ["copy_prompt", "copy_install", "copy_html", "install_mcp", "export_png", "export_webm", "convert_used", "download_template"] as const;
+export const EVENTS = ["copy_prompt", "copy_install", "copy_html", "install_mcp", "export_png", "export_webm", "convert_used", "download_template", "tool_export"] as const;
 export type EventName = (typeof EVENTS)[number];
 /** The events that count as a copy, for the "Most copied" sort (scripts/stats.ts). */
 export const COPY_EVENTS: EventName[] = ["copy_prompt", "copy_install", "copy_html"];

@@ -137,6 +137,7 @@
 @utility heading {
   font-family: var(--font-display);
   font-weight: 400;
+  font-variant-ligatures: none; /* VT323 squeezes fi and fl into one letter's width */
   font-synthesis: none;
   --tw-tracking: 0;
   letter-spacing: 0;
@@ -181,9 +182,6 @@
 }
 
 /* The "_" cut into the logo's A blinks like the cursor (it fills in, then opens again). */
-.logo-cursor {
-  animation: cursor-blink 1s steps(1, end) infinite;
-}
 
 /* ── Home hero ─────────────────────────────────────────────────────────── */
 
@@ -193,20 +191,6 @@
   background-image: radial-gradient(circle, var(--line) 1px, transparent 1.2px);
   background-size: 16px 16px;
 }
-
-/* Corner brackets outside the masthead's dashed frame. */
-.hero-corner {
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  border: 0 solid var(--ink-2);
-  border-radius: var(--radius-md);
-  pointer-events: none;
-}
-.hero-corner[data-at="tl"] { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
-.hero-corner[data-at="tr"] { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
-.hero-corner[data-at="bl"] { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
-.hero-corner[data-at="br"] { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
 
 /* A thin yellow scrubber: the track fills to --fill, with a narrow upright thumb. */
 .scrub { appearance: none; height: 13px; background: transparent; cursor: pointer; }
@@ -223,6 +207,15 @@
 }
 
 /* The hero's bracketed buttons: mono, 48px tall, square. */
+/* A portrait on /about: solid to its shoulders, gone by its lower edge; moved to the end, gone everywhere. */
+@utility portrait-mask {
+  mask: linear-gradient(to bottom, #000 18%, transparent 30%) 0 0 / 100% 300% no-repeat;
+  transition: mask-position 180ms ease-out;
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
 @utility hero-btn {
   display: inline-flex;
   height: 48px;
@@ -274,35 +267,6 @@
 .crop-mark[data-at="tr"] { top: -6px; right: -6px; }
 .crop-mark[data-at="bl"] { bottom: -6px; left: -6px; }
 .crop-mark[data-at="br"] { bottom: -6px; right: -6px; }
-
-/* Code with line numbers from a CSS counter, so copying never picks them up. */
-.code-lines {
-  counter-reset: line;
-}
-.code-lines > span {
-  display: block;
-  counter-increment: line;
-}
-/* Wrapped lines hang under their own text: the number sits in the 6ch indent. */
-.code-lines-wrap {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-.code-lines-wrap > span {
-  padding-left: 6ch;
-  text-indent: -6ch;
-}
-
-.code-lines > span::before {
-  content: counter(line);
-  display: inline-block;
-  width: 4ch;
-  margin-right: 2ch;
-  text-align: right;
-  color: var(--ink-2);
-  opacity: 0.7;
-  user-select: none;
-}
 
 /* A one-off fade for swapped content (the hero specimen). */
 @keyframes fade-in {
