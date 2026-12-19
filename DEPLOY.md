@@ -107,6 +107,9 @@ curl -sI https://asciiui.site/components/box-card/
 
 ## 8. Turn on analytics (Umami)
 
+Not in use: the site uses Google Analytics (`src/lib/google.ts`). Umami would run beside it for everyone, so
+describe it on `/privacy` first; the build fails until you do.
+
 1. Sign up at https://cloud.umami.is and add a website: name AsciiUI, domain `asciiui.site`.
    Pick the region (US or EU) you prefer; tell me which and I'll name it on `/privacy`.
 2. Copy its website ID (Settings → the website → Website ID). It isn't a secret.

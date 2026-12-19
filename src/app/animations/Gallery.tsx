@@ -1,15 +1,16 @@
 "use client";
 
 import { useMemo, useRef, useState } from "react";
-import { useSearchParams } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { JOBS, lazyPiece, STYLE_LABELS, STYLE_NAMES, type Job, type Piece, type PieceMeta } from "@/animations/catalog";
 import type { StyleName } from "@/animations/runtime/ascii-stage";
 import { PieceCard } from "@/components/animations/PieceCard";
-import { ChipRow, FilterBar, FilterChip, SearchBox, scrollToResults, useSlashFocus, writeParams } from "@/components/library/Filters";
+import { ChipRow, FilterBar, FilterChip, SearchBox, scrollToResults, useSlashFocus } from "@/components/library/Filters";
 import { SectionHead, cardGrid } from "@/components/library/Shell";
 import { buttonClasses } from "@/components/ui/Button";
 import { JOB_NOTES, STYLE_SWATCHES } from "@/lib/library-notes";
 import { POPULARITY_READY, byCopies } from "@/lib/popularity";
+import { readSearch, writeParams } from "@/lib/search-url";
 
 /** Short ids for the URL: ?j=hero. */
 export const JOB_IDS: Record<Job, string> = { "Hero backgrounds": "hero", "Brand and content": "brand", "Transitions and loaders": "transitions", "Interaction and states": "interaction" };
@@ -20,8 +21,8 @@ const plural = (n: number) => `${n} ${n === 1 ? "piece" : "pieces"}`;
 export type CatalogEntry = { meta: PieceMeta; defaults: Record<string, unknown> };
 
 export function Gallery({ catalog }: { catalog: CatalogEntry[] }) {
-  const params = useSearchParams(), s = params.get("s") ?? "";
-  return <GalleryView catalog={catalog} initialQuery={params.get("q") ?? ""} initialJob={jobFromId(params.get("j")) ?? "all"} initialStyle={STYLE_NAMES.includes(s as StyleName) ? s : ""} initialSort={POPULARITY_READY && params.get("sort") === "copied"} />;
+  const params = useSearchParams(), path = usePathname(), s = params.get("s") ?? "";
+  return <GalleryView catalog={catalog} initialQuery={readSearch(path, params.get("q"))} initialJob={jobFromId(params.get("j")) ?? "all"} initialStyle={STYLE_NAMES.includes(s as StyleName) ? s : ""} initialSort={POPULARITY_READY && params.get("sort") === "copied"} />;
 }
 
 function matches(p: Piece, words: string[]) {

@@ -3,6 +3,12 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-19 — Google Analytics, with an off switch
+
+- The site now counts page views and copies with Google Analytics, which sets two cookies. [Privacy](/privacy/) lists
+  everything that is sent and has a switch to turn it off. It stays off if your browser asks sites not to track you.
+- What you search for now sits after the # in a library's address, so it never leaves your browser. Older links still work.
+
 ## 2026-12-19 — A new logo and share image
 
 - AsciiUI has a new logo: a pixel A in yellow brackets, inside a dashed box. It's in the header beside the name, in the

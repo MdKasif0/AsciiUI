@@ -40,9 +40,12 @@ their AI coding tool, and gets that exact component in their own website.
    first statement. `pnpm license:headers` writes it; check:prompts checks it in the
    sources, every prompt, every registry item and every script-tag file. Posters'
    source hashes ignore it.
-6. Analytics are Umami, with no cookies and no personal data: page views and only the
-   events in `src/lib/analytics.ts`, each with a slug. A new event needs a line on
-   `/privacy` (the page's types fail without one). Never show raw counts: `pnpm stats`
+6. Analytics are Google Analytics, through the owner's Tag Manager container (the owner's choice, 2026-12-19), in
+   `src/lib/google.ts`. It runs for everyone with no banner (the owner's choice), unless a visitor turns it off on `/privacy`
+   or their browser sends Do Not Track or Global Privacy Control; only on asciiui.site, never in a frame; ad cookies stay off. Only page
+   views and the events in `src/lib/analytics.ts`, each with a slug. Never put what someone types in the address before
+   the #: Google reads that part (`src/lib/search-url.ts`). A new event needs a line on `/privacy` (the page's types fail
+   without one). Umami is built in but off, and `/privacy` fails the build if it is switched on undescribed. Never show raw counts: `pnpm stats`
    (local only, key in `.env.local`) writes `src/data/popularity.json` with an order
    and the top 10%, and the site hides "Most copied" and "Popular" under 200 copies.
 7. `pnpm test:visual` (Playwright) compares every detail page with its baseline in
@@ -249,7 +252,7 @@ other than VT323 headings, no uppercase labels).
   (the featured window). `FeaturedPieces` gives each animation its own play bar (clock, a 30 s scrubber like
   the Studio's, Pause); `SunArt` is the text sun beside the titles.
 - `src/app/animations/` — the grid (job filters with counts, a style row that shows
-  every card in one style, search on "/", all in `?j=&s=&q=`) and the static
+  every card in one style, search on "/", all in `?j=&s=` and `#q=`) and the static
   `[slug]` pages (`Studio.tsx`: stage with a play bar, fullscreen and Compare, the
   settings panel (a bottom sheet on phones), a presets row, Prompt / Code / Usage
   tabs, PNG and WebM export). Cards (`src/components/animations/`) show a poster
@@ -322,7 +325,7 @@ other than VT323 headings, no uppercase labels).
 - `src/lib/build-prompt.ts` — reads `src/ascii/<slug>.tsx` at build time (server only)
   and fills the copy prompt. `pnpm check:prompts` checks every prompt contains its
   file byte for byte; run it after touching a component or the template.
-- `src/app/components/` — library (search and category in `?q=&c=`) and
+- `src/app/components/` — library (search in `#q=`, category in `?c=`) and
   `[slug]` detail pages (playground, Prompt / Code / Usage tabs).
 - `README.md` — the front page on GitHub: what AsciiUI is, in real pictures, how to get it and how to run it. The long
   how-it-works text is in `docs/INTERNALS.md`; keep both in step with these rules. Its pictures (`.github/readme/`, not on

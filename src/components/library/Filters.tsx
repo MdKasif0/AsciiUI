@@ -75,16 +75,6 @@ export function useSlashFocus(ref: RefObject<HTMLInputElement | null>) {
   }, [ref]);
 }
 
-/** Replace the query string in place: no history entry per keystroke. Empty values are dropped. */
-export function writeParams(values: Record<string, string>) {
-  const url = new URL(window.location.href);
-  for (const [k, v] of Object.entries(values)) {
-    if (v) url.searchParams.set(k, v);
-    else url.searchParams.delete(k);
-  }
-  window.history.replaceState(null, "", url.pathname + url.search);
-}
-
 /** After choosing a category from a section, bring the top of the results back under the bar. */
 export function scrollToResults(id: string) {
   const el = document.getElementById(id);
