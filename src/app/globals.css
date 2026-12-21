@@ -421,7 +421,8 @@
 }
 
 /* Live cards in the animations grid run only while hovered: the stage's own Pause button is not needed there. */
-.piece-card-live button {
+.piece-card-live[inert] button,
+.piece-card-live button[aria-label$=" animation"] {
   display: none;
 }
 

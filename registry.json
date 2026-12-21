@@ -4936,6 +4936,425 @@
         "page": "https://asciiui.site/animations/cabin-sunset/",
         "poster": "https://asciiui.site/posters/cabin-sunset.webp"
       }
+    },
+    {
+      "name": "storm-front",
+      "type": "registry:component",
+      "title": "Storm front",
+      "description": "A shelf cloud rolls over a farmhouse with one window lit. Rain drives across in slanting sheets, lightning glows inside the cloud, then forks to the ground and lights up the land. Click to call a strike where you point. Strikes fade smoothly and never strobe. For security, weather, games and launches with some drama.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/storm-front.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/storm-front.tsx"
+        }
+      ],
+      "docs": "Import StormFront from your components folder (ascii/pieces/storm-front) and place <StormFront />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "storm-front",
+        "job": "Hero backgrounds",
+        "use": "Forked lightning and driving rain over open country",
+        "tags": [
+          "storm",
+          "thunder",
+          "lightning",
+          "rain",
+          "weather",
+          "dramatic",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "StormFront",
+        "page": "https://asciiui.site/animations/storm-front/",
+        "poster": "https://asciiui.site/posters/storm-front.webp"
+      }
+    },
+    {
+      "name": "tokyo-fireworks",
+      "type": "registry:component",
+      "title": "Tokyo fireworks",
+      "description": "Shells climb over Tokyo and open as chrysanthemums, rings and golden willows, each one mirrored in the bay, where lantern boats drift past a lit lattice tower. Click to launch one where you point, or pass a launch number to set one off from your code. For launches, milestones, New Year and thank-you pages.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/tokyo-fireworks.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/tokyo-fireworks.tsx"
+        }
+      ],
+      "docs": "Import TokyoFireworks from your components folder (ascii/pieces/tokyo-fireworks) and place <TokyoFireworks />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "tokyo-fireworks",
+        "job": "Hero backgrounds",
+        "use": "Summer fireworks over the Tokyo skyline and the bay",
+        "tags": [
+          "fireworks",
+          "tokyo",
+          "japan",
+          "city",
+          "celebration",
+          "new year",
+          "launch",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "TokyoFireworks",
+        "page": "https://asciiui.site/animations/tokyo-fireworks/",
+        "poster": "https://asciiui.site/posters/tokyo-fireworks.webp"
+      }
+    },
+    {
+      "name": "circuit-trace",
+      "type": "registry:component",
+      "title": "Circuit trace",
+      "description": "A chip with your name on it sits on a circuit board. Copper traces fan out from every side at 45 degrees, and pulses of light race along them, out and back, lighting each pad as they land. Traces near the pointer carry more traffic. For AI, hardware, infrastructure and developer tools.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/circuit-trace.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/circuit-trace.tsx"
+        }
+      ],
+      "docs": "Import CircuitTrace from your components folder (ascii/pieces/circuit-trace) and place <CircuitTrace />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "circuit-trace",
+        "job": "Hero backgrounds",
+        "use": "Signals racing along a circuit board from your chip",
+        "tags": [
+          "circuit",
+          "chip",
+          "board",
+          "tech",
+          "ai",
+          "signal",
+          "hardware",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "CircuitTrace",
+        "page": "https://asciiui.site/animations/circuit-trace/",
+        "poster": "https://asciiui.site/posters/circuit-trace.webp"
+      }
+    },
+    {
+      "name": "first-snow",
+      "type": "registry:component",
+      "title": "First snow",
+      "description": "Your words glow like a bulb sign in a pine forest while snow falls past them and piles up along the top of every letter, until a clump slides off and the pile starts again. Sweep the pointer across the letters to brush the snow away. For winter sales, holiday messages, seasonal banners and year in review pages.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/first-snow.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/first-snow.tsx"
+        }
+      ],
+      "docs": "Import FirstSnow from your components folder (ascii/pieces/first-snow) and place <FirstSnow />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "first-snow",
+        "job": "Brand and content",
+        "use": "Snow that falls and settles on your words",
+        "tags": [
+          "snow",
+          "snowfall",
+          "winter",
+          "holiday",
+          "christmas",
+          "sale",
+          "seasonal",
+          "text",
+          "banner"
+        ],
+        "aspect": "16 / 9",
+        "component": "FirstSnow",
+        "page": "https://asciiui.site/animations/first-snow/",
+        "poster": "https://asciiui.site/posters/first-snow.webp"
+      }
+    },
+    {
+      "name": "pendulum-clock",
+      "type": "registry:component",
+      "title": "Pendulum clock",
+      "description": "A long case wall clock with a brass pendulum, in a slant of window light. It shows the visitor's own time, the time in any time zone you name, or a time you set, and the pendulum swings once a second. For opening hours, contact and booking pages, remote teams and coming soon pages.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/pendulum-clock.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/pendulum-clock.tsx"
+        }
+      ],
+      "docs": "Import PendulumClock from your components folder (ascii/pieces/pendulum-clock) and place <PendulumClock />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "pendulum-clock",
+        "job": "Brand and content",
+        "use": "A wall clock that tells the real time, anywhere",
+        "tags": [
+          "clock",
+          "time",
+          "pendulum",
+          "wall clock",
+          "time zone",
+          "opening hours",
+          "office"
+        ],
+        "aspect": "16 / 9",
+        "component": "PendulumClock",
+        "page": "https://asciiui.site/animations/pendulum-clock/",
+        "poster": "https://asciiui.site/posters/pendulum-clock.webp"
+      }
+    },
+    {
+      "name": "hourglass",
+      "type": "registry:component",
+      "title": "Hourglass",
+      "description": "A brass and glass hourglass whose sand is your real progress: the top drains, a stream falls, and a heap grows below, always with the same amount of sand. Pass progress from 0 to 1, or a duration and let it run and turn over. For uploads, exports, queues, countdowns and \"this may take a minute\".",
+      "categories": [
+        "animation",
+        "transitions-and-loaders"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/hourglass.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/hourglass.tsx"
+        }
+      ],
+      "docs": "Import Hourglass from your components folder (ascii/pieces/hourglass) and place <Hourglass />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "hourglass",
+        "job": "Transitions and loaders",
+        "use": "Sand that runs out as your task finishes",
+        "tags": [
+          "loader",
+          "progress",
+          "timer",
+          "countdown",
+          "sand",
+          "wait",
+          "queue"
+        ],
+        "aspect": "16 / 9",
+        "component": "Hourglass",
+        "page": "https://asciiui.site/animations/hourglass/",
+        "poster": "https://asciiui.site/posters/hourglass.webp"
+      }
+    },
+    {
+      "name": "heartbeat-line",
+      "type": "registry:component",
+      "title": "Heartbeat line",
+      "description": "A solid heart beats in time with a monitor line that sweeps across the stage. Give it your own rate (heartbeats, requests, orders a minute) and a state: steady, uneven, or stopped, when the line goes flat and the heart goes grey. For status pages, health and fitness apps and live dashboards.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/heartbeat-line.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/heartbeat-line.tsx"
+        }
+      ],
+      "docs": "Import HeartbeatLine from your components folder (ascii/pieces/heartbeat-line) and place <HeartbeatLine />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "heartbeat-line",
+        "job": "Interaction and states",
+        "use": "A heart and a monitor line that beat at your rate",
+        "tags": [
+          "heartbeat",
+          "heart",
+          "ecg",
+          "pulse",
+          "status",
+          "uptime",
+          "health",
+          "monitor",
+          "live"
+        ],
+        "aspect": "16 / 9",
+        "component": "HeartbeatLine",
+        "page": "https://asciiui.site/animations/heartbeat-line/",
+        "poster": "https://asciiui.site/posters/heartbeat-line.webp"
+      }
+    },
+    {
+      "name": "web-weaver",
+      "type": "registry:component",
+      "title": "Web weaver",
+      "description": "A spider lays a web thread by thread, spokes first, then the spiral, over your own message and button. Move the pointer onto the web and it runs to you, shaking the threads. Pass progress to have it spin as your work gets done. For empty lists, first runs, quiet inboxes and Halloween.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/web-weaver.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/web-weaver.tsx"
+        }
+      ],
+      "docs": "Import WebWeaver from your components folder (ascii/pieces/web-weaver) and place <WebWeaver />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "web-weaver",
+        "job": "Interaction and states",
+        "use": "A spider spinning a web where there's nothing yet",
+        "tags": [
+          "spider",
+          "web",
+          "empty state",
+          "nothing here",
+          "first run",
+          "progress",
+          "halloween",
+          "404"
+        ],
+        "aspect": "16 / 9",
+        "component": "WebWeaver",
+        "page": "https://asciiui.site/animations/web-weaver/",
+        "poster": "https://asciiui.site/posters/web-weaver.webp"
+      }
+    },
+    {
+      "name": "yarn-cat",
+      "type": "registry:component",
+      "title": "Yarn cat",
+      "description": "A tabby bats a ball of yarn, watches it roll off and waits for it to come back, over your own message and button. Its eyes and head follow the ball, and the ball follows the pointer, so visitors end up playing with it. For a 404, an empty basket, maintenance and back soon pages.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/yarn-cat.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/yarn-cat.tsx"
+        }
+      ],
+      "docs": "Import YarnCat from your components folder (ascii/pieces/yarn-cat) and place <YarnCat />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "yarn-cat",
+        "job": "Interaction and states",
+        "use": "A cat playing with yarn while your visitor waits",
+        "tags": [
+          "cat",
+          "yarn",
+          "pet",
+          "playful",
+          "404",
+          "empty state",
+          "maintenance",
+          "wait"
+        ],
+        "aspect": "16 / 9",
+        "component": "YarnCat",
+        "page": "https://asciiui.site/animations/yarn-cat/",
+        "poster": "https://asciiui.site/posters/yarn-cat.webp"
+      }
+    },
+    {
+      "name": "jelly-raid",
+      "type": "registry:component",
+      "title": "Jelly raid",
+      "description": "Alien jellies drift down in a rippling swarm, and some peel off and dive. Steer the lamp boat with the arrow keys, a mouse or a finger, and light them up. It plays itself until someone presses Play, so it works as a moving picture too. Reports the score to your page. For 404s, offline screens, long waits and launch pages with a secret.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/jelly-raid.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/jelly-raid.tsx"
+        }
+      ],
+      "docs": "Import JellyRaid from your components folder (ascii/pieces/jelly-raid) and place <JellyRaid />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "jelly-raid",
+        "job": "Interaction and states",
+        "use": "A small game: hold off a wave of alien jellies",
+        "tags": [
+          "game",
+          "aliens",
+          "arcade",
+          "jellyfish",
+          "404",
+          "offline",
+          "interactive",
+          "easter egg"
+        ],
+        "aspect": "16 / 9",
+        "component": "JellyRaid",
+        "page": "https://asciiui.site/animations/jelly-raid/",
+        "poster": "https://asciiui.site/posters/jelly-raid.webp"
+      }
     }
   ]
 }

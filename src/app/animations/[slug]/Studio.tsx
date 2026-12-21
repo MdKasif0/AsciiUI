@@ -103,7 +103,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
   const props = { ...piece.defaults, ...piece.preview, ...settings, ...media, paused, seek, onTime };
   const Piece = piece.Component;
   // Preset tiles are buttons: they get the piece alone, without a headline's link inside.
-  const tilePreview = Object.fromEntries(Object.entries(piece.preview).filter(([k]) => k !== "children"));
+  const tilePreview = { ...Object.fromEntries(Object.entries(piece.preview).filter(([k]) => k !== "children")), ...("playable" in piece.defaults ? { playable: false } : {}) };
   // The converter's stage takes the shape of the picture (within 9:16 and 21:9), so all of it shows.
   const aspect = convert && picked ? `${Math.round(Math.min(21 / 9, Math.max(9 / 16, picked.width / picked.height)) * 1000)} / 1000` : meta.aspect === "auto" ? "16 / 9" : meta.aspect;
   // A tall piece (4:5) is kept within the window: its width follows from 78% of the height.
