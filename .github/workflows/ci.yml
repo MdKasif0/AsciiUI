@@ -1,5 +1,5 @@
 # Every pull request: lint, types and the prompt and poster checks (quick, here), the screenshot tests (visual.yml),
-# and a preview on Cloudflare with its link in a comment. Never deploys to the live site: deploy.yml does that from main.
+# and a preview on Cloudflare with its link in a comment. Never deploys to the live site: Netlify does that from main.
 name: Checks
 
 on:
