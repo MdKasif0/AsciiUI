@@ -15,6 +15,7 @@ export const CATEGORIES = {
   explain: "Explainers",
   lettering: "Lettering",
   interface: "Interface",
+  forms: "Form controls",
 } as const;
 
 export type AsciiCategory = keyof typeof CATEGORIES;
@@ -590,6 +591,278 @@ const ENTRIES: AsciiMeta[] = [
     rows: 16,
     animated: true,
     usage: `// Render the stack once, then call toast() from anywhere:\n<ToastStack position="bottom-right" />\nconst { toast } = useToast();\ntoast({ title: "Saved", body: "Your changes are live.", tone: "success" }); // sample data`,
+  },
+  {
+    slug: "hold-button",
+    name: "Hold button",
+    category: "buttons",
+    description: "A button for things you can't undo. Hold it and a heavy frame fills clockwise, let go and it drains; two clicks work too, for anyone who can't hold.",
+    tags: ["confirm", "delete", "danger", "press"],
+    cols: 28,
+    rows: 6,
+    animated: true,
+    usage: `<HoldButton label="Hold to delete" doneLabel="Deleted" duration={1400} onConfirm={() => console.log("confirmed")} />`,
+  },
+  {
+    slug: "pricing-card",
+    name: "Pricing card",
+    category: "cards",
+    description: "Plans as folder tabs on one card: the price in big digits that roll to the next plan's, a monthly or yearly switch with the saving worked out, and one button.",
+    tags: ["pricing", "plans", "subscription", "billing"],
+    cols: 46,
+    rows: 22,
+    animated: true,
+    usage: `<PricingCard defaultPlan={1} plans={[{ name: "Solo", monthly: 9, yearly: 7, note: "For one person", features: ["3 projects", "Email support"], cta: "Start solo", href: "/signup?plan=solo" }, { name: "Team", monthly: 29, yearly: 23, note: "For up to ten people", features: ["Unlimited projects", "Shared library", "Priority support"], cta: "Start a team", href: "/signup?plan=team" }]} /> {/* sample data */}`,
+  },
+  {
+    slug: "line-chart",
+    name: "Line chart",
+    category: "data",
+    description: "One to four lines over time in box strokes, each with its own colour and stroke, names at the line ends, round scales and a crosshair you can move with the arrow keys.",
+    tags: ["chart", "time series", "trend", "analytics"],
+    cols: 60,
+    rows: 21,
+    animated: true,
+    usage: `<LineChart title="Visits" labels={["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]} series={[{ name: "This week", values: [820, 932, 901, 1134, 1290, 1130, 1320] }, { name: "Last week", values: [720, 802, 791, 834, 990, 930, 1010] }]} /> {/* sample data */}`,
+  },
+  {
+    slug: "qr-code",
+    name: "QR code",
+    category: "data",
+    description: "A real, scannable QR code in half blocks, worked out in the component with nothing sent anywhere. Reads as light on dark or dark on light, and draws in as a wave.",
+    tags: ["qr", "scan", "link", "share"],
+    cols: 33,
+    rows: 22,
+    animated: true,
+    usage: `<QrCode value="https://asciiui.site" caption="asciiui.site" href="https://asciiui.site" />`,
+  },
+  {
+    slug: "command-palette",
+    name: "Command palette",
+    category: "interface",
+    description: "A ⌘K menu in box lines: type to filter with the matching letters marked, arrow keys to glide the bar, Enter to run. In the page, or as a modal dialog.",
+    tags: ["search", "menu", "shortcuts", "navigation"],
+    cols: 48,
+    rows: 20,
+    animated: true,
+    usage: `<CommandPalette commands={[{ icon: "▲", label: "Deploy to production", keys: "⌘ D" }, { icon: "◇", label: "Open project", keys: "⌘ O" }, { icon: "+", label: "Invite a teammate", group: "Team" }, { icon: "≡", label: "View logs", keys: "⌘ L" }]} onSelect={(c) => console.log(c.label)} /> {/* sample data */}`,
+  },
+  {
+    slug: "chat-thread",
+    name: "Chat thread",
+    category: "interface",
+    description: "A conversation with an AI assistant: your words in bubbles, its tool calls as a tree with a spinner on the running one, its answer typed out as it streams, and a field to reply.",
+    tags: ["ai", "chat", "assistant", "streaming"],
+    cols: 50,
+    rows: 22,
+    animated: true,
+    usage: `<ChatThread messages={[{ id: "1", role: "user", text: "Why was checkout slow this morning?" }, { id: "2", role: "tool", text: "read_logs", detail: "checkout, 8 to 10", time: "1.2 s" }, { id: "3", role: "assistant", text: "Version 42 looks up tax on every key press. Waiting until the address is complete would fix it." }]} onSend={(text) => console.log(text)} /> {/* sample data */}`,
+  },
+  {
+    slug: "accordion",
+    name: "Accordion",
+    category: "interface",
+    description: "Questions in one ruled box. Opening a row unfolds it line by line, the answer settling out of ▒ and ░ into words; real headings and buttons underneath.",
+    tags: ["faq", "questions", "disclosure", "help"],
+    cols: 48,
+    rows: 20,
+    animated: true,
+    usage: `<Accordion defaultOpen={[0]} items={[{ title: "Can I change plans later?", body: "Yes, at any time. You pay the difference for the days left." }, { title: "Do you offer refunds?", body: "Within 30 days, no questions asked.", link: { label: "Refund policy", href: "/refunds" } }]} /> {/* sample data */}`,
+  },
+  {
+    slug: "code-input",
+    name: "Code input",
+    category: "forms",
+    description: "A one-time code field: each digit scans into its own box in large type, a light runs while it checks, then green or a shake. One real input underneath, so paste and autofill work.",
+    tags: ["otp", "verification", "login", "form"],
+    cols: 57,
+    rows: 10,
+    animated: true,
+    usage: `<CodeInput length={6} label="Enter the code we sent you" onComplete={(code) => console.log(code)} />`,
+  },
+  {
+    slug: "date-picker",
+    name: "Date picker",
+    category: "forms",
+    description: "A month to pick days from, with one line drawn round the whole stretch, stepping from week to week and following the pointer. Full keyboard control, marked days and limits.",
+    tags: ["calendar", "date range", "booking", "form"],
+    cols: 40,
+    rows: 22,
+    animated: true,
+    usage: `<DatePicker defaultValue={{ from: "2026-12-16", to: "2026-12-23" }} marks={{ "2026-12-18": "Team dinner" }} onChange={(range) => console.log(range)} /> {/* sample data */}`,
+  },
+  {
+    slug: "drop-zone",
+    name: "Drop zone",
+    category: "forms",
+    description: "A place to drop files, or press to choose them: dashes march round it, an arrow falls into a tray, and each file gets its own progress bar. Checks type and size for you.",
+    tags: ["upload", "files", "drag and drop", "form"],
+    cols: 48,
+    rows: 21,
+    animated: true,
+    usage: `<DropZone accept="image/*,.pdf" maxSize={10000000} onFiles={(files) => console.log(files)} />`,
+  },
+  {
+    slug: "text-field",
+    name: "Text field",
+    category: "forms",
+    description: "A field whose label climbs into the border as you start, with a heavy line that runs round the frame. Takes errors, a counter, a fixed prefix, several lines, or a password with its strength in the border.",
+    tags: ["input", "form", "password", "validation"],
+    cols: 44,
+    rows: 6,
+    animated: true,
+    usage: `<TextField label="Work email" type="email" name="email" placeholder="you@example.com" hint="We only use it to sign you in" />`,
+  },
+  {
+    slug: "select-menu",
+    name: "Select menu",
+    category: "forms",
+    description: "A select whose list folds out of its own bottom border, row by row, with groups, notes on the right and a chosen mark. Arrow keys, typing a name and Escape work as in a real one.",
+    tags: ["dropdown", "picker", "combobox", "form"],
+    cols: 40,
+    rows: 18,
+    animated: true,
+    usage: `<SelectMenu
+  label="Region"
+  name="region"
+  defaultValue="fra"
+  options={[
+    { value: "fra", label: "Frankfurt", hint: "18 ms", group: "Europe" },
+    { value: "lon", label: "London", hint: "24 ms", group: "Europe" },
+    { value: "sin", label: "Singapore", hint: "162 ms", group: "Asia" },
+    { value: "tyo", label: "Tokyo", hint: "210 ms", group: "Asia" },
+  ]}
+/>`,
+  },
+  {
+    slug: "range-slider",
+    name: "Range slider",
+    category: "forms",
+    description: "A slider with one or two real handles to grab, and the spread of what you are choosing from drawn as bars over the track. The bars inside your range light up as you drag.",
+    tags: ["price", "filter", "histogram", "form"],
+    cols: 48,
+    rows: 12,
+    animated: true,
+    usage: `<RangeSlider label="Price per night" prefix="$" min={0} max={400} step={10} defaultValue={[90, 240]} counts={[2, 5, 11, 18, 26, 31, 28, 22, 17, 12, 8, 6, 4, 3, 1, 1]} />`,
+  },
+  {
+    slug: "toggle-switch",
+    name: "Toggle switch",
+    category: "forms",
+    description: "A switch with a solid ball that squashes as you press and lands softly, and a track that fills behind it with slow, rippling shade. Two sizes, a saving state, and the words beside it.",
+    tags: ["switch", "setting", "checkbox", "form"],
+    cols: 40,
+    rows: 6,
+    animated: true,
+    usage: `<ToggleSwitch label="Weekly summary" note="Every Monday, by email" name="summary" defaultChecked />`,
+  },
+  {
+    slug: "tabs",
+    name: "Tabs",
+    category: "interface",
+    description: "Tabs over a ruled line. The heavy bar stretches to the tab you choose, front end first, and the new panel is wiped in from that side. Scrolls on its own when the tabs don't fit.",
+    tags: ["navigation", "sections", "panels", "switch"],
+    cols: 52,
+    rows: 15,
+    animated: true,
+    usage: `<Tabs
+  rows={10}
+  items={[
+    { label: "Overview", content: "A desk lamp with one arm and no visible screws." },
+    { label: "Sizes", content: "Height  42 cm\\nArm     38 cm\\nWeight  1.9 kg" },
+    { label: "Delivery", content: "Two to four working days.\\nFree over $50." },
+  ]}
+/>`,
+  },
+  {
+    slug: "modal-dialog",
+    name: "Modal dialog",
+    category: "interface",
+    description: "A real modal dialog that opens as a line, widens, then parts into a box with a shaded edge. Keeps the focus inside, closes on Escape, and takes a drawn sign, a danger state and your own content.",
+    tags: ["confirm", "alert", "popup", "overlay"],
+    cols: 52,
+    rows: 14,
+    animated: true,
+    usage: `<ModalDialog open inline sign="warn" danger title="Delete this project?" body="Its 12 pages and all their history go with it. This can't be undone." confirm="Delete" cancel="Keep it" />`,
+  },
+  {
+    slug: "audio-player",
+    name: "Audio player",
+    category: "interface",
+    description: "A player for one sound: a big play key, its own wave to press on with a reflection under it, time, speed and mute. The wave is worked out from the file in the browser, or from numbers you give.",
+    tags: ["music", "podcast", "waveform", "sound"],
+    cols: 54,
+    rows: 16,
+    animated: true,
+    usage: `<AudioPlayer src="https://asciiui.site/media/slow-bells.m4a" title="Slow bells" note="A sample tune by AsciiUI" />`,
+  },
+  {
+    slug: "data-table",
+    name: "Data table",
+    category: "data",
+    description: "A table to work with: press a header and the rows slide to their new places. Filter, tick, page, and write money, dates, bars and statuses. Too narrow for its columns, each row takes two lines.",
+    tags: ["table", "sort", "filter", "pagination"],
+    cols: 64,
+    rows: 23,
+    animated: true,
+    usage: `<DataTable
+  title="Invoices"
+  defaultSort="-amount"
+  filter
+  columns={[
+    { key: "id", label: "Invoice" },
+    { key: "due", label: "Due", type: "date" },
+    { key: "state", label: "Status", type: "status", tones: { Paid: "good", Sent: "warn", Overdue: "bad" } },
+    { key: "amount", label: "Amount", type: "money" },
+  ]}
+  rows={[
+    { id: "INV-104", due: "2026-12-04", state: "Paid", amount: 1280 },
+    { id: "INV-105", due: "2026-12-11", state: "Overdue", amount: 460 },
+    { id: "INV-106", due: "2027-01-08", state: "Sent", amount: 2150 },
+  ]}
+/>`,
+  },
+  {
+    slug: "donut-chart",
+    name: "Donut chart",
+    category: "data",
+    description: "A whole from its parts: a ring in half blocks that draws itself clockwise, the total in big figures in its middle, and a key with every number and share. Point at a part to read it alone.",
+    tags: ["pie", "share", "breakdown", "chart"],
+    cols: 58,
+    rows: 20,
+    animated: true,
+    usage: `<DonutChart
+  title="Storage by type"
+  unit="GB used"
+  suffix=" GB"
+  data={[
+    { label: "Photos", value: 48 },
+    { label: "Video", value: 31 },
+    { label: "Documents", value: 14 },
+    { label: "Backups", value: 9 },
+  ]}
+/>`,
+  },
+  {
+    slug: "receipt",
+    name: "Receipt",
+    category: "cards",
+    description: "An order as a till receipt: it feeds out of the printer a line at a time, adds up the goods, extras and tax to the cent, and ends in a big total and a torn edge.",
+    tags: ["order", "invoice", "checkout", "summary"],
+    cols: 40,
+    rows: 26,
+    animated: true,
+    usage: `<Receipt
+  title="Corner Press"
+  details={["Order 2041", "20 December 2026"]}
+  lines={[
+    { label: "Notebook", qty: 2, price: 9.5, note: "A5, dotted" },
+    { label: "Ink, black", price: 14 },
+    { label: "Pencil set", price: 11.25 },
+  ]}
+  extras={[{ label: "Delivery", amount: 4 }]}
+  tax={0.2}
+/>`,
   },
 ];
 

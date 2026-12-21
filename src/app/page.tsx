@@ -44,7 +44,7 @@ const PICKS = ["orbiting-box", "candles", "ticket-stub", "stat-strip", "terminal
 /** The component each category shows in the index. */
 const INDEX_SHOW: Record<AsciiCategory, string> = {
   loaders: "line-spinner", text: "scramble-reveal", buttons: "bracket-button", cards: "terminal-demo", dividers: "wave-divider", empty: "not-found",
-  data: "bar-chart", live: "bubble-plot", explain: "flow-map", lettering: "countdown", interface: "keycaps",
+  data: "bar-chart", live: "bubble-plot", explain: "flow-map", lettering: "countdown", interface: "keycaps", forms: "date-picker",
 };
 
 /** The hero's facts row. Icons are drawn here on a 24-unit grid: brackets, a spark, a stack, a bolt. */

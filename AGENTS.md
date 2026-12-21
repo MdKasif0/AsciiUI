@@ -100,7 +100,7 @@ other than VT323 headings, no uppercase labels).
   thin or light.
 - The terminal frame (owner's mockup, 2026-12-18): the site header and the home
   hero speak in JetBrains Mono, as a terminal. Header links and the hero's buttons
-  sit in square brackets (`[ Components (50) ]`, the brackets `aria-hidden`), the
+  sit in square brackets (`[ Components (70) ]`, the brackets `aria-hidden`), the
   logo is `Logo` in `src/components/Logo.tsx` (the owner's design, 2026-12-19: a pixel A in yellow brackets, inside a
   dashed box with crosses at its corners; `compact`, without the box, under about 80px tall, so in the header and the
   favicon). In the header the name stands beside it in VT323. `Wordmark`, in the same file, is the name in heavy letters,
