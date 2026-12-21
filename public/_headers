@@ -35,13 +35,24 @@
 # Short cache: what tools read and must see fresh soon after a deploy.
 /r/*
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=300, must-revalidate
 /llms.txt
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=300, must-revalidate
 /llms-full.txt
   Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex
   Cache-Control: public, max-age=300, must-revalidate
+
+# Copies of pages for AI tools, and the feed: they stay open to everyone, but search results should show the page itself.
+/components/*.md
+  X-Robots-Tag: noindex
+/animations/*.md
+  X-Robots-Tag: noindex
+/changelog.xml
+  X-Robots-Tag: noindex
 
 # The script tag's pieces read the pixels of AsciiUI's demo media from other sites.
 /media/*

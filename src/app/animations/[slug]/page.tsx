@@ -6,7 +6,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pieceFiles } from "@/lib/animation-files";
 import { pieceSlugs, readPieceDefaults, readPieceMeta, type ServerPieceMeta } from "@/lib/animation-meta";
+import { pieceDoc } from "@/lib/docs";
 import { pageMeta, site } from "@/lib/site";
+import { DetailJsonLd } from "@/components/JsonLd";
+import { Reference } from "@/components/Reference";
 import { Studio } from "./Studio";
 
 export const dynamicParams = false;
@@ -39,7 +42,7 @@ export default async function AnimationPage({ params }: PageProps<"/animations/[
   const meta = all[index], prev = all[(index - 1 + all.length) % all.length], next = all[(index + 1) % all.length];
   const related = all.filter((m) => m.slug !== slug && m.job === meta.job).concat(all.filter((m) => m.slug !== slug && m.job !== meta.job)).slice(0, 3);
   // The stage renders src/animations/pieces/<slug>.tsx; the prompt and the Code tab carry that same file.
-  const { files, component } = pieceFiles(slug);
+  const { files, component } = pieceFiles(slug), doc = pieceDoc(slug);
 
   const link = (m: ServerPieceMeta, label: string) => (
     <Link href={`/animations/${m.slug}/`} className="group flex flex-col gap-[2px] rounded-md border border-line bg-panel px-2 py-1.5 transition-colors duration-150 hover:border-ink-2">
@@ -50,6 +53,7 @@ export default async function AnimationPage({ params }: PageProps<"/animations/[
 
   return (
     <article className="mx-auto max-w-[1440px] px-2 pt-4 pb-10 font-ui text-ink sm:px-3 sm:pt-6">
+      <DetailJsonLd section={["Animations", "/animations/"]} name={meta.name} description={meta.description} path={`/animations/${slug}/`} tags={meta.tags} />
       <nav aria-label="Breadcrumb" className="text-[13px] text-ink-2">
         <Link href="/animations/" className="hover:text-ink hover:underline">Animations</Link>
         <span aria-hidden> / </span>
@@ -59,6 +63,10 @@ export default async function AnimationPage({ params }: PageProps<"/animations/[
       <LicenseLine kind="animation" slug={slug} className="mt-1" />
       <p className="mt-1 max-w-[70ch] text-[16px] leading-relaxed text-ink-2">{meta.description}</p>
       <Studio entry={{ meta, defaults: readPieceDefaults(slug) }} component={component} files={files} />
+      <section aria-labelledby="props-title" className="mt-8 border-t border-line pt-4">
+        <h2 id="props-title" className="heading text-[20px]">{meta.name} props</h2>
+        <Reference doc={doc} />
+      </section>
       <nav aria-label="More animations" className="mt-8 border-t border-line pt-4">
         <h2 className="heading text-[20px]">More for {meta.job.toLowerCase()}</h2>
         <div className="mt-2 grid gap-2 sm:grid-cols-3">{related.map((m) => <div key={m.slug}>{link(m, m.use)}</div>)}</div>

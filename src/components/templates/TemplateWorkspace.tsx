@@ -44,7 +44,7 @@ export function TemplateWorkspace({ slug, name, prompt, code, usage, zip, previe
           name={name}
           className="min-w-0 lg:col-span-8"
           tabs={[
-            { id: "prompt", label: "Prompt", text: prompt, hint: "Paste into Claude Code, Cursor or any AI coding tool. It carries every file, so nothing is fetched.", event },
+            { id: "prompt", label: "Prompt", text: prompt, hint: "Paste into Claude Code, Cursor or any AI coding tool. It carries every file, so nothing is fetched.", event, long: true },
             { id: "code", label: "Code", text: code, hint: `ascii/templates/${slug}.tsx: the section. It imports the background piece and the runtime (both in the prompt and the zip).` },
             { id: "usage", label: "Usage", text: usage, hint: "Change the words and links with props; the colours are CSS variables at the top of the file." },
           ]}

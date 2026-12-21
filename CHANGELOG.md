@@ -3,6 +3,13 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-21 — Every prop on the page, and old addresses that redirect
+
+- Every component and animation page now lists its props: what each one does, its type and its default, read from the source file.
+- Template pages link to three more templates, and their long prompt opens in full when you ask. Copy still takes all of it.
+- Old addresses (`/components/matrix-rain/`, `/convert/` and so on) now redirect at the server.
+- Search engines get the page, not its copies: the `.md` files, the registry and the feed ask not to be listed. They work as before.
+
 ## 2026-12-20 — Ten more components, for forms, dialogs and data
 
 - Four more form controls. **Text field** lifts its label into the border, runs a heavy line round itself when you type, and

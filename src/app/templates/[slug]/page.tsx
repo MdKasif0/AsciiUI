@@ -3,6 +3,7 @@ import { join } from "node:path";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { DetailJsonLd } from "@/components/JsonLd";
 import { LicenseLine } from "@/components/LicenseLine";
 import { TemplateFrame } from "@/components/templates/TemplateFrame";
 import { TemplateWorkspace } from "@/components/templates/TemplateWorkspace";
@@ -39,9 +40,12 @@ export default async function TemplatePage({ params }: PageProps<"/templates/[sl
   if (!t) notFound();
   // The preview runs src/animations/templates/<slug>.tsx; the prompt, the Code tab and the zip carry that same file.
   const files = templateFiles(t), piece = readPieceMeta(t.piece);
+  // The next three in the library's order, so every template is linked from three others.
+  const at = TEMPLATES.indexOf(t), more = [1, 2, 3].map((i) => TEMPLATES[(at + i) % TEMPLATES.length]);
 
   return (
     <article className="mx-auto max-w-[1440px] px-2 pt-4 pb-10 font-ui text-ink sm:px-3 sm:pt-6">
+      <DetailJsonLd section={["Templates", "/templates/"]} name={t.name} description={t.description} path={`/templates/${t.slug}/`} tags={t.tags} />
       <nav aria-label="Breadcrumb" className="text-[13px] text-ink-2">
         <Link href="/templates/" className="hover:text-ink hover:underline">Templates</Link>
         <span aria-hidden> / </span>
@@ -82,6 +86,17 @@ export default async function TemplatePage({ params }: PageProps<"/templates/[sl
           </div>
         }
       />
+      <nav aria-label="More templates" className="mt-8 border-t border-line pt-4">
+        <h2 className="heading text-[20px]">More templates</h2>
+        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+          {more.map((m) => (
+            <Link key={m.slug} href={`/templates/${m.slug}/`} className="group flex flex-col gap-[2px] rounded-md border border-line bg-panel px-2 py-1.5 transition-colors duration-150 hover:border-ink-2">
+              <span className="text-[13px] text-ink-2">{m.use}</span>
+              <span className="text-[16px] text-ink group-hover:underline">{m.name}</span>
+            </Link>
+          ))}
+        </div>
+      </nav>
     </article>
   );
 }

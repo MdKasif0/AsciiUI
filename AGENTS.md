@@ -17,6 +17,11 @@ their AI coding tool, and gets that exact component in their own website.
   trailing `!`). A move to Cloudflare Workers Static Assets (`wrangler.jsonc`, no Worker script) is prepared but not
   made: `DEPLOY.md` has the steps, `pnpm run deploy` builds and uploads there by hand, and
   `.github/workflows/deploy.yml` skips itself until the Cloudflare keys exist.
+- Search engines: Netlify serves a file that exists before it reads a redirect, so `scripts/host-redirects.ts` (postbuild)
+  takes every page `public/_redirects` sends elsewhere out of `out/`; give each old page a line with and without its slash.
+  Machine copies of a page (`.md`, `/r/*`, `llms*.txt`, the feed) get `X-Robots-Tag: noindex` in `public/_headers`. Detail
+  pages carry their props (`Reference`, from `src/lib/docs.ts`) and schema.org data (`DetailJsonLd`). Never print the same
+  long text on many pages: a template's prompt shows 80 lines until asked (`long` on a `CodeTabs` tab).
 - Fonts: JetBrains Mono variable (ASCII art and code), VT323 (headings) and
   Instrument Sans variable (everything else), all self-hosted via `next/font/local`
   from `src/fonts/`, each with its `OFL.txt`. Never switch JetBrains Mono to the

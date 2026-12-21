@@ -3,7 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CATEGORIES, META, type AsciiMeta } from "@/ascii/meta";
 import { buildPrompt, readSource } from "@/lib/build-prompt";
+import { componentDoc } from "@/lib/docs";
 import { pageMeta } from "@/lib/site";
+import { DetailJsonLd } from "@/components/JsonLd";
+import { Reference } from "@/components/Reference";
 import { Chip } from "@/components/ui/Chip";
 import { ComponentCard } from "@/components/library/ComponentCard";
 import { SectionRail, catalogueNo } from "@/components/editorial/Editorial";
@@ -62,6 +65,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
 
   return (
     <article className="mx-auto max-w-content px-2 pt-6 pb-10 sm:px-3 sm:pt-8 sm:pb-14">
+      <DetailJsonLd section={["Components", "/components/"]} name={meta.name} description={meta.description} path={`/components/${slug}/`} tags={meta.tags} />
       <div className="label flex items-center justify-between gap-2 border-b border-line pb-2 text-ink-2">
         <nav aria-label="Breadcrumb">
           <Link href="/components/" className="transition-colors duration-150 hover:text-ink">
@@ -116,6 +120,11 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
           { id: "usage", label: "Usage", text: meta.usage, hint: "Props shown with their example values" },
         ]}
       />
+
+      <section aria-labelledby="props-title" className="mt-10 sm:mt-14">
+        <SectionRail index="∗" id="props-title" title={`${meta.name} props`} />
+        <Reference doc={componentDoc(slug)} />
+      </section>
 
       <nav aria-label="Previous and next" className="mt-10 grid grid-cols-2 border-y border-line sm:mt-14">
         <Link href={`/components/${prev.slug}/`} className="group flex min-w-0 flex-col gap-1 py-3 pr-2 transition-colors duration-150 active:bg-panel">

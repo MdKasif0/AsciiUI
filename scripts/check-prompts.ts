@@ -86,6 +86,7 @@ for (const [slug, to] of Object.entries(MOVED)) {
   if (piece && !pieces.includes(piece)) failures.push(`${slug}: moves to ${to}, but there is no piece ${piece}`);
   if (!existsSync(join(process.cwd(), "src", "app", "components", slug, "page.tsx"))) failures.push(`${slug}: no redirect page at src/app/components/${slug}/page.tsx`);
   if (!hostRedirects.split("\n").some((l) => l.split(/\s+/).slice(0, 2).join(" ") === `/components/${slug} ${to}`)) failures.push(`${slug}: no line for it in public/_redirects`);
+  if (!hostRedirects.split("\n").some((l) => l.split(/\s+/).slice(0, 2).join(" ") === `/components/${slug}/ ${to}`)) failures.push(`${slug}: public/_redirects needs a line for /components/${slug}/ too, with its slash`);
 }
 
 // The licence header: in every source file users receive, and so in every copied prompt, every registry item and every

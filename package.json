@@ -8,6 +8,7 @@
     "dev": "next dev",
     "prebuild": "node scripts/check-posters.ts && node scripts/registry.ts && pnpm registry:build && node scripts/registry.ts --built && node scripts/llms.ts && node scripts/feeds.ts && node scripts/templates.ts && node scripts/embed.ts && node scripts/check-prompts.ts",
     "build": "next build",
+    "postbuild": "node scripts/host-redirects.ts",
     "preview": "node scripts/preview.ts",
     "deploy": "pnpm build && wrangler deploy",
     "preview:cf": "wrangler dev",
