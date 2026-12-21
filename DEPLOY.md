@@ -56,6 +56,8 @@ curl -sI https://asciiui.<your-subdomain>.workers.dev/components/box-card/
 
 ## 5. Let GitHub deploy for you
 
+Until both secrets below exist, the Deploy workflow skips itself on every push and says so, instead of failing.
+
 1. **Create an API token.** Go to **My Profile → API Tokens → Create Token** and use the **Edit Cloudflare Workers**
    template. Under **Account Resources** pick your account; under **Zone Resources** pick `asciiui.site`. Create it and
    copy the token: Cloudflare shows it only once.

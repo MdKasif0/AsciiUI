@@ -1,5 +1,5 @@
 # Deploys asciiui.site to Cloudflare (Workers Static Assets) on every push to main. DEPLOY.md lists the two repository
-# secrets it needs. Tests run on pull requests (visual.yml), never here.
+# secrets it needs; until both exist a push skips the deploy and says so, and Netlify serves the site. Tests run on pull requests (visual.yml), never here.
 name: Deploy
 
 on:
@@ -19,19 +19,43 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
+      # No keys at all means Cloudflare isn't set up yet: skip. One key without the other, or a run started by hand,
+      # is a mistake worth a red mark.
+      - name: Look for the Cloudflare keys
+        id: keys
+        env:
+          TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ -n "$TOKEN" ] && [ -n "$ACCOUNT" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [ -z "$TOKEN" ] && [ -z "$ACCOUNT" ] && [ "$EVENT" = "push" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Not deployed to Cloudflare::Cloudflare isn't set up yet (DEPLOY.md, step 5). Netlify serves the site."
+          else
+            echo "::error title=Cloudflare keys missing::Add both CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (DEPLOY.md, step 5)."
+            exit 1
+          fi
       - uses: actions/checkout@v7
+        if: steps.keys.outputs.ready == 'true'
       - uses: pnpm/action-setup@v6
+        if: steps.keys.outputs.ready == 'true'
       - uses: actions/setup-node@v7
+        if: steps.keys.outputs.ready == 'true'
         with:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
+        if: steps.keys.outputs.ready == 'true'
       - run: pnpm build
+        if: steps.keys.outputs.ready == 'true'
         env:
           # Umami's website ID (not a secret: it is in every page). Set it under Settings → Secrets and variables →
           # Actions → Variables. Without it the site builds with no analytics at all.
           NEXT_PUBLIC_UMAMI_WEBSITE_ID: ${{ vars.UMAMI_WEBSITE_ID }}
       - name: Upload to Cloudflare
+        if: steps.keys.outputs.ready == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
