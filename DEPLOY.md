@@ -4,8 +4,9 @@ The site is a static export (`out/`). Cloudflare serves it with **Workers Static
 `wrangler.jsonc`, plus `public/_headers` and `public/_redirects`, which the build copies into `out/`. Cloudflare's own
 docs recommend Workers over Pages for new static sites.
 
-Today the site runs on Netlify, which publishes every push to `main`. These are the steps for moving, if you decide to:
-you do them by hand once. Keep Netlify running until step 9.
+You do these steps by hand once. After that, every push to `main` deploys itself (`.github/workflows/deploy.yml`).
+
+Today the site runs on Netlify. Keep Netlify running until step 8.
 
 ## 1. Create the Cloudflare account
 
@@ -55,6 +56,8 @@ curl -sI https://asciiui.<your-subdomain>.workers.dev/components/box-card/
 
 ## 5. Let GitHub deploy for you
 
+Until both secrets below exist, the Deploy workflow skips itself on every push and says so, instead of failing.
+
 1. **Create an API token.** Go to **My Profile → API Tokens → Create Token** and use the **Edit Cloudflare Workers**
    template. Under **Account Resources** pick your account; under **Zone Resources** pick `asciiui.site`. Create it and
    copy the token: Cloudflare shows it only once.
@@ -65,13 +68,7 @@ curl -sI https://asciiui.<your-subdomain>.workers.dev/components/box-card/
    - `CLOUDFLARE_ACCOUNT_ID`: the account ID from step 2
 
    Never paste the token anywhere else, and never commit it.
-4. **Bring the workflow back.** It was removed while the site is on Netlify, because every run failed without the
-   secrets. Restore it, commit it and push:
-
-   ```bash
-   git checkout 6112742 -- .github/workflows/deploy.yml
-   ```
-5. **Check the workflow.** In **Actions → Deploy → Run workflow**, run it once on `main` and confirm it goes green.
+4. **Check the workflow.** In **Actions → Deploy → Run workflow**, run it once on `main` and confirm it goes green.
 
 ## 6. Attach the domain to the Worker
 
