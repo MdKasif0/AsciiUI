@@ -30,6 +30,8 @@ export const CHILDREN: Record<string, string> = {
   "aurora-ribbon": "{/* your headline, text and buttons */}",
   "horizon-grid": "{/* your headline, text and buttons */}",
   "terrain-wave": "{/* your headline, text and buttons */}",
+  "web-weaver": '<a href="/new">New project</a>',
+  "yarn-cat": '<a href="/">Back to home</a>',
   "signal-lost": '<a href="/">Back to home</a>',
 };
 
