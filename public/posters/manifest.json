@@ -153,6 +153,23 @@
         "campfire-light.webp"
       ]
     },
+    "circuit-trace": {
+      "source": "e69269bc43182d0d",
+      "files": [
+        "circuit-trace.webp",
+        "circuit-trace-classic.webp",
+        "circuit-trace-detailed.webp",
+        "circuit-trace-blocks.webp",
+        "circuit-trace-braille.webp",
+        "circuit-trace-dots.webp",
+        "circuit-trace-dither.webp",
+        "circuit-trace-tiles.webp",
+        "circuit-trace-bricks.webp",
+        "circuit-trace-phosphor.webp",
+        "circuit-trace-sparse.webp",
+        "circuit-trace-light.webp"
+      ]
+    },
     "cloudscape": {
       "source": "4e7b83c07600dcc3",
       "files": [
@@ -236,6 +253,23 @@
         "firefly-swarm-phosphor.webp",
         "firefly-swarm-sparse.webp",
         "firefly-swarm-light.webp"
+      ]
+    },
+    "first-snow": {
+      "source": "1ff6570b643eb93a",
+      "files": [
+        "first-snow.webp",
+        "first-snow-classic.webp",
+        "first-snow-detailed.webp",
+        "first-snow-blocks.webp",
+        "first-snow-braille.webp",
+        "first-snow-dots.webp",
+        "first-snow-dither.webp",
+        "first-snow-tiles.webp",
+        "first-snow-bricks.webp",
+        "first-snow-phosphor.webp",
+        "first-snow-sparse.webp",
+        "first-snow-light.webp"
       ]
     },
     "flashlight": {
@@ -340,6 +374,23 @@
         "growing-tree-light.webp"
       ]
     },
+    "heartbeat-line": {
+      "source": "a2306d980fb18110",
+      "files": [
+        "heartbeat-line.webp",
+        "heartbeat-line-classic.webp",
+        "heartbeat-line-detailed.webp",
+        "heartbeat-line-blocks.webp",
+        "heartbeat-line-braille.webp",
+        "heartbeat-line-dots.webp",
+        "heartbeat-line-dither.webp",
+        "heartbeat-line-tiles.webp",
+        "heartbeat-line-bricks.webp",
+        "heartbeat-line-phosphor.webp",
+        "heartbeat-line-sparse.webp",
+        "heartbeat-line-light.webp"
+      ]
+    },
     "horizon-grid": {
       "source": "3cbb71c8d17a140e",
       "files": [
@@ -355,6 +406,23 @@
         "horizon-grid-phosphor.webp",
         "horizon-grid-sparse.webp",
         "horizon-grid-light.webp"
+      ]
+    },
+    "hourglass": {
+      "source": "da6f8cc99ba9bf85",
+      "files": [
+        "hourglass.webp",
+        "hourglass-classic.webp",
+        "hourglass-detailed.webp",
+        "hourglass-blocks.webp",
+        "hourglass-braille.webp",
+        "hourglass-dots.webp",
+        "hourglass-dither.webp",
+        "hourglass-tiles.webp",
+        "hourglass-bricks.webp",
+        "hourglass-phosphor.webp",
+        "hourglass-sparse.webp",
+        "hourglass-light.webp"
       ]
     },
     "ignite-title": {
@@ -406,6 +474,23 @@
         "ink-cloud-phosphor.webp",
         "ink-cloud-sparse.webp",
         "ink-cloud-light.webp"
+      ]
+    },
+    "jelly-raid": {
+      "source": "efdc69704cc98330",
+      "files": [
+        "jelly-raid.webp",
+        "jelly-raid-classic.webp",
+        "jelly-raid-detailed.webp",
+        "jelly-raid-blocks.webp",
+        "jelly-raid-braille.webp",
+        "jelly-raid-dots.webp",
+        "jelly-raid-dither.webp",
+        "jelly-raid-tiles.webp",
+        "jelly-raid-bricks.webp",
+        "jelly-raid-phosphor.webp",
+        "jelly-raid-sparse.webp",
+        "jelly-raid-light.webp"
       ]
     },
     "koi-pond": {
@@ -697,6 +782,23 @@
         "panda-lake-light.webp"
       ]
     },
+    "pendulum-clock": {
+      "source": "10095f10560292a3",
+      "files": [
+        "pendulum-clock.webp",
+        "pendulum-clock-classic.webp",
+        "pendulum-clock-detailed.webp",
+        "pendulum-clock-blocks.webp",
+        "pendulum-clock-braille.webp",
+        "pendulum-clock-dots.webp",
+        "pendulum-clock-dither.webp",
+        "pendulum-clock-tiles.webp",
+        "pendulum-clock-bricks.webp",
+        "pendulum-clock-phosphor.webp",
+        "pendulum-clock-sparse.webp",
+        "pendulum-clock-light.webp"
+      ]
+    },
     "pulse-wave": {
       "source": "df2f141f8e91a703",
       "files": [
@@ -986,6 +1088,23 @@
         "starfield-light.webp"
       ]
     },
+    "storm-front": {
+      "source": "41fac669252da5a2",
+      "files": [
+        "storm-front.webp",
+        "storm-front-classic.webp",
+        "storm-front-detailed.webp",
+        "storm-front-blocks.webp",
+        "storm-front-braille.webp",
+        "storm-front-dots.webp",
+        "storm-front-dither.webp",
+        "storm-front-tiles.webp",
+        "storm-front-bricks.webp",
+        "storm-front-phosphor.webp",
+        "storm-front-sparse.webp",
+        "storm-front-light.webp"
+      ]
+    },
     "studio-bike": {
       "source": "8e8b935a58e12065",
       "files": [
@@ -1044,6 +1163,23 @@
         "text-effect-light.webp"
       ]
     },
+    "tokyo-fireworks": {
+      "source": "8a61e8a65f3dc16f",
+      "files": [
+        "tokyo-fireworks.webp",
+        "tokyo-fireworks-classic.webp",
+        "tokyo-fireworks-detailed.webp",
+        "tokyo-fireworks-blocks.webp",
+        "tokyo-fireworks-braille.webp",
+        "tokyo-fireworks-dots.webp",
+        "tokyo-fireworks-dither.webp",
+        "tokyo-fireworks-tiles.webp",
+        "tokyo-fireworks-bricks.webp",
+        "tokyo-fireworks-phosphor.webp",
+        "tokyo-fireworks-sparse.webp",
+        "tokyo-fireworks-light.webp"
+      ]
+    },
     "torus-knot": {
       "source": "4a613b7d7ad4083c",
       "files": [
@@ -1078,6 +1214,23 @@
         "tuna-wave-light.webp"
       ]
     },
+    "web-weaver": {
+      "source": "ebae1443fc8517b3",
+      "files": [
+        "web-weaver.webp",
+        "web-weaver-classic.webp",
+        "web-weaver-detailed.webp",
+        "web-weaver-blocks.webp",
+        "web-weaver-braille.webp",
+        "web-weaver-dots.webp",
+        "web-weaver-dither.webp",
+        "web-weaver-tiles.webp",
+        "web-weaver-bricks.webp",
+        "web-weaver-phosphor.webp",
+        "web-weaver-sparse.webp",
+        "web-weaver-light.webp"
+      ]
+    },
     "wordmark-assemble": {
       "source": "a4f7874419e8dfab",
       "files": [
@@ -1093,6 +1246,23 @@
         "wordmark-assemble-phosphor.webp",
         "wordmark-assemble-sparse.webp",
         "wordmark-assemble-light.webp"
+      ]
+    },
+    "yarn-cat": {
+      "source": "90863ac696e26994",
+      "files": [
+        "yarn-cat.webp",
+        "yarn-cat-classic.webp",
+        "yarn-cat-detailed.webp",
+        "yarn-cat-blocks.webp",
+        "yarn-cat-braille.webp",
+        "yarn-cat-dots.webp",
+        "yarn-cat-dither.webp",
+        "yarn-cat-tiles.webp",
+        "yarn-cat-bricks.webp",
+        "yarn-cat-phosphor.webp",
+        "yarn-cat-sparse.webp",
+        "yarn-cat-light.webp"
       ]
     }
   }

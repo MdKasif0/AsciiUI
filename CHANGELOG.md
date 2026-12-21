@@ -3,6 +3,17 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-20 — Ten new animations
+
+- For the top of a page: **Storm front** (rain over open fields, and lightning where you click), **Tokyo fireworks** (shells over
+  a bay, a lattice tower and lantern boats) and **Circuit trace** (a chip with your label and signals running along its
+  traces). All three take a safe area, so your headline stays readable.
+- That show something real: **Pendulum clock** tells the time in any time zone, **Hourglass** runs from your own progress or a
+  countdown, and **Heartbeat line** beats at the rate you give it, with steady, uneven and stopped states.
+- For a season: **First snow** settles on the letters of your own words.
+- For empty pages, 404s and waiting: **Web weaver** spins a web around your message, **Yarn cat** plays with a ball that follows
+  the pointer, and **Jelly raid** is a small game for keyboard, mouse or touch that plays itself until someone presses Play.
+
 ## 2026-12-19 — Google Analytics, with an off switch
 
 - The site now counts page views and copies with Google Analytics, which sets two cookies. [Privacy](/privacy/) lists

@@ -67,6 +67,16 @@ import KoiSun, { defaults as koiSunDefaults, meta as koiSunMeta } from "./pieces
 import LanternBridge, { defaults as lanternBridgeDefaults, meta as lanternBridgeMeta } from "./pieces/lantern-bridge";
 import TentacleField, { defaults as tentacleFieldDefaults, meta as tentacleFieldMeta } from "./pieces/tentacle-field";
 import CabinSunset, { defaults as cabinSunsetDefaults, meta as cabinSunsetMeta } from "./pieces/cabin-sunset";
+import StormFront, { defaults as stormFrontDefaults, meta as stormFrontMeta } from "./pieces/storm-front";
+import TokyoFireworks, { defaults as tokyoFireworksDefaults, meta as tokyoFireworksMeta } from "./pieces/tokyo-fireworks";
+import CircuitTrace, { defaults as circuitTraceDefaults, meta as circuitTraceMeta } from "./pieces/circuit-trace";
+import FirstSnow, { defaults as firstSnowDefaults, meta as firstSnowMeta } from "./pieces/first-snow";
+import PendulumClock, { defaults as pendulumClockDefaults, meta as pendulumClockMeta } from "./pieces/pendulum-clock";
+import Hourglass, { defaults as hourglassDefaults, meta as hourglassMeta } from "./pieces/hourglass";
+import HeartbeatLine, { defaults as heartbeatLineDefaults, meta as heartbeatLineMeta } from "./pieces/heartbeat-line";
+import WebWeaver, { defaults as webWeaverDefaults, meta as webWeaverMeta } from "./pieces/web-weaver";
+import YarnCat, { defaults as yarnCatDefaults, meta as yarnCatMeta } from "./pieces/yarn-cat";
+import JellyRaid, { defaults as jellyRaidDefaults, meta as jellyRaidMeta } from "./pieces/jelly-raid";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
@@ -148,6 +158,16 @@ export const PIECES: Piece[] = [
   piece(lanternBridgeMeta, LanternBridge, lanternBridgeDefaults),
   piece(tentacleFieldMeta, TentacleField, tentacleFieldDefaults),
   piece(cabinSunsetMeta, CabinSunset, cabinSunsetDefaults),
+  piece(stormFrontMeta, StormFront, stormFrontDefaults),
+  piece(tokyoFireworksMeta, TokyoFireworks, tokyoFireworksDefaults),
+  piece(circuitTraceMeta, CircuitTrace, circuitTraceDefaults),
+  piece(firstSnowMeta, FirstSnow, firstSnowDefaults),
+  piece(pendulumClockMeta, PendulumClock, pendulumClockDefaults),
+  piece(hourglassMeta, Hourglass, hourglassDefaults),
+  piece(heartbeatLineMeta, HeartbeatLine, heartbeatLineDefaults),
+  piece(webWeaverMeta, WebWeaver, webWeaverDefaults),
+  piece(yarnCatMeta, YarnCat, yarnCatDefaults),
+  piece(jellyRaidMeta, JellyRaid, jellyRaidDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);

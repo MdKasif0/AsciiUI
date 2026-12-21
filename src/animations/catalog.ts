@@ -50,6 +50,12 @@ export const PREVIEWS: Record<string, Record<string, unknown>> = {
     style: { margin: 0, padding: "clamp(24px, 6vw, 80px)", fontFamily: ui, fontSize: "clamp(32px, 6vw, 72px)", lineHeight: 1.05, letterSpacing: "-0.02em", fontWeight: 600 },
   },
   "scramble-reveal": { loop: true },
+  "web-weaver": {
+    children: h("a", { href: "#", style: { display: "inline-block", padding: "0.45em 1.1em", borderRadius: 8, background: "#FFB24A", color: "#141210", textDecoration: "none", fontFamily: ui, fontSize: "clamp(11px, 1.6cqw, 15px)", fontWeight: 600 } }, "New project"),
+  },
+  "yarn-cat": {
+    children: h("a", { href: "#", style: { display: "inline-block", padding: "0.45em 1.1em", borderRadius: 8, background: "#F0913C", color: "#141210", textDecoration: "none", fontFamily: ui, fontSize: "clamp(11px, 1.6cqw, 15px)", fontWeight: 600 } }, "Back to home"),
+  },
   "signal-lost": {
     children: h("a", { href: "#", style: { padding: "8px 16px", border: "1px solid #3A3A42", color: "#E8E5DE", background: "rgba(0,0,0,0.6)", textDecoration: "none", fontFamily: ui, fontSize: 14 } }, "Back to home"),
   },
@@ -123,6 +129,16 @@ export const LOADERS: Record<string, PieceComponent> = {
   "lantern-bridge": lazy(() => import("./pieces/lantern-bridge")),
   "tentacle-field": lazy(() => import("./pieces/tentacle-field")),
   "cabin-sunset": lazy(() => import("./pieces/cabin-sunset")),
+  "storm-front": lazy(() => import("./pieces/storm-front")),
+  "tokyo-fireworks": lazy(() => import("./pieces/tokyo-fireworks")),
+  "circuit-trace": lazy(() => import("./pieces/circuit-trace")),
+  "first-snow": lazy(() => import("./pieces/first-snow")),
+  "pendulum-clock": lazy(() => import("./pieces/pendulum-clock")),
+  "hourglass": lazy(() => import("./pieces/hourglass")),
+  "heartbeat-line": lazy(() => import("./pieces/heartbeat-line")),
+  "web-weaver": lazy(() => import("./pieces/web-weaver")),
+  "yarn-cat": lazy(() => import("./pieces/yarn-cat")),
+  "jelly-raid": lazy(() => import("./pieces/jelly-raid")),
 };
 
 /** A piece from the meta and defaults the server read from its file, with its loader. */
