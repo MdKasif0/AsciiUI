@@ -12,10 +12,11 @@ their AI coding tool, and gets that exact component in their own website.
   `pnpm preview` serves it (`next start` does not work with a static export).
 - No database, no auth, no server code (route handlers, server actions,
   middleware/proxy, ISR), no UI kit.
-- Hosting: Cloudflare Workers Static Assets serving `out/` (`wrangler.jsonc`, no Worker
-  script). Headers in `public/_headers`, redirects in `public/_redirects` (Cloudflare
-  syntax: no trailing `!`). `pnpm run deploy` builds and deploys; `.github/workflows/
-  deploy.yml` deploys every push to main. `DEPLOY.md` has the one-time manual steps.
+- Hosting: Netlify, which builds and publishes every push to main; its settings are in its dashboard, not in the repo.
+  Headers in `public/_headers`, redirects in `public/_redirects` (Cloudflare syntax, which Netlify reads too: no
+  trailing `!`). A move to Cloudflare Workers Static Assets (`wrangler.jsonc`, no Worker script) is prepared but not
+  made: `DEPLOY.md` has the steps, `pnpm run deploy` builds and uploads there by hand, and
+  `.github/workflows/deploy.yml` skips itself until the Cloudflare keys exist.
 - Fonts: JetBrains Mono variable (ASCII art and code), VT323 (headings) and
   Instrument Sans variable (everything else), all self-hosted via `next/font/local`
   from `src/fonts/`, each with its `OFL.txt`. Never switch JetBrains Mono to the
