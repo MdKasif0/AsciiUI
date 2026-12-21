@@ -104,7 +104,7 @@ export function usageProps(usage: string): Record<string, unknown> {
     }
     const expr = src.slice(i + 1, j).trim();
     i = j + 1;
-    try { out[name] = JSON.parse(expr.replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g, '$1"$2":')); } catch { /* not a literal: leave it out */ }
+    try { out[name] = JSON.parse(expr.replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g, '$1"$2":').replace(/,(\s*[\]}])/g, "$1")); } catch { /* not a literal: leave it out */ }
   }
   return out;
 }

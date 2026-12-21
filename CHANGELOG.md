@@ -3,6 +3,28 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-20 — Ten more components, for forms, dialogs and data
+
+- Four more form controls. **Text field** lifts its label into the border, runs a heavy line round itself when you type, and
+  has errors, a counter and a password mode. **Select menu** folds its list out of its own frame. **Range slider** has one or
+  two handles, under a chart of what is in range. **Toggle switch** rolls a ball across a rippling track.
+- **Tabs** slides a heavy bar under the open one. **Modal dialog** opens from a single line, keeps the keyboard inside and
+  closes with Escape. **Audio player** draws the sound itself, and you can press anywhere on it to seek.
+- **Data table** sorts, filters, ticks and turns pages. **Donut chart** shows how a total splits up, and reads out the part you
+  point at. **Receipt** prints an order line by line and adds it up to the cent.
+- Copy as text now copies these exactly as they look, and leaves out hidden panels.
+
+## 2026-12-20 — Ten new components, and form controls
+
+- A new category, [Form controls](/components/?c=forms), with three to start: **Code input** for one-time codes, with paste and
+  autofill; **Date picker**, which draws one line round the days you pick; and **Drop zone** for uploads, with a bar per file.
+- **Command palette** is a ⌘K menu with search and full keyboard control. **Chat thread** shows an AI assistant's steps and
+  types its answer as it streams. **Accordion** unfolds answers line by line.
+- **Pricing card** rolls its price in big digits as you switch plans. **Hold button** fills its frame while you hold it, for
+  things you can't undo.
+- **Line chart** draws up to four lines, with a crosshair you can move from the keyboard. **QR code** makes a real, scannable
+  code in the page, and sends nothing anywhere.
+
 ## 2026-12-20 — Ten new animations
 
 - For the top of a page: **Storm front** (rain over open fields, and lightning where you click), **Tokyo fireworks** (shells over

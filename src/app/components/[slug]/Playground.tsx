@@ -7,6 +7,7 @@ import { Button, segment } from "@/components/ui/Button";
 import { CropMarks } from "@/components/editorial/Editorial";
 import { cn } from "@/lib/cn";
 import { BackgroundSwitch, stageStyle, type StageBg } from "@/components/StageBackground";
+import { gridText } from "@/lib/grid-text";
 
 const SPEEDS = [0.5, 1, 2] as const;
 /** Each swatch has a light value for the black stage and a dark one for white pages (each at least 6:1 there). */
@@ -32,8 +33,10 @@ function mergeLayers(layers: Element[]) {
 /** The art on screen: <pre> blocks and drawn buttons, minus overlay copies (e.g. glitch ghosts). */
 function frameText(root: HTMLElement | null) {
   if (!root) return "";
+  const grid = root.querySelector<HTMLElement>('[data-copy="grid"]');
+  if (grid) return gridText(grid);
   const nodes = [...root.querySelectorAll<HTMLElement>("pre, button")].filter(
-    (el) => getComputedStyle(el).position !== "absolute" && !el.parentElement?.closest("pre, button"),
+    (el) => getComputedStyle(el).position !== "absolute" && el.getClientRects().length > 0 && !el.parentElement?.closest("pre, button"),
   );
   return nodes
     .map((el) => {

@@ -14,7 +14,8 @@ export const CATEGORY_NOTES: Record<AsciiCategory, string> = {
   live: "Rankings, streams and monitors you feed with your own data.",
   explain: "Diagrams that walk through how a system works.",
   lettering: "Display type, boards and tickers set in characters.",
-  interface: "File trees, diffs, keys, steps and toasts for app screens.",
+  interface: "Tabs, dialogs, palettes, chats, file trees and toasts for app screens.",
+  forms: "Text, choices, ranges, switches, dates and files, with real inputs underneath.",
 };
 
 /** The line under each section heading on /animations. */

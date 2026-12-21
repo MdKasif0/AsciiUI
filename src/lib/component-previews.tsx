@@ -2,14 +2,33 @@
 // Site only, never copied into a user's project: wrappers that feed a live data component on its detail page and card,
 // the way a visitor's own app would (through its ref or hook). The component itself is the same file the prompt
 // carries. Feeds are seeded, stop while paused and never start under reduced motion, so baselines stay still.
-import { useEffect, useRef, useState, type ComponentType } from "react";
+import { useEffect, useRef, useState, type ComponentType, type ReactNode } from "react";
 import LatencySpread, { type LatencySpreadHandle, type LatencySpreadProps } from "@/ascii/latency-spread";
 import ProcessMonitor, { useDemoSystem, type ProcessMonitorProps } from "@/ascii/process-monitor";
 import LogStream, { type LogStreamHandle, type LogStreamProps } from "@/ascii/log-stream";
 import FlowMap, { type FlowMapProps } from "@/ascii/flow-map";
 import Stepper, { type StepperProps } from "@/ascii/stepper";
 import ToastStack, { useToast, type ToastStackProps } from "@/ascii/toast-stack";
-import { LATENCY_SERVICES, latencySample, logLine } from "./component-examples";
+import HoldButton, { type HoldButtonProps } from "@/ascii/hold-button";
+import PricingCard, { type PricingCardProps } from "@/ascii/pricing-card";
+import LineChart, { type LineChartProps } from "@/ascii/line-chart";
+import CommandPalette, { type CommandPaletteProps } from "@/ascii/command-palette";
+import ChatThread, { type ChatMessage, type ChatThreadProps } from "@/ascii/chat-thread";
+import Accordion, { type AccordionProps } from "@/ascii/accordion";
+import CodeInput, { type CodeInputProps } from "@/ascii/code-input";
+import DatePicker, { type DatePickerProps, type DateRange } from "@/ascii/date-picker";
+import DropZone, { type DropFile, type DropZoneProps } from "@/ascii/drop-zone";
+import TextField, { type TextFieldProps } from "@/ascii/text-field";
+import SelectMenu, { type SelectMenuProps } from "@/ascii/select-menu";
+import RangeSlider, { type RangeSliderProps } from "@/ascii/range-slider";
+import ToggleSwitch, { type ToggleSwitchProps } from "@/ascii/toggle-switch";
+import Tabs, { type TabsProps } from "@/ascii/tabs";
+import ModalDialog, { type ModalDialogProps } from "@/ascii/modal-dialog";
+import AudioPlayer, { type AudioPlayerProps } from "@/ascii/audio-player";
+import DataTable, { type DataTableProps } from "@/ascii/data-table";
+import DonutChart, { type DonutChartProps } from "@/ascii/donut-chart";
+import Receipt, { type ReceiptProps } from "@/ascii/receipt";
+import { LATENCY_SERVICES, latencySample, logLine, visits } from "./component-examples";
 
 type Base = { color?: string; className?: string; speed?: number; paused?: boolean };
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -75,6 +94,158 @@ function ToastPreview(props: ToastStackProps & Base) {
   return <ToastStack {...props} />;
 }
 
+/** Plays a demo until the visitor touches the component: from then on it is theirs. */
+function Demo({ onTake, children, wide = true }: { onTake: () => void; children: ReactNode; wide?: boolean }) {
+  return <div className={wide ? undefined : "inline-block"} onPointerDownCapture={onTake} onFocusCapture={onTake} onDragEnterCapture={onTake}>{children}</div>;
+}
+
+/** Holds it a little and lets go, then holds it to the end. */
+function HoldPreview(props: HoldButtonProps & Base) {
+  const [taken, setTaken] = useState(false), [step, setStep] = useState(0);
+  useFeed((i) => setStep(i), 200, taken || props.paused, props.speed);
+  const s = step % 32, held = !taken && ((s >= 2 && s < 6) || (s >= 12 && s < 21));
+  return <Demo wide={false} onTake={() => setTaken(true)}><HoldButton {...props} held={held} /></Demo>;
+}
+
+/** Walks through the plans, switching the billing on each round. */
+function PricingPreview(props: PricingCardProps & Base) {
+  const [taken, setTaken] = useState(false), [step, setStep] = useState({ plan: 1, billing: "monthly" as "monthly" | "yearly" });
+  useFeed((i) => setStep((s) => (i % 4 === 1 ? { ...s, billing: s.billing === "monthly" ? "yearly" : "monthly" } : { ...s, plan: (s.plan + 1) % 3 })), 1900, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><PricingCard {...props} {...step} onPlanChange={(plan) => setStep((s) => ({ ...s, plan }))} onBillingChange={(billing) => setStep((s) => ({ ...s, billing }))} /></Demo>;
+}
+
+/** A new day arrives every 0.9 s, the way a live dashboard would feed it. It waits while someone reads it. */
+function LinePreview(props: LineChartProps & Base) {
+  const [from, setFrom] = useState(0), [reading, setReading] = useState(false);
+  useFeed(() => setFrom((f) => (f + 1) % 60), 900, reading || props.paused, props.speed);
+  return <div onPointerEnter={() => setReading(true)} onPointerLeave={() => setReading(false)} onFocus={() => setReading(true)} onBlur={() => setReading(false)}><LineChart {...props} {...visits(from)} /></div>;
+}
+
+/** Types "deploy", looks down the matches, clears it. */
+function CommandPreview(props: CommandPaletteProps & Base) {
+  const [taken, setTaken] = useState(false), [query, setQuery] = useState("");
+  useFeed((i) => { const s = i % 30, word = "deploy"; setQuery(s < 6 ? "" : s < 6 + word.length ? word.slice(0, s - 5) : s < 24 ? word : word.slice(0, Math.max(0, 29 - s))); }, 170, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><CommandPalette {...props} query={query} onQueryChange={setQuery} /></Demo>;
+}
+
+/** Plays the sample conversation as an app would stream it; what a visitor sends gets a plain, honest reply. */
+function ChatPreview(props: ChatThreadProps & Base) {
+  const all = props.messages ?? [], [step, setStep] = useState(99), [own, setOwn] = useState<ChatMessage[]>([]);
+  useFeed((i) => setStep(i % 26), 420, own.length > 0 || props.paused, props.speed);
+  const shown: ChatMessage[] = own.length || step >= 26 ? [...all, ...own]
+    : [all[0], ...(step >= 3 ? [{ ...all[1], status: step < 6 ? "running" as const : "done" as const }] : []), ...(step >= 6 ? [{ ...all[2], status: step < 9 ? "running" as const : "done" as const }] : []), ...(step >= 9 ? [all[3]] : [])];
+  return <ChatThread {...props} messages={shown} busy={!own.length && step < 9} onSend={(text) => setOwn((o) => [...o, { id: `u${o.length}`, role: "user", text }, { id: `r${o.length}`, role: "assistant", text: "This is a preview, so nobody is answering. In your app, send the text to your model from onSend and stream its reply into messages." }])} />;
+}
+
+/** Opens the next question every 2.8 s. */
+function AccordionPreview(props: AccordionProps & Base) {
+  const [taken, setTaken] = useState(false), [open, setOpen] = useState<number[]>(props.defaultOpen ?? []);
+  useFeed(() => setOpen((o) => [((o[0] ?? -1) + 1) % (props.items?.length ?? 1)]), 2800, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><Accordion {...props} open={open} onOpenChange={setOpen} /></Demo>;
+}
+
+/** Types a code, checks it, and is right one time and wrong the next. A visitor's own code is always accepted. */
+function CodePreview(props: CodeInputProps & Base) {
+  const [taken, setTaken] = useState(false), [step, setStep] = useState(-1), [mine, setMine] = useState("");
+  useFeed((i) => setStep(i), 260, taken || props.paused, props.speed);
+  const s = step % 32, wrong = Math.floor(step / 32) % 2 === 1, code = wrong ? "407193" : "407192";
+  if (taken) return <CodeInput {...props} value={mine} onChange={setMine} status={mine.length === 6 ? "ok" : "idle"} message={mine.length === 6 ? "This preview accepts any code" : undefined} />;
+  const demo = step < 0 ? {} : { value: code.slice(0, Math.max(0, s - 1)), status: s < 9 ? "idle" as const : s < 18 ? "checking" as const : wrong ? "error" as const : "ok" as const };
+  return <Demo onTake={() => setTaken(true)}><CodeInput {...props} {...demo} /></Demo>;
+}
+
+/** Picks another stretch every 1.8 s, as a visitor would; the component runs its line there. */
+function DatePreview(props: DatePickerProps & Base) {
+  const [taken, setTaken] = useState(false), [value, setValue] = useState<DateRange>(props.defaultValue ?? {});
+  useFeed((i) => { const [a, b] = [[16, 27], [3, 11], [9, 10], [9, 22], [16, 23]][i % 5], day = (d: number) => `2026-12-${String(d).padStart(2, "0")}`; setValue({ from: day(a), to: day(b) }); }, 1800, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><DatePicker {...props} value={value} onChange={setValue} /></Demo>;
+}
+
+/** Uploads the sample files; a visitor's own files are only listed, never sent or given made-up progress. */
+function DropPreview(props: DropZoneProps & Base) {
+  const [step, setStep] = useState(-1), [mine, setMine] = useState<DropFile[] | null>(null);
+  useFeed((i) => setStep(i), 120, mine !== null || props.paused, props.speed);
+  const s = step % 90, at = (from: number, k: number) => Math.max(0, Math.min(1, (s - from) / k)), rows = props.files ?? [];
+  const demo: DropFile[] | undefined = step < 0 ? rows : [at(16, 22), at(20, 46)].map((p, i) => ({ ...rows[i], progress: p, status: p >= 1 ? "done" : "uploading" }));
+  return <DropZone {...props} over={!mine && step >= 0 && s < 12} files={mine ?? demo} onFiles={(f) => setMine((m) => [...(m ?? []), ...f.map((x): DropFile => ({ name: x.name, size: x.size, status: "ready" }))])} onRemove={mine ? (_, i) => setMine((m) => (m ?? []).filter((_, j) => j !== i)) : undefined} />;
+}
+
+/** Fills in an address, gets it wrong once, then a password that grows stronger. */
+function FieldPreview(props: TextFieldProps & Base) {
+  const [taken, setTaken] = useState(false), [step, setStep] = useState(-1);
+  useFeed((i) => setStep(i), 110, taken || props.paused, props.speed);
+  const s = step % 120, type = (word: string, from: number) => word.slice(0, Math.max(0, s - from));
+  if (taken) return <TextField {...props} value={undefined} ok={undefined} defaultValue="" hint="Try it: this preview sends nothing" />;
+  const demo: TextFieldProps = step < 0 ? {} : s < 62
+    ? { value: s < 34 ? type("sam@example", 8) : "sam@example" + ".com".slice(0, Math.max(0, s - 38)), active: s > 3 && s < 48, ok: s > 48 ? "That address looks right" : undefined, error: s > 26 && s < 39 ? "The end is missing, like .com" : undefined, hint: "We only use it to sign you in" }
+    : { label: "New password", type: "password", value: type("tide-lamp-42-Orchard", 70), active: s > 65 && s < 112, ok: undefined, strength: true, hint: "Longer is stronger" };
+  return <Demo onTake={() => setTaken(true)}><TextField {...props} {...demo} /></Demo>;
+}
+
+/** Opens the list, looks down it, closes it. */
+function SelectPreview(props: SelectMenuProps & Base) {
+  const [taken, setTaken] = useState(false), [step, setStep] = useState(-1), [open, setOpen] = useState(true), [value, setValue] = useState(props.defaultValue);
+  useFeed((i) => { setStep(i); setValue(["fra", "tyo", "lon", "iad"][Math.floor((i + 8) / 12) % 4]); }, 320, taken || props.paused, props.speed);
+  const out = taken ? open : step < 0 || (step % 12 > 1 && step % 12 < 10);
+  return <div style={{ height: "18em" }}><Demo onTake={() => { if (!taken) setOpen(out); setTaken(true); }}><SelectMenu {...props} open={out} onOpenChange={setOpen} value={value} onChange={setValue} /></Demo></div>;
+}
+
+/** Draws the range in and out, easing between a few pairs. */
+function RangePreview(props: RangeSliderProps & Base) {
+  const [taken, setTaken] = useState(false), [value, setValue] = useState(props.defaultValue as [number, number]);
+  useFeed((i) => setValue(([a, b]) => { const [x, y] = [[40, 160], [150, 330], [90, 240], [60, 380]][Math.floor(i / 26) % 4], go = (v: number, to: number) => v + Math.sign(to - v) * Math.min(Math.abs(to - v), Math.max(10, Math.round(Math.abs(to - v) / 60) * 10)); return [go(a, x), go(b, y)]; }), 70, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><RangeSlider {...props} value={value} onChange={(v) => setValue(v as [number, number])} /></Demo>;
+}
+
+/** Turns itself off and on again. */
+function TogglePreview(props: ToggleSwitchProps & Base) {
+  const [taken, setTaken] = useState(false), [on, setOn] = useState(true);
+  useFeed((i) => setOn(i % 3 !== 0), 1300, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><ToggleSwitch {...props} checked={on} onChange={setOn} /></Demo>;
+}
+
+/** Walks through the tabs, with one long jump. */
+function TabsPreview(props: TabsProps & Base) {
+  const [taken, setTaken] = useState(false), [at, setAt] = useState(0);
+  useFeed((i) => setAt([1, 2, 3, 0][i % 4]), 1900, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><Tabs {...props} index={at} onIndexChange={setAt} /></Demo>;
+}
+
+/** Opens, waits, closes, and opens again; its buttons close it for real. */
+function ModalPreview(props: ModalDialogProps & Base) {
+  const [open, setOpen] = useState(true);
+  useFeed((i) => setOpen(i % 6 !== 4), 700, props.paused, props.speed);
+  return <div style={{ height: "14em", width: "52ch", fontFamily: "var(--font-mono)" }}><ModalDialog {...props} open={open} onClose={() => setOpen(false)} /></div>;
+}
+
+/** Runs silently along the wave, then hands over the real player, which makes a sound only when play is pressed. */
+function AudioPreview(props: AudioPlayerProps & Base) {
+  const [taken, setTaken] = useState(false), [time, setTime] = useState(-1), { paused, speed, ...rest } = props;
+  useFeed(() => setTime((t) => ((t < 0 ? 7 : t) + 0.1) % 24), 60, taken || paused, speed);
+  return <div onPointerEnter={() => setTaken(true)} onFocus={() => setTaken(true)}>{taken || time < 0 ? <AudioPlayer {...rest} /> : <AudioPlayer {...rest} time={time} playing={!paused} />}</div>;
+}
+
+/** Sorts by one column after another, so the rows can be seen to slide. */
+function TablePreview(props: DataTableProps & Base) {
+  const [taken, setTaken] = useState(false), [sort, setSort] = useState(props.defaultSort ?? "");
+  useFeed((i) => setSort(["due", "-state", "amount", "id", "-amount"][i % 5]), 1500, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><DataTable {...props} sort={sort} onSortChange={setSort} /></Demo>;
+}
+
+/** Reads each part out in turn, until someone points at it. */
+function DonutPreview(props: DonutChartProps & Base) {
+  const [step, setStep] = useState(-1), [reading, setReading] = useState(false), n = props.data?.length ?? 1;
+  useFeed((i) => setStep(i), 1300, reading || props.paused, props.speed);
+  return <div onPointerEnter={() => setReading(true)} onPointerLeave={() => setReading(false)}><DonutChart {...props} active={reading || step < 1 || step % (n + 1) === 0 ? undefined : (step % (n + 1)) - 1} /></div>;
+}
+
+/** Prints, rests, and prints again. */
+function ReceiptPreview(props: ReceiptProps & Base) {
+  const [round, setRound] = useState(0);
+  useFeed(() => setRound((r) => r + 1), 5200, props.paused, props.speed);
+  return <Receipt key={round} {...props} />;
+}
+
 export const PREVIEWS: Record<string, ComponentType<Base>> = {
   "latency-spread": LatencyPreview,
   "process-monitor": ProcessPreview,
@@ -82,4 +253,23 @@ export const PREVIEWS: Record<string, ComponentType<Base>> = {
   "flow-map": FlowPreview,
   stepper: StepperPreview,
   "toast-stack": ToastPreview,
+  "hold-button": HoldPreview,
+  "pricing-card": PricingPreview,
+  "line-chart": LinePreview,
+  "command-palette": CommandPreview,
+  "chat-thread": ChatPreview,
+  accordion: AccordionPreview,
+  "code-input": CodePreview,
+  "date-picker": DatePreview,
+  "drop-zone": DropPreview,
+  "text-field": FieldPreview,
+  "select-menu": SelectPreview,
+  "range-slider": RangePreview,
+  "toggle-switch": TogglePreview,
+  tabs: TabsPreview,
+  "modal-dialog": ModalPreview,
+  "audio-player": AudioPreview,
+  "data-table": TablePreview,
+  "donut-chart": DonutPreview,
+  receipt: ReceiptPreview,
 };

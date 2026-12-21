@@ -140,6 +140,17 @@ const HISTORY = [
   ["f03c7b6", [], "main", "First public release", "Ines", "v1.0.0"],
 ].map(([id, parents, branch, message, author, tag]) => ({ id, parents, branch, message, author, ...(tag ? { tag } : {}) }));
 
+/** Sample data: 30 days of visits to a made-up site from two sources. More days than shown, so the preview can roll on. */
+export const VISITS = Array.from({ length: 90 }, (_, i) => {
+  const wave = Math.sin(i / 4.2) * 260 + Math.sin(i / 1.7) * 90, weekend = i % 7 > 4 ? -180 : 0;
+  return { label: new Date(Date.UTC(2026, 10, 1) + i * DAY).toLocaleDateString("en-US", { timeZone: "UTC", month: "short", day: "numeric" }), search: Math.round(1180 + wave + weekend + hash(i, 71) * 130), direct: Math.round(610 + Math.sin(i / 5.5 + 2) * 170 + hash(i, 72) * 90) };
+});
+export const visits = (from: number) => { const v = VISITS.slice(from, from + 30); return { labels: v.map((d) => d.label), series: [{ name: "Search", values: v.map((d) => d.search) }, { name: "Direct", values: v.map((d) => d.direct) }] }; };
+
+/** Invoices for the data table's demo. */
+const INVOICES = ([["INV-101", "2026-11-20", "Paid", 840], ["INV-102", "2026-11-27", "Paid", 3200], ["INV-103", "2026-12-01", "Overdue", 460], ["INV-104", "2026-12-04", "Paid", 1280], ["INV-105", "2026-12-11", "Overdue", 2150], ["INV-106", "2026-12-18", "Sent", 975], ["INV-107", "2027-01-08", "Sent", 1640], ["INV-108", "2027-01-08", "Sent", 320], ["INV-109", "2027-01-15", "Draft", 2480], ["INV-110", "2027-01-15", "Draft", 1110]] as const)
+  .map(([id, due, state, amount]) => ({ id, due, state, amount }));
+
 export const COMPONENT_EXAMPLES: Record<string, Record<string, unknown>> = {
   sparkline: { title: "Signups per day", range: true, values: [42, 48, 45, 51, 58, 55, 49, 61, 67, 64, 72, 69, 75, 82, 78, 71, 88, 94, 90, 97, 105, 101, 96, 112, 118, 114, 109, 126, 133, 129, 141, 152] },
   "bar-chart": { title: "Visits by browser", unit: "%", decimals: 1, data: [{ label: "Chrome", value: 61.4 }, { label: "Safari", value: 24.1 }, { label: "Edge", value: 6.8 }, { label: "Firefox", value: 5.3 }, { label: "Other", value: 2.4 }] },
@@ -176,4 +187,43 @@ export const COMPONENT_EXAMPLES: Record<string, Record<string, unknown>> = {
   "job-queue": { title: "Image pipeline (sample data)", width: 72, workers: 3, rate: 1.2, failRate: 0.2, maxRetries: 3, seed: 4, labels: ["resize image", "send email", "export csv", "sync crm"] },
   "git-graph": { title: "Release history (sample data)", width: 72, autoplay: true, commits: HISTORY },
   "dot-map": { title: "Edge regions (sample data)", width: 72, points: REGIONS, arcs: [{ from: 0, to: 3 }, { from: 3, to: 5 }, { from: 6, to: 8 }, { from: 1, to: 7 }, { from: 0, to: 2 }] },
+  "hold-button": { label: "Hold to delete", doneLabel: "Deleted" },
+  "pricing-card": { title: "Plans (sample data)", width: 46, defaultPlan: 1, plans: [
+    { name: "Solo", monthly: 9, yearly: 7, note: "For one person", features: ["3 projects", "1 GB of files", "Email support"], cta: "Start solo" },
+    { name: "Team", monthly: 29, yearly: 23, note: "For up to ten people", features: ["Unlimited projects", "100 GB of files", "Shared library", "Priority support"], cta: "Start a team" },
+    { name: "Studio", monthly: 84, yearly: 68, note: "For a whole company", features: ["Everything in Team", "1 TB of files", "Single sign-on", "A named contact"], cta: "Start a studio" }] },
+  "line-chart": { title: "Visits per day (sample data)", width: 60, height: 15, ...visits(0) },
+  "qr-code": { value: "https://asciiui.site", caption: "asciiui.site" },
+  "command-palette": { title: "Commands (sample data)", width: 48, visible: 5, commands: [
+    { icon: "▲", label: "Deploy to production", keys: "⌘ D", keywords: "ship release" }, { icon: "◇", label: "Open project", keys: "⌘ O" }, { icon: "+", label: "Invite a teammate", group: "Team" },
+    { icon: "≡", label: "View deploy logs", keys: "⌘ L" }, { icon: "◐", label: "Switch theme", group: "Look" }, { icon: "↺", label: "Roll back last deploy", group: "Danger" }, { icon: "?", label: "Read the docs", keys: "?" }, { icon: "◎", label: "Set up a domain", group: "Project" }] },
+  "chat-thread": { title: "Conversation (sample data)", width: 50, height: 18, field: true, placeholder: "Ask a follow-up", messages: [
+    { id: "q", role: "user", text: "Why was checkout slow this morning?" },
+    { id: "a1", role: "tool", text: "read_logs", detail: "checkout, 8 to 10", time: "1.2 s" },
+    { id: "a2", role: "tool", text: "compare_deploys", detail: "v41 and v42", time: "0.8 s" },
+    { id: "a", role: "assistant", text: "Version 42 looks up tax on every key press, about 30 calls per order. Waiting until the address is complete would fix it." }] },
+  accordion: { title: "Billing questions (sample data)", width: 48, defaultOpen: [0], items: [
+    { title: "Can I change plans later?", body: "Yes, at any time. Moving up starts at once and you pay the difference for the days left. Moving down starts next month." },
+    { title: "What happens to my files if I cancel?", body: "They stay for 60 days, so you can download them or change your mind. After that they are deleted for good." },
+    { title: "Do you offer refunds?", body: "Within 30 days of paying, no questions asked. Write to us and it is back on your card in a week." }] },
+  "code-input": { label: "Enter the code we sent you (sample data)", width: 57, value: "407" },
+  "date-picker": { title: "Choose your stay (sample data)", width: 40, month: "2026-12", today: "2026-12-12", defaultValue: { from: "2026-12-16", to: "2026-12-23" }, marks: { "2026-12-04": "Deposit due", "2026-12-29": "Late checkout" } },
+  "drop-zone": { width: 48, accept: "image/*,.pdf", maxSize: 10_000_000, files: [{ name: "floor-plan.pdf", size: 2_400_000, status: "done", progress: 1 }, { name: "kitchen-north-wall.jpg", size: 5_100_000, status: "uploading", progress: 0.62 }] },
+  "text-field": { label: "Work email", type: "email", width: 44, value: "sam@example.com", ok: "That address looks right" },
+  "select-menu": { label: "Region (sample data)", width: 40, float: false, open: true, defaultValue: "fra", options: [
+    { value: "fra", label: "Frankfurt", hint: "18 ms", group: "Europe" }, { value: "lon", label: "London", hint: "24 ms", group: "Europe" }, { value: "sto", label: "Stockholm", hint: "31 ms", group: "Europe" },
+    { value: "sin", label: "Singapore", hint: "162 ms", group: "Asia" }, { value: "tyo", label: "Tokyo", hint: "210 ms", group: "Asia" }, { value: "iad", label: "Virginia", hint: "88 ms", group: "America" }, { value: "gru", label: "São Paulo", hint: "full", group: "America", disabled: true }] },
+  "range-slider": { label: "Price per night (sample data)", width: 48, prefix: "$", min: 0, max: 400, step: 10, defaultValue: [90, 240], counts: [2, 5, 11, 18, 26, 31, 28, 22, 17, 12, 8, 6, 4, 3, 1, 1] },
+  "toggle-switch": { label: "Weekly summary", note: "Every Monday, by email", width: 44, defaultChecked: true },
+  tabs: { title: "Desk lamp (sample data)", width: 52, rows: 11, items: [
+    { label: "Overview", content: "A desk lamp with one arm, no visible screws\nand a switch you can find in the dark.\n\nIt dims with a turn of the foot and\nremembers where you left it." },
+    { label: "Sizes", content: "Height      42 cm\nArm         38 cm\nFoot        16 cm across\nWeight      1.9 kg\nCable       2 m, woven" },
+    { label: "Delivery", content: "Two to four working days.\nFree over $50, otherwise $4.\n\nSend it back within 30 days, even if\nyou have used it." },
+    { label: "Care", badge: 3, content: "1  Unplug it and let it cool.\n2  Wipe it with a dry cloth.\n3  Never use polish on the arm." }] },
+  "modal-dialog": { open: true, inline: true, width: 52, sign: "warn", danger: true, title: "Delete this project?", body: "Its 12 pages and all their history go with it. This can't be undone.", confirm: "Delete", cancel: "Keep it" },
+  "audio-player": { src: "/media/slow-bells.m4a", title: "Slow bells", note: "A sample tune by AsciiUI", width: 54, duration: 24, startAt: 7, peaks: [0.41, 0.35, 0.32, 0.29, 0.25, 0.2, 0.25, 0.14, 0.42, 0.48, 0.43, 0.41, 0.35, 0.34, 0.31, 0.3, 0.37, 0.65, 0.55, 0.54, 0.52, 0.46, 0.42, 0.41, 0.24, 0.69, 0.66, 0.59, 0.55, 0.54, 0.56, 0.51, 0.46, 0.62, 0.81, 0.75, 0.66, 0.58, 0.54, 0.5, 0.39, 0.23, 0.88, 0.78, 0.69, 0.61, 0.57, 0.57, 0.53, 0.6, 0.66, 0.66, 0.54, 0.51, 0.49, 0.41, 0.39, 0.28, 0.25, 0.42, 0.38, 0.32, 0.28, 0.27, 0.26, 0.25, 0.27, 1.0, 0.73, 0.42, 0.18, 0.05] },
+  "data-table": { title: "Invoices (sample data)", width: 64, pageSize: 6, filter: true, selectable: true, defaultSort: "-amount", columns: [
+    { key: "id", label: "Invoice" }, { key: "due", label: "Due", type: "date" }, { key: "state", label: "Status", type: "status", tones: { Paid: "good", Sent: "warn", Overdue: "bad", Draft: "idle" } }, { key: "amount", label: "Amount", type: "money" }], rows: INVOICES },
+  "donut-chart": { title: "Storage by type (sample data)", width: 58, unit: "GB used", suffix: " GB", data: [{ label: "Photos", value: 48 }, { label: "Video", value: 31 }, { label: "Documents", value: 14 }, { label: "Backups", value: 9 }] },
+  receipt: { title: "Corner Press (sample data)", width: 40, details: ["Order 2041", "20 December 2026"], lines: [{ label: "Notebook", qty: 2, price: 9.5, note: "A5, dotted" }, { label: "Ink, black", price: 14 }, { label: "Pencil set", price: 11.25 }], extras: [{ label: "Delivery", amount: 4 }], tax: 0.2 },
 };

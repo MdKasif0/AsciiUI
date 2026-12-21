@@ -51,6 +51,26 @@ import DiffView from "./diff-view";
 import Keycaps from "./keycaps";
 import Stepper from "./stepper";
 import ToastStack from "./toast-stack";
+import HoldButton from "./hold-button";
+import PricingCard from "./pricing-card";
+import LineChart from "./line-chart";
+import QrCode from "./qr-code";
+import CommandPalette from "./command-palette";
+import ChatThread from "./chat-thread";
+import Accordion from "./accordion";
+import CodeInput from "./code-input";
+import DatePicker from "./date-picker";
+import DropZone from "./drop-zone";
+import TextField from "./text-field";
+import SelectMenu from "./select-menu";
+import RangeSlider from "./range-slider";
+import ToggleSwitch from "./toggle-switch";
+import Tabs from "./tabs";
+import ModalDialog from "./modal-dialog";
+import AudioPlayer from "./audio-player";
+import DataTable from "./data-table";
+import DonutChart from "./donut-chart";
+import Receipt from "./receipt";
 import { META, type AsciiMeta } from "./meta";
 
 export { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "./meta";
@@ -112,6 +132,26 @@ const COMPONENTS: Record<string, ComponentType<BaseAsciiProps>> = {
   "keycaps": Keycaps,
   "stepper": Stepper,
   "toast-stack": ToastStack,
+  "hold-button": HoldButton,
+  "pricing-card": PricingCard,
+  "line-chart": LineChart,
+  "qr-code": QrCode,
+  "command-palette": CommandPalette,
+  "chat-thread": ChatThread,
+  "accordion": Accordion,
+  "code-input": CodeInput,
+  "date-picker": DatePicker,
+  "drop-zone": DropZone,
+  "text-field": TextField,
+  "select-menu": SelectMenu,
+  "range-slider": RangeSlider,
+  "toggle-switch": ToggleSwitch,
+  "tabs": Tabs,
+  "modal-dialog": ModalDialog,
+  "audio-player": AudioPlayer,
+  "data-table": DataTable,
+  "donut-chart": DonutChart,
+  "receipt": Receipt,
 };
 
 /** Metadata joined with the live component, in library order. Live data components show through a site-only feed. */

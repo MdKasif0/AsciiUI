@@ -84,13 +84,13 @@ The [install guide](https://asciiui.site/install/) covers each way in full.
 
 ## What's inside
 
-<img src=".github/readme/charts.webp" alt="50 components: Live data 10, Loaders 6, Explainers 5, Lettering 5, Interface 5, Text effects 4, Cards and frames 4, Data 4, Buttons 3, Dividers 2, Empty states 2. 75 animations: Hero backgrounds 44, Interaction and states 13, Brand and content 13, Transitions and loaders 5. 22 page templates, 10 glyph styles, 50 text styles." width="100%">
+<img src=".github/readme/charts.webp" alt="70 components: Interface 11, Live data 10, Data 8, Form controls 7, Loaders 6, Cards and frames 6, Explainers 5, Lettering 5, Text effects 4, Buttons 4, Dividers 2, Empty states 2. 75 animations: Hero backgrounds 44, Interaction and states 13, Brand and content 13, Transitions and loaders 5. 22 page templates, 10 glyph styles, 50 text styles." width="100%">
 
 <sub>Counted from the source and drawn with the library's own [Bar chart](https://asciiui.site/components/bar-chart/).</sub>
 
 | | What you get |
 | :-- | :-- |
-| [**50 components**](https://asciiui.site/components/) | Loaders, buttons, cards, charts, live data and lettering. Each is one React file. |
+| [**70 components**](https://asciiui.site/components/) | Loaders, buttons, cards, charts, forms, live data and lettering. Each is one React file. |
 | [**75 animations**](https://asciiui.site/animations/) | Hero backgrounds, logos, image cards, transitions and 404 scenes, in 10 glyph styles. |
 | [**22 templates**](https://asciiui.site/templates/) | Whole hero sections over a live scene. Copy one prompt or download the zip. |
 | [**2 tools**](https://asciiui.site/tools/) | Turn [images and short videos](https://asciiui.site/tools/image-to-ascii/) or [text](https://asciiui.site/tools/text-to-ascii/) into ASCII in your browser. Nothing is uploaded. |

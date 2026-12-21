@@ -461,6 +461,37 @@
       }
     },
     {
+      "name": "hold-button",
+      "type": "registry:component",
+      "title": "Hold button",
+      "description": "A button for things you can't undo. Hold it and a heavy frame fills clockwise, let go and it drains; two clicks work too, for anyone who can't hold.",
+      "categories": [
+        "component",
+        "buttons"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/hold-button.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/hold-button.tsx"
+        }
+      ],
+      "docs": "Use it like this: <HoldButton label=\"Hold to delete\" doneLabel=\"Deleted\" duration={1400} onConfirm={() => console.log(\"confirmed\")} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "hold-button",
+        "category": "Buttons",
+        "tags": [
+          "confirm",
+          "delete",
+          "danger",
+          "press"
+        ],
+        "usage": "<HoldButton label=\"Hold to delete\" doneLabel=\"Deleted\" duration={1400} onConfirm={() => console.log(\"confirmed\")} />",
+        "page": "https://asciiui.site/components/hold-button/"
+      }
+    },
+    {
       "name": "terminal-window",
       "type": "registry:component",
       "title": "Terminal window",
@@ -582,6 +613,68 @@
         ],
         "usage": "<TerminalDemo title=\"~/my-app\" lines={[{ type: \"cmd\", text: \"npx shadcn@latest add https://asciiui.site/r/sparkline.json\" }, { type: \"ok\", text: \"Checking registry.\" }, { type: \"ok\", text: \"Created 1 file:\" }, { type: \"out\", text: \"  - components/ascii/sparkline.tsx\" }]} />",
         "page": "https://asciiui.site/components/terminal-demo/"
+      }
+    },
+    {
+      "name": "pricing-card",
+      "type": "registry:component",
+      "title": "Pricing card",
+      "description": "Plans as folder tabs on one card: the price in big digits that roll to the next plan's, a monthly or yearly switch with the saving worked out, and one button.",
+      "categories": [
+        "component",
+        "cards-and-frames"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/pricing-card.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pricing-card.tsx"
+        }
+      ],
+      "docs": "Use it like this: <PricingCard defaultPlan={1} plans={[{ name: \"Solo\", monthly: 9, yearly: 7, note: \"For one person\", features: [\"3 projects\", \"Email support\"], cta: \"Start solo\", href: \"/signup?plan=solo\" }, { name: \"Team\", monthly: 29, yearly: 23, note: \"For up to ten people\", features: [\"Unlimited projects\", \"Shared library\", \"Priority support\"], cta: \"Start a team\", href: \"/signup?plan=team\" }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "pricing-card",
+        "category": "Cards and frames",
+        "tags": [
+          "pricing",
+          "plans",
+          "subscription",
+          "billing"
+        ],
+        "usage": "<PricingCard defaultPlan={1} plans={[{ name: \"Solo\", monthly: 9, yearly: 7, note: \"For one person\", features: [\"3 projects\", \"Email support\"], cta: \"Start solo\", href: \"/signup?plan=solo\" }, { name: \"Team\", monthly: 29, yearly: 23, note: \"For up to ten people\", features: [\"Unlimited projects\", \"Shared library\", \"Priority support\"], cta: \"Start a team\", href: \"/signup?plan=team\" }]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/pricing-card/"
+      }
+    },
+    {
+      "name": "receipt",
+      "type": "registry:component",
+      "title": "Receipt",
+      "description": "An order as a till receipt: it feeds out of the printer a line at a time, adds up the goods, extras and tax to the cent, and ends in a big total and a torn edge.",
+      "categories": [
+        "component",
+        "cards-and-frames"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/receipt.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/receipt.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Receipt\n  title=\"Corner Press\"\n  details={[\"Order 2041\", \"20 December 2026\"]}\n  lines={[\n    { label: \"Notebook\", qty: 2, price: 9.5, note: \"A5, dotted\" },\n    { label: \"Ink, black\", price: 14 },\n    { label: \"Pencil set\", price: 11.25 },\n  ]}\n  extras={[{ label: \"Delivery\", amount: 4 }]}\n  tax={0.2}\n/>\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "receipt",
+        "category": "Cards and frames",
+        "tags": [
+          "order",
+          "invoice",
+          "checkout",
+          "summary"
+        ],
+        "usage": "<Receipt\n  title=\"Corner Press\"\n  details={[\"Order 2041\", \"20 December 2026\"]}\n  lines={[\n    { label: \"Notebook\", qty: 2, price: 9.5, note: \"A5, dotted\" },\n    { label: \"Ink, black\", price: 14 },\n    { label: \"Pencil set\", price: 11.25 },\n  ]}\n  extras={[{ label: \"Delivery\", amount: 4 }]}\n  tax={0.2}\n/>",
+        "page": "https://asciiui.site/components/receipt/"
       }
     },
     {
@@ -830,6 +923,130 @@
         ],
         "usage": "<UptimeBars name=\"API\" days={[{ date: \"2026-12-16\", status: \"up\" }, { date: \"2026-12-17\", status: \"degraded\" }]} />",
         "page": "https://asciiui.site/components/uptime-bars/"
+      }
+    },
+    {
+      "name": "line-chart",
+      "type": "registry:component",
+      "title": "Line chart",
+      "description": "One to four lines over time in box strokes, each with its own colour and stroke, names at the line ends, round scales and a crosshair you can move with the arrow keys.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/line-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/line-chart.tsx"
+        }
+      ],
+      "docs": "Use it like this: <LineChart title=\"Visits\" labels={[\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]} series={[{ name: \"This week\", values: [820, 932, 901, 1134, 1290, 1130, 1320] }, { name: \"Last week\", values: [720, 802, 791, 834, 990, 930, 1010] }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "line-chart",
+        "category": "Data",
+        "tags": [
+          "chart",
+          "time series",
+          "trend",
+          "analytics"
+        ],
+        "usage": "<LineChart title=\"Visits\" labels={[\"Mon\", \"Tue\", \"Wed\", \"Thu\", \"Fri\", \"Sat\", \"Sun\"]} series={[{ name: \"This week\", values: [820, 932, 901, 1134, 1290, 1130, 1320] }, { name: \"Last week\", values: [720, 802, 791, 834, 990, 930, 1010] }]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/line-chart/"
+      }
+    },
+    {
+      "name": "qr-code",
+      "type": "registry:component",
+      "title": "QR code",
+      "description": "A real, scannable QR code in half blocks, worked out in the component with nothing sent anywhere. Reads as light on dark or dark on light, and draws in as a wave.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/qr-code.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/qr-code.tsx"
+        }
+      ],
+      "docs": "Use it like this: <QrCode value=\"https://asciiui.site\" caption=\"asciiui.site\" href=\"https://asciiui.site\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "qr-code",
+        "category": "Data",
+        "tags": [
+          "qr",
+          "scan",
+          "link",
+          "share"
+        ],
+        "usage": "<QrCode value=\"https://asciiui.site\" caption=\"asciiui.site\" href=\"https://asciiui.site\" />",
+        "page": "https://asciiui.site/components/qr-code/"
+      }
+    },
+    {
+      "name": "data-table",
+      "type": "registry:component",
+      "title": "Data table",
+      "description": "A table to work with: press a header and the rows slide to their new places. Filter, tick, page, and write money, dates, bars and statuses. Too narrow for its columns, each row takes two lines.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/data-table.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/data-table.tsx"
+        }
+      ],
+      "docs": "Use it like this: <DataTable\n  title=\"Invoices\"\n  defaultSort=\"-amount\"\n  filter\n  columns={[\n    { key: \"id\", label: \"Invoice\" },\n    { key: \"due\", label: \"Due\", type: \"date\" },\n    { key: \"state\", label: \"Status\", type: \"status\", tones: { Paid: \"good\", Sent: \"warn\", Overdue: \"bad\" } },\n    { key: \"amount\", label: \"Amount\", type: \"money\" },\n  ]}\n  rows={[\n    { id: \"INV-104\", due: \"2026-12-04\", state: \"Paid\", amount: 1280 },\n    { id: \"INV-105\", due: \"2026-12-11\", state: \"Overdue\", amount: 460 },\n    { id: \"INV-106\", due: \"2027-01-08\", state: \"Sent\", amount: 2150 },\n  ]}\n/>\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "data-table",
+        "category": "Data",
+        "tags": [
+          "table",
+          "sort",
+          "filter",
+          "pagination"
+        ],
+        "usage": "<DataTable\n  title=\"Invoices\"\n  defaultSort=\"-amount\"\n  filter\n  columns={[\n    { key: \"id\", label: \"Invoice\" },\n    { key: \"due\", label: \"Due\", type: \"date\" },\n    { key: \"state\", label: \"Status\", type: \"status\", tones: { Paid: \"good\", Sent: \"warn\", Overdue: \"bad\" } },\n    { key: \"amount\", label: \"Amount\", type: \"money\" },\n  ]}\n  rows={[\n    { id: \"INV-104\", due: \"2026-12-04\", state: \"Paid\", amount: 1280 },\n    { id: \"INV-105\", due: \"2026-12-11\", state: \"Overdue\", amount: 460 },\n    { id: \"INV-106\", due: \"2027-01-08\", state: \"Sent\", amount: 2150 },\n  ]}\n/>",
+        "page": "https://asciiui.site/components/data-table/"
+      }
+    },
+    {
+      "name": "donut-chart",
+      "type": "registry:component",
+      "title": "Donut chart",
+      "description": "A whole from its parts: a ring in half blocks that draws itself clockwise, the total in big figures in its middle, and a key with every number and share. Point at a part to read it alone.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/donut-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/donut-chart.tsx"
+        }
+      ],
+      "docs": "Use it like this: <DonutChart\n  title=\"Storage by type\"\n  unit=\"GB used\"\n  suffix=\" GB\"\n  data={[\n    { label: \"Photos\", value: 48 },\n    { label: \"Video\", value: 31 },\n    { label: \"Documents\", value: 14 },\n    { label: \"Backups\", value: 9 },\n  ]}\n/>\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "donut-chart",
+        "category": "Data",
+        "tags": [
+          "pie",
+          "share",
+          "breakdown",
+          "chart"
+        ],
+        "usage": "<DonutChart\n  title=\"Storage by type\"\n  unit=\"GB used\"\n  suffix=\" GB\"\n  data={[\n    { label: \"Photos\", value: 48 },\n    { label: \"Video\", value: 31 },\n    { label: \"Documents\", value: 14 },\n    { label: \"Backups\", value: 9 },\n  ]}\n/>",
+        "page": "https://asciiui.site/components/donut-chart/"
       }
     },
     {
@@ -1605,6 +1822,409 @@
         ],
         "usage": "// Render the stack once, then call toast() from anywhere:\n<ToastStack position=\"bottom-right\" />\nconst { toast } = useToast();\ntoast({ title: \"Saved\", body: \"Your changes are live.\", tone: \"success\" }); // sample data",
         "page": "https://asciiui.site/components/toast-stack/"
+      }
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:component",
+      "title": "Command palette",
+      "description": "A ⌘K menu in box lines: type to filter with the matching letters marked, arrow keys to glide the bar, Enter to run. In the page, or as a modal dialog.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/command-palette.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/command-palette.tsx"
+        }
+      ],
+      "docs": "Use it like this: <CommandPalette commands={[{ icon: \"▲\", label: \"Deploy to production\", keys: \"⌘ D\" }, { icon: \"◇\", label: \"Open project\", keys: \"⌘ O\" }, { icon: \"+\", label: \"Invite a teammate\", group: \"Team\" }, { icon: \"≡\", label: \"View logs\", keys: \"⌘ L\" }]} onSelect={(c) => console.log(c.label)} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "command-palette",
+        "category": "Interface",
+        "tags": [
+          "search",
+          "menu",
+          "shortcuts",
+          "navigation"
+        ],
+        "usage": "<CommandPalette commands={[{ icon: \"▲\", label: \"Deploy to production\", keys: \"⌘ D\" }, { icon: \"◇\", label: \"Open project\", keys: \"⌘ O\" }, { icon: \"+\", label: \"Invite a teammate\", group: \"Team\" }, { icon: \"≡\", label: \"View logs\", keys: \"⌘ L\" }]} onSelect={(c) => console.log(c.label)} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/command-palette/"
+      }
+    },
+    {
+      "name": "chat-thread",
+      "type": "registry:component",
+      "title": "Chat thread",
+      "description": "A conversation with an AI assistant: your words in bubbles, its tool calls as a tree with a spinner on the running one, its answer typed out as it streams, and a field to reply.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/chat-thread.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/chat-thread.tsx"
+        }
+      ],
+      "docs": "Use it like this: <ChatThread messages={[{ id: \"1\", role: \"user\", text: \"Why was checkout slow this morning?\" }, { id: \"2\", role: \"tool\", text: \"read_logs\", detail: \"checkout, 8 to 10\", time: \"1.2 s\" }, { id: \"3\", role: \"assistant\", text: \"Version 42 looks up tax on every key press. Waiting until the address is complete would fix it.\" }]} onSend={(text) => console.log(text)} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "chat-thread",
+        "category": "Interface",
+        "tags": [
+          "ai",
+          "chat",
+          "assistant",
+          "streaming"
+        ],
+        "usage": "<ChatThread messages={[{ id: \"1\", role: \"user\", text: \"Why was checkout slow this morning?\" }, { id: \"2\", role: \"tool\", text: \"read_logs\", detail: \"checkout, 8 to 10\", time: \"1.2 s\" }, { id: \"3\", role: \"assistant\", text: \"Version 42 looks up tax on every key press. Waiting until the address is complete would fix it.\" }]} onSend={(text) => console.log(text)} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/chat-thread/"
+      }
+    },
+    {
+      "name": "accordion",
+      "type": "registry:component",
+      "title": "Accordion",
+      "description": "Questions in one ruled box. Opening a row unfolds it line by line, the answer settling out of ▒ and ░ into words; real headings and buttons underneath.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/accordion.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/accordion.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Accordion defaultOpen={[0]} items={[{ title: \"Can I change plans later?\", body: \"Yes, at any time. You pay the difference for the days left.\" }, { title: \"Do you offer refunds?\", body: \"Within 30 days, no questions asked.\", link: { label: \"Refund policy\", href: \"/refunds\" } }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "accordion",
+        "category": "Interface",
+        "tags": [
+          "faq",
+          "questions",
+          "disclosure",
+          "help"
+        ],
+        "usage": "<Accordion defaultOpen={[0]} items={[{ title: \"Can I change plans later?\", body: \"Yes, at any time. You pay the difference for the days left.\" }, { title: \"Do you offer refunds?\", body: \"Within 30 days, no questions asked.\", link: { label: \"Refund policy\", href: \"/refunds\" } }]} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/accordion/"
+      }
+    },
+    {
+      "name": "tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "description": "Tabs over a ruled line. The heavy bar stretches to the tab you choose, front end first, and the new panel is wiped in from that side. Scrolls on its own when the tabs don't fit.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/tabs.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/tabs.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Tabs\n  rows={10}\n  items={[\n    { label: \"Overview\", content: \"A desk lamp with one arm and no visible screws.\" },\n    { label: \"Sizes\", content: \"Height  42 cm\\nArm     38 cm\\nWeight  1.9 kg\" },\n    { label: \"Delivery\", content: \"Two to four working days.\\nFree over $50.\" },\n  ]}\n/>\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "tabs",
+        "category": "Interface",
+        "tags": [
+          "navigation",
+          "sections",
+          "panels",
+          "switch"
+        ],
+        "usage": "<Tabs\n  rows={10}\n  items={[\n    { label: \"Overview\", content: \"A desk lamp with one arm and no visible screws.\" },\n    { label: \"Sizes\", content: \"Height  42 cm\\nArm     38 cm\\nWeight  1.9 kg\" },\n    { label: \"Delivery\", content: \"Two to four working days.\\nFree over $50.\" },\n  ]}\n/>",
+        "page": "https://asciiui.site/components/tabs/"
+      }
+    },
+    {
+      "name": "modal-dialog",
+      "type": "registry:component",
+      "title": "Modal dialog",
+      "description": "A real modal dialog that opens as a line, widens, then parts into a box with a shaded edge. Keeps the focus inside, closes on Escape, and takes a drawn sign, a danger state and your own content.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/modal-dialog.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/modal-dialog.tsx"
+        }
+      ],
+      "docs": "Use it like this: <ModalDialog open inline sign=\"warn\" danger title=\"Delete this project?\" body=\"Its 12 pages and all their history go with it. This can't be undone.\" confirm=\"Delete\" cancel=\"Keep it\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "modal-dialog",
+        "category": "Interface",
+        "tags": [
+          "confirm",
+          "alert",
+          "popup",
+          "overlay"
+        ],
+        "usage": "<ModalDialog open inline sign=\"warn\" danger title=\"Delete this project?\" body=\"Its 12 pages and all their history go with it. This can't be undone.\" confirm=\"Delete\" cancel=\"Keep it\" />",
+        "page": "https://asciiui.site/components/modal-dialog/"
+      }
+    },
+    {
+      "name": "audio-player",
+      "type": "registry:component",
+      "title": "Audio player",
+      "description": "A player for one sound: a big play key, its own wave to press on with a reflection under it, time, speed and mute. The wave is worked out from the file in the browser, or from numbers you give.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/audio-player.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/audio-player.tsx"
+        }
+      ],
+      "docs": "Use it like this: <AudioPlayer src=\"https://asciiui.site/media/slow-bells.m4a\" title=\"Slow bells\" note=\"A sample tune by AsciiUI\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "audio-player",
+        "category": "Interface",
+        "tags": [
+          "music",
+          "podcast",
+          "waveform",
+          "sound"
+        ],
+        "usage": "<AudioPlayer src=\"https://asciiui.site/media/slow-bells.m4a\" title=\"Slow bells\" note=\"A sample tune by AsciiUI\" />",
+        "page": "https://asciiui.site/components/audio-player/"
+      }
+    },
+    {
+      "name": "code-input",
+      "type": "registry:component",
+      "title": "Code input",
+      "description": "A one-time code field: each digit scans into its own box in large type, a light runs while it checks, then green or a shake. One real input underneath, so paste and autofill work.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/code-input.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/code-input.tsx"
+        }
+      ],
+      "docs": "Use it like this: <CodeInput length={6} label=\"Enter the code we sent you\" onComplete={(code) => console.log(code)} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "code-input",
+        "category": "Form controls",
+        "tags": [
+          "otp",
+          "verification",
+          "login",
+          "form"
+        ],
+        "usage": "<CodeInput length={6} label=\"Enter the code we sent you\" onComplete={(code) => console.log(code)} />",
+        "page": "https://asciiui.site/components/code-input/"
+      }
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:component",
+      "title": "Date picker",
+      "description": "A month to pick days from, with one line drawn round the whole stretch, stepping from week to week and following the pointer. Full keyboard control, marked days and limits.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/date-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/date-picker.tsx"
+        }
+      ],
+      "docs": "Use it like this: <DatePicker defaultValue={{ from: \"2026-12-16\", to: \"2026-12-23\" }} marks={{ \"2026-12-18\": \"Team dinner\" }} onChange={(range) => console.log(range)} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "date-picker",
+        "category": "Form controls",
+        "tags": [
+          "calendar",
+          "date range",
+          "booking",
+          "form"
+        ],
+        "usage": "<DatePicker defaultValue={{ from: \"2026-12-16\", to: \"2026-12-23\" }} marks={{ \"2026-12-18\": \"Team dinner\" }} onChange={(range) => console.log(range)} /> {/* sample data */}",
+        "page": "https://asciiui.site/components/date-picker/"
+      }
+    },
+    {
+      "name": "drop-zone",
+      "type": "registry:component",
+      "title": "Drop zone",
+      "description": "A place to drop files, or press to choose them: dashes march round it, an arrow falls into a tray, and each file gets its own progress bar. Checks type and size for you.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/drop-zone.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/drop-zone.tsx"
+        }
+      ],
+      "docs": "Use it like this: <DropZone accept=\"image/*,.pdf\" maxSize={10000000} onFiles={(files) => console.log(files)} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "drop-zone",
+        "category": "Form controls",
+        "tags": [
+          "upload",
+          "files",
+          "drag and drop",
+          "form"
+        ],
+        "usage": "<DropZone accept=\"image/*,.pdf\" maxSize={10000000} onFiles={(files) => console.log(files)} />",
+        "page": "https://asciiui.site/components/drop-zone/"
+      }
+    },
+    {
+      "name": "text-field",
+      "type": "registry:component",
+      "title": "Text field",
+      "description": "A field whose label climbs into the border as you start, with a heavy line that runs round the frame. Takes errors, a counter, a fixed prefix, several lines, or a password with its strength in the border.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/text-field.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/text-field.tsx"
+        }
+      ],
+      "docs": "Use it like this: <TextField label=\"Work email\" type=\"email\" name=\"email\" placeholder=\"you@example.com\" hint=\"We only use it to sign you in\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "text-field",
+        "category": "Form controls",
+        "tags": [
+          "input",
+          "form",
+          "password",
+          "validation"
+        ],
+        "usage": "<TextField label=\"Work email\" type=\"email\" name=\"email\" placeholder=\"you@example.com\" hint=\"We only use it to sign you in\" />",
+        "page": "https://asciiui.site/components/text-field/"
+      }
+    },
+    {
+      "name": "select-menu",
+      "type": "registry:component",
+      "title": "Select menu",
+      "description": "A select whose list folds out of its own bottom border, row by row, with groups, notes on the right and a chosen mark. Arrow keys, typing a name and Escape work as in a real one.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/select-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/select-menu.tsx"
+        }
+      ],
+      "docs": "Use it like this: <SelectMenu\n  label=\"Region\"\n  name=\"region\"\n  defaultValue=\"fra\"\n  options={[\n    { value: \"fra\", label: \"Frankfurt\", hint: \"18 ms\", group: \"Europe\" },\n    { value: \"lon\", label: \"London\", hint: \"24 ms\", group: \"Europe\" },\n    { value: \"sin\", label: \"Singapore\", hint: \"162 ms\", group: \"Asia\" },\n    { value: \"tyo\", label: \"Tokyo\", hint: \"210 ms\", group: \"Asia\" },\n  ]}\n/>\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "select-menu",
+        "category": "Form controls",
+        "tags": [
+          "dropdown",
+          "picker",
+          "combobox",
+          "form"
+        ],
+        "usage": "<SelectMenu\n  label=\"Region\"\n  name=\"region\"\n  defaultValue=\"fra\"\n  options={[\n    { value: \"fra\", label: \"Frankfurt\", hint: \"18 ms\", group: \"Europe\" },\n    { value: \"lon\", label: \"London\", hint: \"24 ms\", group: \"Europe\" },\n    { value: \"sin\", label: \"Singapore\", hint: \"162 ms\", group: \"Asia\" },\n    { value: \"tyo\", label: \"Tokyo\", hint: \"210 ms\", group: \"Asia\" },\n  ]}\n/>",
+        "page": "https://asciiui.site/components/select-menu/"
+      }
+    },
+    {
+      "name": "range-slider",
+      "type": "registry:component",
+      "title": "Range slider",
+      "description": "A slider with one or two real handles to grab, and the spread of what you are choosing from drawn as bars over the track. The bars inside your range light up as you drag.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/range-slider.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/range-slider.tsx"
+        }
+      ],
+      "docs": "Use it like this: <RangeSlider label=\"Price per night\" prefix=\"$\" min={0} max={400} step={10} defaultValue={[90, 240]} counts={[2, 5, 11, 18, 26, 31, 28, 22, 17, 12, 8, 6, 4, 3, 1, 1]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "range-slider",
+        "category": "Form controls",
+        "tags": [
+          "price",
+          "filter",
+          "histogram",
+          "form"
+        ],
+        "usage": "<RangeSlider label=\"Price per night\" prefix=\"$\" min={0} max={400} step={10} defaultValue={[90, 240]} counts={[2, 5, 11, 18, 26, 31, 28, 22, 17, 12, 8, 6, 4, 3, 1, 1]} />",
+        "page": "https://asciiui.site/components/range-slider/"
+      }
+    },
+    {
+      "name": "toggle-switch",
+      "type": "registry:component",
+      "title": "Toggle switch",
+      "description": "A switch with a solid ball that squashes as you press and lands softly, and a track that fills behind it with slow, rippling shade. Two sizes, a saving state, and the words beside it.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/toggle-switch.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/toggle-switch.tsx"
+        }
+      ],
+      "docs": "Use it like this: <ToggleSwitch label=\"Weekly summary\" note=\"Every Monday, by email\" name=\"summary\" defaultChecked />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "toggle-switch",
+        "category": "Form controls",
+        "tags": [
+          "switch",
+          "setting",
+          "checkbox",
+          "form"
+        ],
+        "usage": "<ToggleSwitch label=\"Weekly summary\" note=\"Every Monday, by email\" name=\"summary\" defaultChecked />",
+        "page": "https://asciiui.site/components/toggle-switch/"
       }
     },
     {
