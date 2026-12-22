@@ -3,6 +3,28 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-22 — Ten more, for forms, waiting and the places people visit
+
+- Beside a form: **Night owl** follows the typing and covers its eyes at the password. **Castle strength** builds a castle as a
+  password gets stronger. **Bank card** fills in as a card is typed and turns over for the code. **Paper plane** folds the
+  message once it is sent, and flies off when it arrives.
+- When something takes a while: **Waiting line** shows your visitor's place in a queue. **Service rack** is a status page with a
+  robot that goes to the service in trouble.
+- For a page about something real: **Little town** drops a pin on your door, with your address and a directions link. **Record
+  player** plays your track, with the needle where the music has got to. **Window seat** is the view from the plane, at the hour
+  of the trip. **Balance scale** weighs two numbers against each other.
+
+## 2026-12-22 — Ten animations that do a job
+
+- Run by your own data: **Weather scene** has the weather, hour and temperature you give it. **Open sign** reads your opening
+  hours and turns over at the minute you open or close. **Parcel run** drives an order to the door. **Goal flask** fills to your
+  number, by volume. **Summit trail** puts your steps on a mountain path, with a climber at the one you are on.
+- For a moment in your app: **Status coin** spins while you wait, then lands on a tick or a cross. **Voice orb** shows an
+  assistant listening, thinking and speaking. **Vault door** opens when someone signs in.
+- For the top of a page: **Autumn leaves**, a great tree that also comes in spring blossom and summer green, with a safe area
+  for your headline.
+- For 404s and coming soon pages: **Crane stack**, a one-button building game for keyboard, mouse or touch.
+
 ## 2026-12-21 — Every prop on the page, and old addresses that redirect
 
 - Every component and animation page now lists its props: what each one does, its type and its default, read from the source file.

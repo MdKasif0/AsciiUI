@@ -7,6 +7,11 @@ import { Logo } from "@/components/Logo";
 import { useClip } from "../use-clip";
 import type { PresetName, StyleName } from "@/animations/runtime/ascii-stage";
 
+/** Pieces whose own words sit low in the frame, where the social card puts its name: the card hides them. */
+const WORDS_BELOW = new Set(["parcel-run", "open-sign", "goal-flask", "voice-orb", "status-coin", "vault-door", "balance-scale", "paper-plane", "record-player", "little-town", "window-seat", "service-rack", "waiting-line"]);
+/** Bright or busy at the bottom left: the card lays a shade there, so the name reads. */
+const SHADED = new Set(["paper-plane", "record-player", "window-seat", "service-rack"]);
+
 /**
  * ?p=<slug>&s=<style>: the piece as its card shows it, paused at its posterT, at poster size (1200 wide, or
  *   960 × 1200 for a 4 / 5 piece), with the stage's own button hidden.
@@ -35,11 +40,12 @@ export function Poster() {
     return (
       <div data-poster style={{ width: 1200, height: 630, background: "#000", position: "relative", overflow: "hidden", fontFamily: "var(--font-ui)" }}>
         {/* No pause button, and no clock or caption where the name goes. */}
-        <style>{"[data-poster] button, [data-poster] div:has(> [data-clock]) { display: none !important; }"}</style>
+        <style>{`[data-poster] button, [data-poster] div:has(> [data-clock])${WORDS_BELOW.has(piece.meta.slug) ? ", [data-piece] :is(p, ol, span, [role=progressbar])" : ""}, nextjs-portal { display: none !important; }`}</style>
         {/* The piece alone: a demo headline inside it would fight the name. Text effects needs its own text style. */}
-        <div style={{ position: "absolute", inset: 0, display: dom ? "grid" : undefined, alignContent: "center" }}>
+        <div data-piece style={{ position: "absolute", inset: 0, display: dom ? "grid" : undefined, alignContent: "center" }}>
           <Piece {...piece.defaults} {...(dom ? piece.preview : {})} {...(q.live ? {} : { paused: true, seek: piece.meta.posterT })} className={dom ? undefined : "h-full w-full"} />
         </div>
+        {SHADED.has(piece.meta.slug) && <div style={{ position: "absolute", inset: 0, background: "radial-gradient(75% 55% at 10% 100%, rgb(0 0 0 / .92) 35%, transparent)" }} />}
         <div style={{ position: "absolute", left: 48, bottom: 40, color: "#E8E5DE", textShadow: "0 0 12px #000, 0 0 4px #000" }}>
           <div style={{ fontSize: 44, lineHeight: 1.05, fontWeight: 500, letterSpacing: "-0.02em" }}>{piece.meta.name}</div>
           <div style={{ fontSize: 22, marginTop: 10, color: "#B9B5AC" }}>{piece.meta.use} · AsciiUI</div>
