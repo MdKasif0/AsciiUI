@@ -30,9 +30,12 @@ export const CHILDREN: Record<string, string> = {
   "aurora-ribbon": "{/* your headline, text and buttons */}",
   "horizon-grid": "{/* your headline, text and buttons */}",
   "terrain-wave": "{/* your headline, text and buttons */}",
+  "paper-plane": '<a href="/">Back to home</a>',
   "web-weaver": '<a href="/new">New project</a>',
   "yarn-cat": '<a href="/">Back to home</a>',
   "signal-lost": '<a href="/">Back to home</a>',
+  "status-coin": '<a href="/orders">See your order</a>',
+  "vault-door": '<a href="/login">Sign in</a>',
 };
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);

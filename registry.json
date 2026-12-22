@@ -5975,6 +5975,876 @@
         "page": "https://asciiui.site/animations/jelly-raid/",
         "poster": "https://asciiui.site/posters/jelly-raid.webp"
       }
+    },
+    {
+      "name": "autumn-leaves",
+      "type": "registry:component",
+      "title": "Autumn leaves",
+      "description": "A great tree over a bench in low sun, its leaves tumbling across your page and stepping out of the pointer's way. One prop, season, turns it from autumn maple to spring blossom to summer green, so the same hero can follow the year. For seasonal sales, blogs, cafés, travel, events and newsletters.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/autumn-leaves.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/autumn-leaves.tsx"
+        }
+      ],
+      "docs": "Import AutumnLeaves from your components folder (ascii/pieces/autumn-leaves) and place <AutumnLeaves />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "autumn-leaves",
+        "job": "Hero backgrounds",
+        "use": "A great tree that dresses your hero for the season",
+        "tags": [
+          "autumn",
+          "fall",
+          "leaves",
+          "maple",
+          "tree",
+          "blossom",
+          "spring",
+          "summer",
+          "season",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "AutumnLeaves",
+        "page": "https://asciiui.site/animations/autumn-leaves/",
+        "poster": "https://asciiui.site/posters/autumn-leaves.webp"
+      }
+    },
+    {
+      "name": "weather-scene",
+      "type": "registry:component",
+      "title": "Weather scene",
+      "description": "Pass a condition, an hour and a temperature, and a house by a lake has that weather: sun, cloud, rain, thunder, snow or fog, by day or night. The sun and moon follow the hour, the windows light up at dusk, and one kind of weather rolls into the next when your data changes. Without a condition it plays all six. For weather widgets, travel pages, hotels, events and dashboards.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/weather-scene.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/weather-scene.tsx"
+        }
+      ],
+      "docs": "Import WeatherScene from your components folder (ascii/pieces/weather-scene) and place <WeatherScene />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "weather-scene",
+        "job": "Brand and content",
+        "use": "A little lake house that has the weather you give it",
+        "tags": [
+          "weather",
+          "forecast",
+          "rain",
+          "snow",
+          "sun",
+          "fog",
+          "storm",
+          "travel",
+          "widget",
+          "temperature"
+        ],
+        "aspect": "16 / 9",
+        "component": "WeatherScene",
+        "page": "https://asciiui.site/animations/weather-scene/",
+        "poster": "https://asciiui.site/posters/weather-scene.webp"
+      }
+    },
+    {
+      "name": "summit-trail",
+      "type": "registry:component",
+      "title": "Summit trail",
+      "description": "Your steps as flags on a path that winds up a snowy peak at dawn. The part behind you is lit, a climber with a lamp stands at the step you are on and walks when it changes, and the last flag goes up at the top. The steps are a real list. For onboarding checklists, product roadmaps, courses, launch plans and company stories.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/summit-trail.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/summit-trail.tsx"
+        }
+      ],
+      "docs": "Import SummitTrail from your components folder (ascii/pieces/summit-trail) and place <SummitTrail />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "summit-trail",
+        "job": "Brand and content",
+        "use": "Your steps as a trail up a mountain, with you on it",
+        "tags": [
+          "onboarding",
+          "steps",
+          "roadmap",
+          "progress",
+          "milestones",
+          "mountain",
+          "journey",
+          "course",
+          "timeline"
+        ],
+        "aspect": "16 / 9",
+        "component": "SummitTrail",
+        "page": "https://asciiui.site/animations/summit-trail/",
+        "poster": "https://asciiui.site/posters/summit-trail.webp"
+      }
+    },
+    {
+      "name": "open-sign",
+      "type": "registry:component",
+      "title": "Open sign",
+      "description": "A wooden sign on a shop door that says whether you are open right now. Set state to \"hours\", give it your opening hours and time zone, and it works out the rest: it turns over at the minute you open or close, the lights inside follow, and the line below says when that changes next. For restaurants, shops, clinics, salons and support desks.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/open-sign.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/open-sign.tsx"
+        }
+      ],
+      "docs": "Import OpenSign from your components folder (ascii/pieces/open-sign) and place <OpenSign />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "open-sign",
+        "job": "Brand and content",
+        "use": "A shop door sign that turns over at your opening hours",
+        "tags": [
+          "open",
+          "closed",
+          "hours",
+          "shop",
+          "restaurant",
+          "store",
+          "sign",
+          "business",
+          "support",
+          "local"
+        ],
+        "aspect": "16 / 9",
+        "component": "OpenSign",
+        "page": "https://asciiui.site/animations/open-sign/",
+        "poster": "https://asciiui.site/posters/open-sign.webp"
+      }
+    },
+    {
+      "name": "parcel-run",
+      "type": "registry:component",
+      "title": "Parcel run",
+      "description": "A little van with a parcel on its roof drives through town and out to the hills while an order is on its way, and pulls up at a lit front door when it arrives. Pass progress from 0 to 1 and your own stops: they sit on a road below as a real list, with the van's place marked. For order tracking, checkout pages, food delivery, moving and couriers.",
+      "categories": [
+        "animation",
+        "transitions-and-loaders"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/parcel-run.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/parcel-run.tsx"
+        }
+      ],
+      "docs": "Import ParcelRun from your components folder (ascii/pieces/parcel-run) and place <ParcelRun />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "parcel-run",
+        "job": "Transitions and loaders",
+        "use": "A delivery van that shows where the order has got to",
+        "tags": [
+          "delivery",
+          "order",
+          "tracking",
+          "shipping",
+          "progress",
+          "van",
+          "parcel",
+          "checkout",
+          "food",
+          "loader"
+        ],
+        "aspect": "16 / 9",
+        "component": "ParcelRun",
+        "page": "https://asciiui.site/animations/parcel-run/",
+        "poster": "https://asciiui.site/posters/parcel-run.webp"
+      }
+    },
+    {
+      "name": "goal-flask",
+      "type": "registry:component",
+      "title": "Goal flask",
+      "description": "A laboratory flask filled with glowing liquid to your value out of your goal, measured by volume, so half full is half way. It pours in when it first shows, sloshes when the number changes or the pointer passes, and fizzes over when you reach the goal. For fundraisers, storage and usage limits, credits left, loyalty points and team targets.",
+      "categories": [
+        "animation",
+        "transitions-and-loaders"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/goal-flask.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/goal-flask.tsx"
+        }
+      ],
+      "docs": "Import GoalFlask from your components folder (ascii/pieces/goal-flask) and place <GoalFlask />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "goal-flask",
+        "job": "Transitions and loaders",
+        "use": "A glass flask that fills to show how close you are",
+        "tags": [
+          "goal",
+          "progress",
+          "fundraiser",
+          "quota",
+          "usage",
+          "storage",
+          "credits",
+          "liquid",
+          "flask",
+          "level"
+        ],
+        "aspect": "16 / 9",
+        "component": "GoalFlask",
+        "page": "https://asciiui.site/animations/goal-flask/",
+        "poster": "https://asciiui.site/posters/goal-flask.webp"
+      }
+    },
+    {
+      "name": "voice-orb",
+      "type": "registry:component",
+      "title": "Voice orb",
+      "description": "A living sphere that shows what a voice assistant is doing. Rings run in while it listens, the inside swirls while it thinks, and the surface leaps and rings run out while it speaks. Pass state, and level from 0 to 1 for the real loudness of a microphone or voice; without a state it plays a demo. For AI assistants, voice agents, calls and dictation.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/voice-orb.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/voice-orb.tsx"
+        }
+      ],
+      "docs": "Import VoiceOrb from your components folder (ascii/pieces/voice-orb) and place <VoiceOrb />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "voice-orb",
+        "job": "Interaction and states",
+        "use": "The face of a voice assistant: listening, thinking, speaking",
+        "tags": [
+          "voice",
+          "assistant",
+          "ai",
+          "listening",
+          "thinking",
+          "speaking",
+          "microphone",
+          "orb",
+          "agent",
+          "call"
+        ],
+        "aspect": "16 / 9",
+        "component": "VoiceOrb",
+        "page": "https://asciiui.site/animations/voice-orb/",
+        "poster": "https://asciiui.site/posters/voice-orb.webp"
+      }
+    },
+    {
+      "name": "status-coin",
+      "type": "registry:component",
+      "title": "Status coin",
+      "description": "A steel coin spins while a request is out, then lands face up: a green tick with a burst, or a red cross with a shake. One prop, state, takes it from loading to success or error (without it, a demo plays), and the words change with it and are read to screen readers. For payments, sign-ups, contact forms, uploads and deploys.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/status-coin.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/status-coin.tsx"
+        }
+      ],
+      "docs": "Import StatusCoin from your components folder (ascii/pieces/status-coin) and place <StatusCoin />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "status-coin",
+        "job": "Interaction and states",
+        "use": "A coin that spins while you wait, then lands on yes or no",
+        "tags": [
+          "success",
+          "error",
+          "loading",
+          "payment",
+          "checkout",
+          "form",
+          "check mark",
+          "result",
+          "coin"
+        ],
+        "aspect": "16 / 9",
+        "component": "StatusCoin",
+        "page": "https://asciiui.site/animations/status-coin/",
+        "poster": "https://asciiui.site/posters/status-coin.webp"
+      }
+    },
+    {
+      "name": "vault-door",
+      "type": "registry:component",
+      "title": "Vault door",
+      "description": "A round steel vault door. While locked, its lamp glows red and the wheel gives a little and holds. Set state to \"open\" and the wheel spins, the bolts draw back and the door swings open on a room of gold light. Your title, message and button sit under it; without a state it plays a demo. For sign-in, members' areas, paywalls, plan limits and security pages.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/vault-door.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/vault-door.tsx"
+        }
+      ],
+      "docs": "Import VaultDoor from your components folder (ascii/pieces/vault-door) and place <VaultDoor />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "vault-door",
+        "job": "Interaction and states",
+        "use": "A bank vault that opens when your visitor gets in",
+        "tags": [
+          "lock",
+          "locked",
+          "unlock",
+          "security",
+          "login",
+          "sign in",
+          "paywall",
+          "members",
+          "vault",
+          "safe"
+        ],
+        "aspect": "16 / 9",
+        "component": "VaultDoor",
+        "page": "https://asciiui.site/animations/vault-door/",
+        "poster": "https://asciiui.site/posters/vault-door.webp"
+      }
+    },
+    {
+      "name": "crane-stack",
+      "type": "registry:component",
+      "title": "Crane stack",
+      "description": "A crane swings a floor over your tower. Drop it with a tap, a click or the space bar: what hangs over the edge breaks off, a perfect drop keeps its width, and the city falls away below. It builds by itself until someone presses Play. Reports the score to your page. For 404s, coming soon and maintenance pages, queues and launches.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/crane-stack.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/crane-stack.tsx"
+        }
+      ],
+      "docs": "Import CraneStack from your components folder (ascii/pieces/crane-stack) and place <CraneStack />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "crane-stack",
+        "job": "Interaction and states",
+        "use": "A one-button game: stack the floors, build the tower",
+        "tags": [
+          "game",
+          "stack",
+          "blocks",
+          "tower",
+          "crane",
+          "building",
+          "404",
+          "coming soon",
+          "maintenance",
+          "interactive"
+        ],
+        "aspect": "16 / 9",
+        "component": "CraneStack",
+        "page": "https://asciiui.site/animations/crane-stack/",
+        "poster": "https://asciiui.site/posters/crane-stack.webp"
+      }
+    },
+    {
+      "name": "night-owl",
+      "type": "registry:component",
+      "title": "Night owl",
+      "description": "An owl on a branch keeps your visitor company through a form. Its eyes follow the caret as they type, its wings go up over them at the password field, one lifts to peek when the password is shown, and it beams or droops at the result. Two props drive it, state and look; without a state it plays them all. For sign-in, sign-up, checkout and contact forms.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/night-owl.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/night-owl.tsx"
+        }
+      ],
+      "docs": "Import NightOwl from your components folder (ascii/pieces/night-owl) and place <NightOwl />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "night-owl",
+        "job": "Interaction and states",
+        "use": "An owl that watches your form and looks away from the password",
+        "tags": [
+          "login",
+          "sign in",
+          "form",
+          "password",
+          "mascot",
+          "owl",
+          "character",
+          "focus",
+          "validation"
+        ],
+        "aspect": "16 / 9",
+        "component": "NightOwl",
+        "page": "https://asciiui.site/animations/night-owl/",
+        "poster": "https://asciiui.site/posters/night-owl.webp"
+      }
+    },
+    {
+      "name": "bank-card",
+      "type": "registry:component",
+      "title": "Bank card",
+      "description": "A payment card in space, engraved like a banknote, with a gold chip and a foil mark that catches the light as it turns. Pass what your visitor types and it appears on the card; set side to \"back\" when they reach the security code and it flips over. It leans towards the pointer. The words are real text, and the card only draws them: nothing is stored or sent. For checkouts, wallets, fintech and card programmes.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/bank-card.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/bank-card.tsx"
+        }
+      ],
+      "docs": "Import BankCard from your components folder (ascii/pieces/bank-card) and place <BankCard />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "bank-card",
+        "job": "Interaction and states",
+        "use": "A payment card that fills in as they type and flips for the code",
+        "tags": [
+          "checkout",
+          "payment",
+          "credit card",
+          "fintech",
+          "wallet",
+          "bank",
+          "form",
+          "flip",
+          "3D"
+        ],
+        "aspect": "16 / 9",
+        "component": "BankCard",
+        "page": "https://asciiui.site/animations/bank-card/",
+        "poster": "https://asciiui.site/posters/bank-card.webp"
+      }
+    },
+    {
+      "name": "castle-strength",
+      "type": "registry:component",
+      "title": "Castle strength",
+      "description": "A tent on a hill becomes a wooden fort, then stone walls, then a castle with towers, flags and lit windows as your score goes from 0 to 1. Each part rises out of the ground with a puff of dust, and sinks again if the score drops, so the picture says how safe it is before anyone reads a word. The level is a real meter for screen readers. For password fields, security checks, account set-up and profile completeness.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/castle-strength.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/castle-strength.tsx"
+        }
+      ],
+      "docs": "Import CastleStrength from your components folder (ascii/pieces/castle-strength) and place <CastleStrength />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "castle-strength",
+        "job": "Interaction and states",
+        "use": "A camp that grows into a castle as the password gets stronger",
+        "tags": [
+          "password",
+          "strength",
+          "security",
+          "meter",
+          "sign up",
+          "score",
+          "profile",
+          "castle",
+          "progress"
+        ],
+        "aspect": "16 / 9",
+        "component": "CastleStrength",
+        "page": "https://asciiui.site/animations/castle-strength/",
+        "poster": "https://asciiui.site/posters/castle-strength.webp"
+      }
+    },
+    {
+      "name": "paper-plane",
+      "type": "registry:component",
+      "title": "Paper plane",
+      "description": "A written sheet hangs in the morning sky. When the message is sending it folds itself, corner by corner, into a paper plane and circles while it waits; once sent it banks and flies off into the clouds, leaving its trail. If something goes wrong it comes back and unfolds, so nothing they wrote feels lost. One prop, state, runs it, and the words change with it. For contact forms, newsletters, invites and feedback.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/paper-plane.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/paper-plane.tsx"
+        }
+      ],
+      "docs": "Import PaperPlane from your components folder (ascii/pieces/paper-plane) and place <PaperPlane />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "paper-plane",
+        "job": "Interaction and states",
+        "use": "Your visitor's message, folded into a plane and flown away",
+        "tags": [
+          "contact form",
+          "newsletter",
+          "send",
+          "sent",
+          "message",
+          "email",
+          "invite",
+          "paper plane",
+          "origami",
+          "success"
+        ],
+        "aspect": "16 / 9",
+        "component": "PaperPlane",
+        "page": "https://asciiui.site/animations/paper-plane/",
+        "poster": "https://asciiui.site/posters/paper-plane.webp"
+      }
+    },
+    {
+      "name": "balance-scale",
+      "type": "registry:component",
+      "title": "Balance scale",
+      "description": "Two numbers on a brass balance. Marbles drop into each pan in proportion, the beam swings, overshoots and settles, and the heavier side hangs lower, so a comparison is clear before it is read. Change a value and it swings again. The labels are real text and move with the pans. For live polls, before and after, plan comparisons, for and against, and match-ups.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/balance-scale.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/balance-scale.tsx"
+        }
+      ],
+      "docs": "Import BalanceScale from your components folder (ascii/pieces/balance-scale) and place <BalanceScale />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "balance-scale",
+        "job": "Brand and content",
+        "use": "A brass scale that weighs one number against another",
+        "tags": [
+          "compare",
+          "comparison",
+          "poll",
+          "vote",
+          "versus",
+          "balance",
+          "scale",
+          "before after",
+          "data"
+        ],
+        "aspect": "16 / 9",
+        "component": "BalanceScale",
+        "page": "https://asciiui.site/animations/balance-scale/",
+        "poster": "https://asciiui.site/posters/balance-scale.webp"
+      }
+    },
+    {
+      "name": "record-player",
+      "type": "registry:component",
+      "title": "Record player",
+      "description": "A record turns on a walnut deck, light sliding over its grooves, and the arm sits where the track has got to. Give it an audio file and it plays it: the button starts and stops the platter, the arm lifts and swings in, and the needle follows the music. Or drive it from your own player with playing and progress. For artists, podcasts, releases, radio, cafés and event pages.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/record-player.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/record-player.tsx"
+        }
+      ],
+      "docs": "Import RecordPlayer from your components folder (ascii/pieces/record-player) and place <RecordPlayer />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "record-player",
+        "job": "Brand and content",
+        "use": "A turntable that plays your track, with the needle at the real place",
+        "tags": [
+          "music",
+          "audio",
+          "vinyl",
+          "record",
+          "turntable",
+          "podcast",
+          "player",
+          "album",
+          "track"
+        ],
+        "aspect": "16 / 9",
+        "component": "RecordPlayer",
+        "page": "https://asciiui.site/animations/record-player/",
+        "poster": "https://asciiui.site/posters/record-player.webp"
+      }
+    },
+    {
+      "name": "little-town",
+      "type": "registry:component",
+      "title": "Little town",
+      "description": "A tiny town at dusk, seen from above like a model: tiled roofs, a river, trees, lamps coming on and cars on their rounds, with a pin dropped on your place. Your name, address and a directions link sit in one corner as real text. Change the seed and it's a different town. It's a picture, not a map of real streets, so it needs no map service, key or tracking. For contact pages, shops, restaurants, offices, venues and events.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/little-town.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/little-town.tsx"
+        }
+      ],
+      "docs": "Import LittleTown from your components folder (ascii/pieces/little-town) and place <LittleTown />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "little-town",
+        "job": "Brand and content",
+        "use": "A model town with a pin on your door",
+        "tags": [
+          "contact",
+          "location",
+          "address",
+          "find us",
+          "map",
+          "pin",
+          "store",
+          "directions",
+          "isometric",
+          "city"
+        ],
+        "aspect": "16 / 9",
+        "component": "LittleTown",
+        "page": "https://asciiui.site/animations/little-town/",
+        "poster": "https://asciiui.site/posters/little-town.webp"
+      }
+    },
+    {
+      "name": "window-seat",
+      "type": "registry:component",
+      "title": "Window seat",
+      "description": "The blind goes up on a wing over a sea of cloud. Set the hour and the light follows: pink dawn, high blue noon, a gold evening, or stars above with towns glowing through the gaps. Your destination and one line sit under the window, with a thin route line that fills as the flight goes on. For booking confirmations, trip pages, airlines, agencies and travel newsletters.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/window-seat.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/window-seat.tsx"
+        }
+      ],
+      "docs": "Import WindowSeat from your components folder (ascii/pieces/window-seat) and place <WindowSeat />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "window-seat",
+        "job": "Brand and content",
+        "use": "The view from a plane window, at the hour of your trip",
+        "tags": [
+          "travel",
+          "flight",
+          "plane",
+          "airline",
+          "booking",
+          "trip",
+          "clouds",
+          "window",
+          "destination"
+        ],
+        "aspect": "16 / 9",
+        "component": "WindowSeat",
+        "page": "https://asciiui.site/animations/window-seat/",
+        "poster": "https://asciiui.site/posters/window-seat.webp"
+      }
+    },
+    {
+      "name": "service-rack",
+      "type": "registry:component",
+      "title": "Service rack",
+      "description": "Each of your services is a unit in a rack, its lights busy while it is well, amber when it is slow, dark and blinking when it is down. A small robot rides a rail beside them and goes straight to the one in trouble, sparks flying until you say it is fixed. The names and states are a real list, and the headline sums them up. For status pages, dashboards, incident pages and maintenance notices.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/service-rack.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/service-rack.tsx"
+        }
+      ],
+      "docs": "Import ServiceRack from your components folder (ascii/pieces/service-rack) and place <ServiceRack />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "service-rack",
+        "job": "Interaction and states",
+        "use": "Your services as a server rack, with a robot on the one that's down",
+        "tags": [
+          "status",
+          "uptime",
+          "server",
+          "incident",
+          "monitoring",
+          "maintenance",
+          "robot",
+          "dashboard",
+          "devops"
+        ],
+        "aspect": "16 / 9",
+        "component": "ServiceRack",
+        "page": "https://asciiui.site/animations/service-rack/",
+        "poster": "https://asciiui.site/posters/service-rack.webp"
+      }
+    },
+    {
+      "name": "waiting-line",
+      "type": "registry:component",
+      "title": "Waiting line",
+      "description": "People wait their turn along a rainy street, coats, hats and umbrellas, and one of them, marked in your colour, is your visitor. Pass how many are ahead and the line steps forward each time the number drops, until the door comes into view and it's their turn. The number is real text and is announced as it changes. For waiting rooms, ticket drops, waitlists, support chat and appointments.",
+      "categories": [
+        "animation",
+        "transitions-and-loaders"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/waiting-line.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/waiting-line.tsx"
+        }
+      ],
+      "docs": "Import WaitingLine from your components folder (ascii/pieces/waiting-line) and place <WaitingLine />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "waiting-line",
+        "job": "Transitions and loaders",
+        "use": "A queue at a lit door, with your visitor's place in it",
+        "tags": [
+          "queue",
+          "waitlist",
+          "waiting room",
+          "tickets",
+          "support",
+          "position",
+          "line",
+          "loading",
+          "people"
+        ],
+        "aspect": "16 / 9",
+        "component": "WaitingLine",
+        "page": "https://asciiui.site/animations/waiting-line/",
+        "poster": "https://asciiui.site/posters/waiting-line.webp"
+      }
     }
   ]
 }

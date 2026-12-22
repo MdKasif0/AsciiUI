@@ -85,6 +85,40 @@
         "aurora-ribbon-light.webp"
       ]
     },
+    "autumn-leaves": {
+      "source": "a82f19763b01cc76",
+      "files": [
+        "autumn-leaves.webp",
+        "autumn-leaves-classic.webp",
+        "autumn-leaves-detailed.webp",
+        "autumn-leaves-blocks.webp",
+        "autumn-leaves-braille.webp",
+        "autumn-leaves-dots.webp",
+        "autumn-leaves-dither.webp",
+        "autumn-leaves-tiles.webp",
+        "autumn-leaves-bricks.webp",
+        "autumn-leaves-phosphor.webp",
+        "autumn-leaves-sparse.webp",
+        "autumn-leaves-light.webp"
+      ]
+    },
+    "balance-scale": {
+      "source": "d55345858e6401c2",
+      "files": [
+        "balance-scale.webp",
+        "balance-scale-classic.webp",
+        "balance-scale-detailed.webp",
+        "balance-scale-blocks.webp",
+        "balance-scale-braille.webp",
+        "balance-scale-dots.webp",
+        "balance-scale-dither.webp",
+        "balance-scale-tiles.webp",
+        "balance-scale-bricks.webp",
+        "balance-scale-phosphor.webp",
+        "balance-scale-sparse.webp",
+        "balance-scale-light.webp"
+      ]
+    },
     "balloon-canopy": {
       "source": "f906543bdcaf8340",
       "files": [
@@ -100,6 +134,23 @@
         "balloon-canopy-phosphor.webp",
         "balloon-canopy-sparse.webp",
         "balloon-canopy-light.webp"
+      ]
+    },
+    "bank-card": {
+      "source": "261eda8a7ec302bf",
+      "files": [
+        "bank-card.webp",
+        "bank-card-classic.webp",
+        "bank-card-detailed.webp",
+        "bank-card-blocks.webp",
+        "bank-card-braille.webp",
+        "bank-card-dots.webp",
+        "bank-card-dither.webp",
+        "bank-card-tiles.webp",
+        "bank-card-bricks.webp",
+        "bank-card-phosphor.webp",
+        "bank-card-sparse.webp",
+        "bank-card-light.webp"
       ]
     },
     "bloom-branch": {
@@ -153,6 +204,23 @@
         "campfire-light.webp"
       ]
     },
+    "castle-strength": {
+      "source": "436aba6b4bd54d3c",
+      "files": [
+        "castle-strength.webp",
+        "castle-strength-classic.webp",
+        "castle-strength-detailed.webp",
+        "castle-strength-blocks.webp",
+        "castle-strength-braille.webp",
+        "castle-strength-dots.webp",
+        "castle-strength-dither.webp",
+        "castle-strength-tiles.webp",
+        "castle-strength-bricks.webp",
+        "castle-strength-phosphor.webp",
+        "castle-strength-sparse.webp",
+        "castle-strength-light.webp"
+      ]
+    },
     "circuit-trace": {
       "source": "e69269bc43182d0d",
       "files": [
@@ -185,6 +253,23 @@
         "cloudscape-phosphor.webp",
         "cloudscape-sparse.webp",
         "cloudscape-light.webp"
+      ]
+    },
+    "crane-stack": {
+      "source": "81cea14ebfacb95f",
+      "files": [
+        "crane-stack.webp",
+        "crane-stack-classic.webp",
+        "crane-stack-detailed.webp",
+        "crane-stack-blocks.webp",
+        "crane-stack-braille.webp",
+        "crane-stack-dots.webp",
+        "crane-stack-dither.webp",
+        "crane-stack-tiles.webp",
+        "crane-stack-bricks.webp",
+        "crane-stack-phosphor.webp",
+        "crane-stack-sparse.webp",
+        "crane-stack-light.webp"
       ]
     },
     "deep-whale": {
@@ -355,6 +440,23 @@
         "globe-phosphor.webp",
         "globe-sparse.webp",
         "globe-light.webp"
+      ]
+    },
+    "goal-flask": {
+      "source": "4812a92a53f79f57",
+      "files": [
+        "goal-flask.webp",
+        "goal-flask-classic.webp",
+        "goal-flask-detailed.webp",
+        "goal-flask-blocks.webp",
+        "goal-flask-braille.webp",
+        "goal-flask-dots.webp",
+        "goal-flask-dither.webp",
+        "goal-flask-tiles.webp",
+        "goal-flask-bricks.webp",
+        "goal-flask-phosphor.webp",
+        "goal-flask-sparse.webp",
+        "goal-flask-light.webp"
       ]
     },
     "growing-tree": {
@@ -578,6 +680,23 @@
         "lighthouse-coast-light.webp"
       ]
     },
+    "little-town": {
+      "source": "64175277ced44835",
+      "files": [
+        "little-town.webp",
+        "little-town-classic.webp",
+        "little-town-detailed.webp",
+        "little-town-blocks.webp",
+        "little-town-braille.webp",
+        "little-town-dots.webp",
+        "little-town-dither.webp",
+        "little-town-tiles.webp",
+        "little-town-bricks.webp",
+        "little-town-phosphor.webp",
+        "little-town-sparse.webp",
+        "little-town-light.webp"
+      ]
+    },
     "logo-3d": {
       "source": "8baccaa25b1d48da",
       "files": [
@@ -731,6 +850,40 @@
         "night-city-light.webp"
       ]
     },
+    "night-owl": {
+      "source": "c30aac5987f8cd8a",
+      "files": [
+        "night-owl.webp",
+        "night-owl-classic.webp",
+        "night-owl-detailed.webp",
+        "night-owl-blocks.webp",
+        "night-owl-braille.webp",
+        "night-owl-dots.webp",
+        "night-owl-dither.webp",
+        "night-owl-tiles.webp",
+        "night-owl-bricks.webp",
+        "night-owl-phosphor.webp",
+        "night-owl-sparse.webp",
+        "night-owl-light.webp"
+      ]
+    },
+    "open-sign": {
+      "source": "ce9d3940567e206d",
+      "files": [
+        "open-sign.webp",
+        "open-sign-classic.webp",
+        "open-sign-detailed.webp",
+        "open-sign-blocks.webp",
+        "open-sign-braille.webp",
+        "open-sign-dots.webp",
+        "open-sign-dither.webp",
+        "open-sign-tiles.webp",
+        "open-sign-bricks.webp",
+        "open-sign-phosphor.webp",
+        "open-sign-sparse.webp",
+        "open-sign-light.webp"
+      ]
+    },
     "orbit-loader": {
       "source": "6f391f9a7d131730",
       "files": [
@@ -780,6 +933,40 @@
         "panda-lake-phosphor.webp",
         "panda-lake-sparse.webp",
         "panda-lake-light.webp"
+      ]
+    },
+    "paper-plane": {
+      "source": "5b8b486961c062b8",
+      "files": [
+        "paper-plane.webp",
+        "paper-plane-classic.webp",
+        "paper-plane-detailed.webp",
+        "paper-plane-blocks.webp",
+        "paper-plane-braille.webp",
+        "paper-plane-dots.webp",
+        "paper-plane-dither.webp",
+        "paper-plane-tiles.webp",
+        "paper-plane-bricks.webp",
+        "paper-plane-phosphor.webp",
+        "paper-plane-sparse.webp",
+        "paper-plane-light.webp"
+      ]
+    },
+    "parcel-run": {
+      "source": "4c90789f2c320dc6",
+      "files": [
+        "parcel-run.webp",
+        "parcel-run-classic.webp",
+        "parcel-run-detailed.webp",
+        "parcel-run-blocks.webp",
+        "parcel-run-braille.webp",
+        "parcel-run-dots.webp",
+        "parcel-run-dither.webp",
+        "parcel-run-tiles.webp",
+        "parcel-run-bricks.webp",
+        "parcel-run-phosphor.webp",
+        "parcel-run-sparse.webp",
+        "parcel-run-light.webp"
       ]
     },
     "pendulum-clock": {
@@ -865,6 +1052,23 @@
         "reaction-diffusion-phosphor.webp",
         "reaction-diffusion-sparse.webp",
         "reaction-diffusion-light.webp"
+      ]
+    },
+    "record-player": {
+      "source": "6d6fc16ef09c33e7",
+      "files": [
+        "record-player.webp",
+        "record-player-classic.webp",
+        "record-player-detailed.webp",
+        "record-player-blocks.webp",
+        "record-player-braille.webp",
+        "record-player-dots.webp",
+        "record-player-dither.webp",
+        "record-player-tiles.webp",
+        "record-player-bricks.webp",
+        "record-player-phosphor.webp",
+        "record-player-sparse.webp",
+        "record-player-light.webp"
       ]
     },
     "redwood-trail": {
@@ -967,6 +1171,23 @@
         "scroll-morph-phosphor.webp",
         "scroll-morph-sparse.webp",
         "scroll-morph-light.webp"
+      ]
+    },
+    "service-rack": {
+      "source": "984123f96b7d188b",
+      "files": [
+        "service-rack.webp",
+        "service-rack-classic.webp",
+        "service-rack-detailed.webp",
+        "service-rack-blocks.webp",
+        "service-rack-braille.webp",
+        "service-rack-dots.webp",
+        "service-rack-dither.webp",
+        "service-rack-tiles.webp",
+        "service-rack-bricks.webp",
+        "service-rack-phosphor.webp",
+        "service-rack-sparse.webp",
+        "service-rack-light.webp"
       ]
     },
     "sheep-hill": {
@@ -1088,6 +1309,23 @@
         "starfield-light.webp"
       ]
     },
+    "status-coin": {
+      "source": "13d64b9c93dd6909",
+      "files": [
+        "status-coin.webp",
+        "status-coin-classic.webp",
+        "status-coin-detailed.webp",
+        "status-coin-blocks.webp",
+        "status-coin-braille.webp",
+        "status-coin-dots.webp",
+        "status-coin-dither.webp",
+        "status-coin-tiles.webp",
+        "status-coin-bricks.webp",
+        "status-coin-phosphor.webp",
+        "status-coin-sparse.webp",
+        "status-coin-light.webp"
+      ]
+    },
     "storm-front": {
       "source": "41fac669252da5a2",
       "files": [
@@ -1120,6 +1358,23 @@
         "studio-bike-phosphor.webp",
         "studio-bike-sparse.webp",
         "studio-bike-light.webp"
+      ]
+    },
+    "summit-trail": {
+      "source": "ab05d92341b5511a",
+      "files": [
+        "summit-trail.webp",
+        "summit-trail-classic.webp",
+        "summit-trail-detailed.webp",
+        "summit-trail-blocks.webp",
+        "summit-trail-braille.webp",
+        "summit-trail-dots.webp",
+        "summit-trail-dither.webp",
+        "summit-trail-tiles.webp",
+        "summit-trail-bricks.webp",
+        "summit-trail-phosphor.webp",
+        "summit-trail-sparse.webp",
+        "summit-trail-light.webp"
       ]
     },
     "tentacle-field": {
@@ -1214,6 +1469,74 @@
         "tuna-wave-light.webp"
       ]
     },
+    "vault-door": {
+      "source": "548ce96290e21ea9",
+      "files": [
+        "vault-door.webp",
+        "vault-door-classic.webp",
+        "vault-door-detailed.webp",
+        "vault-door-blocks.webp",
+        "vault-door-braille.webp",
+        "vault-door-dots.webp",
+        "vault-door-dither.webp",
+        "vault-door-tiles.webp",
+        "vault-door-bricks.webp",
+        "vault-door-phosphor.webp",
+        "vault-door-sparse.webp",
+        "vault-door-light.webp"
+      ]
+    },
+    "voice-orb": {
+      "source": "8771ef754f89913a",
+      "files": [
+        "voice-orb.webp",
+        "voice-orb-classic.webp",
+        "voice-orb-detailed.webp",
+        "voice-orb-blocks.webp",
+        "voice-orb-braille.webp",
+        "voice-orb-dots.webp",
+        "voice-orb-dither.webp",
+        "voice-orb-tiles.webp",
+        "voice-orb-bricks.webp",
+        "voice-orb-phosphor.webp",
+        "voice-orb-sparse.webp",
+        "voice-orb-light.webp"
+      ]
+    },
+    "waiting-line": {
+      "source": "fd3e820942221fff",
+      "files": [
+        "waiting-line.webp",
+        "waiting-line-classic.webp",
+        "waiting-line-detailed.webp",
+        "waiting-line-blocks.webp",
+        "waiting-line-braille.webp",
+        "waiting-line-dots.webp",
+        "waiting-line-dither.webp",
+        "waiting-line-tiles.webp",
+        "waiting-line-bricks.webp",
+        "waiting-line-phosphor.webp",
+        "waiting-line-sparse.webp",
+        "waiting-line-light.webp"
+      ]
+    },
+    "weather-scene": {
+      "source": "c877b20620ef5bf2",
+      "files": [
+        "weather-scene.webp",
+        "weather-scene-classic.webp",
+        "weather-scene-detailed.webp",
+        "weather-scene-blocks.webp",
+        "weather-scene-braille.webp",
+        "weather-scene-dots.webp",
+        "weather-scene-dither.webp",
+        "weather-scene-tiles.webp",
+        "weather-scene-bricks.webp",
+        "weather-scene-phosphor.webp",
+        "weather-scene-sparse.webp",
+        "weather-scene-light.webp"
+      ]
+    },
     "web-weaver": {
       "source": "ebae1443fc8517b3",
       "files": [
@@ -1229,6 +1552,23 @@
         "web-weaver-phosphor.webp",
         "web-weaver-sparse.webp",
         "web-weaver-light.webp"
+      ]
+    },
+    "window-seat": {
+      "source": "f7e229c3aa4fbb1f",
+      "files": [
+        "window-seat.webp",
+        "window-seat-classic.webp",
+        "window-seat-detailed.webp",
+        "window-seat-blocks.webp",
+        "window-seat-braille.webp",
+        "window-seat-dots.webp",
+        "window-seat-dither.webp",
+        "window-seat-tiles.webp",
+        "window-seat-bricks.webp",
+        "window-seat-phosphor.webp",
+        "window-seat-sparse.webp",
+        "window-seat-light.webp"
       ]
     },
     "wordmark-assemble": {

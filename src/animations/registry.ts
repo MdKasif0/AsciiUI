@@ -77,6 +77,26 @@ import HeartbeatLine, { defaults as heartbeatLineDefaults, meta as heartbeatLine
 import WebWeaver, { defaults as webWeaverDefaults, meta as webWeaverMeta } from "./pieces/web-weaver";
 import YarnCat, { defaults as yarnCatDefaults, meta as yarnCatMeta } from "./pieces/yarn-cat";
 import JellyRaid, { defaults as jellyRaidDefaults, meta as jellyRaidMeta } from "./pieces/jelly-raid";
+import AutumnLeaves, { defaults as autumnLeavesDefaults, meta as autumnLeavesMeta } from "./pieces/autumn-leaves";
+import WeatherScene, { defaults as weatherSceneDefaults, meta as weatherSceneMeta } from "./pieces/weather-scene";
+import SummitTrail, { defaults as summitTrailDefaults, meta as summitTrailMeta } from "./pieces/summit-trail";
+import OpenSign, { defaults as openSignDefaults, meta as openSignMeta } from "./pieces/open-sign";
+import ParcelRun, { defaults as parcelRunDefaults, meta as parcelRunMeta } from "./pieces/parcel-run";
+import GoalFlask, { defaults as goalFlaskDefaults, meta as goalFlaskMeta } from "./pieces/goal-flask";
+import VoiceOrb, { defaults as voiceOrbDefaults, meta as voiceOrbMeta } from "./pieces/voice-orb";
+import StatusCoin, { defaults as statusCoinDefaults, meta as statusCoinMeta } from "./pieces/status-coin";
+import VaultDoor, { defaults as vaultDoorDefaults, meta as vaultDoorMeta } from "./pieces/vault-door";
+import CraneStack, { defaults as craneStackDefaults, meta as craneStackMeta } from "./pieces/crane-stack";
+import NightOwl, { defaults as nightOwlDefaults, meta as nightOwlMeta } from "./pieces/night-owl";
+import BankCard, { defaults as bankCardDefaults, meta as bankCardMeta } from "./pieces/bank-card";
+import CastleStrength, { defaults as castleStrengthDefaults, meta as castleStrengthMeta } from "./pieces/castle-strength";
+import PaperPlane, { defaults as paperPlaneDefaults, meta as paperPlaneMeta } from "./pieces/paper-plane";
+import BalanceScale, { defaults as balanceScaleDefaults, meta as balanceScaleMeta } from "./pieces/balance-scale";
+import RecordPlayer, { defaults as recordPlayerDefaults, meta as recordPlayerMeta } from "./pieces/record-player";
+import LittleTown, { defaults as littleTownDefaults, meta as littleTownMeta } from "./pieces/little-town";
+import WindowSeat, { defaults as windowSeatDefaults, meta as windowSeatMeta } from "./pieces/window-seat";
+import ServiceRack, { defaults as serviceRackDefaults, meta as serviceRackMeta } from "./pieces/service-rack";
+import WaitingLine, { defaults as waitingLineDefaults, meta as waitingLineMeta } from "./pieces/waiting-line";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
@@ -168,6 +188,26 @@ export const PIECES: Piece[] = [
   piece(webWeaverMeta, WebWeaver, webWeaverDefaults),
   piece(yarnCatMeta, YarnCat, yarnCatDefaults),
   piece(jellyRaidMeta, JellyRaid, jellyRaidDefaults),
+  piece(autumnLeavesMeta, AutumnLeaves, autumnLeavesDefaults),
+  piece(weatherSceneMeta, WeatherScene, weatherSceneDefaults),
+  piece(summitTrailMeta, SummitTrail, summitTrailDefaults),
+  piece(openSignMeta, OpenSign, openSignDefaults),
+  piece(parcelRunMeta, ParcelRun, parcelRunDefaults),
+  piece(goalFlaskMeta, GoalFlask, goalFlaskDefaults),
+  piece(voiceOrbMeta, VoiceOrb, voiceOrbDefaults),
+  piece(statusCoinMeta, StatusCoin, statusCoinDefaults),
+  piece(vaultDoorMeta, VaultDoor, vaultDoorDefaults),
+  piece(craneStackMeta, CraneStack, craneStackDefaults),
+  piece(nightOwlMeta, NightOwl, nightOwlDefaults),
+  piece(bankCardMeta, BankCard, bankCardDefaults),
+  piece(castleStrengthMeta, CastleStrength, castleStrengthDefaults),
+  piece(paperPlaneMeta, PaperPlane, paperPlaneDefaults),
+  piece(balanceScaleMeta, BalanceScale, balanceScaleDefaults),
+  piece(recordPlayerMeta, RecordPlayer, recordPlayerDefaults),
+  piece(littleTownMeta, LittleTown, littleTownDefaults),
+  piece(windowSeatMeta, WindowSeat, windowSeatDefaults),
+  piece(serviceRackMeta, ServiceRack, serviceRackDefaults),
+  piece(waitingLineMeta, WaitingLine, waitingLineDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);
