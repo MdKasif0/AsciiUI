@@ -151,6 +151,27 @@ export const visits = (from: number) => { const v = VISITS.slice(from, from + 30
 const INVOICES = ([["INV-101", "2026-11-20", "Paid", 840], ["INV-102", "2026-11-27", "Paid", 3200], ["INV-103", "2026-12-01", "Overdue", 460], ["INV-104", "2026-12-04", "Paid", 1280], ["INV-105", "2026-12-11", "Overdue", 2150], ["INV-106", "2026-12-18", "Sent", 975], ["INV-107", "2027-01-08", "Sent", 1640], ["INV-108", "2027-01-08", "Sent", 320], ["INV-109", "2027-01-15", "Draft", 2480], ["INV-110", "2027-01-15", "Draft", 1110]] as const)
   .map(([id, due, state, amount]) => ({ id, due, state, amount }));
 
+/** A signature written by hand as points, filled in to a smooth line that is heavier going down, for the signature pad's demo. */
+const written = (points: [number, number][]): [number, number, number][] => points.slice(0, -1).flatMap((_, i) => {
+  const at = (k: number) => points[Math.max(0, Math.min(points.length - 1, k))], [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+  return [0, 0.25, 0.5, 0.75].map((t): [number, number, number] => {
+    const mix = (k: 0 | 1) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3);
+    return [+mix(0).toFixed(2), +mix(1).toFixed(2), c[1] > b[1] + 0.3 ? 0.9 : 0.25];
+  });
+});
+const SIGNATURE = [
+  written([[4.4, 3.4], [5.6, 3.2], [7, 2.1], [7.2, 1], [6.4, 0.9], [5.7, 2.4], [5, 4.6], [4.2, 6.3], [3.2, 6.8], [3.1, 6.1], [4.2, 6], [5.8, 6.7], [7.2, 6.8], [8.4, 6], [8.9, 5.1], [8.3, 4.8], [7.8, 5.7], [8.2, 6.7], [9.2, 6.7], [10.1, 5.6], [10.5, 5], [10.4, 6.7], [10.7, 5.8], [11.5, 5], [11.9, 5.5], [11.7, 6.6], [12.4, 6.7], [13.3, 5.7], [14.1, 5], [13.3, 5], [12.9, 6], [13.4, 6.8], [14.2, 5.9], [14.4, 5.1], [14.2, 6.4], [14.8, 6.8], [15.7, 6]]),
+  written([[18.6, 1.3], [18.1, 3.2], [17.4, 5.4], [16.9, 7]]),
+  written([[21.6, 1], [21, 3], [20.3, 5.2], [20, 6.8], [20.6, 6.9], [21.4, 6]]),
+  written([[16.7, 4.5], [18.2, 3.9], [20.2, 3.7], [21.9, 4.3], [22.3, 5.4], [21.6, 6.4], [22.2, 6.9], [23, 6.1], [22.8, 5.1], [22.1, 5.3], [23.4, 5.6], [24.8, 3.2], [25, 1.7], [24.4, 2], [24, 4.6], [24.1, 6.6], [25, 6.7], [25.9, 4.8], [26.5, 2.6], [26, 4.8], [25.9, 6.5], [26.8, 6.8], [28.4, 5.6]]),
+  written([[24.9, 3.9], [26.4, 3.6], [28, 3.5]]),
+];
+/** Weekly groups of readers who thin out as real ones do: quickly at first, then slowly, a little better for the later groups. */
+const COHORTS = ["5 Oct", "12 Oct", "19 Oct", "26 Oct", "2 Nov", "9 Nov", "16 Nov", "23 Nov"].map((label, i) => {
+  const size = [820, 764, 905, 688, 1040, 932, 871, 1106][i];
+  return { label, size, kept: Array.from({ length: 8 - i }, (_, w) => Math.round(size * (0.3 + i * 0.012 + 0.36 / (w + 1.15) ** 0.9 + (((i * 5 + w * 3) % 7) - 3) * 0.007))) };
+});
+
 export const COMPONENT_EXAMPLES: Record<string, Record<string, unknown>> = {
   sparkline: { title: "Signups per day", range: true, values: [42, 48, 45, 51, 58, 55, 49, 61, 67, 64, 72, 69, 75, 82, 78, 71, 88, 94, 90, 97, 105, 101, 96, 112, 118, 114, 109, 126, 133, 129, 141, 152] },
   "bar-chart": { title: "Visits by browser", unit: "%", decimals: 1, data: [{ label: "Chrome", value: 61.4 }, { label: "Safari", value: 24.1 }, { label: "Edge", value: 6.8 }, { label: "Firefox", value: 5.3 }, { label: "Other", value: 2.4 }] },
@@ -226,4 +247,48 @@ export const COMPONENT_EXAMPLES: Record<string, Record<string, unknown>> = {
     { key: "id", label: "Invoice" }, { key: "due", label: "Due", type: "date" }, { key: "state", label: "Status", type: "status", tones: { Paid: "good", Sent: "warn", Overdue: "bad", Draft: "idle" } }, { key: "amount", label: "Amount", type: "money" }], rows: INVOICES },
   "donut-chart": { title: "Storage by type (sample data)", width: 58, unit: "GB used", suffix: " GB", data: [{ label: "Photos", value: 48 }, { label: "Video", value: 31 }, { label: "Documents", value: 14 }, { label: "Backups", value: 9 }] },
   receipt: { title: "Corner Press (sample data)", width: 40, details: ["Order 2041", "20 December 2026"], lines: [{ label: "Notebook", qty: 2, price: 9.5, note: "A5, dotted" }, { label: "Ink, black", price: 14 }, { label: "Pencil set", price: 11.25 }], extras: [{ label: "Delivery", amount: 4 }], tax: 0.2 },
+  "signature-pad": { label: "Sign to accept (sample data)", note: "Lena Holt, 22 December 2026", width: 54, height: 9, defaultValue: SIGNATURE },
+  "seat-map": { label: "Saturday evening (sample data)", width: 64, max: 6, tiers: { a: { name: "Stalls", price: 48 }, b: { name: "Circle", price: 32 }, c: { name: "Balcony", price: 18 } },
+    layout: ["aaa aaaaaa aaa", "aaa aaaaaa aaa", "aaa aaaaaa aaa", "bbb bbbbbb bbb", "bbb bbbbbb bbb", "bbb bbbbbb bbb", "ccc cccccc ccc", "ccc cccccc ccc"],
+    taken: ["A1", "A2", "A5", "A6", "A7", "A11", "B3", "B4", "B5", "B9", "C1", "C6", "C7", "C12", "D4", "D5", "D10", "D11", "E2", "E8", "F6", "F7", "G1", "G9", "H3"], defaultValue: ["C8", "C9"] },
+  "star-rating": { label: "How was your stay? (sample data)", width: 46, half: true, counts: [214, 96, 31, 9, 6] },
+  "tag-input": { label: "Topics (sample data)", width: 52, max: 8, defaultValue: ["ceramics", "glazing", "wheel throwing"], suggestions: ["kiln", "stoneware", "porcelain", "slip casting", "raku"] },
+  "kanban-board": { label: "Kitchen refit (sample data)", width: 84, columns: [{ id: "next", title: "Next" }, { id: "doing", title: "Doing", limit: 3 }, { id: "done", title: "Done" }], defaultCards: [
+    { id: "top", column: "next", title: "Order the oak worktop", tag: "Buying", who: "Lena" }, { id: "tile", column: "next", title: "Choose tiles for the wall behind the hob", tag: "Design", who: "Sam" }, { id: "lamp", column: "next", title: "Hang the two lamps", tag: "Electrics" },
+    { id: "pipe", column: "doing", title: "Move the sink pipes", tag: "Plumbing", who: "Ravi" }, { id: "wire", column: "doing", title: "New sockets by the window", tag: "Electrics", who: "Ravi" },
+    { id: "plan", column: "done", title: "Agree the floor plan", tag: "Design", who: "Lena" }, { id: "rip", column: "done", title: "Take out the old units", tag: "Building", who: "Sam" }] },
+  "action-menu": { label: "Invoice 2041", float: false, defaultOpen: true, defaultPath: [3], width: 28, items: [
+    { label: "Open", keys: "↵" }, { label: "Rename", keys: "F2" }, { label: "Duplicate", keys: "⌘D" }, { label: "Share", items: [{ label: "Copy link", keys: "⌘L" }, { label: "Send by email" }, "-", { label: "Anyone can view", checked: true }] }, "-",
+    { label: "Mark as paid", note: "Stops the reminders" }, "-", { label: "Delete", keys: "⌫", danger: true }] },
+  "code-block": { width: 70, files: [
+    { name: "rate-limit.ts", highlight: "7-9", notes: { 8: "oldest calls leave first" }, code: "// Allows `max` calls in any `ms` milliseconds.\nexport function limit(max: number, ms: number) {\n  let calls: number[] = [];\n\n  return (now: number) => {\n    // Forget the calls that are too old to count.\n    while (calls.length && now - calls[0] >= ms) {\n      calls = calls.slice(1);\n    }\n    if (calls.length >= max) return false;\n    calls.push(now);\n    return true;\n  };\n}" },
+    { name: "use-it.ts", code: "import { limit } from \"./rate-limit\";\n\nconst allow = limit(5, 1000);\n\nexport function save(text: string) {\n  if (!allow(performance.now())) {\n    return \"Slow down a little\";\n  }\n  return fetch(\"/api/notes\", { method: \"POST\", body: text });\n}" }] },
+  "meeting-planner": { label: "Weekly review (sample data)", width: 50, date: "2026-01-15", places: [{ name: "Lisbon", zone: "Europe/Lisbon" }, { name: "São Paulo", zone: "America/Sao_Paulo" }, { name: "Nairobi", zone: "Africa/Nairobi", work: [8, 16] }, { name: "Mumbai", zone: "Asia/Kolkata", work: [10, 19] }] },
+  "gantt-chart": { title: "Shop opening (sample data)", width: 86, today: "2026-03-18", tasks: [
+    { id: "lease", name: "Sign the lease", start: "2026-03-02", end: "2026-03-07", done: 100, group: "Place" }, { id: "paint", name: "Paint and floors", start: "2026-03-08", end: "2026-03-21", done: 55, after: ["lease"], group: "Place" }, { id: "shelf", name: "Build the shelves", start: "2026-03-16", end: "2026-03-25", done: 25, group: "Place" },
+    { id: "brand", name: "Draw the sign", start: "2026-03-04", end: "2026-03-13", done: 100, group: "Goods" }, { id: "stock", name: "Order the stock", start: "2026-03-09", end: "2026-03-20", done: 70, after: ["lease"], group: "Goods" }, { id: "fill", name: "Fill the shelves", start: "2026-03-26", end: "2026-03-31", after: ["shelf", "stock"], group: "Goods" },
+    { id: "open", name: "Open the doors", start: "2026-04-03", after: ["fill"], group: "Launch" }] },
+  "cohort-grid": { title: "Newsletter readers (sample data)", width: 72, period: "week", unit: "readers", cohorts: COHORTS },
+  "color-picker": { label: "Brand colour (sample data)", width: 48, defaultValue: "#5E9BFF", on: "#FFFFFF", swatches: ["#2F81F7", "#2DA44E", "#BF8700", "#CF222E", "#8250DF"] },
+  "availability-grid": { label: "Repair shop (sample data)", width: 68, from: 8, to: 20, defaultValue: [[[9, 12.5], [13.5, 18]], [[9, 12.5], [13.5, 18]], [[13, 20]], [[9, 12.5], [13.5, 18]], [[9, 16]], [[10, 14]], []] },
+  "password-field": { label: "New password", width: 48, minLength: 10, avoid: ["Lena Holt", "acme"], defaultValue: "plum-kettle-otter" },
+  // 4242… is the number payment providers publish for tests. It belongs to nobody.
+  "payment-card": { label: "Card details", width: 48, accept: ["Visa", "Mastercard", "American Express"], value: { number: "4242424242424242", name: "Lena Holt", expiry: "04/29", cvc: "123" } },
+  "json-viewer": { name: "order", width: 68, depth: 1, maxRows: 14, active: "order.items[0].price", data: {
+    id: 4182, status: "packed", paid: true, placed: "2026-03-14T09:30:00Z",
+    customer: { name: "Lena Holt", city: "Lisbon", since: "2024-11-02", notes: null },
+    items: [{ sku: "MUG-02", name: "Stoneware mug", qty: 2, price: 18.5, glaze: "#5F8A8B" }, { sku: "BWL-11", name: "Ramen bowl", qty: 1, price: 32, glaze: "#C96F4A" }],
+    shipping: { carrier: "Post", weight: 1.84, signed: false }, total: 69 } },
+  "callout-tip": { title: "p95", note: "95 of every 100 requests are faster than this. The slow five are left out.", facts: [["Now", "180 ms"], ["Limit", "250 ms"]], width: 36 },
+  "weather-card": { place: "Lisbon (sample data)", sky: "partly", now: 19, updated: "at 14:20", width: 50, readings: [["Feels", "18°"], ["Wind", "18 km/h"], ["Humidity", "64%"], ["Sunset", "19:52"]],
+    days: [{ day: "Today", sky: "partly", low: 13, high: 20, rain: 10 }, { day: "Tue", sky: "rain", low: 12, high: 16, rain: 80 }, { day: "Wed", sky: "storm", low: 11, high: 15, rain: 90 }, { day: "Thu", sky: "cloudy", low: 10, high: 17, rain: 30 }, { day: "Fri", sky: "clear", low: 12, high: 23 }] },
+  "waterfall-chart": { title: "A bakery's year (sample data)", width: 84, prefix: "$", suffix: "k", height: 13, steps: [
+    { label: "Sales", value: 420, note: "Shop and market stall together" }, { label: "Orders online", value: 96, note: "New this year" }, { label: "Flour and butter", value: -148 }, { label: "Wages", value: -176, note: "Four people" }, { label: "Rent and power", value: -72 }, { label: "Before tax" }, { label: "Tax", value: -26 }, { label: "Left over" }] },
+  "sankey-chart": { title: "A pottery studio's money (sample data)", width: 90, height: 20, prefix: "$", suffix: "k", tones: { Classes: 1, Shop: 2, Commissions: 3, Wages: 1, Materials: 2, Rent: 3, Tax: 4 }, flows: [
+    { from: "Classes", to: "Income", value: 52 }, { from: "Shop", to: "Income", value: 38 }, { from: "Commissions", to: "Income", value: 24 }, { from: "Income", to: "Wages", value: 46 }, { from: "Income", to: "Rent", value: 21 }, { from: "Income", to: "Materials", value: 26 }, { from: "Income", to: "Tax", value: 13 }, { from: "Income", to: "Saved", value: 8 },
+    { from: "Materials", to: "Clay", value: 11 }, { from: "Materials", to: "Glazes", value: 6 }, { from: "Materials", to: "Firing", value: 9 }] },
+  treemap: { title: "Backup drive (sample data)", width: 80, height: 18, bytes: true, items: [
+    { name: "Photos", items: [{ name: "2026", items: [{ name: "Raw files", value: 31e9 }, { name: "Edited", value: 12e9 }, { name: "Phone", value: 8.4e9 }] }, { name: "2025", value: 38e9 }, { name: "2024", value: 22e9 }, { name: "Scans", value: 9e9 }, { name: "Older", value: 6e9 }] },
+    { name: "Video", items: [{ name: "Workshop", value: 41e9 }, { name: "Family", value: 26e9 }, { name: "Clips", value: 5e9 }] }, { name: "Projects", items: [{ name: "Kiln film", value: 18e9 }, { name: "Website", value: 4e9 }, { name: "Drawings", value: 7e9 }] },
+    { name: "Music", value: 19e9 }, { name: "System", value: 14e9 }, { name: "Mail", value: 6.2e9 }, { name: "Documents", value: 4.8e9 }, { name: "Fonts", value: 0.4e9 }, { name: "Logs", value: 0.2e9 }] },
 };

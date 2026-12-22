@@ -678,6 +678,37 @@
       }
     },
     {
+      "name": "weather-card",
+      "type": "registry:component",
+      "title": "Weather card",
+      "description": "The weather in one place: a sky that rains, snows or flashes as the forecast says, the temperature in large figures, and the days ahead on one shared scale. You give it the readings.",
+      "categories": [
+        "component",
+        "cards-and-frames"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/weather-card.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/weather-card.tsx"
+        }
+      ],
+      "docs": "Use it like this: <WeatherCard place=\"Lisbon\" sky=\"partly\" now={19} readings={[[\"Wind\", \"18 km/h\"], [\"Humidity\", \"64%\"]]} days={[{ day: \"Today\", sky: \"partly\", low: 13, high: 20, rain: 10 }, { day: \"Tue\", sky: \"rain\", low: 11, high: 16, rain: 80 }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "weather-card",
+        "category": "Cards and frames",
+        "tags": [
+          "forecast",
+          "temperature",
+          "travel",
+          "widget"
+        ],
+        "usage": "<WeatherCard place=\"Lisbon\" sky=\"partly\" now={19} readings={[[\"Wind\", \"18 km/h\"], [\"Humidity\", \"64%\"]]} days={[{ day: \"Today\", sky: \"partly\", low: 13, high: 20, rain: 10 }, { day: \"Tue\", sky: \"rain\", low: 11, high: 16, rain: 80 }]} />",
+        "page": "https://asciiui.site/components/weather-card/"
+      }
+    },
+    {
       "name": "wave-divider",
       "type": "registry:component",
       "title": "Wave divider",
@@ -1047,6 +1078,161 @@
         ],
         "usage": "<DonutChart\n  title=\"Storage by type\"\n  unit=\"GB used\"\n  suffix=\" GB\"\n  data={[\n    { label: \"Photos\", value: 48 },\n    { label: \"Video\", value: 31 },\n    { label: \"Documents\", value: 14 },\n    { label: \"Backups\", value: 9 },\n  ]}\n/>",
         "page": "https://asciiui.site/components/donut-chart/"
+      }
+    },
+    {
+      "name": "gantt-chart",
+      "type": "registry:component",
+      "title": "Gantt chart",
+      "description": "A plan over time: bars for tasks, drawn lines for what waits for what, and today through all of it. It works out who is behind, and pointing at a task lights the chain it belongs to.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/gantt-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/gantt-chart.tsx"
+        }
+      ],
+      "docs": "Use it like this: <GanttChart title=\"Shop opening\" today=\"2026-03-18\" tasks={[{ id: \"lease\", name: \"Sign the lease\", start: \"2026-03-02\", end: \"2026-03-08\", done: 100 }, { id: \"paint\", name: \"Paint and floors\", start: \"2026-03-09\", end: \"2026-03-22\", done: 40, after: [\"lease\"] }, { id: \"open\", name: \"Open the doors\", start: \"2026-03-23\", after: [\"paint\"] }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "gantt-chart",
+        "category": "Data",
+        "tags": [
+          "timeline",
+          "project",
+          "schedule",
+          "dependencies"
+        ],
+        "usage": "<GanttChart title=\"Shop opening\" today=\"2026-03-18\" tasks={[{ id: \"lease\", name: \"Sign the lease\", start: \"2026-03-02\", end: \"2026-03-08\", done: 100 }, { id: \"paint\", name: \"Paint and floors\", start: \"2026-03-09\", end: \"2026-03-22\", done: 40, after: [\"lease\"] }, { id: \"open\", name: \"Open the doors\", start: \"2026-03-23\", after: [\"paint\"] }]} />",
+        "page": "https://asciiui.site/components/gantt-chart/"
+      }
+    },
+    {
+      "name": "cohort-grid",
+      "type": "registry:component",
+      "title": "Cohort grid",
+      "description": "Who came back, by when they joined: a row for each group, a column for each week since, and colour for how many stayed. The curve on top is the average, and every cell reads out against it.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/cohort-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/cohort-grid.tsx"
+        }
+      ],
+      "docs": "Use it like this: <CohortGrid title=\"Who comes back\" period=\"week\" unit=\"readers\" cohorts={[{ label: \"2 Nov\", size: 820, kept: [492, 418, 377] }, { label: \"9 Nov\", size: 764, kept: [481, 420] }, { label: \"16 Nov\", size: 905, kept: [597] }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "cohort-grid",
+        "category": "Data",
+        "tags": [
+          "retention",
+          "heatmap",
+          "analytics",
+          "weeks"
+        ],
+        "usage": "<CohortGrid title=\"Who comes back\" period=\"week\" unit=\"readers\" cohorts={[{ label: \"2 Nov\", size: 820, kept: [492, 418, 377] }, { label: \"9 Nov\", size: 764, kept: [481, 420] }, { label: \"16 Nov\", size: 905, kept: [597] }]} />",
+        "page": "https://asciiui.site/components/cohort-grid/"
+      }
+    },
+    {
+      "name": "waterfall-chart",
+      "type": "registry:component",
+      "title": "Waterfall chart",
+      "description": "How one number became another. Each step starts where the last one ended, falls are hatched as well as red, and every step says what share it took. Without room for columns it lies on its side.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/waterfall-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/waterfall-chart.tsx"
+        }
+      ],
+      "docs": "Use it like this: <WaterfallChart title=\"From sales to profit\" prefix=\"$\" suffix=\"k\" steps={[{ label: \"Sales\", value: 420 }, { label: \"Refunds\", value: -18 }, { label: \"Wages\", value: -160 }, { label: \"Grant\", value: 35 }, { label: \"Profit\" }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "waterfall-chart",
+        "category": "Data",
+        "tags": [
+          "finance",
+          "bridge",
+          "profit",
+          "chart"
+        ],
+        "usage": "<WaterfallChart title=\"From sales to profit\" prefix=\"$\" suffix=\"k\" steps={[{ label: \"Sales\", value: 420 }, { label: \"Refunds\", value: -18 }, { label: \"Wages\", value: -160 }, { label: \"Grant\", value: 35 }, { label: \"Profit\" }]} />",
+        "page": "https://asciiui.site/components/waterfall-chart/"
+      }
+    },
+    {
+      "name": "sankey-chart",
+      "type": "registry:component",
+      "title": "Sankey chart",
+      "description": "Where something comes from and where it ends up, as bands as wide as the amounts. The columns and order are worked out for you. Point at a place and all that passes through it lights up, both ways.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/sankey-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/sankey-chart.tsx"
+        }
+      ],
+      "docs": "Use it like this: <SankeyChart title=\"Where the money goes\" prefix=\"$\" suffix=\"k\" flows={[{ from: \"Shop\", to: \"Income\", value: 60 }, { from: \"Classes\", to: \"Income\", value: 40 }, { from: \"Income\", to: \"Rent\", value: 35 }, { from: \"Income\", to: \"Wages\", value: 65 }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "sankey-chart",
+        "category": "Data",
+        "tags": [
+          "flow",
+          "budget",
+          "energy",
+          "chart"
+        ],
+        "usage": "<SankeyChart title=\"Where the money goes\" prefix=\"$\" suffix=\"k\" flows={[{ from: \"Shop\", to: \"Income\", value: 60 }, { from: \"Classes\", to: \"Income\", value: 40 }, { from: \"Income\", to: \"Rent\", value: 35 }, { from: \"Income\", to: \"Wages\", value: 65 }]} />",
+        "page": "https://asciiui.site/components/sankey-chart/"
+      }
+    },
+    {
+      "name": "treemap",
+      "type": "registry:component",
+      "title": "Treemap",
+      "description": "What takes up the room: every tile as large as its share, hatched as well as coloured. Press one to go inside it, and the trail above leads back out. Tiny ones are gathered into one.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/treemap.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/treemap.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Treemap title=\"Backup\" bytes items={[{ name: \"Photos\", items: [{ name: \"2026\", value: 48e9 }, { name: \"2025\", value: 31e9 }] }, { name: \"Video\", value: 52e9 }, { name: \"Mail\", value: 9e9 }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "treemap",
+        "category": "Data",
+        "tags": [
+          "disk usage",
+          "bundle",
+          "share",
+          "chart"
+        ],
+        "usage": "<Treemap title=\"Backup\" bytes items={[{ name: \"Photos\", items: [{ name: \"2026\", value: 48e9 }, { name: \"2025\", value: 31e9 }] }, { name: \"Video\", value: 52e9 }, { name: \"Mail\", value: 9e9 }]} />",
+        "page": "https://asciiui.site/components/treemap/"
       }
     },
     {
@@ -2011,6 +2197,192 @@
       }
     },
     {
+      "name": "kanban-board",
+      "type": "registry:component",
+      "title": "Kanban board",
+      "description": "A board of cards in columns. Drag a card and the others make room, or lift it with Space and move it with the arrow keys. A column can have a limit, and says when it is full.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/kanban-board.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/kanban-board.tsx"
+        }
+      ],
+      "docs": "Use it like this: <KanbanBoard label=\"Kitchen refit\" columns={[{ id: \"next\", title: \"Next\" }, { id: \"doing\", title: \"Doing\", limit: 2 }, { id: \"done\", title: \"Done\" }]} defaultCards={[{ id: \"1\", column: \"next\", title: \"Order the oak worktop\", tag: \"Buying\", who: \"LH\" }, { id: \"2\", column: \"doing\", title: \"Move the sink pipes\", tag: \"Plumbing\", who: \"SR\" }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "kanban-board",
+        "category": "Interface",
+        "tags": [
+          "drag and drop",
+          "tasks",
+          "cards",
+          "project"
+        ],
+        "usage": "<KanbanBoard label=\"Kitchen refit\" columns={[{ id: \"next\", title: \"Next\" }, { id: \"doing\", title: \"Doing\", limit: 2 }, { id: \"done\", title: \"Done\" }]} defaultCards={[{ id: \"1\", column: \"next\", title: \"Order the oak worktop\", tag: \"Buying\", who: \"LH\" }, { id: \"2\", column: \"doing\", title: \"Move the sink pipes\", tag: \"Plumbing\", who: \"SR\" }]} />",
+        "page": "https://asciiui.site/components/kanban-board/"
+      }
+    },
+    {
+      "name": "action-menu",
+      "type": "registry:component",
+      "title": "Action menu",
+      "description": "A button that opens a list of things to do, with shortcuts, ticks and menus inside menus. What can't be undone asks a second time. Put your own content inside and it becomes a right-click menu.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/action-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/action-menu.tsx"
+        }
+      ],
+      "docs": "Use it like this: <ActionMenu label=\"Invoice 2041\" items={[{ label: \"Open\", keys: \"↵\" }, { label: \"Duplicate\", keys: \"⌘D\" }, { label: \"Share\", items: [{ label: \"Copy link\" }, { label: \"Send by email\" }] }, \"-\", { label: \"Delete\", keys: \"⌫\", danger: true }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "action-menu",
+        "category": "Interface",
+        "tags": [
+          "dropdown",
+          "context menu",
+          "shortcuts",
+          "submenu"
+        ],
+        "usage": "<ActionMenu label=\"Invoice 2041\" items={[{ label: \"Open\", keys: \"↵\" }, { label: \"Duplicate\", keys: \"⌘D\" }, { label: \"Share\", items: [{ label: \"Copy link\" }, { label: \"Send by email\" }] }, \"-\", { label: \"Delete\", keys: \"⌫\", danger: true }]} />",
+        "page": "https://asciiui.site/components/action-menu/"
+      }
+    },
+    {
+      "name": "code-block",
+      "type": "registry:component",
+      "title": "Code block",
+      "description": "Code to read and take: a tab for each file, numbered lines, lit ones with a note beside them, a diff when you want one, and a copy button that leaves out the line numbers and the removed lines.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/code-block.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/code-block.tsx"
+        }
+      ],
+      "docs": "Use it like this: <CodeBlock files={[{ name: \"price.ts\", code: \"export function price(cents: number) {\\n  return (cents / 100).toFixed(2);\\n}\", highlight: \"2\", notes: { 2: \"always two places\" } }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "code-block",
+        "category": "Interface",
+        "tags": [
+          "snippet",
+          "diff",
+          "docs",
+          "copy"
+        ],
+        "usage": "<CodeBlock files={[{ name: \"price.ts\", code: \"export function price(cents: number) {\\n  return (cents / 100).toFixed(2);\\n}\", highlight: \"2\", notes: { 2: \"always two places\" } }]} />",
+        "page": "https://asciiui.site/components/code-block/"
+      }
+    },
+    {
+      "name": "meeting-planner",
+      "type": "registry:component",
+      "title": "Meeting planner",
+      "description": "A day laid out for people far apart. One cursor runs through every city, each row says what time it is there, and the bar at the foot turns green where everyone is at work.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/meeting-planner.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/meeting-planner.tsx"
+        }
+      ],
+      "docs": "Use it like this: <MeetingPlanner label=\"Weekly review\" date=\"2026-01-15\" places={[{ name: \"Lisbon\", zone: \"Europe/Lisbon\" }, { name: \"New York\", zone: \"America/New_York\" }, { name: \"Nairobi\", zone: \"Africa/Nairobi\", work: [8, 16] }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "meeting-planner",
+        "category": "Interface",
+        "tags": [
+          "time zones",
+          "schedule",
+          "calendar",
+          "remote"
+        ],
+        "usage": "<MeetingPlanner label=\"Weekly review\" date=\"2026-01-15\" places={[{ name: \"Lisbon\", zone: \"Europe/Lisbon\" }, { name: \"New York\", zone: \"America/New_York\" }, { name: \"Nairobi\", zone: \"Africa/Nairobi\", work: [8, 16] }]} />",
+        "page": "https://asciiui.site/components/meeting-planner/"
+      }
+    },
+    {
+      "name": "json-viewer",
+      "type": "registry:component",
+      "title": "JSON viewer",
+      "description": "JSON to walk through: folds that say what is inside them, a search that opens the way to what it finds, dates in words, colours as swatches, and the path of any row ready to copy.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/json-viewer.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/json-viewer.tsx"
+        }
+      ],
+      "docs": "Use it like this: <JsonViewer name=\"order\" depth={2} data={{ id: 4182, paid: true, placed: \"2026-03-14T09:30:00Z\", items: [{ sku: \"MUG-02\", qty: 2, price: 18.5 }] }} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "json-viewer",
+        "category": "Interface",
+        "tags": [
+          "api",
+          "tree",
+          "debug",
+          "docs"
+        ],
+        "usage": "<JsonViewer name=\"order\" depth={2} data={{ id: 4182, paid: true, placed: \"2026-03-14T09:30:00Z\", items: [{ sku: \"MUG-02\", qty: 2, price: 18.5 }] }} />",
+        "page": "https://asciiui.site/components/json-viewer/"
+      }
+    },
+    {
+      "name": "callout-tip",
+      "type": "registry:component",
+      "title": "Callout tip",
+      "description": "A note on a word, drawn the way an engineer marks up a plan: a ring on the thing, a line out of it, and a box that opens from where the line lands. Turns over and slides to stay on the page.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/callout-tip.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/callout-tip.tsx"
+        }
+      ],
+      "docs": "Use it like this: <CalloutTip title=\"p95\" note=\"95 of every 100 requests are faster than this.\" facts={[[\"Now\", \"180 ms\"], [\"Limit\", \"250 ms\"]]}>p95</CalloutTip>\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "callout-tip",
+        "category": "Interface",
+        "tags": [
+          "tooltip",
+          "glossary",
+          "hint",
+          "popover"
+        ],
+        "usage": "<CalloutTip title=\"p95\" note=\"95 of every 100 requests are faster than this.\" facts={[[\"Now\", \"180 ms\"], [\"Limit\", \"250 ms\"]]}>p95</CalloutTip>",
+        "page": "https://asciiui.site/components/callout-tip/"
+      }
+    },
+    {
       "name": "code-input",
       "type": "registry:component",
       "title": "Code input",
@@ -2225,6 +2597,254 @@
         ],
         "usage": "<ToggleSwitch label=\"Weekly summary\" note=\"Every Monday, by email\" name=\"summary\" defaultChecked />",
         "page": "https://asciiui.site/components/toggle-switch/"
+      }
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:component",
+      "title": "Signature pad",
+      "description": "A box to sign in with a finger, a pen or a mouse. The ink is drawn in characters, thins as the pen speeds up, and comes out as an SVG for your form. People who can't draw can type their name.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/signature-pad.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/signature-pad.tsx"
+        }
+      ],
+      "docs": "Use it like this: <SignaturePad label=\"Sign to accept\" note=\"Lena Holt, 22 December 2026\" name=\"signature\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "signature-pad",
+        "category": "Form controls",
+        "tags": [
+          "sign",
+          "contract",
+          "draw",
+          "form"
+        ],
+        "usage": "<SignaturePad label=\"Sign to accept\" note=\"Lena Holt, 22 December 2026\" name=\"signature\" />",
+        "page": "https://asciiui.site/components/signature-pad/"
+      }
+    },
+    {
+      "name": "seat-map",
+      "type": "registry:component",
+      "title": "Seat map",
+      "description": "A plan of a room to choose seats from, with chairs by price, rows that bend around the stage, taken seats and a running total. Draw the room as lines of letters; arrow keys walk the rows.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/seat-map.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/seat-map.tsx"
+        }
+      ],
+      "docs": "Use it like this: <SeatMap layout={[\"aaaa aaaaaa aaaa\", \"aaaa aaaaaa aaaa\", \"bbbb bbbbbb bbbb\"]} tiers={{ a: { name: \"Stalls\", price: 48 }, b: { name: \"Circle\", price: 32 } }} taken={[\"A5\", \"A6\", \"B9\"]} max={6} name=\"seats\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "seat-map",
+        "category": "Form controls",
+        "tags": [
+          "booking",
+          "tickets",
+          "theatre",
+          "form"
+        ],
+        "usage": "<SeatMap layout={[\"aaaa aaaaaa aaaa\", \"aaaa aaaaaa aaaa\", \"bbbb bbbbbb bbbb\"]} tiers={{ a: { name: \"Stalls\", price: 48 }, b: { name: \"Circle\", price: 32 } }} taken={[\"A5\", \"A6\", \"B9\"]} max={6} name=\"seats\" />",
+        "page": "https://asciiui.site/components/seat-map/"
+      }
+    },
+    {
+      "name": "star-rating",
+      "type": "registry:component",
+      "title": "Star rating",
+      "description": "Five drawn stars to give, whole or by half, with a word for each as you point. Or a score with the spread of who gave what, worked out from your own counts.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/star-rating.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/star-rating.tsx"
+        }
+      ],
+      "docs": "Use it like this: <StarRating label=\"How was your stay?\" half counts={[214, 96, 31, 9, 6]} name=\"stars\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "star-rating",
+        "category": "Form controls",
+        "tags": [
+          "review",
+          "score",
+          "feedback",
+          "form"
+        ],
+        "usage": "<StarRating label=\"How was your stay?\" half counts={[214, 96, 31, 9, 6]} name=\"stars\" />",
+        "page": "https://asciiui.site/components/star-rating/"
+      }
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:component",
+      "title": "Tag input",
+      "description": "A field that turns words into tags. Enter or a comma sets one, pasted lists are split, your own suggestions finish the word for you, and a removed tag breaks up into dust.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/tag-input.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/tag-input.tsx"
+        }
+      ],
+      "docs": "Use it like this: <TagInput label=\"Topics\" max={8} defaultValue={[\"ceramics\", \"glazing\"]} suggestions={[\"kiln\", \"stoneware\", \"porcelain\", \"wheel throwing\"]} name=\"topics\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "tag-input",
+        "category": "Form controls",
+        "tags": [
+          "chips",
+          "keywords",
+          "autocomplete",
+          "form"
+        ],
+        "usage": "<TagInput label=\"Topics\" max={8} defaultValue={[\"ceramics\", \"glazing\"]} suggestions={[\"kiln\", \"stoneware\", \"porcelain\", \"wheel throwing\"]} name=\"topics\" />",
+        "page": "https://asciiui.site/components/tag-input/"
+      }
+    },
+    {
+      "name": "color-picker",
+      "type": "registry:component",
+      "title": "Colour picker",
+      "description": "A picker that shows every colour a screen can make at a hue, on a scale where equal steps look equal. A line marks where text stops being readable on your background, and one press moves a faint colour to the nearest that can be read.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/color-picker.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/color-picker.tsx"
+        }
+      ],
+      "docs": "Use it like this: <ColorPicker label=\"Brand colour\" defaultValue=\"#4C8DFF\" on=\"#FFFFFF\" swatches={[\"#2F81F7\", \"#2DA44E\", \"#BF8700\", \"#CF222E\"]} name=\"brand\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "color-picker",
+        "category": "Form controls",
+        "tags": [
+          "color",
+          "contrast",
+          "accessibility",
+          "form"
+        ],
+        "usage": "<ColorPicker label=\"Brand colour\" defaultValue=\"#4C8DFF\" on=\"#FFFFFF\" swatches={[\"#2F81F7\", \"#2DA44E\", \"#BF8700\", \"#CF222E\"]} name=\"brand\" />",
+        "page": "https://asciiui.site/components/color-picker/"
+      }
+    },
+    {
+      "name": "availability-grid",
+      "type": "registry:component",
+      "title": "Availability grid",
+      "description": "A week of opening hours to paint. Drag across a day to open it, over open hours to close them, or pull an end to move it. It adds up the week and copies one day to the rest.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/availability-grid.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/availability-grid.tsx"
+        }
+      ],
+      "docs": "Use it like this: <AvailabilityGrid label=\"Opening hours\" defaultValue={[[[9, 12.5], [13.5, 17]], [[9, 17]], [[9, 17]], [], [[9, 13]], [], []]} from={8} to={20} name=\"hours\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "availability-grid",
+        "category": "Form controls",
+        "tags": [
+          "schedule",
+          "opening hours",
+          "booking",
+          "form"
+        ],
+        "usage": "<AvailabilityGrid label=\"Opening hours\" defaultValue={[[[9, 12.5], [13.5, 17]], [[9, 17]], [[9, 17]], [], [[9, 13]], [], []]} from={8} to={20} name=\"hours\" />",
+        "page": "https://asciiui.site/components/availability-grid/"
+      }
+    },
+    {
+      "name": "password-field",
+      "type": "registry:component",
+      "title": "Password field",
+      "description": "A field for a new password that cuts a key as you type, a notch for each character, coloured by how long it would hold. It spots common words, runs and names, says the one thing to fix, and can make one.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/password-field.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/password-field.tsx"
+        }
+      ],
+      "docs": "Use it like this: <PasswordField label=\"New password\" minLength={10} avoid={[\"lena\", \"acme\"]} name=\"password\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "password-field",
+        "category": "Form controls",
+        "tags": [
+          "strength",
+          "sign up",
+          "security",
+          "form"
+        ],
+        "usage": "<PasswordField label=\"New password\" minLength={10} avoid={[\"lena\", \"acme\"]} name=\"password\" />",
+        "page": "https://asciiui.site/components/password-field/"
+      }
+    },
+    {
+      "name": "payment-card",
+      "type": "registry:component",
+      "title": "Payment card",
+      "description": "The card is the form: type the number, name, date and code where they are on a real one. Its banknote pattern is drawn from the number, spaces and slashes come by themselves, and slips are caught.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/payment-card.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/payment-card.tsx"
+        }
+      ],
+      "docs": "Use it like this: <PaymentCard label=\"Card details\" accept={[\"Visa\", \"Mastercard\"]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "payment-card",
+        "category": "Form controls",
+        "tags": [
+          "credit card",
+          "checkout",
+          "billing",
+          "form"
+        ],
+        "usage": "<PaymentCard label=\"Card details\" accept={[\"Visa\", \"Mastercard\"]} />",
+        "page": "https://asciiui.site/components/payment-card/"
       }
     },
     {

@@ -63,7 +63,7 @@ function wrap(text: string, n: number) {
 function behind(el: Element | null): string {
   for (let e = el; e; e = e.parentElement ?? (e.getRootNode() as ShadowRoot).host ?? null) {
     const c = getComputedStyle(e).backgroundColor;
-    if (c && c !== "transparent" && !/, 0\)$|\/ 0\)$/.test(c)) return c;
+    if (c && c !== "transparent" && !/^rgba\(.*, 0\)$|\/ 0\)$/.test(c)) return c;
   }
   return "Canvas";
 }
