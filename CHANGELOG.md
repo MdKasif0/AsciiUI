@@ -25,6 +25,32 @@ line of the files the copy prompt carries.
   for your headline.
 - For 404s and coming soon pages: **Crane stack**, a one-button building game for keyboard, mouse or touch.
 
+## 2026-12-22 — Ten more components, for sign-ups, checkouts and money
+
+- Four form controls. **Colour picker** shows every colour a screen can make at a hue, marks where text stops being readable, and moves
+  a faint colour to the nearest one that reads. **Availability grid** is a week of opening hours to paint. **Password field** cuts a
+  key as you type and says the one thing to fix. **Payment card** is a card you type on, with a pattern drawn from its number.
+- Two for app screens. **JSON viewer** folds, searches, and copies the path of any row. **Callout tip** marks up a word with a ring, a
+  line and a note, and stays on the page.
+- **Weather card** has a sky that rains, snows and flashes, and the days ahead on one shared scale.
+- Three charts. **Waterfall chart** shows how one number became another, and lies on its side on a phone. **Sankey chart** draws where
+  something comes from and where it ends up. **Treemap** shows what takes up the room, and goes inside.
+- Fixed: menus and dialogs that open over a pure black page now have a black background too, not dark grey.
+
+## 2026-12-22 — Ten more components, to sign, plan and book with
+
+- Four form controls. **Signature pad** draws your hand in characters, thinner as the pen speeds up, and gives you an SVG; a name
+  can be typed instead. **Seat map** draws a room from a few lines of letters and adds up what you choose. **Star rating** takes
+  whole or half stars, or shows a score with the spread behind it. **Tag input** finishes your words, splits pasted lists and lets a
+  removed tag crumble.
+- Four for app screens. **Kanban board** makes room as you drag a card, works from the keyboard too, and says when a column is full.
+  **Action menu** has shortcuts, ticks and menus inside menus, asks twice before anything final, and also opens on a right click.
+  **Code block** has file tabs, lit lines with notes, diffs, and copies only the code. **Meeting planner** runs one cursor through
+  every time zone and shows when everyone is at work.
+- Two charts. **Gantt chart** draws what waits for what and works out who is behind. **Cohort grid** shows how many people came back,
+  week by week, against the average.
+- Copy as text now handles drawings finer than a character, such as the signature and the stars.
+
 ## 2026-12-21 — Every prop on the page, and old addresses that redirect
 
 - Every component and animation page now lists its props: what each one does, its type and its default, read from the source file.

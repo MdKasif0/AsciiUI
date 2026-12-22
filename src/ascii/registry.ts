@@ -71,6 +71,26 @@ import AudioPlayer from "./audio-player";
 import DataTable from "./data-table";
 import DonutChart from "./donut-chart";
 import Receipt from "./receipt";
+import SignaturePad from "./signature-pad";
+import SeatMap from "./seat-map";
+import StarRating from "./star-rating";
+import TagInput from "./tag-input";
+import KanbanBoard from "./kanban-board";
+import ActionMenu from "./action-menu";
+import CodeBlock from "./code-block";
+import MeetingPlanner from "./meeting-planner";
+import GanttChart from "./gantt-chart";
+import CohortGrid from "./cohort-grid";
+import ColorPicker from "./color-picker";
+import AvailabilityGrid from "./availability-grid";
+import PasswordField from "./password-field";
+import PaymentCard from "./payment-card";
+import JsonViewer from "./json-viewer";
+import CalloutTip from "./callout-tip";
+import WeatherCard from "./weather-card";
+import WaterfallChart from "./waterfall-chart";
+import SankeyChart from "./sankey-chart";
+import Treemap from "./treemap";
 import { META, type AsciiMeta } from "./meta";
 
 export { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "./meta";
@@ -152,6 +172,26 @@ const COMPONENTS: Record<string, ComponentType<BaseAsciiProps>> = {
   "data-table": DataTable,
   "donut-chart": DonutChart,
   "receipt": Receipt,
+  "signature-pad": SignaturePad,
+  "seat-map": SeatMap,
+  "star-rating": StarRating,
+  "tag-input": TagInput,
+  "kanban-board": KanbanBoard,
+  "action-menu": ActionMenu,
+  "code-block": CodeBlock,
+  "meeting-planner": MeetingPlanner,
+  "gantt-chart": GanttChart,
+  "cohort-grid": CohortGrid,
+  "color-picker": ColorPicker,
+  "availability-grid": AvailabilityGrid,
+  "password-field": PasswordField,
+  "payment-card": PaymentCard,
+  "json-viewer": JsonViewer,
+  "callout-tip": CalloutTip,
+  "weather-card": WeatherCard,
+  "waterfall-chart": WaterfallChart,
+  "sankey-chart": SankeyChart,
+  "treemap": Treemap,
 };
 
 /** Metadata joined with the live component, in library order. Live data components show through a site-only feed. */

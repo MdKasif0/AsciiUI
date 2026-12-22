@@ -10,12 +10,12 @@ export const CATEGORY_NOTES: Record<AsciiCategory, string> = {
   cards: "Windows, cards and tickets to hold your content.",
   dividers: "Breaks between sections that still look drawn.",
   empty: "Something kind to show when there is nothing yet.",
-  data: "Small charts that sit in a card or a line of text.",
+  data: "Charts, tables and plans, from one line of text to a whole panel.",
   live: "Rankings, streams and monitors you feed with your own data.",
   explain: "Diagrams that walk through how a system works.",
   lettering: "Display type, boards and tickers set in characters.",
-  interface: "Tabs, dialogs, palettes, chats, file trees and toasts for app screens.",
-  forms: "Text, choices, ranges, switches, dates and files, with real inputs underneath.",
+  interface: "Menus, tabs, dialogs, boards, code, JSON, notes and chats for app screens.",
+  forms: "Text, passwords, cards, colours, hours, dates, files and signatures, with real inputs underneath.",
 };
 
 /** The line under each section heading on /animations. */
