@@ -28,6 +28,22 @@ import AudioPlayer, { type AudioPlayerProps } from "@/ascii/audio-player";
 import DataTable, { type DataTableProps } from "@/ascii/data-table";
 import DonutChart, { type DonutChartProps } from "@/ascii/donut-chart";
 import Receipt, { type ReceiptProps } from "@/ascii/receipt";
+import SignaturePad, { type SignaturePadProps } from "@/ascii/signature-pad";
+import StarRating, { type StarRatingProps } from "@/ascii/star-rating";
+import TagInput, { type TagInputProps } from "@/ascii/tag-input";
+import KanbanBoard, { type KanbanBoardProps } from "@/ascii/kanban-board";
+import GanttChart, { type GanttChartProps } from "@/ascii/gantt-chart";
+import CohortGrid, { type CohortGridProps } from "@/ascii/cohort-grid";
+import ColorPicker, { type ColorPickerProps } from "@/ascii/color-picker";
+import AvailabilityGrid, { type AvailabilityGridProps, type Hours } from "@/ascii/availability-grid";
+import PasswordField, { type PasswordFieldProps } from "@/ascii/password-field";
+import PaymentCard, { type PaymentCardProps } from "@/ascii/payment-card";
+import JsonViewer, { type JsonViewerProps } from "@/ascii/json-viewer";
+import CalloutTip, { type CalloutTipProps } from "@/ascii/callout-tip";
+import WeatherCard, { type WeatherCardProps } from "@/ascii/weather-card";
+import WaterfallChart, { type WaterfallChartProps } from "@/ascii/waterfall-chart";
+import SankeyChart, { type SankeyChartProps } from "@/ascii/sankey-chart";
+import Treemap, { type TreemapProps } from "@/ascii/treemap";
 import { LATENCY_SERVICES, latencySample, logLine, visits } from "./component-examples";
 
 type Base = { color?: string; className?: string; speed?: number; paused?: boolean };
@@ -246,6 +262,146 @@ function ReceiptPreview(props: ReceiptProps & Base) {
   return <Receipt key={round} {...props} />;
 }
 
+/** Signs, rests, and signs again, until someone takes the pen. */
+function SignaturePreview(props: SignaturePadProps & Base) {
+  const [round, setRound] = useState(0), [taken, setTaken] = useState(false);
+  useFeed(() => setRound((r) => r + 1), 5000, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><SignaturePad key={round} {...props} /></Demo>;
+}
+
+/** Someone thinks about how many stars, until a visitor gives their own. */
+function StarPreview({ counts, ...props }: StarRatingProps & Base) {
+  const [value, setValue] = useState(4), [taken, setTaken] = useState(false);
+  useFeed((i) => setValue([4.5, 5, 3, 3.5, 4][i % 5]), 1500, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><StarRating {...props} counts={counts} value={value} onChange={setValue} /></Demo>;
+}
+
+/** Types a tag, sets it, and takes one away again. */
+function TagPreview({ defaultValue = [], ...props }: TagInputProps & Base) {
+  const [tags, setTags] = useState(defaultValue), [text, setText] = useState(""), [taken, setTaken] = useState(false);
+  useFeed((i) => {
+    const s = i % 24, word = "kiln";
+    if (s < 3) setText(word.slice(0, s + 1));
+    else if (s === 6) { setTags([...defaultValue, word]); setText(""); }
+    else if (s > 9 && s < 13) setText("raku".slice(0, s - 9));
+    else if (s === 15) { setTags([...defaultValue, word, "raku"]); setText(""); }
+    else if (s === 19) setTags([...defaultValue, word]);
+    else if (s === 21) setTags(defaultValue);
+  }, 260, taken || props.paused, props.speed);
+  return <Demo onTake={() => { setTaken(true); setText(""); }}><TagInput {...props} value={tags} onChange={setTags} text={text} onTextChange={setText} /></Demo>;
+}
+
+/** Moves one card along at a time, so the others can be seen making room. */
+function KanbanPreview({ defaultCards = [], ...props }: KanbanBoardProps & Base) {
+  const [cards, setCards] = useState(defaultCards), [taken, setTaken] = useState(false);
+  useFeed((i) => setCards((list) => {
+    const [id, column] = [["pipe", "done"], ["top", "doing"], ["pipe", "doing"], ["top", "next"]][i % 4], card = list.find((c) => c.id === id);
+    if (!card) return list;
+    const rest = list.filter((c) => c.id !== id), first = rest.findIndex((c) => c.column === column);
+    return [...rest.slice(0, first), { ...card, column }, ...rest.slice(first)];
+  }), 1800, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><KanbanBoard {...props} cards={cards} onChange={setCards} /></Demo>;
+}
+
+/** Follows one task after another, until someone points at the plan. */
+function GanttPreview(props: GanttChartProps & Base) {
+  const [step, setStep] = useState(-1), [reading, setReading] = useState(false), list = props.tasks ?? [];
+  useFeed((i) => setStep(i), 1700, reading || props.paused, props.speed);
+  return <div onPointerEnter={() => setReading(true)} onPointerLeave={() => setReading(false)} onFocus={() => setReading(true)}><GanttChart {...props} active={reading || step < 1 ? undefined : list[(step * 3) % list.length]?.id} /></div>;
+}
+
+/** Reads a few cells out, until someone points at the grid. */
+function CohortPreview(props: CohortGridProps & Base) {
+  const [step, setStep] = useState(-1), [reading, setReading] = useState(false), cells: [number, number][] = [[0, 4], [1, 5], [3, 3], [4, 1], [2, 6], [6, 1]];
+  useFeed((i) => setStep(i), 1500, reading || props.paused, props.speed);
+  return <div onPointerEnter={() => setReading(true)} onPointerLeave={() => setReading(false)} onFocus={() => setReading(true)}><CohortGrid {...props} active={reading || step < 1 ? undefined : cells[step % cells.length]} /></div>;
+}
+
+/** Tries a few colours, one a second, until a visitor picks their own. */
+function ColorPreview({ defaultValue, ...props }: ColorPickerProps & Base) {
+  const [value, setValue] = useState(defaultValue ?? "#5E9BFF"), [taken, setTaken] = useState(false);
+  useFeed((i) => setValue(["#2F81F7", "#7B5CE0", "#D9569B", "#C9462C", "#D98E04", "#3E9B4F", "#149AA6", "#5E9BFF"][i % 8]), 1500, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><ColorPicker {...props} value={value} onChange={setValue} /></Demo>;
+}
+
+/** Stretches Saturday and opens Sunday a little, then takes it back. */
+function HoursPreview({ defaultValue = [], ...props }: AvailabilityGridProps & Base) {
+  const [hours, setHours] = useState<Hours>(defaultValue), [taken, setTaken] = useState(false);
+  useFeed((i) => {
+    const s = i % 26, next = [...defaultValue];
+    if (s > 3) next[5] = [[10, 14 + Math.min(3, (Math.min(s, 9) - 3) * 0.5)]];
+    if (s > 11) next[6] = [[11, 11.5 + Math.min(3.5, (s - 12) * 0.5)]];
+    setHours(s > 22 ? defaultValue : next);
+  }, 170, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><AvailabilityGrid {...props} value={hours} onChange={setHours} /></Demo>;
+}
+
+/** Types a weak password, then a strong one, so the key can be seen being cut. */
+function PasswordPreview({ defaultValue = "", ...props }: PasswordFieldProps & Base) {
+  const [text, setText] = useState(defaultValue), [taken, setTaken] = useState(false);
+  useFeed((i) => {
+    const weak = "dragon1987", s = (i + 30) % 64;
+    setText(s < 12 ? weak.slice(0, s) : s < 24 ? weak : s < 26 ? "" : defaultValue.slice(0, s - 25));
+  }, 130, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><PasswordField {...props} reveal={taken ? undefined : true} value={text} onChange={setText} /></Demo>;
+}
+
+/** Fills the card in, a field at a time, with a number made for tests. */
+function PaymentPreview({ value = {}, ...props }: PaymentCardProps & Base) {
+  const [n, setN] = useState(99), [taken, setTaken] = useState(false), part = (s = "", from = 0) => s.slice(0, Math.max(0, n - from));
+  useFeed((i) => setN((i + 44) % 60), 110, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}>{taken ? <PaymentCard {...props} /> : <PaymentCard {...props} value={{ number: part(value.number), name: part(value.name, 17), expiry: part(value.expiry, 27), cvc: part(value.cvc, 33) }} />}</Demo>;
+}
+
+/** Walks a few rows, until someone chooses their own. */
+function JsonPreview({ active, ...props }: JsonViewerProps & Base) {
+  const [step, setStep] = useState(-1), [taken, setTaken] = useState(false), rows = [active, "order.placed", "order.customer", "order.items", "order.total"];
+  useFeed((i) => setStep(i), 1500, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><JsonViewer {...props} depth={2} active={taken ? undefined : rows[Math.max(0, step) % rows.length]} /></Demo>;
+}
+
+/** Three words in a sentence with notes on them. They open in turn until someone points at one. */
+function CalloutPreview({ color, className, ...props }: CalloutTipProps & Base) {
+  const [step, setStep] = useState(0), [taken, setTaken] = useState(false), look = { palette: props.palette, speed: props.speed, paused: props.paused, width: props.width };
+  useFeed((i) => setStep(i % 6), 1300, taken || props.paused, props.speed);
+  const open = (k: number) => (taken ? undefined : step === k * 2);
+  return (
+    <div className={className} style={{ color, padding: "9em 0 1em", width: "min(52ch, 100%)", lineHeight: 2, whiteSpace: "normal" }} onPointerEnter={() => setTaken(true)} onFocusCapture={() => setTaken(true)}>
+      {"Search answers in 180 ms at the "}<CalloutTip key={`a${taken}`} {...props} open={open(0)}>p95</CalloutTip>{", from an "}
+      <CalloutTip key={`b${taken}`} {...look} open={open(1)} title="edge cache" note="Copies of your pages, kept in cities near your readers.">edge cache</CalloutTip>{" with a "}
+      <CalloutTip key={`c${taken}`} {...look} open={open(2)} title="TTL" note="Time to live: how long a copy may be used before it is fetched again." facts={[["Pages", "5 min"], ["Images", "1 year"]]}>TTL</CalloutTip>{" of five minutes."}
+    </div>
+  );
+}
+
+/** One sky after another. */
+function WeatherPreview(props: WeatherCardProps & Base) {
+  const [step, setStep] = useState(0), sky = (["partly", "rain", "clear", "snow", "storm", "fog", "clear"] as const)[step % 7];
+  useFeed((i) => setStep(i + 1), 4200, props.paused, props.speed);
+  return <WeatherCard {...props} sky={sky} night={step % 7 === 6} now={[19, 14, 26, -3, 17, 9, 12][step % 7]} />;
+}
+
+/** Reads the steps out one by one, until someone points at the chart. */
+function WaterfallPreview(props: WaterfallChartProps & Base) {
+  const [step, setStep] = useState(-1), [reading, setReading] = useState(false);
+  useFeed((i) => setStep(i), 1400, reading || props.paused, props.speed);
+  return <div onPointerEnter={() => setReading(true)} onPointerLeave={() => setReading(false)} onFocus={() => setReading(true)}><WaterfallChart {...props} active={reading || step < 1 ? undefined : (step - 1) % (props.steps?.length ?? 1)} /></div>;
+}
+
+/** Follows the money from a few places, until someone points at one. */
+function SankeyPreview(props: SankeyChartProps & Base) {
+  const [step, setStep] = useState(-1), [reading, setReading] = useState(false), places = ["Classes", null, "Materials", null, "Wages", null, "Shop", null];
+  useFeed((i) => setStep(i), 1500, reading || props.paused, props.speed);
+  return <div onPointerEnter={() => setReading(true)} onPointerLeave={() => setReading(false)} onFocus={() => setReading(true)}><SankeyChart {...props} active={reading || step < 1 ? undefined : places[(step - 1) % places.length]} /></div>;
+}
+
+/** Goes into the photos and back out, until someone presses a tile. */
+function TreemapPreview(props: TreemapProps & Base) {
+  const [path, setPath] = useState<string[]>([]), [taken, setTaken] = useState(false);
+  useFeed((i) => { if (i > 0) setPath([[], ["Photos"], ["Photos", "2026"], ["Photos"]][i % 4]); }, 2000, taken || props.paused, props.speed);
+  return <Demo onTake={() => setTaken(true)}><Treemap {...props} path={path} onPathChange={setPath} /></Demo>;
+}
+
 export const PREVIEWS: Record<string, ComponentType<Base>> = {
   "latency-spread": LatencyPreview,
   "process-monitor": ProcessPreview,
@@ -272,4 +428,20 @@ export const PREVIEWS: Record<string, ComponentType<Base>> = {
   "data-table": TablePreview,
   "donut-chart": DonutPreview,
   receipt: ReceiptPreview,
+  "signature-pad": SignaturePreview,
+  "star-rating": StarPreview,
+  "tag-input": TagPreview,
+  "kanban-board": KanbanPreview,
+  "gantt-chart": GanttPreview,
+  "cohort-grid": CohortPreview,
+  "color-picker": ColorPreview,
+  "availability-grid": HoursPreview,
+  "password-field": PasswordPreview,
+  "payment-card": PaymentPreview,
+  "json-viewer": JsonPreview,
+  "callout-tip": CalloutPreview,
+  "weather-card": WeatherPreview,
+  "waterfall-chart": WaterfallPreview,
+  "sankey-chart": SankeyPreview,
+  treemap: TreemapPreview,
 };
