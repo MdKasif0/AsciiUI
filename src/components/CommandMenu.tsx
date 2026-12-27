@@ -64,13 +64,11 @@ export function CommandMenu({ pieces = [] }: { pieces?: Item[] }) {
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
-        className="flex h-5 items-center gap-1 rounded-sm border border-ink-2 px-[10px] font-mono text-[12px] sm:px-[12px] text-ink transition-colors duration-150 hover:border-ink hover:bg-panel active:bg-panel sm:text-[14px]"
+        className="flex size-5 items-center justify-center gap-1 rounded-sm text-[14px] text-ink-2 transition-colors duration-150 hover:bg-panel hover:text-ink sm:w-auto sm:justify-start sm:border sm:border-line sm:bg-panel sm:pr-[6px] sm:pl-[12px] sm:hover:border-ink-2 lg:w-[224px]"
       >
-        <span aria-hidden="true" className="hidden text-ink-2 sm:inline">[</span>
-        <svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" className="sm:hidden"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="size-[20px] shrink-0 sm:size-[16px]"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.6-3.6" /></svg>
         <span className="sr-only sm:not-sr-only">Search</span>
-        <kbd className="hidden font-mono text-[13px] sm:inline">{mac ? "⌘K" : "Ctrl K"}</kbd>
-        <span aria-hidden="true" className="hidden text-ink-2 sm:inline">]</span>
+        <kbd className="ml-auto hidden rounded-xs border border-line bg-stage px-[6px] py-[2px] font-sans text-[12px] sm:inline">{mac ? "⌘ K" : "Ctrl K"}</kbd>
       </button>
       {open && <Palette pieces={pieces} onClose={() => setOpen(false)} />}
     </>

@@ -44,6 +44,12 @@ import WeatherCard, { type WeatherCardProps } from "@/ascii/weather-card";
 import WaterfallChart, { type WaterfallChartProps } from "@/ascii/waterfall-chart";
 import SankeyChart, { type SankeyChartProps } from "@/ascii/sankey-chart";
 import Treemap, { type TreemapProps } from "@/ascii/treemap";
+import ScheduleBuilder, { type ScheduleBuilderProps } from "@/ascii/schedule-builder";
+import Poll, { type PollProps } from "@/ascii/poll";
+import SlideButton, { type SlideButtonProps } from "@/ascii/slide-button";
+import PageRuler, { type PageRulerProps } from "@/ascii/page-ruler";
+import CompareSlider, { type CompareSliderProps } from "@/ascii/compare-slider";
+import SlopeChart, { type SlopeChartProps } from "@/ascii/slope-chart";
 import { LATENCY_SERVICES, latencySample, logLine, visits } from "./component-examples";
 
 type Base = { color?: string; className?: string; speed?: number; paused?: boolean };
@@ -402,6 +408,48 @@ function TreemapPreview(props: TreemapProps & Base) {
   return <Demo onTake={() => setTaken(true)}><Treemap {...props} path={path} onPathChange={setPath} /></Demo>;
 }
 
+/** One schedule after another, until someone takes over. */
+function SchedulePreview({ defaultValue, ...props }: ScheduleBuilderProps & Base) {
+  const [value, setValue] = useState(defaultValue ?? "0 9 * * *"), [taken, setTaken] = useState(false);
+  useFeed((i) => { if (i > 0) setValue(["30 8,17 * * 1-5", "*/20 9-17 * * 1-5", "0 6 * * 0,6", "0 */3 * * *", "15 12 1,15 * *"][i % 5]); }, 2600, taken || props.paused, props.speed);
+  return <Demo wide onTake={() => setTaken(true)}><ScheduleBuilder {...props} value={value} onChange={setValue} /></Demo>;
+}
+
+/** A vote, its result, and another vote. */
+function PollPreview({ defaultValue, ...props }: PollProps & Base) {
+  const [value, setValue] = useState<string[] | null>(defaultValue ?? null), [taken, setTaken] = useState(false);
+  useFeed((i) => { if (i > 0) setValue([["raku"], null, ["stone"], null, ["bell"], null][i % 6]); }, 2400, taken || props.paused, props.speed);
+  return <Demo wide onTake={() => setTaken(true)}><Poll {...props} value={value} onVote={setValue} onUndo={() => setValue(null)} /></Demo>;
+}
+
+/** A hand sliding it most of the way and thinking better of it. The visitor's own slide goes through. */
+function SlidePreview(props: SlideButtonProps & Base) {
+  const [p, setP] = useState<number | undefined>(undefined), [taken, setTaken] = useState(false);
+  useFeed((i) => { const k = (i % 90) / 90; setP(k < 0.3 ? undefined : k < 0.7 ? 0.8 * Math.sin(((k - 0.3) / 0.4) * (Math.PI / 2)) ** 2 : k < 0.78 ? 0.8 : 0.8 * Math.max(0, 1 - (k - 0.78) / 0.12) ** 2); }, 40, taken || props.paused, props.speed);
+  return <Demo wide onTake={() => { setTaken(true); setP(undefined); }}><SlideButton {...props} position={p} onConfirm={() => new Promise((r) => setTimeout(r, 1100))} /></Demo>;
+}
+
+/** Pages turned, a few at a time. */
+function RulerPreview({ defaultPage, ...props }: PageRulerProps & Base) {
+  const [page, setPage] = useState(defaultPage ?? 1), [taken, setTaken] = useState(false);
+  useFeed((i) => setPage([24, 25, 26, 31, 48, 47, 12, 23][i % 8]), 1300, taken || props.paused, props.speed);
+  return <Demo wide onTake={() => setTaken(true)}><PageRuler {...props} page={page} onChange={setPage} /></Demo>;
+}
+
+/** The seam, slowly to and fro. */
+function ComparePreview({ defaultValue, ...props }: CompareSliderProps & Base) {
+  const [value, setValue] = useState(defaultValue ?? 50), [taken, setTaken] = useState(false);
+  useFeed((i) => setValue(50 - 34 * Math.cos(i / 26 + 1.33)), 50, taken || props.paused, props.speed);
+  return <Demo wide onTake={() => setTaken(true)}><CompareSlider {...props} value={value} onChange={setValue} /></Demo>;
+}
+
+/** Points at one line after another. */
+function SlopePreview(props: SlopeChartProps & Base) {
+  const [name, setName] = useState<string | null>(null), [taken, setTaken] = useState(false);
+  useFeed((i) => setName([null, "Guides", "Blog", "Workshops", null, "Gallery"][i % 6]), 1700, taken || props.paused, props.speed);
+  return <Demo wide onTake={() => setTaken(true)}><div onPointerEnter={() => setTaken(true)}><SlopeChart {...props} active={name} onActiveChange={setName} /></div></Demo>;
+}
+
 export const PREVIEWS: Record<string, ComponentType<Base>> = {
   "latency-spread": LatencyPreview,
   "process-monitor": ProcessPreview,
@@ -444,4 +492,10 @@ export const PREVIEWS: Record<string, ComponentType<Base>> = {
   "waterfall-chart": WaterfallPreview,
   "sankey-chart": SankeyPreview,
   treemap: TreemapPreview,
+  "schedule-builder": SchedulePreview,
+  poll: PollPreview,
+  "slide-button": SlidePreview,
+  "page-ruler": RulerPreview,
+  "compare-slider": ComparePreview,
+  "slope-chart": SlopePreview,
 };

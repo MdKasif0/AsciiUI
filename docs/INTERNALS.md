@@ -118,7 +118,7 @@ copied into the visitor's project with every piece, so it stays readable.
   the engine flips each glyph's colour to the one with the same contrast on white,
   keeping its hue, and leaves out glow, scanlines and grain. A piece that draws the
   picture's own colours (true colour) keeps them.
-- Each runtime file's second line is its version (`// asciiui-core v1.2.0`,
+- Each runtime file's second line is its version (`// asciiui-core v1.2.1`,
   `// asciiui-stage v1.1.1`, `// asciiui-media v1.2.0`): the copy prompt tells the AI to
   keep an existing copy with the same line. Bump it whenever the file changes.
 - Where a browser lacks a feature it degrades quietly: no `ctx.filter`

@@ -172,6 +172,36 @@ const COHORTS = ["5 Oct", "12 Oct", "19 Oct", "26 Oct", "2 Nov", "9 Nov", "16 No
   return { label, size, kept: Array.from({ length: 8 - i }, (_, w) => Math.round(size * (0.3 + i * 0.012 + 0.36 / (w + 1.15) ** 0.9 + (((i * 5 + w * 3) % 7) - 3) * 0.007))) };
 });
 
+/** One view drawn twice at the same size: as a pencil outline, and finished. For the compare slider. */
+function views(): [string, string] {
+  const W = 72, H = 24, SHORE = 16, sun = (x: number, y: number) => Math.hypot((x - 53) * 0.55, y - 5), pane = (x: number, y: number) => y === 14 && [29, 30, 34, 35].includes(x), roof: Record<number, number> = { 12: 7, 11: 5, 10: 3 };
+  const far = (x: number) => 12 - 7 * Math.max(0, 1 - Math.abs(x - 19) / 15) - 5 * Math.max(0, 1 - Math.abs(x - 39) / 12) - 0.5 * Math.sin(x * 0.9) * (Math.abs(x - 19) > 2 ? 1 : 0), near = (x: number) => 14.6 - 3.6 * Math.exp(-(((x - 66) / 12) ** 2)) - 2.4 * Math.exp(-(((x - 2) / 9) ** 2)) + Math.sin(x * 0.6) * 0.2;
+  const hut = (x: number, y: number) => (x >= 27 && x <= 37 && y >= 13 && y <= 15 ? "wall" : Math.abs(x - 32) <= (roof[y] ?? -1) ? "roof" : "");
+  const paint = (x: number, y: number): string => {
+    if (hut(x, y)) return hut(x, y) === "roof" ? "#" : pane(x, y) ? "@" : "=";
+    if (y >= SHORE) {
+      // The lake: what stands above it, upside down and broken by ripples, and a path of light under the sun.
+      const d = y - SHORE, up = paint(x + Math.round(Math.sin(d * 1.9) * 0.9), 2 * SHORE - 1 - y), k = up === "@" ? 0 : up === "#" ? 1 : up === "*" || up === "+" ? 2 : 3;
+      if (Math.abs(x - 53 + Math.sin(d * 2) * 1.5) < 2.6 + d * 0.35 && (d % 2 === 0 || hash(x, y) > 0.5)) return d < 2 ? "#" : "=";
+      return " .'".includes(up) ? (hash(x >> 2, y) > 0.72 ? "-" : " ") : (d % 2 ? "=-:." : "+=- ")[k];
+    }
+    if (y >= near(x)) return hash(x, y) > 0.6 ? "*" : "+";
+    if (y >= far(x)) { const lit = far(x + 1) > far(x - 1); return y - far(x) < 2.2 && far(x) < 8.5 ? (lit ? "@" : "%") : lit ? (hash(x - y + 99, 7) > 0.55 ? "=" : "-") : hash(x + y, 9) > 0.6 ? ":" : "."; }
+    return sun(x, y) < 2.6 ? "@" : sun(x, y) < 3.9 ? "'" : hash(x * 3, y * 5) > 0.985 ? "." : " ";
+  };
+  const edge = (h: (x: number) => number, x: number, y: number) => (Math.floor(h(x)) !== y ? "" : Math.floor(h(x + 1)) < y ? "/" : Math.floor(h(x - 1)) < y ? "\\" : "_");
+  const sketch = (x: number, y: number) => {
+    if (hut(x, y) === "wall") return x === 27 || x === 37 ? "|" : pane(x, y) ? "o" : y === 15 ? "_" : " ";
+    if (hut(x, y)) return y === 10 ? "_" : Math.abs(x - 32) >= roof[y] - 1 ? (x < 32 ? "/" : "\\") : " ";
+    if (y >= SHORE) return y === SHORE || ((x + y * 7) % 17 < 4 && y % 2) ? "~" : " ";
+    return edge(near, x, y) || (y > near(x) ? " " : edge(far, x, y) || (y <= far(x) && Math.abs(sun(x, y) - 2.6) < 0.4 ? "o" : " "));
+  };
+  const draw = (f: (x: number, y: number) => string) => Array.from({ length: H }, (_, y) => Array.from({ length: W }, (_, x) => f(x, y)).join("")).join("\n");
+  return [draw(sketch), draw(paint)];
+}
+
+const ORDERS = Array.from({ length: 128 }, (_, i) => ({ status: ["paid", "paid", "paid", "late", "draft"][Math.floor(hash(i, 1) * 5)], country: ["Portugal", "Japan", "Kenya", "Norway"][Math.floor(hash(i, 2) * 4)], total: Math.round(20 + hash(i, 3) ** 2 * 900), placed: iso(Date.UTC(2026, 0, 1) - Math.floor(hash(i, 4) * 120) * DAY), gift: hash(i, 5) > 0.8 }));
+
 export const COMPONENT_EXAMPLES: Record<string, Record<string, unknown>> = {
   sparkline: { title: "Signups per day", range: true, values: [42, 48, 45, 51, 58, 55, 49, 61, 67, 64, 72, 69, 75, 82, 78, 71, 88, 94, 90, 97, 105, 101, 96, 112, 118, 114, 109, 126, 133, 129, 141, 152] },
   "bar-chart": { title: "Visits by browser", unit: "%", decimals: 1, data: [{ label: "Chrome", value: 61.4 }, { label: "Safari", value: 24.1 }, { label: "Edge", value: 6.8 }, { label: "Firefox", value: 5.3 }, { label: "Other", value: 2.4 }] },
@@ -291,4 +321,16 @@ export const COMPONENT_EXAMPLES: Record<string, Record<string, unknown>> = {
     { name: "Photos", items: [{ name: "2026", items: [{ name: "Raw files", value: 31e9 }, { name: "Edited", value: 12e9 }, { name: "Phone", value: 8.4e9 }] }, { name: "2025", value: 38e9 }, { name: "2024", value: 22e9 }, { name: "Scans", value: 9e9 }, { name: "Older", value: 6e9 }] },
     { name: "Video", items: [{ name: "Workshop", value: 41e9 }, { name: "Family", value: 26e9 }, { name: "Clips", value: 5e9 }] }, { name: "Projects", items: [{ name: "Kiln film", value: 18e9 }, { name: "Website", value: 4e9 }, { name: "Drawings", value: 7e9 }] },
     { name: "Music", value: 19e9 }, { name: "System", value: 14e9 }, { name: "Mail", value: 6.2e9 }, { name: "Documents", value: 4.8e9 }, { name: "Fonts", value: 0.4e9 }, { name: "Logs", value: 0.2e9 }] },
+  "schedule-builder": { label: "Send the report (sample data)", now: "2026-01-14T10:20:00Z", defaultValue: "30 8,17 * * 1-5", width: 72 },
+  "filter-builder": { label: "Orders (sample data)", width: 78, rows: ORDERS, fields: [{ id: "status", label: "Status", type: "choice", options: ["paid", "late", "draft"] }, { id: "country", label: "Country", type: "choice", options: ["Portugal", "Japan", "Kenya", "Norway"] }, { id: "total", label: "Total", type: "number" }, { id: "placed", label: "Placed", type: "date" }, { id: "gift", label: "Gift", type: "yes" }], defaultValue: { match: "all", items: [{ field: "status", op: "is not", value: "draft" }, { match: "any", items: [{ field: "country", op: "is", value: "Japan" }, { field: "total", op: "over", value: "300" }] }, { field: "placed", op: "after", value: "2025-10-15" }] } },
+  poll: { question: "What should we fire in the next workshop? (sample data)", width: 56, note: "Closes on Friday", defaultValue: ["raku"], options: [{ id: "raku", label: "Raku, outdoors", votes: 22 }, { id: "stone", label: "Stoneware", votes: 17 }, { id: "tile", label: "Tiles for the kitchen", votes: 9 }, { id: "bell", label: "Small bells", votes: 4 }] },
+  "slide-button": { label: "Slide to pay $48", busyLabel: "Paying", doneLabel: "Paid", width: 46 },
+  "event-calendar": { defaultMonth: "2026-01", today: "2026-01-15", width: 92, events: [
+    { id: "a", title: "Winter break", start: "2025-12-29", end: "2026-01-04", hue: 5 }, { id: "b", title: "Glaze tests", start: "2026-01-06", time: "10:00", note: "back room", hue: 1 }, { id: "c", title: "Kiln service", start: "2026-01-08", end: "2026-01-09", note: "no firing", hue: 4 }, { id: "d", title: "Open studio", start: "2026-01-13", end: "2026-01-16", note: "drop in, all levels", hue: 2 },
+    { id: "e", title: "Throwing class", start: "2026-01-15", time: "18:30", note: "six places", hue: 1 }, { id: "f", title: "Clay delivery", start: "2026-01-15", time: "09:00", note: "side door", hue: 3 }, { id: "g", title: "Shop photos", start: "2026-01-15", time: "14:00", hue: 3 }, { id: "h", title: "Market in Porto", start: "2026-01-17", end: "2026-01-20", note: "stall 14", hue: 3 }, { id: "i", title: "Throwing class", start: "2026-01-22", time: "18:30", hue: 1 }, { id: "j", title: "Big firing", start: "2026-01-23", end: "2026-01-25", hue: 4 }, { id: "k", title: "Accounts", start: "2026-01-28", time: "11:00", hue: 5 }, { id: "l", title: "Throwing class", start: "2026-01-29", time: "18:30", hue: 1 }] },
+  "page-ruler": { pages: 121, defaultPage: 24, total: 1204, perPage: 10, width: 72 },
+  "compare-slider": { before: views()[0], after: views()[1], beforeLabel: "Sketch", afterLabel: "Finished", alt: "A hut by a mountain lake", defaultValue: 42 },
+  "avatar-group": { label: "In this file (sample data)", width: 61, max: 7, people: [{ name: "Lena Holt", note: "writing the menu", status: "here" }, { name: "Ravi Nair", note: "looking at page 3", status: "here" }, { name: "Mia Brandt", note: "back at 14:00", status: "away" }, { name: "Sam Oduya", note: "checking prices", status: "here" }, { name: "Yuki Tan", status: "off" }, { name: "Noor Aziz", note: "adding photos", status: "here" }, { name: "Theo Lund", status: "off" }, { name: "Ines Rocha", status: "away" }, { name: "Karl Weiss", status: "off" }] },
+  "slope-chart": { title: "Visits by page (sample data)", columns: ["2024", "2026"], suffix: "k", width: 76, items: [{ name: "Guides", values: [12, 31], note: "Six new ones" }, { name: "Shop", values: [26, 29] }, { name: "Workshops", values: [9, 21] }, { name: "Blog", values: [23, 13], note: "Nothing new since spring" }, { name: "Prices", values: [17, 16] }, { name: "About", values: [8, 6] }, { name: "Gallery", values: [19, 11] }, { name: "Contact", values: [5, 5] }] },
+  "org-chart": { title: "The studio (sample data)", width: 98, boxWidth: 22, defaultSelected: "Mia Brandt", root: { name: "Lena Holt", role: "Founder", reports: [{ name: "Ravi Nair", role: "Workshop", hue: 1, reports: [{ name: "Mia Brandt", role: "Throwing" }, { name: "Theo Lund", role: "Kilns" }, { name: "Assistant", role: "from March", open: true }] }, { name: "Sam Oduya", role: "Shop", hue: 2, reports: [{ name: "Yuki Tan", role: "Orders" }, { name: "Noor Aziz", role: "Photos" }] }, { name: "Ines Rocha", role: "Classes", hue: 3, reports: [{ name: "Karl Weiss", role: "Evenings" }, { name: "Ada Moreau", role: "Children" }, { name: "Jun Sato", role: "Glazes" }] }] } },
 };

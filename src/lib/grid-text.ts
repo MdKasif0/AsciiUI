@@ -34,8 +34,8 @@ export function gridText(root: HTMLElement): string {
       marks.push({ x: r.left - home.left, y: y - home.top, c: text[i] });
     }
   }
-  for (const f of root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea")) {
-    const r = f.getBoundingClientRect(), first = f.type === "password" ? "•".repeat(f.value.length) : f.value.split("\n")[0];
+  for (const f of root.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input, textarea, select")) {
+    const r = f.getBoundingClientRect(), first = f instanceof HTMLSelectElement ? f.selectedOptions[0]?.text ?? "" : f.type === "password" ? "•".repeat(f.value.length) : f.value.split("\n")[0];
     [...first].slice(0, Math.floor(r.width / (ch || 1))).forEach((c, i) => marks.push({ x: r.left - home.left + i * ch, y: (f.tagName === "TEXTAREA" ? r.top + em * 0.75 : r.top + r.height / 2) - home.top, c }));
   }
   fine.forEach((bits, key) => { const [x, y] = key.split(",").map(Number); marks.unshift({ x: x * ch, y: (y + 0.5) * em, c: HALVES[bits] }); });

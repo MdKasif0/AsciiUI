@@ -153,6 +153,23 @@
         "bank-card-light.webp"
       ]
     },
+    "birthday-cake": {
+      "source": "1763a89be2549416",
+      "files": [
+        "birthday-cake.webp",
+        "birthday-cake-classic.webp",
+        "birthday-cake-detailed.webp",
+        "birthday-cake-blocks.webp",
+        "birthday-cake-braille.webp",
+        "birthday-cake-dots.webp",
+        "birthday-cake-dither.webp",
+        "birthday-cake-tiles.webp",
+        "birthday-cake-bricks.webp",
+        "birthday-cake-phosphor.webp",
+        "birthday-cake-sparse.webp",
+        "birthday-cake-light.webp"
+      ]
+    },
     "bloom-branch": {
       "source": "8200aa75b2446a3d",
       "files": [
@@ -272,6 +289,40 @@
         "crane-stack-light.webp"
       ]
     },
+    "data-skyline": {
+      "source": "1d79ac5aea96431a",
+      "files": [
+        "data-skyline.webp",
+        "data-skyline-classic.webp",
+        "data-skyline-detailed.webp",
+        "data-skyline-blocks.webp",
+        "data-skyline-braille.webp",
+        "data-skyline-dots.webp",
+        "data-skyline-dither.webp",
+        "data-skyline-tiles.webp",
+        "data-skyline-bricks.webp",
+        "data-skyline-phosphor.webp",
+        "data-skyline-sparse.webp",
+        "data-skyline-light.webp"
+      ]
+    },
+    "daylight-map": {
+      "source": "9161c47fe8ff61b1",
+      "files": [
+        "daylight-map.webp",
+        "daylight-map-classic.webp",
+        "daylight-map-detailed.webp",
+        "daylight-map-blocks.webp",
+        "daylight-map-braille.webp",
+        "daylight-map-dots.webp",
+        "daylight-map-dither.webp",
+        "daylight-map-tiles.webp",
+        "daylight-map-bricks.webp",
+        "daylight-map-phosphor.webp",
+        "daylight-map-sparse.webp",
+        "daylight-map-light.webp"
+      ]
+    },
     "deep-whale": {
       "source": "a109133a15aa9816",
       "files": [
@@ -304,6 +355,23 @@
         "desert-highway-phosphor.webp",
         "desert-highway-sparse.webp",
         "desert-highway-light.webp"
+      ]
+    },
+    "desk-lamp": {
+      "source": "523d3a870630bab4",
+      "files": [
+        "desk-lamp.webp",
+        "desk-lamp-classic.webp",
+        "desk-lamp-detailed.webp",
+        "desk-lamp-blocks.webp",
+        "desk-lamp-braille.webp",
+        "desk-lamp-dots.webp",
+        "desk-lamp-dither.webp",
+        "desk-lamp-tiles.webp",
+        "desk-lamp-bricks.webp",
+        "desk-lamp-phosphor.webp",
+        "desk-lamp-sparse.webp",
+        "desk-lamp-light.webp"
       ]
     },
     "drifting-dunes": {
@@ -406,6 +474,23 @@
         "galleon-cove-phosphor.webp",
         "galleon-cove-sparse.webp",
         "galleon-cove-light.webp"
+      ]
+    },
+    "gift-box": {
+      "source": "bb85163899310777",
+      "files": [
+        "gift-box.webp",
+        "gift-box-classic.webp",
+        "gift-box-detailed.webp",
+        "gift-box-blocks.webp",
+        "gift-box-braille.webp",
+        "gift-box-dots.webp",
+        "gift-box-dither.webp",
+        "gift-box-tiles.webp",
+        "gift-box-bricks.webp",
+        "gift-box-phosphor.webp",
+        "gift-box-sparse.webp",
+        "gift-box-light.webp"
       ]
     },
     "glass-torus": {
@@ -799,6 +884,23 @@
         "medusa-light.webp"
       ]
     },
+    "moon-tonight": {
+      "source": "5533fca300c4e35e",
+      "files": [
+        "moon-tonight.webp",
+        "moon-tonight-classic.webp",
+        "moon-tonight-detailed.webp",
+        "moon-tonight-blocks.webp",
+        "moon-tonight-braille.webp",
+        "moon-tonight-dots.webp",
+        "moon-tonight-dither.webp",
+        "moon-tonight-tiles.webp",
+        "moon-tonight-bricks.webp",
+        "moon-tonight-phosphor.webp",
+        "moon-tonight-sparse.webp",
+        "moon-tonight-light.webp"
+      ]
+    },
     "murmuration": {
       "source": "cef9aa43403bfece",
       "files": [
@@ -952,6 +1054,23 @@
         "paper-plane-light.webp"
       ]
     },
+    "paper-shredder": {
+      "source": "b52f466d26a36177",
+      "files": [
+        "paper-shredder.webp",
+        "paper-shredder-classic.webp",
+        "paper-shredder-detailed.webp",
+        "paper-shredder-blocks.webp",
+        "paper-shredder-braille.webp",
+        "paper-shredder-dots.webp",
+        "paper-shredder-dither.webp",
+        "paper-shredder-tiles.webp",
+        "paper-shredder-bricks.webp",
+        "paper-shredder-phosphor.webp",
+        "paper-shredder-sparse.webp",
+        "paper-shredder-light.webp"
+      ]
+    },
     "parcel-run": {
       "source": "4c90789f2c320dc6",
       "files": [
@@ -984,6 +1103,23 @@
         "pendulum-clock-phosphor.webp",
         "pendulum-clock-sparse.webp",
         "pendulum-clock-light.webp"
+      ]
+    },
+    "prize-wheel": {
+      "source": "799cdc562bab7c17",
+      "files": [
+        "prize-wheel.webp",
+        "prize-wheel-classic.webp",
+        "prize-wheel-detailed.webp",
+        "prize-wheel-blocks.webp",
+        "prize-wheel-braille.webp",
+        "prize-wheel-dots.webp",
+        "prize-wheel-dither.webp",
+        "prize-wheel-tiles.webp",
+        "prize-wheel-bricks.webp",
+        "prize-wheel-phosphor.webp",
+        "prize-wheel-sparse.webp",
+        "prize-wheel-light.webp"
       ]
     },
     "pulse-wave": {
@@ -1290,6 +1426,40 @@
         "solar-eclipse-phosphor.webp",
         "solar-eclipse-sparse.webp",
         "solar-eclipse-light.webp"
+      ]
+    },
+    "speed-dial": {
+      "source": "193b0a0b3f70719b",
+      "files": [
+        "speed-dial.webp",
+        "speed-dial-classic.webp",
+        "speed-dial-detailed.webp",
+        "speed-dial-blocks.webp",
+        "speed-dial-braille.webp",
+        "speed-dial-dots.webp",
+        "speed-dial-dither.webp",
+        "speed-dial-tiles.webp",
+        "speed-dial-bricks.webp",
+        "speed-dial-phosphor.webp",
+        "speed-dial-sparse.webp",
+        "speed-dial-light.webp"
+      ]
+    },
+    "stage-curtain": {
+      "source": "05366b7df26e2eb9",
+      "files": [
+        "stage-curtain.webp",
+        "stage-curtain-classic.webp",
+        "stage-curtain-detailed.webp",
+        "stage-curtain-blocks.webp",
+        "stage-curtain-braille.webp",
+        "stage-curtain-dots.webp",
+        "stage-curtain-dither.webp",
+        "stage-curtain-tiles.webp",
+        "stage-curtain-bricks.webp",
+        "stage-curtain-phosphor.webp",
+        "stage-curtain-sparse.webp",
+        "stage-curtain-light.webp"
       ]
     },
     "starfield": {

@@ -97,6 +97,16 @@ import LittleTown, { defaults as littleTownDefaults, meta as littleTownMeta } fr
 import WindowSeat, { defaults as windowSeatDefaults, meta as windowSeatMeta } from "./pieces/window-seat";
 import ServiceRack, { defaults as serviceRackDefaults, meta as serviceRackMeta } from "./pieces/service-rack";
 import WaitingLine, { defaults as waitingLineDefaults, meta as waitingLineMeta } from "./pieces/waiting-line";
+import PrizeWheel, { defaults as prizeWheelDefaults, meta as prizeWheelMeta } from "./pieces/prize-wheel";
+import DeskLamp, { defaults as deskLampDefaults, meta as deskLampMeta } from "./pieces/desk-lamp";
+import PaperShredder, { defaults as paperShredderDefaults, meta as paperShredderMeta } from "./pieces/paper-shredder";
+import StageCurtain, { defaults as stageCurtainDefaults, meta as stageCurtainMeta } from "./pieces/stage-curtain";
+import GiftBox, { defaults as giftBoxDefaults, meta as giftBoxMeta } from "./pieces/gift-box";
+import BirthdayCake, { defaults as birthdayCakeDefaults, meta as birthdayCakeMeta } from "./pieces/birthday-cake";
+import DaylightMap, { defaults as daylightMapDefaults, meta as daylightMapMeta } from "./pieces/daylight-map";
+import MoonTonight, { defaults as moonTonightDefaults, meta as moonTonightMeta } from "./pieces/moon-tonight";
+import SpeedDial, { defaults as speedDialDefaults, meta as speedDialMeta } from "./pieces/speed-dial";
+import DataSkyline, { defaults as dataSkylineDefaults, meta as dataSkylineMeta } from "./pieces/data-skyline";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
@@ -208,6 +218,16 @@ export const PIECES: Piece[] = [
   piece(windowSeatMeta, WindowSeat, windowSeatDefaults),
   piece(serviceRackMeta, ServiceRack, serviceRackDefaults),
   piece(waitingLineMeta, WaitingLine, waitingLineDefaults),
+  piece(prizeWheelMeta, PrizeWheel, prizeWheelDefaults),
+  piece(deskLampMeta, DeskLamp, deskLampDefaults),
+  piece(paperShredderMeta, PaperShredder, paperShredderDefaults),
+  piece(stageCurtainMeta, StageCurtain, stageCurtainDefaults),
+  piece(giftBoxMeta, GiftBox, giftBoxDefaults),
+  piece(birthdayCakeMeta, BirthdayCake, birthdayCakeDefaults),
+  piece(daylightMapMeta, DaylightMap, daylightMapDefaults),
+  piece(moonTonightMeta, MoonTonight, moonTonightDefaults),
+  piece(speedDialMeta, SpeedDial, speedDialDefaults),
+  piece(dataSkylineMeta, DataSkyline, dataSkylineDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);

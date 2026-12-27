@@ -3,6 +3,34 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-27 — Ten animations people can use
+
+- To press: **Prize wheel** gives each prize a slice as wide as its chance, and can land on the one your server picked. **Gift box** opens
+  on a code to copy. **Birthday cake** has candles in your number, to blow out. **Desk lamp** is a light switch with a cord, for a dark mode.
+  **Paper shredder** deletes a file, and leaves a few seconds to undo it.
+- That show something true: **Daylight map** draws the line between day and night over your offices, with the time in each. **Moon tonight**
+  has the real phase for any date. **Data skyline** builds your numbers as a street of towers.
+- For a page that is getting ready: **Stage curtain** opens on whatever you put behind it. **Speed dial** is a gauge for any number that
+  moves.
+- Fixed: on a computer too slow for full detail, dots, tiles and bricks left a blank margin at the sides, and labels slid off the art. The
+  engine is now `asciiui-core v1.2.1`; every full-detail frame is the same as before.
+- Fixed: the preset pictures on an animation's page no longer put a button inside a button.
+
+## 2026-12-27 — A hundred components
+
+- Ten more, which makes a hundred. Three for forms: **Schedule builder** writes a cron schedule, says it in words and shows the week it
+  will run in. **Filter builder** holds conditions together with brackets, and comes with the function that does the filtering.
+  **Poll** counts votes in tally strokes, with your own in colour.
+- **Slide button** asks for a slide before it pays, sends or deletes, and says why if that fails.
+- Four for app screens. **Event calendar** runs long events through their days, and turns to dots on a phone. **Page ruler** is pagination
+  as a tape measure, with real links. **Compare slider** puts a before over an after, and never cuts a letter in half. **Avatar group**
+  draws a small creature from each name, and their eyes follow the pointer.
+- **Slope chart** shows who rose and who fell, by number or by rank. **Org chart** shows who answers to whom, folds, and becomes an
+  outline on a phone.
+- A cleaner header: plain links, a proper search box and GitHub as an icon. About is in the footer, and the home page opens straight on
+  its headline.
+- Fixed: Copy as text now includes what a dropdown is set to.
+
 ## 2026-12-22 — Ten more, for forms, waiting and the places people visit
 
 - Beside a form: **Night owl** follows the typing and covers its eyes at the password. **Castle strength** builds a castle as a

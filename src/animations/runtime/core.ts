@@ -1,5 +1,5 @@
-export const ASCIIUI_CORE = "1.2.0";
-// asciiui-core v1.2.0
+export const ASCIIUI_CORE = "1.2.1";
+// asciiui-core v1.2.1
 // AsciiUI · AsciiUI engine · https://asciiui.site/animations
 // MIT licence. Free for personal and commercial use. No credit needed.
 
@@ -429,7 +429,10 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     const base = p.cols === undefined || p.cols === "auto" ? clamp(Math.floor(cssW / ((p.fontSize ?? 14) * 0.6 + ls)), p.minCols ?? 1, p.maxCols ?? 1e4) : p.cols;
     cols = Math.max(4, Math.round(base * 0.85 ** Math.max(0, level - 1)));
     if (snap) {
-      px = Math.max(1, Math.floor(W / cols)); py = Math.max(1, Math.round(px / aspect)); rows = Math.max(1, Math.floor(H / py));
+      px = Math.max(1, Math.floor(W / cols));
+      // At reduced quality the cells grow by whole pixels and their number follows, so fewer of them still fill the width.
+      if (level > 1) { px = Math.max(1, Math.ceil(W / cols)); cols = Math.max(4, Math.floor(W / px)); }
+      py = Math.max(1, Math.round(px / aspect)); rows = Math.max(1, Math.floor(H / py));
       ox = (W - cols * px) >> 1; oy = (H - rows * py) >> 1;
     } else {
       px = W / cols; rows = Math.max(1, Math.round(H / (px / aspect))); py = H / rows; ox = oy = 0;
