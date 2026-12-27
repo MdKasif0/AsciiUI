@@ -104,10 +104,13 @@ other than VT323 headings, no uppercase labels).
   Sentence case everywhere. No all-caps labels, no wide tracking on labels, no
   "→" after link text. Instrument Sans has weights 400 to 700: don't ask for
   thin or light.
-- The terminal frame (owner's mockup, 2026-12-18): the site header and the home
-  hero speak in JetBrains Mono, as a terminal. Header links and the hero's buttons
-  sit in square brackets (`[ Components (90) ]`, the brackets `aria-hidden`), the
-  logo is `Logo` in `src/components/Logo.tsx` (the owner's design, 2026-12-19: a pixel A in yellow brackets, inside a
+- The header (the owner's choice, 2026-12-27: professional, no square brackets): the logo and name, the four libraries in
+  Instrument Sans with a small count beside each, then the search box and GitHub as an icon on the right. The current page
+  is in ink with a 2px yellow line on the bar's lower edge. About is not in it: it is in the footer, under More. On phones
+  search, GitHub and the menu are three icon buttons.
+- The terminal frame (owner's mockup, 2026-12-18): the home hero speaks in JetBrains Mono, as a terminal, and its buttons
+  sit in square brackets (the brackets `aria-hidden`). It opens straight on the headline: no strip of facts above it (the
+  owner's choice, 2026-12-27). The logo is `Logo` in `src/components/Logo.tsx` (the owner's design, 2026-12-19: a pixel A in yellow brackets, inside a
   dashed box with crosses at its corners; `compact`, without the box, under about 80px tall, so in the header and the
   favicon). In the header the name stands beside it in VT323. `Wordmark`, in the same file, is the name in heavy letters,
   as on the social image; the footer prints it in dots. And the hero uses the mockup's Title Case labels and
@@ -180,9 +183,9 @@ other than VT323 headings, no uppercase labels).
 
 ## Layout of the code
 
-- `src/app/layout.tsx` — root layout: header (`SiteHeader`: the logo, bracketed Components, Animations, Templates, Tools, About, GitHub, Search; below 768px the links are in `HeaderMenu`) and footer
+- `src/app/layout.tsx` — root layout: header (`SiteHeader`: the logo, Components, Animations, Templates, Tools, Search and the GitHub icon; below 768px the links are in `HeaderMenu`) and footer
 - `src/components/ui/` — reusable `Button`, `Chip`, `Panel`
-- `src/app/page.tsx` — home page. The hero: an index strip, a large `>` prompt
+- `src/app/page.tsx` — home page. The hero: a large `>` prompt
   headline in VT323 with a cursor (no logo: the header has it, the owner's choice, 2026-12-19), two
   bracketed buttons, and a facts row whose counts come from the sources (a dot field sits
   only in the margins, `.hero-dots`). `src/components/home/` holds its sections, with
@@ -207,7 +210,7 @@ other than VT323 headings, no uppercase labels).
   to every piece, so keep them readable. The wrapper re-exports the core by name (no
   `export *` in a "use client" file), so pieces import only `../runtime/ascii-stage`.
   Each file's version line comes second, after its first statement (the shadcn CLI
-  strips comments above a file's first statement): `// asciiui-core v1.2.0`,
+  strips comments above a file's first statement): `// asciiui-core v1.2.1`,
   `// asciiui-stage v1.1.1`, `// asciiui-media v1.2.0`. It lets a prompt say to skip a
   file the user already has: bump it whenever the file changes. The core holds the 10 styles
   (Classic, Detailed, Blocks, Braille, Round dots, Dither, Tiles, Bricks, Phosphor,

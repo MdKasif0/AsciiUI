@@ -492,6 +492,37 @@
       }
     },
     {
+      "name": "slide-button",
+      "type": "registry:component",
+      "title": "Slide button",
+      "description": "Slide to confirm, for what should never happen by accident. The handle wipes the words as it goes, waits for your server, and comes back with the reason if it failed.",
+      "categories": [
+        "component",
+        "buttons"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/slide-button.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/slide-button.tsx"
+        }
+      ],
+      "docs": "Use it like this: <SlideButton label=\"Slide to pay $48\" busyLabel=\"Paying\" doneLabel=\"Paid\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "slide-button",
+        "category": "Buttons",
+        "tags": [
+          "confirm",
+          "payment",
+          "swipe",
+          "mobile"
+        ],
+        "usage": "<SlideButton label=\"Slide to pay $48\" busyLabel=\"Paying\" doneLabel=\"Paid\" />",
+        "page": "https://asciiui.site/components/slide-button/"
+      }
+    },
+    {
       "name": "terminal-window",
       "type": "registry:component",
       "title": "Terminal window",
@@ -1236,6 +1267,37 @@
       }
     },
     {
+      "name": "slope-chart",
+      "type": "registry:component",
+      "title": "Slope chart",
+      "description": "Who rose and who fell. One line each from then to now, up solid and green, down dashed and red, with names that never sit on each other. By number, or by rank over many columns.",
+      "categories": [
+        "component",
+        "data"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/slope-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/slope-chart.tsx"
+        }
+      ],
+      "docs": "Use it like this: <SlopeChart title=\"Visits by page\" columns={[\"2024\", \"2026\"]} suffix=\"k\" items={[{ name: \"Guides\", values: [12, 31] }, { name: \"Shop\", values: [24, 28] }, { name: \"Blog\", values: [22, 14] }, { name: \"About\", values: [6, 5] }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "slope-chart",
+        "category": "Data",
+        "tags": [
+          "change",
+          "ranking",
+          "comparison",
+          "chart"
+        ],
+        "usage": "<SlopeChart title=\"Visits by page\" columns={[\"2024\", \"2026\"]} suffix=\"k\" items={[{ name: \"Guides\", values: [12, 31] }, { name: \"Shop\", values: [24, 28] }, { name: \"Blog\", values: [22, 14] }, { name: \"About\", values: [6, 5] }]} />",
+        "page": "https://asciiui.site/components/slope-chart/"
+      }
+    },
+    {
       "name": "ranked-bars",
       "type": "registry:component",
       "title": "Ranked bars",
@@ -1698,6 +1760,37 @@
         ],
         "usage": "<GitGraph title=\"Release history (sample data)\" commits={[{ id: \"9f3c2a1\", parents: [\"4be81d0\", \"c71a9e2\"], branch: \"main\", message: \"Merge search\", tag: \"v1.4.0\" }, { id: \"c71a9e2\", parents: [\"4be81d0\"], branch: \"feat/search\", message: \"Add search\" }, { id: \"4be81d0\", parents: [], branch: \"main\", message: \"First release\" }]} />",
         "page": "https://asciiui.site/components/git-graph/"
+      }
+    },
+    {
+      "name": "org-chart",
+      "type": "registry:component",
+      "title": "Org chart",
+      "description": "Who answers to whom. Teams stack under their lead to save room, branches fold with a count of who is inside, and choosing someone lights the way to the top. In a narrow space it becomes an outline.",
+      "categories": [
+        "component",
+        "explainers"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/org-chart.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/org-chart.tsx"
+        }
+      ],
+      "docs": "Use it like this: <OrgChart title=\"The studio\" root={{ name: \"Lena Holt\", role: \"Founder\", reports: [{ name: \"Ravi Nair\", role: \"Workshop\", reports: [{ name: \"Mia Brandt\", role: \"Throwing\" }, { name: \"Studio assistant\", open: true }] }, { name: \"Sam Oduya\", role: \"Shop\" }] }} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "org-chart",
+        "category": "Explainers",
+        "tags": [
+          "team",
+          "hierarchy",
+          "tree",
+          "people"
+        ],
+        "usage": "<OrgChart title=\"The studio\" root={{ name: \"Lena Holt\", role: \"Founder\", reports: [{ name: \"Ravi Nair\", role: \"Workshop\", reports: [{ name: \"Mia Brandt\", role: \"Throwing\" }, { name: \"Studio assistant\", open: true }] }, { name: \"Sam Oduya\", role: \"Shop\" }] }} />",
+        "page": "https://asciiui.site/components/org-chart/"
       }
     },
     {
@@ -2383,6 +2476,130 @@
       }
     },
     {
+      "name": "event-calendar",
+      "type": "registry:component",
+      "title": "Event calendar",
+      "description": "A month of events. What lasts several days runs through them as one bar, a full day says how many more there are, and the day you choose is written out below. On a phone the bars become dots.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/event-calendar.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/event-calendar.tsx"
+        }
+      ],
+      "docs": "Use it like this: <EventCalendar defaultMonth=\"2026-01\" today=\"2026-01-15\" events={[{ id: \"a\", title: \"Studio open days\", start: \"2026-01-13\", end: \"2026-01-16\", hue: 2 }, { id: \"b\", title: \"Glaze workshop\", start: \"2026-01-15\", time: \"18:30\", hue: 1 }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "event-calendar",
+        "category": "Interface",
+        "tags": [
+          "calendar",
+          "schedule",
+          "agenda",
+          "month"
+        ],
+        "usage": "<EventCalendar defaultMonth=\"2026-01\" today=\"2026-01-15\" events={[{ id: \"a\", title: \"Studio open days\", start: \"2026-01-13\", end: \"2026-01-16\", hue: 2 }, { id: \"b\", title: \"Glaze workshop\", start: \"2026-01-15\", time: \"18:30\", hue: 1 }]} />",
+        "page": "https://asciiui.site/components/event-calendar/"
+      }
+    },
+    {
+      "name": "page-ruler",
+      "type": "registry:component",
+      "title": "Page ruler",
+      "description": "Pagination as a tape measure. Drag it, throw it, press a mark or type a number. The page you are on stays under the pointer, and the links are real ones that search engines can follow.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/page-ruler.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/page-ruler.tsx"
+        }
+      ],
+      "docs": "Use it like this: <PageRuler pages={121} defaultPage={24} total={1204} perPage={10} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "page-ruler",
+        "category": "Interface",
+        "tags": [
+          "pagination",
+          "navigation",
+          "paging",
+          "links"
+        ],
+        "usage": "<PageRuler pages={121} defaultPage={24} total={1204} perPage={10} />",
+        "page": "https://asciiui.site/components/page-ruler/"
+      }
+    },
+    {
+      "name": "compare-slider",
+      "type": "registry:component",
+      "title": "Compare slider",
+      "description": "Before and after, under a seam you drag. For pictures, art, code or your own content. Over text the seam moves a whole character at a time, so it never cuts a letter in half.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/compare-slider.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/compare-slider.tsx"
+        }
+      ],
+      "docs": "Use it like this: <CompareSlider before={\"let sum = 0;\\nfor (let i = 0; i < items.length; i++) {\\n  sum += items[i].price;\\n}\"} after={\"const sum = items\\n  .map((item) => item.price)\\n  .reduce((a, b) => a + b, 0);\"} beforeLabel=\"Before\" afterLabel=\"After\" alt=\"Adding up prices\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "compare-slider",
+        "category": "Interface",
+        "tags": [
+          "before after",
+          "image",
+          "comparison",
+          "reveal"
+        ],
+        "usage": "<CompareSlider before={\"let sum = 0;\\nfor (let i = 0; i < items.length; i++) {\\n  sum += items[i].price;\\n}\"} after={\"const sum = items\\n  .map((item) => item.price)\\n  .reduce((a, b) => a + b, 0);\"} beforeLabel=\"Before\" afterLabel=\"After\" alt=\"Adding up prices\" />",
+        "page": "https://asciiui.site/components/compare-slider/"
+      }
+    },
+    {
+      "name": "avatar-group",
+      "type": "registry:component",
+      "title": "Avatar group",
+      "description": "The people in a room, a file or a thread. Everyone without a picture gets a small creature of their own, drawn from their name, so it is always the same one. Their eyes follow the pointer.",
+      "categories": [
+        "component",
+        "interface"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/avatar-group.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/avatar-group.tsx"
+        }
+      ],
+      "docs": "Use it like this: <AvatarGroup label=\"In this file\" people={[{ name: \"Lena Holt\", note: \"writing\", status: \"here\" }, { name: \"Ravi Nair\", status: \"away\" }, { name: \"Sam Oduya\", status: \"here\" }]} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "avatar-group",
+        "category": "Interface",
+        "tags": [
+          "avatar",
+          "profile",
+          "presence",
+          "team"
+        ],
+        "usage": "<AvatarGroup label=\"In this file\" people={[{ name: \"Lena Holt\", note: \"writing\", status: \"here\" }, { name: \"Ravi Nair\", status: \"away\" }, { name: \"Sam Oduya\", status: \"here\" }]} />",
+        "page": "https://asciiui.site/components/avatar-group/"
+      }
+    },
+    {
       "name": "code-input",
       "type": "registry:component",
       "title": "Code input",
@@ -2845,6 +3062,99 @@
         ],
         "usage": "<PaymentCard label=\"Card details\" accept={[\"Visa\", \"Mastercard\"]} />",
         "page": "https://asciiui.site/components/payment-card/"
+      }
+    },
+    {
+      "name": "schedule-builder",
+      "type": "registry:component",
+      "title": "Schedule builder",
+      "description": "A cron schedule anyone can check. Fill in the five fields or press a common one, read it back in plain words, and see the real week it will run in, with the next run marked. Mistakes are named where they are.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/schedule-builder.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/schedule-builder.tsx"
+        }
+      ],
+      "docs": "Use it like this: <ScheduleBuilder label=\"Send the report\" defaultValue=\"30 8 * * 1-5\" name=\"schedule\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "schedule-builder",
+        "category": "Form controls",
+        "tags": [
+          "cron",
+          "jobs",
+          "automation",
+          "form"
+        ],
+        "usage": "<ScheduleBuilder label=\"Send the report\" defaultValue=\"30 8 * * 1-5\" name=\"schedule\" />",
+        "page": "https://asciiui.site/components/schedule-builder/"
+      }
+    },
+    {
+      "name": "filter-builder",
+      "type": "registry:component",
+      "title": "Filter builder",
+      "description": "Conditions held together by brackets. One press turns all into any, groups go inside groups, and the count says how many rows are left. Comes with the function that does the filtering.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/filter-builder.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/filter-builder.tsx"
+        }
+      ],
+      "docs": "Use it like this: <FilterBuilder fields={[{ id: \"status\", label: \"Status\", type: \"choice\", options: [\"paid\", \"late\", \"draft\"] }, { id: \"total\", label: \"Total\", type: \"number\" }]} defaultValue={{ match: \"all\", items: [{ field: \"status\", op: \"is\", value: \"late\" }, { field: \"total\", op: \"over\", value: \"200\" }] }} />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "filter-builder",
+        "category": "Form controls",
+        "tags": [
+          "query",
+          "search",
+          "table",
+          "rules"
+        ],
+        "usage": "<FilterBuilder fields={[{ id: \"status\", label: \"Status\", type: \"choice\", options: [\"paid\", \"late\", \"draft\"] }, { id: \"total\", label: \"Total\", type: \"number\" }]} defaultValue={{ match: \"all\", items: [{ field: \"status\", op: \"is\", value: \"late\" }, { field: \"total\", op: \"over\", value: \"200\" }] }} />",
+        "page": "https://asciiui.site/components/filter-builder/"
+      }
+    },
+    {
+      "name": "poll",
+      "type": "registry:component",
+      "title": "Poll",
+      "description": "A vote counted by hand: strokes in fives, chalked up one after another, with your own in colour. One choice or several, results before or after, and a winner once it closes.",
+      "categories": [
+        "component",
+        "form-controls"
+      ],
+      "files": [
+        {
+          "path": "src/ascii/poll.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/poll.tsx"
+        }
+      ],
+      "docs": "Use it like this: <Poll question=\"Which day suits you?\" options={[{ id: \"tue\", label: \"Tuesday evening\", votes: 14 }, { id: \"thu\", label: \"Thursday evening\", votes: 23 }, { id: \"sat\", label: \"Saturday morning\", votes: 9 }]} note=\"Closes on Friday\" />\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "component",
+        "slug": "poll",
+        "category": "Form controls",
+        "tags": [
+          "vote",
+          "survey",
+          "community",
+          "form"
+        ],
+        "usage": "<Poll question=\"Which day suits you?\" options={[{ id: \"tue\", label: \"Tuesday evening\", votes: 14 }, { id: \"thu\", label: \"Thursday evening\", votes: 23 }, { id: \"sat\", label: \"Saturday morning\", votes: 9 }]} note=\"Closes on Friday\" />",
+        "page": "https://asciiui.site/components/poll/"
       }
     },
     {
@@ -6844,6 +7154,445 @@
         "component": "WaitingLine",
         "page": "https://asciiui.site/animations/waiting-line/",
         "poster": "https://asciiui.site/posters/waiting-line.webp"
+      }
+    },
+    {
+      "name": "prize-wheel",
+      "type": "registry:component",
+      "title": "Prize wheel",
+      "description": "A fairground wheel with your own prizes on it. Press the button and it winds up, rattles past the pegs and settles on one. Each slice is as wide as its chance, so the wheel never lies about the odds. Let it choose, or tell it where to land when your server has already decided. For sign-up offers, giveaways, raffles, quizzes, and teams who can't pick a place for lunch.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/prize-wheel.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/prize-wheel.tsx"
+        }
+      ],
+      "docs": "Import PrizeWheel from your components folder (ascii/pieces/prize-wheel) and place <PrizeWheel />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "prize-wheel",
+        "job": "Interaction and states",
+        "use": "A wheel your visitor spins for a prize, with honest slices",
+        "tags": [
+          "wheel",
+          "spin",
+          "prize",
+          "giveaway",
+          "raffle",
+          "random",
+          "discount",
+          "game",
+          "picker",
+          "lottery"
+        ],
+        "aspect": "16 / 9",
+        "component": "PrizeWheel",
+        "page": "https://asciiui.site/animations/prize-wheel/",
+        "poster": "https://asciiui.site/posters/prize-wheel.webp"
+      }
+    },
+    {
+      "name": "desk-lamp",
+      "type": "registry:component",
+      "title": "Desk lamp",
+      "description": "A lamp on a desk by a window. Pull the cord and the bulb flickers on, light spreads up the wall and over the books, and a moth turns up; pull it again and the room falls back to moonlight. It is a real switch, so it works from the keyboard, and it tells your page each time. For a theme switch, a settings page, a reading mode, or a quiet corner of a portfolio.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/desk-lamp.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/desk-lamp.tsx"
+        }
+      ],
+      "docs": "Import DeskLamp from your components folder (ascii/pieces/desk-lamp) and place <DeskLamp />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "desk-lamp",
+        "job": "Interaction and states",
+        "use": "A lamp with a pull cord that switches your light and dark theme",
+        "tags": [
+          "lamp",
+          "light",
+          "theme",
+          "dark mode",
+          "switch",
+          "toggle",
+          "night",
+          "desk",
+          "reading",
+          "settings"
+        ],
+        "aspect": "16 / 9",
+        "component": "DeskLamp",
+        "page": "https://asciiui.site/animations/desk-lamp/",
+        "poster": "https://asciiui.site/posters/desk-lamp.webp"
+      }
+    },
+    {
+      "name": "paper-shredder",
+      "type": "registry:component",
+      "title": "Paper shredder",
+      "description": "The file your visitor wants gone, going into a shredder. While it runs the button says Undo, and pressing it puts the motor in reverse: the strips climb back up and the page comes out whole. Only when the last of it is through does your page hear that it is really gone. For deleting files, accounts, drafts and messages, clearing data, and unsubscribing.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/paper-shredder.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/paper-shredder.tsx"
+        }
+      ],
+      "docs": "Import PaperShredder from your components folder (ascii/pieces/paper-shredder) and place <PaperShredder />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "paper-shredder",
+        "job": "Interaction and states",
+        "use": "Deleting something, with an undo that runs the shredder backwards",
+        "tags": [
+          "delete",
+          "undo",
+          "remove",
+          "confirm",
+          "privacy",
+          "file",
+          "trash",
+          "account",
+          "clear",
+          "unsubscribe"
+        ],
+        "aspect": "16 / 9",
+        "component": "PaperShredder",
+        "page": "https://asciiui.site/animations/paper-shredder/",
+        "poster": "https://asciiui.site/posters/paper-shredder.webp"
+      }
+    },
+    {
+      "name": "stage-curtain",
+      "type": "registry:component",
+      "title": "Stage curtain",
+      "description": "Heavy velvet, a gold fringe, and a stage. The curtain opens by itself when it scrolls into view, or when you say so, gathers into its ties at the sides, and leaves your own content standing in the light: a product shot, a video, a headline, the name of the winner. With nothing behind it, it lights a bare stage for your title. For launches, premieres, event pages, awards and big reveals.",
+      "categories": [
+        "animation",
+        "transitions-and-loaders"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/stage-curtain.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/stage-curtain.tsx"
+        }
+      ],
+      "docs": "Import StageCurtain from your components folder (ascii/pieces/stage-curtain) and place <StageCurtain />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "stage-curtain",
+        "job": "Transitions and loaders",
+        "use": "A velvet curtain that opens on whatever you put behind it",
+        "tags": [
+          "curtain",
+          "reveal",
+          "launch",
+          "theatre",
+          "stage",
+          "premiere",
+          "event",
+          "announcement",
+          "award",
+          "transition"
+        ],
+        "aspect": "16 / 9",
+        "component": "StageCurtain",
+        "page": "https://asciiui.site/animations/stage-curtain/",
+        "poster": "https://asciiui.site/posters/stage-curtain.webp"
+      }
+    },
+    {
+      "name": "gift-box",
+      "type": "registry:component",
+      "title": "Gift box",
+      "description": "A wrapped box that can't sit still. Press it and the lid flies off, light pours out, and a card rises with your code on it, ready to copy. The code is real text and stays out of the page until the box is opened. For welcome offers, birthdays, referrals, loyalty rewards, gift cards, and thanking someone for signing up.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/gift-box.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/gift-box.tsx"
+        }
+      ],
+      "docs": "Import GiftBox from your components folder (ascii/pieces/gift-box) and place <GiftBox />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "gift-box",
+        "job": "Interaction and states",
+        "use": "A present that opens on a code your visitor can copy",
+        "tags": [
+          "gift",
+          "present",
+          "coupon",
+          "discount",
+          "code",
+          "reward",
+          "referral",
+          "birthday",
+          "offer",
+          "surprise"
+        ],
+        "aspect": "16 / 9",
+        "component": "GiftBox",
+        "page": "https://asciiui.site/animations/gift-box/",
+        "poster": "https://asciiui.site/posters/gift-box.webp"
+      }
+    },
+    {
+      "name": "birthday-cake",
+      "type": "registry:component",
+      "title": "Birthday cake",
+      "description": "A frosted cake with your number standing on it in wax, a flame on every digit. The flames lean away from the cursor, and one press blows them out in a row, with smoke, a dark room and a wish. Any number up to four characters works: 30, 5, 100 or 10K. For birthdays, company anniversaries, subscriber milestones and thank you pages.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/birthday-cake.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/birthday-cake.tsx"
+        }
+      ],
+      "docs": "Import BirthdayCake from your components folder (ascii/pieces/birthday-cake) and place <BirthdayCake />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "birthday-cake",
+        "job": "Interaction and states",
+        "use": "A cake with your number in candles, to blow out",
+        "tags": [
+          "birthday",
+          "cake",
+          "candles",
+          "anniversary",
+          "milestone",
+          "celebration",
+          "party",
+          "wish",
+          "number"
+        ],
+        "aspect": "16 / 9",
+        "component": "BirthdayCake",
+        "page": "https://asciiui.site/animations/birthday-cake/",
+        "poster": "https://asciiui.site/posters/birthday-cake.webp"
+      }
+    },
+    {
+      "name": "daylight-map",
+      "type": "registry:component",
+      "title": "Daylight map",
+      "description": "A map of the world with the real line between day and night crossing it, worked out from the date and the hour. Cities light up as the dark reaches them, the sun stands over the place where it is noon, and each of your places shows its own local time. For remote teams, support hours, offices, travel, shipping, and anyone who has ever asked if it's too late to call.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/daylight-map.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/daylight-map.tsx"
+        }
+      ],
+      "docs": "Import DaylightMap from your components folder (ascii/pieces/daylight-map) and place <DaylightMap />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "daylight-map",
+        "job": "Brand and content",
+        "use": "The world right now, with the time where your people are",
+        "tags": [
+          "map",
+          "world",
+          "time zones",
+          "day",
+          "night",
+          "offices",
+          "team",
+          "support",
+          "sun",
+          "global"
+        ],
+        "aspect": "16 / 9",
+        "component": "DaylightMap",
+        "page": "https://asciiui.site/animations/daylight-map/",
+        "poster": "https://asciiui.site/posters/daylight-map.webp"
+      }
+    },
+    {
+      "name": "moon-tonight",
+      "type": "registry:component",
+      "title": "Moon tonight",
+      "description": "The moon as it is tonight, with its seas and craters where they belong and the shadow falling where it should, worked out from the date with no data to fetch. It says the phase, how much is lit and when the next full moon is, and a slider runs through the nights on either side. For astronomy and weather pages, gardening, fishing, sleep and wellness apps, night markets, and anything that happens after dark.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/moon-tonight.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/moon-tonight.tsx"
+        }
+      ],
+      "docs": "Import MoonTonight from your components folder (ascii/pieces/moon-tonight) and place <MoonTonight />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "moon-tonight",
+        "job": "Brand and content",
+        "use": "The real moon for any night, over a dark treeline",
+        "tags": [
+          "moon",
+          "phase",
+          "lunar",
+          "night",
+          "astronomy",
+          "full moon",
+          "calendar",
+          "sky",
+          "sleep",
+          "date"
+        ],
+        "aspect": "16 / 9",
+        "component": "MoonTonight",
+        "page": "https://asciiui.site/animations/moon-tonight/",
+        "poster": "https://asciiui.site/posters/moon-tonight.webp"
+      }
+    },
+    {
+      "name": "speed-dial",
+      "type": "registry:component",
+      "title": "Speed dial",
+      "description": "A round instrument with a lit scale and a needle with some weight to it. Feed it numbers as they come in and the needle chases them, the road behind picks up speed, and the last few seconds are drawn across its face, so a dip is seen as well as the result. For connection and page speed tests, benchmarks, scores, credit checks, live load, and anything measured against a top.",
+      "categories": [
+        "animation",
+        "transitions-and-loaders"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/speed-dial.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/speed-dial.tsx"
+        }
+      ],
+      "docs": "Import SpeedDial from your components folder (ascii/pieces/speed-dial) and place <SpeedDial />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "speed-dial",
+        "job": "Transitions and loaders",
+        "use": "A dial that races to your number and shows how it got there",
+        "tags": [
+          "speed",
+          "gauge",
+          "speedometer",
+          "speed test",
+          "score",
+          "benchmark",
+          "performance",
+          "meter",
+          "dial",
+          "live"
+        ],
+        "aspect": "16 / 9",
+        "component": "SpeedDial",
+        "page": "https://asciiui.site/animations/speed-dial/",
+        "poster": "https://asciiui.site/posters/speed-dial.webp"
+      }
+    },
+    {
+      "name": "data-skyline",
+      "type": "registry:component",
+      "title": "Data skyline",
+      "description": "Give it a handful of numbers and it builds a waterfront: one tower for each, as tall as its number, rising floor by floor with the windows coming on behind. The tallest carries a red light, the whole street is mirrored in the water, and every figure is real text above its roof. Roofs are flat and start from zero, so it reads as honestly as a bar chart. For annual reports, growth stories, impact pages, investor updates and dashboards.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/data-skyline.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/data-skyline.tsx"
+        }
+      ],
+      "docs": "Import DataSkyline from your components folder (ascii/pieces/data-skyline) and place <DataSkyline />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "data-skyline",
+        "job": "Brand and content",
+        "use": "Your numbers as a city at dusk, one tower each",
+        "tags": [
+          "chart",
+          "data",
+          "bar chart",
+          "city",
+          "skyline",
+          "growth",
+          "report",
+          "stats",
+          "numbers",
+          "buildings"
+        ],
+        "aspect": "16 / 9",
+        "component": "DataSkyline",
+        "page": "https://asciiui.site/animations/data-skyline/",
+        "poster": "https://asciiui.site/posters/data-skyline.webp"
       }
     }
   ]

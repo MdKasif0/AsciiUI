@@ -84,7 +84,7 @@ export const componentScriptName = (slug: string, pieceSlugs: readonly string[])
  * strings, numbers, booleans and literal arrays and objects. Anything else (a function, a variable) is left out.
  */
 export function usageProps(usage: string): Record<string, unknown> {
-  const out: Record<string, unknown> = {}, src = usage.trim().replace(/^<\w+/, "").replace(/\/?>[\s\S]*$/, "");
+  const out: Record<string, unknown> = {}, src = usage.trim().replace(/^<\w+/, ""); // reading stops at the tag's own > on its own; a > inside a string is text
   let i = 0;
   while (i < src.length) {
     const m = /^\s*([A-Za-z_]\w*)/.exec(src.slice(i));
@@ -98,7 +98,7 @@ export function usageProps(usage: string): Record<string, unknown> {
     let depth = 0, j = i;
     for (; j < src.length; j++) {
       const c = src[j];
-      if (c === '"') { j = src.indexOf('"', j + 1); continue; }
+      if (c === '"') { j = src.indexOf('"', j + 1); if (j < 0) return out; continue; }
       if (c === "{" || c === "[") depth++;
       else if ((c === "}" || c === "]") && --depth === 0) break;
     }

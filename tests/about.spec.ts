@@ -14,11 +14,20 @@ test("About names both people, links their accounts and draws a portrait in char
   await expect(page.getByRole("img", { name: /Md Kasif Uddin's profile picture/ })).toHaveCSS("mask-position", "0px 100%");
 });
 
-test("the header leads to About and marks it, on a computer and in the phone menu", async ({ page }) => {
+test("the footer leads to About, and the header leaves it out", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "About" }).click();
+  await expect(page.getByRole("banner").getByRole("link", { name: "About" })).toHaveCount(0);
+  await expect(page.getByRole("banner").getByRole("link", { name: "AsciiUI on GitHub" })).toBeVisible();
+  await page.getByRole("contentinfo").getByRole("link", { name: "About" }).click();
   await expect(page).toHaveURL(/\/about\/$/);
+});
+
+test("the header marks the page you are on, on a computer and in the phone menu", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Tools" }).click();
+  await expect(page).toHaveURL(/\/tools\/$/);
+  await expect(page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Tools" })).toHaveAttribute("aria-current", "page");
   await page.setViewportSize({ width: 390, height: 800 });
   await page.getByRole("button", { name: "Menu" }).click();
-  await expect(page.locator("#site-menu").getByRole("link", { name: "About" })).toHaveCSS("color", "rgb(246, 194, 28)");
+  await expect(page.locator("#site-menu").getByRole("link", { name: "Tools" })).toHaveCSS("color", "rgb(246, 194, 28)");
 });

@@ -35,6 +35,7 @@ export const CHILDREN: Record<string, string> = {
   "yarn-cat": '<a href="/">Back to home</a>',
   "signal-lost": '<a href="/">Back to home</a>',
   "status-coin": '<a href="/orders">See your order</a>',
+  "stage-curtain": "{/* what the curtain hides: an image, a video, a headline */}",
   "vault-door": '<a href="/login">Sign in</a>',
 };
 

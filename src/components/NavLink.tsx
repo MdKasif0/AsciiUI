@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ComponentProps } from "react";
-import { cn } from "@/lib/cn";
 
-/** Header link that marks the current section with aria-current and the accent colour. */
+/** Header link that marks the current section with aria-current . */
 export function NavLink({ href, className, ...props }: ComponentProps<typeof Link> & { href: string }) {
   const path = usePathname();
   const current = path === href || (href !== "/" && path.startsWith(href));
-  return <Link href={href} aria-current={current ? "page" : undefined} className={cn(className, current && "text-accent! hover:text-accent!")} {...props} />;
+  return <Link href={href} aria-current={current ? "page" : undefined} className={className} {...props} />;
 }

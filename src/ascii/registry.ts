@@ -91,6 +91,16 @@ import WeatherCard from "./weather-card";
 import WaterfallChart from "./waterfall-chart";
 import SankeyChart from "./sankey-chart";
 import Treemap from "./treemap";
+import ScheduleBuilder from "./schedule-builder";
+import FilterBuilder from "./filter-builder";
+import Poll from "./poll";
+import SlideButton from "./slide-button";
+import EventCalendar from "./event-calendar";
+import PageRuler from "./page-ruler";
+import CompareSlider from "./compare-slider";
+import AvatarGroup from "./avatar-group";
+import SlopeChart from "./slope-chart";
+import OrgChart from "./org-chart";
 import { META, type AsciiMeta } from "./meta";
 
 export { CATEGORIES, META, type AsciiCategory, type AsciiMeta } from "./meta";
@@ -192,6 +202,16 @@ const COMPONENTS: Record<string, ComponentType<BaseAsciiProps>> = {
   "waterfall-chart": WaterfallChart,
   "sankey-chart": SankeyChart,
   "treemap": Treemap,
+  "schedule-builder": ScheduleBuilder,
+  "filter-builder": FilterBuilder,
+  "poll": Poll,
+  "slide-button": SlideButton,
+  "event-calendar": EventCalendar,
+  "page-ruler": PageRuler,
+  "compare-slider": CompareSlider,
+  "avatar-group": AvatarGroup,
+  "slope-chart": SlopeChart,
+  "org-chart": OrgChart,
 };
 
 /** Metadata joined with the live component, in library order. Live data components show through a site-only feed. */

@@ -102,7 +102,7 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
   };
   const props = { ...piece.defaults, ...piece.preview, ...settings, ...media, paused, seek, onTime };
   const Piece = piece.Component;
-  // Preset tiles are buttons: they get the piece alone, without a headline's link inside.
+  // Preset tiles are small pictures: they get the piece alone, without a headline inside.
   const tilePreview = { ...Object.fromEntries(Object.entries(piece.preview).filter(([k]) => k !== "children")), ...("playable" in piece.defaults ? { playable: false } : {}) };
   // The converter's stage takes the shape of the picture (within 9:16 and 21:9), so all of it shows.
   const aspect = convert && picked ? `${Math.round(Math.min(21 / 9, Math.max(9 / 16, picked.width / picked.height)) * 1000)} / 1000` : meta.aspect === "auto" ? "16 / 9" : meta.aspect;
@@ -320,17 +320,18 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
 
 /** One preset, drawn once (paused at the piece's poster time) and only when scrolled near. */
 function PresetTile({ name, on, aspect, onPick, children }: { name: PresetName; on: boolean; aspect: string; onPick: () => void; children: ReactNode }) {
-  const box = useRef<HTMLButtonElement>(null), [near, setNear] = useState(false);
+  const box = useRef<HTMLDivElement>(null), [near, setNear] = useState(false);
   useEffect(() => {
     const io = new IntersectionObserver(([e]) => e.isIntersecting && setNear(true), { rootMargin: "200px" });
     if (box.current) io.observe(box.current);
     return () => io.disconnect();
   }, []);
   return (
-    <button ref={box} type="button" aria-pressed={on} onClick={onPick} className={cn("group flex flex-col overflow-hidden rounded-md border text-left transition-colors duration-150", on ? "border-ink" : "border-line hover:border-ink-2")}>
+    <div ref={box} className={cn("group relative flex flex-col overflow-hidden rounded-md border text-left transition-colors duration-150 has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink", on ? "border-ink" : "border-line hover:border-ink-2")}>
       {/* Printed page is made for light pages, so its tile shows it on white. */}
       <div inert className={cn("piece-card-live relative w-full overflow-hidden", name !== "printedPage" && "bg-stage")} style={{ aspectRatio: aspect, ...(name === "printedPage" ? stageStyle("white") : {}) }}>{near && children}</div>
-      <span className={cn("px-1 py-[6px] text-[13px]", on ? "bg-accent text-stage" : "text-ink")}>{PRESETS[name].name}</span>
-    </button>
+      {/* The button's hit area covers the whole tile; the piece stays outside it, because a piece can have buttons of its own. */}
+      <button type="button" aria-pressed={on} onClick={onPick} className={cn("px-1 py-[6px] text-left text-[13px] outline-none after:absolute after:inset-0", on ? "bg-accent text-stage" : "text-ink")}>{PRESETS[name].name}</button>
+    </div>
   );
 }

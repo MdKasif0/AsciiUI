@@ -50,6 +50,15 @@ export const PREVIEWS: Record<string, Record<string, unknown>> = {
     style: { margin: 0, padding: "clamp(24px, 6vw, 80px)", fontFamily: ui, fontSize: "clamp(32px, 6vw, 72px)", lineHeight: 1.05, letterSpacing: "-0.02em", fontWeight: 600 },
   },
   "scramble-reveal": { loop: true },
+  // On the site these play by themselves until someone presses them, and the dates run on.
+  "prize-wheel": { demo: true },
+  "paper-shredder": { demo: true },
+  "stage-curtain": { demo: true },
+  "gift-box": { demo: true },
+  "birthday-cake": { demo: true },
+  "speed-dial": { demo: true },
+  "daylight-map": { time: "day" },
+  "moon-tonight": { date: "month" },
   "web-weaver": {
     children: h("a", { href: "#", style: { display: "inline-block", padding: "0.45em 1.1em", borderRadius: 8, background: "#FFB24A", color: "#141210", textDecoration: "none", fontFamily: ui, fontSize: "clamp(11px, 1.6cqw, 15px)", fontWeight: 600 } }, "New project"),
   },
@@ -159,6 +168,16 @@ export const LOADERS: Record<string, PieceComponent> = {
   "window-seat": lazy(() => import("./pieces/window-seat")),
   "service-rack": lazy(() => import("./pieces/service-rack")),
   "waiting-line": lazy(() => import("./pieces/waiting-line")),
+  "prize-wheel": lazy(() => import("./pieces/prize-wheel")),
+  "desk-lamp": lazy(() => import("./pieces/desk-lamp")),
+  "paper-shredder": lazy(() => import("./pieces/paper-shredder")),
+  "stage-curtain": lazy(() => import("./pieces/stage-curtain")),
+  "gift-box": lazy(() => import("./pieces/gift-box")),
+  "birthday-cake": lazy(() => import("./pieces/birthday-cake")),
+  "daylight-map": lazy(() => import("./pieces/daylight-map")),
+  "moon-tonight": lazy(() => import("./pieces/moon-tonight")),
+  "speed-dial": lazy(() => import("./pieces/speed-dial")),
+  "data-skyline": lazy(() => import("./pieces/data-skyline")),
 };
 
 /** A piece from the meta and defaults the server read from its file, with its loader. */

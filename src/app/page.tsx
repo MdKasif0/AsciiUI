@@ -88,17 +88,9 @@ export default function Home() {
   const pieces = pieceSlugs().map(readPieceMeta);
   return (
     <>
-      {/* ── Hero: a terminal on an editorial grid. Index strip, prompt headline, live preview, facts. ── */}
+      {/* ── Hero: a terminal on an editorial grid. Prompt headline, live preview, facts. ── */}
       <section className="hero-dots relative overflow-hidden border-b border-line">
         <div className="relative mx-auto max-w-content bg-stage px-2 font-mono sm:px-3">
-          <div className="flex items-center justify-between gap-2 border-b border-line py-2 text-[13px] text-ink sm:text-[14px]">
-            <span className="nums">Index 01 – {META.length}</span>
-            <span aria-hidden="true" className="hidden text-ink-2 md:inline">|</span>
-            <span className="hidden md:inline">React only · No dependencies · MIT License</span>
-            <span aria-hidden="true" className="hidden text-ink-2 md:inline">|</span>
-            <span>Free · No sign-up</span>
-          </div>
-
           <div className="grid gap-6 pt-5 pb-6 sm:pt-8 lg:grid-cols-12 lg:gap-4 lg:pb-8">
             <div className="flex flex-col justify-center lg:col-span-6">
               <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-[12px] sm:gap-x-2">
