@@ -14,7 +14,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, type Page } from "playwright";
-import { manifestPath, pieceSlugs, postersDir, posterFiles, readManifest, root, sourceHash, versionsPath, versionsText } from "./poster-files.ts";
+import { isPainted, manifestPath, pieceSlugs, postersDir, posterFiles, readManifest, root, sourceHash, versionsPath, versionsText } from "./poster-files.ts";
 
 const flags = process.argv.slice(2).filter((a) => a.startsWith("--")), only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
 const ogOnly = flags.includes("--og"), lightOnly = flags.includes("--light");
@@ -66,12 +66,13 @@ async function capture(box: { x: number; y: number; width: number; height: numbe
 
 /**
  * Art on white has to stay readable at default settings: the glyphs' median contrast with white is at least 3:1 (WCAG's
- * figure for graphics), or at least what it is on black for a piece that is quiet by design there too.
+ * figure for graphics), or at least what it is on black for a piece that is quiet by design there too. A painted scene
+ * covers the page with its own pale sky or wall as well, so there it is the strongest tenth of the ink that has to reach it.
  */
 const MIN_CONTRAST = 3;
 const faint: string[] = [];
-/** The median contrast of the ink with its page: every drawn pixel (alpha over half) as it lands on white, or on black. */
-const inkOnWhite = (onBlack = false) => page.evaluate((onBlack) => {
+/** The contrast of the ink with its page, at a share of the way from faintest to strongest: every drawn pixel (alpha over half) as it lands on white, or on black. */
+const inkOnWhite = (at: number, onBlack = false) => page.evaluate(({ at, onBlack }) => {
   const lin = (v: number) => { const c = v / 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
   const ratios: number[] = [];
   for (const c of document.querySelectorAll<HTMLCanvasElement>("[data-poster] canvas")) {
@@ -90,8 +91,8 @@ const inkOnWhite = (onBlack = false) => page.evaluate((onBlack) => {
     if (m) { const Y = 0.2126 * lin(m[0]) + 0.7152 * lin(m[1]) + 0.0722 * lin(m[2]); ratios.push(onBlack ? (Y + 0.05) / 0.05 : 1.05 / (Y + 0.05)); }
   }
   ratios.sort((a, b) => a - b);
-  return { median: ratios[ratios.length >> 1] ?? 0 };
-}, onBlack);
+  return ratios[Math.floor(ratios.length * at)] ?? 0;
+}, { at, onBlack });
 
 if (!ogOnly) {
   mkdirSync(postersDir, { recursive: true });
@@ -105,13 +106,13 @@ if (!ogOnly) {
       const data = await capture(box, "webp", 80);
       writeFileSync(join(postersDir, file), data);
       total += data.length;
-      const ink = style === "light" ? await inkOnWhite() : null;
       let note = "";
-      if (ink) {
+      if (style === "light") {
+        const at = isPainted(slug) ? 0.9 : 0.5, ink = await inkOnWhite(at);
         await open(page, `${base}/lab/poster/?p=${slug}`);
-        const black = await inkOnWhite(true);
-        note = ink.median ? `  ink on white ${ink.median.toFixed(1)}:1 (on black ${black.median.toFixed(1)}:1)` : "  nothing drawn at posterT";
-        if (ink.median && ink.median < Math.min(MIN_CONTRAST, black.median - 0.05)) faint.push(`${slug} (${ink.median.toFixed(1)}:1 on white, ${black.median.toFixed(1)}:1 on black)`);
+        const black = await inkOnWhite(at, true);
+        note = ink ? `  ink on white ${ink.toFixed(1)}:1 (on black ${black.toFixed(1)}:1)` : "  nothing drawn at posterT";
+        if (ink && ink < Math.min(MIN_CONTRAST, black - 0.05)) faint.push(`${slug} (${ink.toFixed(1)}:1 on white, ${black.toFixed(1)}:1 on black)`);
       }
       console.log(`${(slug + (style ? ` ${style}` : "")).padEnd(30)} ${box.width}×${box.height} ${(data.length / 1024).toFixed(0).padStart(4)} KB${note}`);
     }

@@ -36,9 +36,10 @@ export type MarketHeroProps = {
 const CSS = `
 .mk-hero{--mk-paper:#FBEBD2;--mk-ink:#2C1E3A;--mk-ink-2:#6A5A70;--mk-accent:#E2508A;--mk-leaf:#3E8A4A;--mk-card:rgba(255,248,236,.72);--mk-display:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito",system-ui,sans-serif;--mk-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--mk-paper);color:var(--mk-ink);font-family:var(--mk-sans)}
-.mk-bg{position:absolute;inset:0;z-index:-2}.mk-scene{height:100%}
-.mk-bg button[aria-label$=" animation"]{background:rgba(255,255,255,.75)!important;color:var(--mk-ink)!important;border:1px solid rgba(44,30,58,.16)!important;border-radius:999px!important;padding:5px 12px!important}
-.mk-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 46% 62% at 18% 54%,rgba(251,235,210,.86),rgba(251,235,210,0) 92%)}
+.mk-hero>*{position:relative;z-index:1}
+.mk-bg{position:absolute;inset:0;z-index:auto}.mk-scene{height:100%}
+.mk-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(255,255,255,.75)!important;color:var(--mk-ink)!important;border:1px solid rgba(44,30,58,.16)!important;border-radius:999px!important;padding:5px 12px!important}
+.mk-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 46% 62% at 18% 54%,rgba(251,235,210,.86),rgba(251,235,210,0) 92%)}
 .mk-nav{display:flex;align-items:center;gap:20px;width:100%;max-width:1440px;margin:0 auto;padding:22px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .mk-brand{display:inline-flex;align-items:center;gap:10px;color:inherit;font-family:var(--mk-display);font-size:26px;font-weight:800;text-decoration:none}
 .mk-logo{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--mk-accent);color:#fff}
@@ -56,6 +57,7 @@ const CSS = `
 .mk-btn svg{transition:transform .15s}.mk-btn:hover svg{transform:translateX(3px)}
 .mk-ghost{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:14px;background:var(--mk-card);box-shadow:inset 0 0 0 1.5px rgba(44,30,58,.2);color:inherit;font-size:16px;font-weight:700;text-decoration:none;transition:background-color .15s}
 .mk-ghost:hover{background:#fff}
+.mk-main{pointer-events:none}.mk-main>*{pointer-events:auto}
 .mk-main{flex:1;display:flex;align-items:center;width:100%;max-width:1440px;margin:0 auto;padding:32px clamp(20px,4vw,64px) 48px;box-sizing:border-box}
 .mk-copy{max-width:600px}
 .mk-eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 18px;font-size:15px;font-weight:700;color:var(--mk-leaf)}

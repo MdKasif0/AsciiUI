@@ -30,9 +30,10 @@ export type LakesideHeroProps = {
 const CSS = `
 .lh-hero{--lh-paper:#F8EEDD;--lh-ink:#3B2A1E;--lh-ink-2:#6B5A4C;--lh-accent:#E9742B;--lh-pill:#F6CFAE;--lh-serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;--lh-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,960px);background:var(--lh-paper);color:var(--lh-ink);font-family:var(--lh-sans)}
-.lh-bg{position:absolute;inset:0;z-index:-2}.lh-scene{height:100%}
-.lh-bg button[aria-label$=" animation"]{background:rgba(255,250,240,.8)!important;color:var(--lh-ink)!important;border:1px solid rgba(59,42,30,.16)!important;border-radius:999px!important;padding:5px 12px!important}
-.lh-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 40% 46% at 22% 50%,rgba(248,238,221,.92),rgba(248,238,221,.66) 58%,rgba(248,238,221,0) 86%)}
+.lh-hero>*{position:relative;z-index:1}
+.lh-bg{position:absolute;inset:0;z-index:auto}.lh-scene{height:100%}
+.lh-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(255,250,240,.8)!important;color:var(--lh-ink)!important;border:1px solid rgba(59,42,30,.16)!important;border-radius:999px!important;padding:5px 12px!important}
+.lh-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 40% 46% at 22% 50%,rgba(248,238,221,.92),rgba(248,238,221,.66) 58%,rgba(248,238,221,0) 86%)}
 .lh-nav{display:flex;align-items:center;gap:24px;max-width:1440px;margin:0 auto;padding:24px clamp(20px,4vw,72px) 0}
 .lh-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--lh-serif);font-size:26px;font-weight:600;letter-spacing:-.01em;color:inherit;text-decoration:none}
 .lh-nav>nav{flex:1;display:flex;justify-content:center}
@@ -43,6 +44,7 @@ const CSS = `
 .lh-btn{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;background:var(--lh-ink);color:#FFF6EA;font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap;transition:transform .15s,background-color .15s}
 .lh-btn:hover{transform:translateY(-1px);background:#2A1D14}
 .lh-btn svg{transition:transform .15s}.lh-btn:hover svg{transform:translateX(3px)}
+.lh-main{pointer-events:none}.lh-main>*{pointer-events:auto}
 .lh-main{max-width:1440px;margin:0 auto;padding:clamp(56px,13vh,150px) clamp(20px,4vw,72px) 80px}
 .lh-copy{max-width:600px}
 .lh-title{margin:0;font-family:var(--lh-serif);font-weight:500;font-size:clamp(46px,6vw,88px);line-height:1.04;letter-spacing:-.02em}

@@ -31,9 +31,10 @@ export type BranchHeroProps = {
 const CSS = `
 .bh-hero{--bh-paper:#FBF0E0;--bh-ink:#2C1D12;--bh-ink-2:#6A5848;--bh-accent:#C2601A;--bh-gold:#F2B01E;--bh-pill:#F8D7AE;--bh-serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;--bh-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,960px);background:var(--bh-paper);color:var(--bh-ink);font-family:var(--bh-sans)}
-.bh-bg{position:absolute;inset:0;z-index:-2}.bh-scene{height:100%}
-.bh-bg button[aria-label$=" animation"]{background:rgba(255,250,240,.8)!important;color:var(--bh-ink)!important;border:1px solid rgba(44,29,18,.16)!important;border-radius:999px!important;padding:5px 12px!important}
-.bh-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 42% 50% at 22% 54%,rgba(251,240,224,.9),rgba(251,240,224,.6) 60%,rgba(251,240,224,0) 88%)}
+.bh-hero>*{position:relative;z-index:1}
+.bh-bg{position:absolute;inset:0;z-index:auto}.bh-scene{height:100%}
+.bh-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(255,250,240,.8)!important;color:var(--bh-ink)!important;border:1px solid rgba(44,29,18,.16)!important;border-radius:999px!important;padding:5px 12px!important}
+.bh-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 42% 50% at 22% 54%,rgba(251,240,224,.9),rgba(251,240,224,.6) 60%,rgba(251,240,224,0) 88%)}
 .bh-nav{display:flex;align-items:center;gap:24px;max-width:1440px;margin:0 auto;padding:24px clamp(20px,4vw,72px) 0}
 .bh-brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--bh-serif);font-size:30px;font-weight:500;color:inherit;text-decoration:none}
 .bh-logo{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:8px;background:var(--bh-gold);color:#fff}
@@ -45,6 +46,7 @@ const CSS = `
 .bh-icons{display:flex;gap:12px}
 .bh-icon{display:inline-grid;place-items:center;width:46px;height:46px;border-radius:999px;background:rgba(255,250,240,.75);color:var(--bh-ink);box-shadow:inset 0 0 0 1px rgba(44,29,18,.08);transition:background-color .15s}
 .bh-icon:hover{background:#fff}
+.bh-main{pointer-events:none}.bh-main>*{pointer-events:auto}
 .bh-main{max-width:1440px;margin:0 auto;padding:clamp(56px,13vh,140px) clamp(20px,4vw,72px) 80px}
 .bh-copy{max-width:640px}
 .bh-eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 26px;font-size:14px;font-weight:600;letter-spacing:.3em;text-transform:uppercase}

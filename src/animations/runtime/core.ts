@@ -1,5 +1,5 @@
-export const ASCIIUI_CORE = "1.2.3";
-// asciiui-core v1.2.3
+export const ASCIIUI_CORE = "1.3.0";
+// asciiui-core v1.3.0
 // AsciiUI · AsciiUI engine · https://asciiui.site/animations
 // MIT licence. Free for personal and commercial use. No credit needed.
 
@@ -92,6 +92,8 @@ export type AsciiStageProps = {
   /** The time drawn as a still frame for reduced motion. */
   posterT?: number;
   glow?: number; scanlines?: number; grain?: number; vignette?: number; chroma?: number;
+  /** A soft wash of each cell's colour under its character, 0 (the default) to 1: the scene reads as a painting and the characters as its texture. On dark and light. */
+  wash?: number;
   /** Barrel curve, like an old monitor's glass. */
   curve?: number;
   /** Glyph styles: draw | / - \ along strong edges. 0 is off, 1 catches the faintest edges. */
@@ -408,7 +410,7 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
   const colour = surface(1, 1), glowMap = surface(1, 1), glow = surface(1, 1);
   let colourImg = new ImageData(1, 1), glowImg = new ImageData(1, 1);
   // Full-size layers are made only when their effect is on: at 2880 × 2945 each one is 34 MB.
-  let scratch: [Surface, Ctx2D] | null = null, vignette: Surface | null = null, glowSoft: [Surface, Ctx2D] | null = null;
+  let scratch: [Surface, Ctx2D] | null = null, vignette: Surface | null = null, glowSoft: [Surface, Ctx2D] | null = null, kept: [Surface, Ctx2D] | null = null;
   let scanPattern: CanvasPattern | null = null, grainPattern: CanvasPattern | null = null;
   const pointer: Pointer = { x: -1, y: -1, down: false, inside: false };
   const ctx = { pointer, ...helpers } as FieldContext; // the rest is filled in by layout() and draw()
@@ -455,7 +457,7 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     [colour[0].width, colour[0].height] = [glowMap[0].width, glowMap[0].height] = [cols, rows];
     colourImg = new ImageData(cols, rows); glowImg = new ImageData(cols, rows);
     [glow[0].width, glow[0].height] = [Math.ceil(W / 4), Math.ceil(H / 4)];
-    scratch = vignette = null; scanPattern = grainPattern = null;
+    scratch = vignette = kept = null; scanPattern = grainPattern = null;
 
     // The atlas: every glyph and shape the active styles use, once each, white on transparent.
     const family = p.font || getComputedStyle(host).getPropertyValue("--ascii-font").trim() || "ui-monospace, Menlo, Consolas, monospace";
@@ -679,6 +681,9 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     main.clearRect(0, 0, W, H);
     const { lum, r, g, b, alpha, layer, depth } = cell, c = colourImg.data, gl = glowImg.data;
     const thr = mix(0.6, 0.1, clamp(p.outlines ?? 0)), outline = !!p.outlines && edgeSlots[0] >= 0, epoch = Math.floor(t * 0.5) + seed;
+    // A washed scene is mostly still, so its characters are kept on a layer of their own and only the cells that changed are drawn again.
+    if (p.wash && !kept) { kept = surface(W, H); drawn.fill(-1); }
+    const keep = p.wash ? kept![1] : null;
     let nb = 0;
     for (let y = 0, i = 0; y < rows; y++) {
       for (let x = 0; x < cols; x++, i++) {
@@ -705,9 +710,14 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
           case K.tiles: s = l > 0.03 ? L.base : -1; break;
           case K.bricks: s = l > 0.03 ? L.base : -1; if (s >= 0) bricks[nb++] = i; break;
         }
+        if (keep && drawn[i] !== s) {
+          const w = (x < cols - 1 ? xs[x + 1] : W - ox) - xs[x], h = (y < rows - 1 ? ys[y + 1] : H - oy) - ys[y];
+          if (drawn[i] >= 0) keep.clearRect(xs[x], ys[y], w, h);
+          if (s >= 0) keep.drawImage(atlas, ax[s], ay[s], w, h, xs[x], ys[y], w, h);
+        }
         drawn[i] = s;
         if (s < 0) { c[o + 3] = gl[o + 3] = 0; continue; }
-        main.drawImage(atlas, ax[s], ay[s], sw, sh, xs[x], ys[y], sw, sh);
+        if (!keep) main.drawImage(atlas, ax[s], ay[s], sw, sh, xs[x], ys[y], sw, sh);
         let cr: number, cg: number, cb: number;
         if (flat) [cr, cg, cb] = flat;
         else if (source) { cr = r[i]; cg = g[i]; cb = b[i]; }
@@ -726,6 +736,7 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
         c[o + 3] = a * 255; gl[o + 3] = a * l * 255;
       }
     }
+    if (keep) main.drawImage(kept![0], 0, 0);
     // Tint every shape at once: the colour map, one pixel per cell, stretched over the grid.
     colour[1].putImageData(colourImg, 0, 0);
     main.globalCompositeOperation = "source-in";
@@ -735,6 +746,13 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     if (nb && bevel) {
       main.globalCompositeOperation = "source-atop";
       for (let k = 0; k < nb; k++) main.drawImage(bevel, xs[bricks[k] % cols], ys[(bricks[k] / cols) | 0]);
+    }
+    if (p.wash) {
+      // The per-cell light again (colour × lum), smoothed over the grid and laid behind the characters.
+      glowMap[1].putImageData(glowImg, 0, 0);
+      main.globalCompositeOperation = "destination-over"; main.globalAlpha = clamp(p.wash);
+      main.drawImage(glowMap[0], 0, 0, cols, rows, ox, oy, cols * px, rows * py);
+      main.globalAlpha = 1;
     }
     finishing(p);
     return performance.now() - start;
@@ -760,7 +778,7 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     get backdrop() { return backdrop; },
     /** Look again at what is behind the glyphs. True when it is not what the last frame was drawn for. */
     look() { const was = backdrop; probedFor = null; probe(props()); return backdrop !== was; },
-    dispose() { atlas = scratch = vignette = bevel = null; },
+    dispose() { atlas = scratch = vignette = bevel = kept = null; },
   };
 }
 const brickRgb = BRICK.map(hexToRgb);
@@ -906,6 +924,7 @@ export function createStage(canvas: HTMLCanvasElement, field: AsciiStageProps["f
     const exact = box && Math.abs(box.inlineSize - w0) <= 1 && Math.abs(box.blockSize - h0) <= 1;
     const [w, h] = exact ? [box.inlineSize, box.blockSize] : [w0, h0];
     if (w === W && h === H) return;
+    if (w && h && Math.min(w, h) < 16) return; // a sliver, as a panel starts to open: wait for a size that can show something
     [W, H] = [w, h];
     R.resize(W, H, dpr, cssW);
     if (fontReady) frame(0); // redraw at once: resizing clears the canvas, so waiting would flicker

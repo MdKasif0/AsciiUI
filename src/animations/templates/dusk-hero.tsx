@@ -26,9 +26,10 @@ export type DuskHeroProps = {
 const CSS = `
 .dh-hero{--dh-sky:#0C1226;--dh-ink:#F4EEE2;--dh-ink-2:rgba(244,238,226,.82);--dh-accent:#F2C46A;--dh-serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;--dh-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--dh-sky);color:var(--dh-ink);font-family:var(--dh-sans)}
-.dh-bg{position:absolute;inset:0;z-index:-2}.dh-scene{height:100%}
-.dh-bg button[aria-label$=" animation"]{background:rgba(12,18,38,.6)!important;color:#fff!important;border:1px solid rgba(255,255,255,.24)!important;border-radius:999px!important;padding:5px 12px!important}
-.dh-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 40% 22% at 50% 72%,rgba(12,18,38,.62),rgba(12,18,38,0) 85%),linear-gradient(180deg,rgba(12,18,38,.5),rgba(12,18,38,0) 18%)}
+.dh-hero>*{position:relative;z-index:1}
+.dh-bg{position:absolute;inset:0;z-index:auto}.dh-scene{height:100%}
+.dh-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(12,18,38,.6)!important;color:#fff!important;border:1px solid rgba(255,255,255,.24)!important;border-radius:999px!important;padding:5px 12px!important}
+.dh-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 40% 22% at 50% 72%,rgba(12,18,38,.62),rgba(12,18,38,0) 85%),linear-gradient(180deg,rgba(12,18,38,.5),rgba(12,18,38,0) 18%)}
 .dh-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:26px clamp(20px,4vw,80px) 0;box-sizing:border-box}
 .dh-brand{display:inline-flex;align-items:center;gap:12px;padding:8px 14px;border-radius:10px;background:rgba(12,18,38,.45);color:inherit;font-size:22px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 .dh-brand sup{font-size:9px;margin-left:-6px}
@@ -38,6 +39,7 @@ const CSS = `
 .dh-links a:hover{color:#fff}
 .dh-ghost{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 26px;border-radius:999px;border:1.5px solid rgba(244,238,226,.75);color:var(--dh-ink);font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap;background:rgba(12,18,38,.25);transition:background-color .15s,border-color .15s}
 .dh-ghost:hover{background:rgba(244,238,226,.12);border-color:#fff}
+.dh-main{pointer-events:none}.dh-main>*{pointer-events:auto}
 .dh-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:0 20px clamp(60px,10vh,110px)}
 .dh-title{margin:0;font-family:var(--dh-serif);font-weight:400;font-size:clamp(40px,5.6vw,88px);line-height:1.08;letter-spacing:-.015em;text-shadow:0 2px 24px rgba(8,10,24,.8)}
 .dh-title em{font-style:italic;color:var(--dh-accent)}

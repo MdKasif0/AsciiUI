@@ -26,9 +26,10 @@ export type StandoutHeroProps = {
 const CSS = `
 .so-hero{--so-dark:#1E2422;--so-ink:#FBF4E6;--so-ink-2:rgba(251,244,230,.82);--so-accent:#F28A2E;--so-cream:#F6E9CF;--so-script:"Brush Script MT","Segoe Script","Snell Roundhand","Apple Chancery",cursive;--so-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--so-dark);color:var(--so-ink);font-family:var(--so-sans)}
-.so-bg{position:absolute;inset:0;z-index:-2}.so-scene{height:100%}
-.so-bg button[aria-label$=" animation"]{background:rgba(30,36,34,.7)!important;color:#fff!important;border:1px solid rgba(251,244,230,.3)!important;border-radius:999px!important;padding:5px 12px!important}
-.so-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 50% 60% at 24% 48%,rgba(24,28,26,.82),rgba(24,28,26,.4) 60%,rgba(24,28,26,0) 96%),linear-gradient(180deg,rgba(24,28,26,.6),rgba(24,28,26,0) 16%)}
+.so-hero>*{position:relative;z-index:1}
+.so-bg{position:absolute;inset:0;z-index:auto}.so-scene{height:100%}
+.so-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(30,36,34,.7)!important;color:#fff!important;border:1px solid rgba(251,244,230,.3)!important;border-radius:999px!important;padding:5px 12px!important}
+.so-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 50% 60% at 24% 48%,rgba(24,28,26,.82),rgba(24,28,26,.4) 60%,rgba(24,28,26,0) 96%),linear-gradient(180deg,rgba(24,28,26,.6),rgba(24,28,26,0) 16%)}
 .so-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:24px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .so-brand{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;border:1.5px solid var(--so-ink);color:inherit;font-size:15px;font-weight:800;letter-spacing:.14em;text-decoration:none;transition:background-color .15s,color .15s}
 .so-brand:hover{background:var(--so-ink);color:var(--so-dark)}
@@ -39,6 +40,7 @@ const CSS = `
 .so-social{display:flex;gap:6px;margin:0;padding:0;list-style:none}
 .so-social a{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:999px;color:inherit;transition:background-color .15s}
 .so-social a:hover{background:rgba(251,244,230,.12)}
+.so-main{pointer-events:none}.so-main>*{pointer-events:auto}
 .so-main{flex:1;display:flex;align-items:center;width:100%;max-width:1440px;margin:0 auto;padding:24px clamp(20px,4vw,64px) 56px;box-sizing:border-box}
 .so-copy{max-width:680px}
 .so-title{position:relative;width:fit-content;margin:0;padding:0 .2em .18em 0;font-family:var(--so-script);font-weight:400;font-size:clamp(84px,12vw,196px);line-height:.9;letter-spacing:-.01em;text-shadow:0 2px 30px rgba(20,24,22,.5)}

@@ -12,6 +12,7 @@ export const RUNTIME_ITEMS = {
   "core.ts": { name: "ascii-core", title: "AsciiUI engine", description: "The canvas engine every AsciiUI animation draws through, with no framework: glyph atlas, styles, palettes, presets, the loop, pauses and reduced motion (createStage)." },
   "ascii-stage.tsx": { name: "ascii-stage", title: "AsciiStage runtime", description: "AsciiStage, the React wrapper around the AsciiUI engine (core.ts). React only." },
   "media-field.ts": { name: "ascii-media", title: "AsciiUI media field", description: "Turns your own image or video into a field for AsciiStage, read in the browser and never uploaded." },
+  "painted-field.ts": { name: "ascii-paint", title: "AsciiUI painted field", description: "Paints a whole scene with the browser's canvas brush and turns it into a field for AsciiStage: layers are painted once and kept, moving parts every frame." },
 } as const;
 
 const componentSlugs = new Set(META.map((m) => m.slug));

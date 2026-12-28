@@ -7,6 +7,7 @@ import { META } from "../src/ascii/meta.ts";
 import { buildPrompt } from "../src/lib/build-prompt.ts";
 import { pieceFiles } from "../src/lib/animation-files.ts";
 import { installCommand, registryName } from "../src/lib/install.ts";
+import { TEMPLATES } from "../src/lib/templates.ts";
 import { headerFiles } from "../scripts/license-headers.ts";
 import { settle } from "./settle.ts";
 
@@ -124,8 +125,8 @@ test.describe("reduced motion", () => {
     await expect.poll(frame, { timeout: 5_000 }).not.toBe(still);
   });
 
-  // One piece for each way a change could be missed: a prop read from a ref, a number walked to, one eased to, a trace drawn over time, a pattern grown.
-  for (const [slug, label] of [["birthday-cake", "Number"], ["summit-trail", "Steps done"], ["signal-lost", "Noise"], ["heartbeat-line", "Beats a minute"], ["reaction-diffusion", "Pattern"]] as const) {
+  // One piece for each way a change could be missed: a prop read from a ref, a number walked to, one eased to, a trace drawn over time, a pattern grown, a painted scene.
+  for (const [slug, label] of [["birthday-cake", "Number"], ["summit-trail", "Steps done"], ["signal-lost", "Noise"], ["heartbeat-line", "Beats a minute"], ["reaction-diffusion", "Pattern"], ["pendant-lamp", "Daylight"]] as const) {
     test(`a changed setting shows at once on a still stage: ${slug}`, async ({ page }) => {
       await page.goto(`/animations/${slug}/`);
       await settle(page);
@@ -192,4 +193,23 @@ test.describe("reduced motion", () => {
     await expect(page.getByRole("button", { name: "Pause", exact: true })).toBeVisible();
     await context.close();
   });
+});
+
+// The words of a template lie over its scene: they must never cover the button that stops it (WCAG 2.2.2).
+test.describe("template Pause button", () => {
+  for (const { slug } of TEMPLATES) {
+    test(`a mouse can reach it: ${slug}`, async ({ page }) => {
+      await page.goto(`/templates/${slug}/preview/`);
+      const button = page.locator('button[aria-label$=" animation"]').first();
+      for (const [width, height] of [[1440, 900], [768, 1024], [390, 844]]) {
+        await page.setViewportSize({ width, height });
+        await expect(button).toBeVisible();
+        await expect.poll(() => button.evaluate((el) => {
+          el.scrollIntoView({ block: "center" });
+          const box = el.getBoundingClientRect();
+          return el.contains(document.elementFromPoint(box.x + box.width / 2, box.y + box.height / 2));
+        }), { message: `${width} × ${height}` }).toBe(true);
+      }
+    });
+  }
 });

@@ -84,15 +84,15 @@ The [install guide](https://asciiui.site/install/) covers each way in full.
 
 ## What's inside
 
-<img src=".github/readme/charts.webp" alt="100 components: Interface 21, Form controls 18, Data 14, Live data 10, Cards and frames 7, Loaders 6, Explainers 6, Lettering 5, Text effects 4, Buttons 5, Dividers 2, Empty states 2. 115 animations: Hero backgrounds 45, Interaction and states 31, Brand and content 28, Transitions and loaders 11. 22 page templates, 10 glyph styles, 50 text styles." width="100%">
+<img src=".github/readme/charts.webp" alt="100 components: Interface 21, Form controls 18, Data 14, Live data 10, Cards and frames 7, Loaders 6, Explainers 6, Lettering 5, Text effects 4, Buttons 5, Dividers 2, Empty states 2. 134 animations: Hero backgrounds 64, Interaction and states 31, Brand and content 28, Transitions and loaders 11. 41 page templates, 10 glyph styles, 50 text styles." width="100%">
 
 <sub>Counted from the source and drawn with the library's own [Bar chart](https://asciiui.site/components/bar-chart/).</sub>
 
 | | What you get |
 | :-- | :-- |
 | [**100 components**](https://asciiui.site/components/) | Loaders, buttons, cards, charts, forms, live data and lettering. Each is one React file. |
-| [**115 animations**](https://asciiui.site/animations/) | Hero backgrounds, logos, image cards, transitions and 404 scenes, in 10 glyph styles. |
-| [**22 templates**](https://asciiui.site/templates/) | Whole hero sections over a live scene. Copy one prompt or download the zip. |
+| [**134 animations**](https://asciiui.site/animations/) | Hero backgrounds, logos, image cards, transitions and 404 scenes, in 10 glyph styles. |
+| [**41 templates**](https://asciiui.site/templates/) | Whole hero sections over a live scene. Copy one prompt or download the zip. |
 | [**2 tools**](https://asciiui.site/tools/) | Turn [images and short videos](https://asciiui.site/tools/image-to-ascii/) or [text](https://asciiui.site/tools/text-to-ascii/) into ASCII in your browser. Nothing is uploaded. |
 
 ### Components

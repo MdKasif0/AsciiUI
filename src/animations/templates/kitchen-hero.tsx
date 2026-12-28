@@ -32,9 +32,10 @@ export type KitchenHeroProps = {
 const CSS = `
 .kh-hero{--kh-warm:#4A1A08;--kh-ink:#FFF2DE;--kh-ink-2:rgba(255,242,222,.76);--kh-accent:#FFB43A;--kh-display:"Arial Black","Helvetica Neue",Impact,ui-sans-serif,system-ui,sans-serif;--kh-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--kh-warm);color:var(--kh-ink);font-family:var(--kh-sans)}
-.kh-bg{position:absolute;inset:0;z-index:-2}.kh-scene{height:100%}
-.kh-bg button[aria-label$=" animation"]{background:rgba(74,26,8,.7)!important;color:#fff!important;border:1px solid rgba(255,242,222,.26)!important;border-radius:999px!important;padding:5px 12px!important}
-.kh-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 44% 60% at 18% 52%,rgba(60,20,6,.86),rgba(60,20,6,0) 92%),linear-gradient(180deg,rgba(60,20,6,.55),rgba(60,20,6,0) 14%)}
+.kh-hero>*{position:relative;z-index:1}
+.kh-bg{position:absolute;inset:0;z-index:auto}.kh-scene{height:100%}
+.kh-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(74,26,8,.7)!important;color:#fff!important;border:1px solid rgba(255,242,222,.26)!important;border-radius:999px!important;padding:5px 12px!important}
+.kh-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 44% 60% at 18% 52%,rgba(60,20,6,.86),rgba(60,20,6,0) 92%),linear-gradient(180deg,rgba(60,20,6,.55),rgba(60,20,6,0) 14%)}
 .kh-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:22px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .kh-brand{display:inline-flex;align-items:center;gap:10px;color:inherit;font-family:var(--kh-display);font-size:28px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
 .kh-brand svg{color:var(--kh-accent)}
@@ -48,6 +49,7 @@ const CSS = `
 .kh-btn svg{transition:transform .15s}.kh-btn:hover svg{transform:translateX(3px)}
 .kh-ghost{display:inline-flex;align-items:center;height:50px;padding:0 26px;border-radius:999px;border:2px solid rgba(255,242,222,.6);color:inherit;font-size:16px;font-weight:700;text-decoration:none;transition:background-color .15s}
 .kh-ghost:hover{background:rgba(255,242,222,.1)}
+.kh-main{pointer-events:none}.kh-main>*{pointer-events:auto}
 .kh-main{flex:1;display:flex;align-items:center;width:100%;max-width:1440px;margin:0 auto;padding:32px clamp(20px,4vw,64px) 48px;box-sizing:border-box}
 .kh-copy{max-width:720px}
 .kh-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-size:14px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--kh-accent)}

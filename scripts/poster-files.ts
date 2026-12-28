@@ -26,6 +26,8 @@ export const styleNames = () =>
 
 /** Pieces drawn in the DOM have no glyph style, so they get one poster. */
 export const isDomPiece = (slug: string) => !source(slug).includes("../runtime/ascii-stage");
+/** A piece painted as a whole picture, with its colour laid under the characters. */
+export const isPainted = (slug: string) => source(slug).includes("../runtime/painted-field");
 
 /** The aspect from the piece's meta: posters are 1200 wide at it, or 960 × 1200 for a 4 / 5 piece. */
 export const pieceAspect = (slug: string) => /aspect: "([\d. ]+\/[\d. ]+)"/.exec(source(slug))?.[1] ?? "16 / 9";

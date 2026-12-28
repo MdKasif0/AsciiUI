@@ -203,7 +203,7 @@ other than VT323 headings, no uppercase labels).
 - `src/lib/animation-budget.ts` — at most 7 ASCII animations run at once (8 with the
   header cursor); route new animated previews through `useAnimationSlot`
 - `src/animations/runtime/core.ts` — the canvas engine for `/animations` pieces, with
-  no framework (about 920 lines). `ascii-stage.tsx` is its thin React wrapper (about
+  no framework (about 1,050 lines). `ascii-stage.tsx` is its thin React wrapper (about
   40 lines): `AsciiStage` renders the box and the canvas and hands its props to
   `createStage(canvas, field, options)`, which returns `{ update, pause, play, seek,
   destroy }` and runs the loop, sizing, pointer, callouts, clock, Pause button,
@@ -211,8 +211,8 @@ other than VT323 headings, no uppercase labels).
   to every piece, so keep them readable. The wrapper re-exports the core by name (no
   `export *` in a "use client" file), so pieces import only `../runtime/ascii-stage`.
   Each file's version line comes second, after its first statement (the shadcn CLI
-  strips comments above a file's first statement): `// asciiui-core v1.2.3`,
-  `// asciiui-stage v1.1.2`, `// asciiui-media v1.2.1`. It lets a prompt say to skip a
+  strips comments above a file's first statement): `// asciiui-core v1.3.0`,
+  `// asciiui-stage v1.1.2`, `// asciiui-media v1.2.1`, `// asciiui-paint v1.0.0`. It lets a prompt say to skip a
   file the user already has: bump it whenever the file changes. The core holds the 10 styles
   (Classic, Detailed, Blocks, Braille, Round dots, Dither, Tiles, Bricks, Phosphor,
   Sparse), the palettes, the 10 presets (`PRESETS`), callouts, `createRenderer` (the
@@ -222,6 +222,12 @@ other than VT323 headings, no uppercase labels).
   on `/lab/poster` (paused at a seek, every piece, a few styles, reduced motion too).
   `media-field.ts` — `mediaField(src)`, a field from the user's own image or video,
   read in the browser and never uploaded.
+  `painted-field.ts` — `paintedField(paint)`, a field from a scene painted with canvas 2D calls on a 1600 × 900
+  artboard (tall screens see more above it, wide ones crop the top). `layer` paints once and keeps it, `warp` moves
+  a layer row by row, `relief` and `light` carve and light a surface, and `follow`, `near` and `look` ease settings and
+  the pointer. Such a scene also sets the stage's `wash` (0 to 1): each cell's colour, smoothed, under its character, so
+  it reads as a painting with the characters as its texture. A stage with no `wash` draws exactly as before. Paint at the
+  size of the cells, not of the screen: detail finer than a character only blurs.
 - `src/animations/pieces/<slug>.tsx` — one animated piece per file, importing only
   React and the runtime, under about 250 lines. Each exports a default component,
   `meta` (slug, name, job (one of the four `JOBS` in the registry), use (one line
@@ -291,7 +297,11 @@ other than VT323 headings, no uppercase labels).
   `public/templates/` (not committed). check:prompts and the licence-header check cover templates. Each entry
   in `templates.ts` gives its class prefix, usage example, props, CSS variables and scene props for the prompt and
   README. Every template takes `scene` (the piece's props); cards load the preview with `?still=1` (`PreviewHost`),
-  which pauses it.
+  which pauses it. `index.ts` loads each template with its own `next/dynamic` import, written out one by one, so a
+  preview page carries only its own code. A template that covers its scene with words must let the pointer through to
+  it: the scene's layer takes no `z-index`, its Pause button gets one above the words, and the words' own box has
+  `pointer-events: none` with `auto` on what is inside. Sample figures and customers' names in a template are placeholders:
+  say so in its doc comment.
 - Tools (`/tools/`, the owner's request, 2026-12-19): free pages that turn a visitor's own material into ASCII, all in
   the browser; nothing typed or dropped is ever sent, not even in an analytics event. `src/lib/tools.ts` is the one
   list: the hub, header count, footer, search, sitemap and llms.txt read it. A new tool is an entry there, a page in
@@ -354,7 +364,7 @@ so they cannot drift. `src/lib/install.ts` holds their names, URLs and commands
   edit it by hand; check:prompts fails when it is stale) and validates every item with
   shadcn's schema; prebuild runs `shadcn build` into `public/r/` and checks each built
   file carries its source byte for byte. Runtime items: `ascii-core`, `ascii-stage`,
-  `ascii-media`; pieces list them as registryDependencies. Files land under the user's
+  `ascii-media`, `ascii-paint`; pieces list them as registryDependencies. Files land under the user's
   components folder in `ascii/`, `ascii/pieces/` and `ascii/runtime/`.
 - llms.txt: `scripts/llms.ts` (prebuild, predev) writes `public/llms.txt`,
   `public/llms-full.txt` and a `.md` twin of every detail page

@@ -32,9 +32,12 @@ export type AgencyHeroProps = {
 const CSS = `
 .ag-hero{--ag-paper:#F4EEE8;--ag-ink:#1D1A17;--ag-ink-2:#57514A;--ag-accent:#B8603A;--ag-serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;--ag-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--ag-paper);color:var(--ag-ink);font-family:var(--ag-sans)}
-.ag-bg{position:absolute;inset:0;z-index:-2}.ag-scene{height:100%}
-.ag-bg button[aria-label$=" animation"]{background:rgba(255,255,255,.75)!important;color:var(--ag-ink)!important;border:1px solid rgba(29,26,23,.16)!important;border-radius:999px!important;padding:5px 12px!important}
-.ag-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 40% 26% at 50% 24%,rgba(244,238,232,.82),rgba(244,238,232,0) 92%),linear-gradient(0deg,rgba(244,238,232,.9),rgba(244,238,232,0) 24%)}
+.ag-hero>*{position:relative;z-index:1}
+.ag-bg{position:absolute;inset:0;z-index:auto}.ag-scene{height:100%}
+.ag-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(255,255,255,.75)!important;color:var(--ag-ink)!important;border:1px solid rgba(29,26,23,.16)!important;border-radius:999px!important;padding:5px 12px!important}
+.ag-bg button[aria-label$=" animation"]{bottom:auto!important;top:96px!important}
+@media (max-width:640px){.ag-bg button[aria-label$=" animation"]{top:76px!important}}
+.ag-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 40% 26% at 50% 24%,rgba(244,238,232,.82),rgba(244,238,232,0) 92%),linear-gradient(0deg,rgba(244,238,232,.9),rgba(244,238,232,0) 24%)}
 .ag-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:24px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .ag-brand{display:inline-flex;align-items:center;gap:10px;color:inherit;font-size:22px;font-weight:700;letter-spacing:-.01em;text-decoration:none}
 .ag-logo{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;border:1.5px solid currentColor}
@@ -48,6 +51,7 @@ const CSS = `
 .ag-btn svg{transition:transform .15s}.ag-btn:hover svg{transform:translateX(3px)}
 .ag-ghost{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(29,26,23,.4);color:inherit;font-size:16px;font-weight:600;text-decoration:none;transition:background-color .15s}
 .ag-ghost:hover{background:rgba(29,26,23,.06)}
+.ag-main{pointer-events:none}.ag-main>*{pointer-events:auto}
 .ag-main{flex:1;display:flex;flex-direction:column;width:100%;max-width:1440px;margin:0 auto;padding:clamp(28px,6vh,72px) clamp(20px,4vw,64px) 32px;box-sizing:border-box}
 .ag-head{text-align:center}
 .ag-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-size:14px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ag-ink-2)}

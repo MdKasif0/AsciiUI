@@ -459,6 +459,388 @@ cta={{ label: "Explore work", href: "/work" }}`,
     cssVars: ["--so-dark", "--so-ink", "--so-ink-2", "--so-accent", "--so-cream", "--so-script", "--so-sans"],
     sceneProps: ["sway", "mist", "skyColor"],
   },
+  {
+    slug: "valley-hero",
+    name: "Valley hero",
+    kind: "Hero",
+    use: "A friendly app hero: a sunlit valley with misty hills and an old tree",
+    description:
+      "A complete landing-page hero for a product that saves people time, in morning light. Navigation with a login button, a badge, a large serif headline with two icon tiles set between its words and a green italic second line underlined with a brush stroke, a lede, two actions, three short benefits and a row of customer logos on the grass. Behind it, the Misty valley scene in fine, colourful ASCII: an old tree sways, mist lies between the hills, clouds and birds drift, and sunlight follows the pointer over the grass.",
+    piece: "misty-valley",
+    component: "ValleyHero",
+    tags: ["hero", "landing page", "saas", "ai", "nature", "morning", "light", "green", "colourful"],
+    parts: ["Navigation with a login button and a phone menu", "Badge", "Serif headline with two icon tiles and a brush underline", "Lede and two actions", "Three benefits", "Customer logos over the grass", "The animated Misty valley scene, with its Pause button"],
+    prefix: "vh-",
+    example: `brand="Acme"
+title={["Automate", "sales calls"]}
+accent="with smart AI."
+cta={{ label: "Get started", href: "/signup" }}`,
+    props: ["brand", "links", "action", "badge", "title", "accent", "lede", "cta", "secondary", "benefits", "trust", "logos"],
+    cssVars: ["--vh-paper", "--vh-ink", "--vh-ink-2", "--vh-accent", "--vh-leaf", "--vh-line", "--vh-serif", "--vh-sans"],
+    sceneProps: ["wind", "mist", "skyColor"],
+  },
+  {
+    slug: "capital-hero",
+    name: "Capital hero",
+    kind: "Hero",
+    use: "A classical finance hero: words inside a carved marble arch",
+    description:
+      "A complete landing-page hero for an investment firm, a law practice or a private bank. A frosted header with the current page in a pill, two buttons, a badge between two short rules, a serif headline with an underlined bronze italic line, a lede, two actions and four figures. Behind it, the Marble arch scene in fine ASCII: a coffered vault, Corinthian columns, laurel wreaths and two draped statues carved in characters, relit by a slow sun and by a warm lamp that follows the pointer.",
+    piece: "marble-arch",
+    component: "CapitalHero",
+    tags: ["hero", "landing page", "finance", "investment", "law", "classical", "marble", "light", "luxury"],
+    parts: ["Frosted navigation with a pill for the current page and two buttons", "Badge between two rules", "Serif headline with an underlined bronze line", "Lede and two actions", "Four figures with dividers", "The animated Marble arch scene, with its Pause button"],
+    prefix: "cp-",
+    example: `brand="Acme Capital"
+title="Capital for"
+accent="what comes next"
+cta={{ label: "Our approach", href: "/approach" }}`,
+    props: ["brand", "links", "current", "login", "contact", "badge", "title", "accent", "lede", "cta", "secondary", "figures"],
+    cssVars: ["--cp-paper", "--cp-ink", "--cp-ink-2", "--cp-accent", "--cp-line", "--cp-serif", "--cp-sans"],
+    sceneProps: ["sun", "lamp", "stoneColor"],
+  },
+  {
+    slug: "coast-hero",
+    name: "Coast hero",
+    kind: "Hero",
+    use: "A travel hero with a search bar: a lighthouse bay at sunset",
+    description:
+      "A complete landing-page hero for stays, travel or local experiences. Navigation with the current page underlined and a contact button, a spaced eyebrow, a large cream serif headline with a gold brush stroke, a lede, a glass search bar with place, dates and guests, two actions and three promises. Behind it, the Quiet coast scene in fine, colourful ASCII: waves roll into a bay under a burning sunset, a lighthouse turns its beam and wildflowers lean in the wind.",
+    piece: "quiet-coast",
+    component: "CoastHero",
+    tags: ["hero", "landing page", "travel", "booking", "search", "sea", "sunset", "dark", "colourful"],
+    parts: ["Navigation with the current page underlined and a contact button", "Eyebrow, serif headline and a gold brush stroke", "Glass search bar with place, dates and guests", "Two actions", "Three promises with icons", "The animated Quiet coast scene, with its Pause button"],
+    prefix: "qc-",
+    example: `brand="Acme Stays"
+title="Find your"
+accent="quiet coast"
+cta={{ label: "Start your journey", href: "/stays" }}`,
+    props: ["brand", "links", "current", "contact", "eyebrow", "title", "accent", "lede", "search", "cta", "story", "promises"],
+    cssVars: ["--qc-paper", "--qc-ink", "--qc-ink-2", "--qc-accent", "--qc-line", "--qc-serif", "--qc-sans"],
+    sceneProps: ["swell", "wind", "nightColor"],
+  },
+  {
+    slug: "shield-hero",
+    name: "Shield hero",
+    kind: "Hero",
+    use: "A security hero: a glowing shield dome above the clouds",
+    description:
+      "A complete landing-page hero for a security, monitoring or infrastructure product. Navigation with drop-down menus and two buttons, an outlined badge with a shield, a bold two-line headline whose last word is red over a drawn arc, a lede, two actions and four features between dividers. Behind it, the Shield dome scene in fine, colourful ASCII: a dome of hexagons glows red from inside above a sea of clouds, flares where attacks strike it, and a lone figure watches from the ridge over the city lights.",
+    piece: "shield-dome",
+    component: "ShieldHero",
+    tags: ["hero", "landing page", "security", "ai", "saas", "dome", "night", "dark", "red"],
+    parts: ["Navigation with drop-down menus and two buttons", "Outlined badge with a shield", "Two-line headline with a red word over a drawn arc", "Lede and two actions", "Four features with icons and dividers", "The animated Shield dome scene, with its Pause button"],
+    prefix: "sd-",
+    example: `brand="Acme"
+title={["Shield everything", "the company"]}
+accent="runs"
+cta={{ label: "Book a demo", href: "/demo" }}`,
+    props: ["brand", "links", "login", "demo", "badge", "title", "accent", "lede", "cta", "secondary", "features"],
+    cssVars: ["--sd-paper", "--sd-ink", "--sd-ink-2", "--sd-accent", "--sd-solid", "--sd-line", "--sd-sans"],
+    sceneProps: ["threat", "alarm", "nightColor"],
+  },
+  {
+    slug: "alpine-hero",
+    name: "Alpine hero",
+    kind: "Hero",
+    use: "A calm, three-line hero: an alpine meadow at first light",
+    description:
+      "A quiet landing-page hero with almost nothing on it: one short headline, two lines of text and a single button in the open sky. No navigation, so it drops into a page that already has one, or stands alone on a launch page. Behind it, the Alpine meadow scene in fine, colourful ASCII: pale cliffs catch the first sun, a stone hut stands on the slope and a field of poppies, daisies and cornflowers sways in front.",
+    piece: "alpine-meadow",
+    component: "AlpineHero",
+    tags: ["hero", "landing page", "minimal", "calm", "launch", "mountains", "flowers", "light", "colourful"],
+    parts: ["One short headline", "Two lines of text", "A single button", "The animated Alpine meadow scene, with its Pause button"],
+    prefix: "al-",
+    example: `title="Design with ease."
+lede="Design smarter with AI that understands you, so you can take a breath."
+cta={{ label: "Get started", href: "/signup" }}`,
+    props: ["title", "lede", "cta"],
+    cssVars: ["--al-paper", "--al-ink", "--al-ink-2", "--al-accent", "--al-line", "--al-sans"],
+    sceneProps: ["wind", "skyColor"],
+  },
+  {
+    slug: "grove-hero",
+    name: "Grove hero",
+    kind: "Hero",
+    use: "A grounded product hero: autumn trees mirrored in a still lake",
+    description:
+      "A complete landing-page hero for a platform that wants to feel calm and solid. Navigation with drop-down menus and two buttons, a leaf badge, a heavy three-line headline that ends in green over a drawn stroke, a lede, two actions, three two-line features and customer logos on the water. Behind it, the Island grove scene in fine, colourful ASCII: red, gold and green trees stand round a white cottage, their reflections ripple in the lake and someone sits still in a small boat.",
+    piece: "island-grove",
+    component: "GroveHero",
+    tags: ["hero", "landing page", "saas", "ai", "nature", "autumn", "lake", "light", "colourful"],
+    parts: ["Navigation with drop-down menus and two buttons", "Badge with a leaf", "Heavy three-line headline with a green last line", "Lede and two actions", "Three two-line features with dividers", "Customer logos over the water", "The animated Island grove scene, with its Pause button"],
+    prefix: "gr-",
+    example: `brand="Acme"
+title={["Grow", "intelligence on"]}
+accent="your own soil."
+cta={{ label: "Start building", href: "/signup" }}`,
+    props: ["brand", "links", "login", "demo", "badge", "title", "accent", "lede", "cta", "secondary", "features", "trust", "logos"],
+    cssVars: ["--gr-paper", "--gr-ink", "--gr-ink-2", "--gr-accent", "--gr-line", "--gr-sans"],
+    sceneProps: ["wind", "ripple", "skyColor"],
+  },
+  {
+    slug: "park-hero",
+    name: "Park hero",
+    kind: "Hero",
+    use: "A bright civic hero: a city park with a fountain and a skyline",
+    description:
+      "A complete landing-page hero for a customer, community or marketing product, under a clear blue sky. Navigation with a cream button and a round menu, an outlined badge, a light white headline whose last word is ringed in hand-drawn gold, a lede, two actions, three benefits and a row of customer logos. Behind it, the City park scene in fine, colourful ASCII: a fountain plays in a round pond, cyclists ride past, trees sway and glass towers catch the sun behind a park bench.",
+    piece: "city-park",
+    component: "ParkHero",
+    tags: ["hero", "landing page", "saas", "marketing", "city", "park", "sky", "blue", "colourful"],
+    parts: ["Navigation with a button and a round menu", "Outlined badge", "Light headline with a hand-drawn gold ring round the last word", "Lede and two actions", "Three benefits with dividers", "Customer logos with dividers", "The animated City park scene, with its Pause button"],
+    prefix: "pk-",
+    example: `brand="Acme"
+title={["Turn happy customers", "into instant"]}
+accent="trust."
+cta={{ label: "Get started", href: "/signup" }}`,
+    props: ["brand", "links", "more", "action", "badge", "title", "accent", "lede", "cta", "demo", "benefits", "logos"],
+    cssVars: ["--pk-paper", "--pk-ink", "--pk-dark", "--pk-accent", "--pk-line", "--pk-sans"],
+    sceneProps: ["wind", "fountain", "skyColor"],
+  },
+  {
+    slug: "fibre-hero",
+    name: "Fibre hero",
+    kind: "Hero",
+    use: "An editorial AI hero: glass fibres that burn in four colours of light",
+    description:
+      "A complete landing-page hero for an AI product, a lab or a studio, laid out like a magazine spread. A sunburst logo with a version tag, pill navigation, a staggered capital headline with one italic serif word and two slashes, a lede, two actions, an index of links with hairlines, and a counter that switches the whole page between four lights. Behind it, the Light fibres scene in fine, colourful ASCII: a bundle of glass fibres hangs in warm air, light runs down each one and its tip burns white-hot.",
+    piece: "light-fibres",
+    component: "FibreHero",
+    tags: ["hero", "landing page", "ai", "editorial", "studio", "glow", "abstract", "light", "interactive"],
+    parts: ["Sunburst logo with a version tag", "Pill navigation and a button", "Staggered headline with an italic serif word", "Lede and two actions", "An index of links with hairlines", "A counter that switches between four lights", "Share and scroll buttons", "The animated Light fibres scene, with its Pause button"],
+    prefix: "fb-",
+    example: `brand="ACME_AI"
+title={["Where AI", "merges"]}
+accent="with"
+titleEnd={["your", "vision."]}
+cta={{ label: "Get started", href: "/signup" }}`,
+    props: ["brand", "version", "links", "current", "action", "title", "accent", "titleEnd", "lede", "cta", "secondary", "lights", "next"],
+    cssVars: ["--fb-paper", "--fb-ink", "--fb-ink-2", "--fb-accent", "--fb-pill", "--fb-line", "--fb-serif", "--fb-sans"],
+    sceneProps: ["flow", "sway", "light", "airColor"],
+  },
+  {
+    slug: "mind-hero",
+    name: "Mind hero",
+    kind: "Hero",
+    use: "A frontier AI hero: a glass brain with thoughts glowing inside",
+    description:
+      "A complete landing-page hero for an AI lab, a research group or a thoughtful product. A quartered logo, navigation with a drop-down menu, a sign-in button and an access button with a glowing dot, a cream badge, a three-line serif headline that ends in bronze italics, a lede, two actions and three qualities in soft icon tiles. Behind it, the Glass mind scene in fine, colourful ASCII: a brain of clear glass glows orange and gold from within, light races along its folds, and it brightens where the pointer passes.",
+    piece: "glass-mind",
+    component: "MindHero",
+    tags: ["hero", "landing page", "ai", "research", "brain", "glass", "glow", "light", "editorial"],
+    parts: ["Quartered logo, a drop-down menu and two buttons", "Badge with a spark", "Three-line serif headline that ends in bronze italics", "Lede and two actions", "Three qualities in soft icon tiles", "The animated Glass mind scene, with its Pause button"],
+    prefix: "md-",
+    example: `brand="Acme"
+title={["AI that", "understands"]}
+accent="before it responds"
+cta={{ label: "Start your journey", href: "/signup" }}`,
+    props: ["brand", "links", "login", "access", "badge", "title", "accent", "lede", "cta", "secondary", "qualities"],
+    cssVars: ["--md-paper", "--md-ink", "--md-ink-2", "--md-accent", "--md-glow", "--md-line", "--md-serif", "--md-sans"],
+    sceneProps: ["thought", "ember", "airColor"],
+  },
+  {
+    slug: "pond-hero",
+    name: "Pond hero",
+    kind: "Hero",
+    use: "A quiet studio hero: a lily pond, a giant wordmark and a radio",
+    description:
+      "A complete landing-page hero for an archive, a studio, a journal or a quiet shop. A lotus logo, lower-case navigation with a dot under the current page, a giant cream wordmark that a koi swims behind, a glass radio card with working controls, an italic serif headline, a short text and one cream button. Press play and the radio makes its own pond: lapping water and drops that ring, with no audio file. Behind it, the Lily pond scene in fine, colourful ASCII: light nets over deep green water, lotus flowers sit on their pads, koi swim and rings spread where you touch.",
+    piece: "lily-pond",
+    component: "PondHero",
+    tags: ["hero", "landing page", "studio", "journal", "water", "koi", "green", "glass", "interactive"],
+    parts: ["Lotus logo, lower-case navigation, search and menu", "Giant wordmark over the water", "A glass radio card that plays, seeks, skips and repeats", "Italic serif headline, text and a button", "The animated Lily pond scene, with its Pause button"],
+    prefix: "pd-",
+    example: `brand="acme"
+title="the shallow end"
+lede="A small archive of sunlight, silt and things that drift."
+cta={{ label: "Enter the archive", href: "/archive" }}`,
+    props: ["brand", "wordmark", "links", "current", "search", "radio", "tracks", "title", "lede", "cta"],
+    cssVars: ["--pd-paper", "--pd-ink", "--pd-ink-2", "--pd-accent", "--pd-leaf", "--pd-line", "--pd-serif", "--pd-sans"],
+    sceneProps: ["ripple", "sun", "koi", "waterColor"],
+  },
+  {
+    slug: "track-hero",
+    name: "Track hero",
+    kind: "Hero",
+    use: "A bike launch hero: one track bike, a wind dial and three finishes",
+    description:
+      "A complete landing-page hero for one product: a bike, a watch, a machine. A round logo, navigation with a drop-down menu, a garage pill with a count, a spaced series title between two rules, a wind reading, the model and its price, a save button, a compass, a table of specs, three finishes and a wind ruler. The ruler sets the wind: the wheels spin up, the silk flies and the compass turns. The finishes repaint the frame. Behind it, the Track bike scene in fine, colourful ASCII: a polished fixed-gear bike in front of a wall-high red word.",
+    piece: "track-bike",
+    component: "TrackHero",
+    tags: ["hero", "landing page", "product", "shop", "bike", "sport", "red", "interactive", "bold"],
+    parts: ["Round logo, a drop-down menu and a garage pill", "Series title between two red rules", "Wind reading, model, price and a save button", "Compass, a table of specs and three finishes that repaint the bike", "A wind ruler that spins the wheels up", "The animated Track bike scene, with its Pause button"],
+    prefix: "tk-",
+    example: `brand="Acme"
+series="Tempo"
+model={{ name: "Keirin track", text: "One gear. No brakes. No opinions." }}
+price={{ label: "In your garage", amount: "€3,800", href: "/buy" }}`,
+    props: ["brand", "links", "garage", "series", "model", "price", "winds", "wind", "specs", "finishes"],
+    cssVars: ["--tk-paper", "--tk-ink", "--tk-ink-2", "--tk-accent", "--tk-line", "--tk-condensed", "--tk-sans"],
+    sceneProps: ["wind", "finish", "word", "paint", "wallColor"],
+  },
+  {
+    slug: "river-hero",
+    name: "River hero",
+    kind: "Hero",
+    use: "A slow-travel hero: a log cabin above an autumn river",
+    description:
+      "A complete landing-page hero for stays, retreats or slow travel. A blob logo with a star, navigation with a drop-down menu and two buttons, a peach badge with a mountain, a large two-line serif headline with one burnt-orange italic word over a hand-drawn stroke, a lede and a single button. Behind it, the River cabin scene in fine, colourful ASCII: autumn trees glow round a log cabin with lit windows, smoke rises, a river winds past the rocks and leaves fall.",
+    piece: "river-cabin",
+    component: "RiverHero",
+    tags: ["hero", "landing page", "travel", "retreat", "autumn", "cabin", "river", "light", "colourful"],
+    parts: ["Blob logo, a drop-down menu and two buttons", "Peach badge with a mountain", "Two-line serif headline with an underlined italic word", "Lede and a single button", "The animated River cabin scene, with its Pause button"],
+    prefix: "rv-",
+    example: `brand="Acme"
+title="Made for travellers who’d rather"
+accent="drift"
+titleEnd="than rush."
+cta={{ label: "Find your stay", href: "/stays" }}`,
+    props: ["brand", "links", "login", "book", "badge", "title", "accent", "titleEnd", "lede", "cta"],
+    cssVars: ["--rv-paper", "--rv-ink", "--rv-ink-2", "--rv-accent", "--rv-line", "--rv-serif", "--rv-sans"],
+    sceneProps: ["wind", "flow", "skyColor"],
+  },
+  {
+    slug: "pup-hero",
+    name: "Pup hero",
+    kind: "Hero",
+    use: "A character hero: a grumpy pup, and a slider for how grumpy",
+    description:
+      "A complete landing-page hero for a game, an app or a brand with a character. Pill navigation on both sides of a centred logo, a badge, a three-line heavy headline that ends in yellow, a text, two actions, a crowd of small portraits, and three cards with pictures. A slider under the text sets how grumpy the pup is, from a smirk to fury, and he changes his face as you drag. Behind it, the Grumpy pup scene in fine, colourful ASCII: a fluffy puppy in a red knitted sweater whose eyes follow the pointer. The small pictures are drawn in the file, so there is nothing to host.",
+    piece: "grumpy-pup",
+    component: "PupHero",
+    tags: ["hero", "landing page", "game", "character", "dog", "red", "playful", "bold", "interactive"],
+    parts: ["Pill navigation around a centred logo", "Badge with a paw", "Three-line heavy headline that ends in yellow", "Text and two actions", "A slider that sets how grumpy he is", "A crowd of small portraits", "Three cards with pictures", "The animated Grumpy pup scene, with its Pause button"],
+    prefix: "pu-",
+    example: `brand="Acme"
+title={["Sit.", "Stay."]}
+accent="Judge."
+cta={{ label: "Start now", href: "/play" }}`,
+    props: ["brand", "links", "current", "more", "search", "badge", "title", "accent", "lede", "cta", "secondary", "grump", "moods", "crowd", "news", "cards"],
+    cssVars: ["--pu-paper", "--pu-ink", "--pu-ink-2", "--pu-accent", "--pu-cream", "--pu-dark", "--pu-line", "--pu-display", "--pu-sans"],
+    sceneProps: ["grump", "roomColor"],
+  },
+  {
+    slug: "ramen-hero",
+    name: "Ramen hero",
+    kind: "Hero",
+    use: "A restaurant hero: six bowls to pick from, each with its own broth",
+    description:
+      "A complete landing-page hero for a restaurant, a food brand or a product with flavours. A steaming logo, navigation, a ticket that counts what you add, a departure line, a heavy condensed name with an italic serif line under it, a text, a price, a save button, a row of six small bowls with their times, a list of what is aboard and a pager. Pick a bowl, or press the arrows, and the word on the wall, the broth and every line change with it. Behind it, the Ramen bowl scene in fine, colourful ASCII: oil drifts on a clear soup, steam bends round the pointer and cherry petals fall.",
+    piece: "ramen-bowl",
+    component: "RamenHero",
+    tags: ["hero", "landing page", "restaurant", "food", "menu", "japan", "warm", "interactive", "product"],
+    parts: ["Steaming logo, navigation and a ticket that counts", "Departure line, a heavy name and an italic line", "Text, price, add button and save button", "Six small bowls with their times", "A list of toppings with counts", "A pager for the bowls", "The animated Ramen bowl scene, with its Pause button"],
+    prefix: "rm-",
+    example: `brand="Acme"
+start={1}
+add="Add to ticket"
+ticket={{ label: "Ticket", href: "/checkout" }}`,
+    props: ["brand", "links", "current", "ticket", "bowls", "start", "toppings", "add"],
+    cssVars: ["--rm-paper", "--rm-ink", "--rm-ink-2", "--rm-accent", "--rm-line", "--rm-condensed", "--rm-serif", "--rm-sans", "--rm-mono"],
+    sceneProps: ["steam", "word", "broth", "paperColor"],
+  },
+  {
+    slug: "spectrum-hero",
+    name: "Spectrum hero",
+    kind: "Hero",
+    use: "A bright brand hero: glass tiles in every colour, with a dark mode",
+    description:
+      "A complete landing-page hero for a design system, a brand tool or any colourful product. A round-cut S logo, navigation with a drop-down menu, a switch between light and dark, two buttons, an outlined badge, a large two-line headline whose last word runs from red to orange, a lede, two actions and three facts with icons. Behind it, the Glass tiles scene in fine, colourful ASCII: a floor of glass tiles in every colour of the spectrum floats on a slow swell, edges catch the light, and the tiles rise under the pointer. Press the sun and the whole hero turns to night.",
+    piece: "glass-tiles",
+    component: "SpectrumHero",
+    tags: ["hero", "landing page", "saas", "design system", "brand", "colourful", "glass", "dark mode", "interactive"],
+    parts: ["Logo, a drop-down menu, a light and dark switch and two buttons", "Outlined badge with a star", "Two-line headline with a red to orange word", "Lede and two actions", "Three facts with icons", "The animated Glass tiles scene, with its Pause button"],
+    prefix: "sp-",
+    example: `brand="Acme"
+title="Bring every brand shade into"
+accent="harmony"
+cta={{ label: "Start your system", href: "/signup" }}`,
+    props: ["brand", "links", "login", "start", "badge", "title", "accent", "lede", "cta", "secondary", "facts", "night"],
+    cssVars: ["--sp-paper", "--sp-ink", "--sp-ink-2", "--sp-accent", "--sp-line", "--sp-fill", "--sp-on-fill", "--sp-glass", "--sp-haze", "--sp-sans"],
+    sceneProps: ["lift", "paperColor"],
+  },
+  {
+    slug: "writer-hero",
+    name: "Writer hero",
+    kind: "Hero",
+    use: "A calm writing app hero: one autumn tree on a hill",
+    description:
+      "A complete landing-page hero for a writing tool, a reader or any calm product. A pill logo with a star, navigation with two buttons, an outlined badge, a large two-line headline with one orange word, a lede, two actions, map coordinates with thin crosses and a row of logos. Behind it, the Lone tree scene in fine, colourful ASCII: one autumn tree on a hill lets its leaves go, clouds drift behind and halftone arcs mark the sky.",
+    piece: "lone-tree",
+    component: "WriterHero",
+    tags: ["hero", "landing page", "writing", "ai", "calm", "tree", "autumn", "light", "minimal"],
+    parts: ["Pill logo, navigation and two buttons", "Outlined badge with a star", "Two-line headline with one orange word", "Lede and two actions", "Coordinates with thin crosses", "A row of logos", "The animated Lone tree scene, with its Pause button"],
+    prefix: "wr-",
+    example: `brand="Acme"
+title="The AI"
+accent="workspace"
+titleEnd="for one thing at a time."
+cta={{ label: "Explore Acme", href: "/signup" }}`,
+    props: ["brand", "links", "login", "start", "badge", "title", "accent", "titleEnd", "lede", "cta", "secondary", "place", "logos"],
+    cssVars: ["--wr-paper", "--wr-ink", "--wr-ink-2", "--wr-accent", "--wr-line", "--wr-sans", "--wr-mono"],
+    sceneProps: ["wind", "paperColor"],
+  },
+  {
+    slug: "eclipse-hero",
+    name: "Eclipse hero",
+    kind: "Hero",
+    use: "A cinematic AI hero: a dark planet rises over violet dunes",
+    description:
+      "A complete landing-page hero for an AI platform, an infrastructure product or a launch. A bolt logo, navigation with a pill on the current page, two buttons, a trust line with three round marks, a two-line headline whose last word glows peach, a lede, two actions and four numbers with icons between hairlines. Behind it, the Dune eclipse scene in fine, colourful ASCII: a dark planet with a burning rim rises behind dunes of violet sand, light creeps along the ridges and a dotted orbit turns around it.",
+    piece: "dune-eclipse",
+    component: "EclipseHero",
+    tags: ["hero", "landing page", "ai", "platform", "space", "planet", "dark", "purple", "cinematic"],
+    parts: ["Bolt logo, navigation and two buttons", "Trust line with three round marks", "Two-line headline with a peach word", "Lede and two actions", "Four numbers with icons", "The animated Dune eclipse scene, with its Pause button"],
+    prefix: "ec-",
+    example: `brand="Acme"
+title="Intelligence designed to"
+accent="evolve"
+cta={{ label: "Get started", href: "/signup" }}`,
+    props: ["brand", "links", "current", "login", "trust", "title", "accent", "lede", "cta", "secondary", "stats"],
+    cssVars: ["--ec-paper", "--ec-ink", "--ec-ink-2", "--ec-accent", "--ec-line", "--ec-sans"],
+    sceneProps: ["light", "wind", "glowColor", "nightColor"],
+  },
+  {
+    slug: "orbit-hero",
+    name: "Orbit hero",
+    kind: "Hero",
+    use: "A bold AI agents hero: the Earth at night with app tiles in orbit",
+    description:
+      "A complete landing-page hero for AI agents, an automation product or an integrations platform. A petal logo, navigation with a drop-down menu, two buttons, a badge with a glowing star, a heavy two-line headline whose last word is red over a brush stroke, a lede and two actions. Behind it, the Orbit Earth scene in fine, colourful ASCII: the Earth turns at night with its cities lit, a red rim burns around it, app tiles travel on two orbits and red clouds roll in from both sides.",
+    piece: "orbit-earth",
+    component: "OrbitHero",
+    tags: ["hero", "landing page", "ai", "agents", "automation", "earth", "space", "red", "dark"],
+    parts: ["Petal logo, a drop-down menu and two buttons", "Badge with a glowing star", "Heavy two-line headline with a red word over a brush stroke", "Lede and two actions", "The animated Orbit Earth scene, with its Pause button"],
+    prefix: "ob-",
+    example: `brand="Acme"
+title={["Agents that think", "Work that"]}
+accent="ships"
+cta={{ label: "Get started", href: "/signup" }}`,
+    props: ["brand", "links", "login", "badge", "title", "accent", "lede", "cta", "secondary"],
+    cssVars: ["--ob-paper", "--ob-ink", "--ob-ink-2", "--ob-accent", "--ob-line", "--ob-sans"],
+    sceneProps: ["spin", "apps", "glowColor", "nightColor"],
+  },
+  {
+    slug: "glow-hero",
+    name: "Glow hero",
+    kind: "Hero",
+    use: "An interior shop hero: six moods that change the light in the room",
+    description:
+      "A complete landing-page hero for a lighting, furniture or home brand, laid over a glass board on the wall of a real-feeling room. A script logo, navigation, search and a bag, an icon rail, a hand-drawn script word, a line, a button, six moods, and four lamps with prices. The moods work: Warm, Bright, Mood, Nature, Focus and Relax change the lamplight and the sun in the room behind, down to evening. The arrows light one lamp at a time. Behind it, the Pendant lamp scene in fine, colourful ASCII: an alabaster lamp swings over a sage wall, leaves move in the window light and a wool chair catches the glow.",
+    piece: "pendant-lamp",
+    component: "GlowHero",
+    tags: ["hero", "landing page", "shop", "interior", "lamp", "furniture", "green", "warm", "interactive"],
+    parts: ["Script logo, navigation, search and a bag", "Icon rail", "Hand-drawn script word, a line and a button", "Six moods that light the room", "Four lamps with prices, and arrows that light one at a time", "The animated Pendant lamp scene, with its Pause button"],
+    prefix: "gw-",
+    example: `brand="Acme"
+word="glow"
+title="Thoughtful lighting for warmer, brighter spaces."
+cta={{ label: "Explore collection", href: "/shop" }}`,
+    props: ["brand", "links", "current", "kicker", "word", "title", "cta", "store", "moods", "mood", "lamps"],
+    cssVars: ["--gw-paper", "--gw-ink", "--gw-dark", "--gw-accent", "--gw-cream", "--gw-line", "--gw-script", "--gw-sans"],
+    sceneProps: ["lamp", "sun", "lampColor", "pick", "panel", "drop", "roomColor"],
+  },
 ];
 
 export const templateBySlug = (slug: string) => TEMPLATES.find((t) => t.slug === slug);

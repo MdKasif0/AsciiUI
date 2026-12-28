@@ -29,9 +29,10 @@ export type KoiHeroProps = {
 const CSS = `
 .ko-hero{--ko-paper:#F7EEE8;--ko-ink:#1E1A1A;--ko-ink-2:#5C5250;--ko-accent:#D3262A;--ko-line:rgba(30,26,26,.18);--ko-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--ko-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--ko-paper);color:var(--ko-ink);font-family:var(--ko-sans)}
-.ko-bg{position:absolute;inset:0;z-index:-2}.ko-scene{height:100%}
-.ko-bg button[aria-label$=" animation"]{background:rgba(247,238,232,.86)!important;color:var(--ko-ink)!important;border:1px solid var(--ko-line)!important;border-radius:999px!important;padding:5px 12px!important}
-.ko-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 44% 58% at 20% 52%,rgba(247,238,232,.92),rgba(247,238,232,0) 90%)}
+.ko-hero>*{position:relative;z-index:1}
+.ko-bg{position:absolute;inset:0;z-index:auto}.ko-scene{height:100%}
+.ko-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(247,238,232,.86)!important;color:var(--ko-ink)!important;border:1px solid var(--ko-line)!important;border-radius:999px!important;padding:5px 12px!important}
+.ko-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 44% 58% at 20% 52%,rgba(247,238,232,.92),rgba(247,238,232,0) 90%)}
 .ko-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:24px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .ko-brand{display:inline-flex;align-items:center;gap:10px;color:inherit;font-size:20px;font-weight:700;text-decoration:none}
 .ko-brand svg{color:var(--ko-accent)}
@@ -40,6 +41,7 @@ const CSS = `
 .ko-links a{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;color:var(--ko-ink-2);font-size:15px;font-weight:500;text-decoration:none;transition:background-color .15s,color .15s}
 .ko-links a:hover{color:var(--ko-ink)}
 .ko-links a[aria-current=page]{background:var(--ko-ink);color:var(--ko-paper)}
+.ko-main{pointer-events:none}.ko-main>*{pointer-events:auto}
 .ko-main{flex:1;display:flex;align-items:center;width:100%;max-width:1440px;margin:0 auto;padding:32px clamp(20px,4vw,64px) 56px;box-sizing:border-box}
 .ko-copy{max-width:600px}
 .ko-eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 22px;font-size:13px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ko-ink-2)}

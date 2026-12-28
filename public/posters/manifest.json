@@ -17,6 +17,23 @@
         "accretion-disk-light.webp"
       ]
     },
+    "alpine-meadow": {
+      "source": "ed8db06322818ab5",
+      "files": [
+        "alpine-meadow.webp",
+        "alpine-meadow-classic.webp",
+        "alpine-meadow-detailed.webp",
+        "alpine-meadow-blocks.webp",
+        "alpine-meadow-braille.webp",
+        "alpine-meadow-dots.webp",
+        "alpine-meadow-dither.webp",
+        "alpine-meadow-tiles.webp",
+        "alpine-meadow-bricks.webp",
+        "alpine-meadow-phosphor.webp",
+        "alpine-meadow-sparse.webp",
+        "alpine-meadow-light.webp"
+      ]
+    },
     "ascii-image": {
       "source": "387888124e7a831a",
       "files": [
@@ -272,6 +289,23 @@
         "circuit-trace-light.webp"
       ]
     },
+    "city-park": {
+      "source": "5668e44b01b729cc",
+      "files": [
+        "city-park.webp",
+        "city-park-classic.webp",
+        "city-park-detailed.webp",
+        "city-park-blocks.webp",
+        "city-park-braille.webp",
+        "city-park-dots.webp",
+        "city-park-dither.webp",
+        "city-park-tiles.webp",
+        "city-park-bricks.webp",
+        "city-park-phosphor.webp",
+        "city-park-sparse.webp",
+        "city-park-light.webp"
+      ]
+    },
     "cloudscape": {
       "source": "4e7b83c07600dcc3",
       "files": [
@@ -425,6 +459,23 @@
         "drifting-dunes-light.webp"
       ]
     },
+    "dune-eclipse": {
+      "source": "0fd9c652278a8ee2",
+      "files": [
+        "dune-eclipse.webp",
+        "dune-eclipse-classic.webp",
+        "dune-eclipse-detailed.webp",
+        "dune-eclipse-blocks.webp",
+        "dune-eclipse-braille.webp",
+        "dune-eclipse-dots.webp",
+        "dune-eclipse-dither.webp",
+        "dune-eclipse-tiles.webp",
+        "dune-eclipse-bricks.webp",
+        "dune-eclipse-phosphor.webp",
+        "dune-eclipse-sparse.webp",
+        "dune-eclipse-light.webp"
+      ]
+    },
     "firefly-swarm": {
       "source": "07b3012f52cbea8f",
       "files": [
@@ -527,6 +578,40 @@
         "gift-box-light.webp"
       ]
     },
+    "glass-mind": {
+      "source": "15b692cfe491748e",
+      "files": [
+        "glass-mind.webp",
+        "glass-mind-classic.webp",
+        "glass-mind-detailed.webp",
+        "glass-mind-blocks.webp",
+        "glass-mind-braille.webp",
+        "glass-mind-dots.webp",
+        "glass-mind-dither.webp",
+        "glass-mind-tiles.webp",
+        "glass-mind-bricks.webp",
+        "glass-mind-phosphor.webp",
+        "glass-mind-sparse.webp",
+        "glass-mind-light.webp"
+      ]
+    },
+    "glass-tiles": {
+      "source": "74944e55310713e2",
+      "files": [
+        "glass-tiles.webp",
+        "glass-tiles-classic.webp",
+        "glass-tiles-detailed.webp",
+        "glass-tiles-blocks.webp",
+        "glass-tiles-braille.webp",
+        "glass-tiles-dots.webp",
+        "glass-tiles-dither.webp",
+        "glass-tiles-tiles.webp",
+        "glass-tiles-bricks.webp",
+        "glass-tiles-phosphor.webp",
+        "glass-tiles-sparse.webp",
+        "glass-tiles-light.webp"
+      ]
+    },
     "glass-torus": {
       "source": "be93790b31fd8f36",
       "files": [
@@ -610,6 +695,23 @@
         "growing-tree-phosphor.webp",
         "growing-tree-sparse.webp",
         "growing-tree-light.webp"
+      ]
+    },
+    "grumpy-pup": {
+      "source": "a06eff9b3cc39cab",
+      "files": [
+        "grumpy-pup.webp",
+        "grumpy-pup-classic.webp",
+        "grumpy-pup-detailed.webp",
+        "grumpy-pup-blocks.webp",
+        "grumpy-pup-braille.webp",
+        "grumpy-pup-dots.webp",
+        "grumpy-pup-dither.webp",
+        "grumpy-pup-tiles.webp",
+        "grumpy-pup-bricks.webp",
+        "grumpy-pup-phosphor.webp",
+        "grumpy-pup-sparse.webp",
+        "grumpy-pup-light.webp"
       ]
     },
     "heartbeat-line": {
@@ -731,6 +833,23 @@
         "instant-photo-light.webp"
       ]
     },
+    "island-grove": {
+      "source": "a98b160019d29900",
+      "files": [
+        "island-grove.webp",
+        "island-grove-classic.webp",
+        "island-grove-detailed.webp",
+        "island-grove-blocks.webp",
+        "island-grove-braille.webp",
+        "island-grove-dots.webp",
+        "island-grove-dither.webp",
+        "island-grove-tiles.webp",
+        "island-grove-bricks.webp",
+        "island-grove-phosphor.webp",
+        "island-grove-sparse.webp",
+        "island-grove-light.webp"
+      ]
+    },
     "jelly-raid": {
       "source": "efdc69704cc98330",
       "files": [
@@ -816,6 +935,23 @@
         "lantern-isle-light.webp"
       ]
     },
+    "light-fibres": {
+      "source": "3b8a4ce15a7d6a87",
+      "files": [
+        "light-fibres.webp",
+        "light-fibres-classic.webp",
+        "light-fibres-detailed.webp",
+        "light-fibres-blocks.webp",
+        "light-fibres-braille.webp",
+        "light-fibres-dots.webp",
+        "light-fibres-dither.webp",
+        "light-fibres-tiles.webp",
+        "light-fibres-bricks.webp",
+        "light-fibres-phosphor.webp",
+        "light-fibres-sparse.webp",
+        "light-fibres-light.webp"
+      ]
+    },
     "lighthouse-coast": {
       "source": "cc148bfe25944393",
       "files": [
@@ -831,6 +967,23 @@
         "lighthouse-coast-phosphor.webp",
         "lighthouse-coast-sparse.webp",
         "lighthouse-coast-light.webp"
+      ]
+    },
+    "lily-pond": {
+      "source": "73ada50dff405eb2",
+      "files": [
+        "lily-pond.webp",
+        "lily-pond-classic.webp",
+        "lily-pond-detailed.webp",
+        "lily-pond-blocks.webp",
+        "lily-pond-braille.webp",
+        "lily-pond-dots.webp",
+        "lily-pond-dither.webp",
+        "lily-pond-tiles.webp",
+        "lily-pond-bricks.webp",
+        "lily-pond-phosphor.webp",
+        "lily-pond-sparse.webp",
+        "lily-pond-light.webp"
       ]
     },
     "little-town": {
@@ -867,6 +1020,23 @@
         "logo-3d-light.webp"
       ]
     },
+    "lone-tree": {
+      "source": "276aa77d3714afec",
+      "files": [
+        "lone-tree.webp",
+        "lone-tree-classic.webp",
+        "lone-tree-detailed.webp",
+        "lone-tree-blocks.webp",
+        "lone-tree-braille.webp",
+        "lone-tree-dots.webp",
+        "lone-tree-dither.webp",
+        "lone-tree-tiles.webp",
+        "lone-tree-bricks.webp",
+        "lone-tree-phosphor.webp",
+        "lone-tree-sparse.webp",
+        "lone-tree-light.webp"
+      ]
+    },
     "lotus-camera": {
       "source": "cef4eb65f54f6841",
       "files": [
@@ -899,6 +1069,23 @@
         "magnetic-field-phosphor.webp",
         "magnetic-field-sparse.webp",
         "magnetic-field-light.webp"
+      ]
+    },
+    "marble-arch": {
+      "source": "d56d91d5f0b16507",
+      "files": [
+        "marble-arch.webp",
+        "marble-arch-classic.webp",
+        "marble-arch-detailed.webp",
+        "marble-arch-blocks.webp",
+        "marble-arch-braille.webp",
+        "marble-arch-dots.webp",
+        "marble-arch-dither.webp",
+        "marble-arch-tiles.webp",
+        "marble-arch-bricks.webp",
+        "marble-arch-phosphor.webp",
+        "marble-arch-sparse.webp",
+        "marble-arch-light.webp"
       ]
     },
     "marble-run": {
@@ -967,6 +1154,23 @@
         "medusa-phosphor.webp",
         "medusa-sparse.webp",
         "medusa-light.webp"
+      ]
+    },
+    "misty-valley": {
+      "source": "33dd3448307c79fd",
+      "files": [
+        "misty-valley.webp",
+        "misty-valley-classic.webp",
+        "misty-valley-detailed.webp",
+        "misty-valley-blocks.webp",
+        "misty-valley-braille.webp",
+        "misty-valley-dots.webp",
+        "misty-valley-dither.webp",
+        "misty-valley-tiles.webp",
+        "misty-valley-bricks.webp",
+        "misty-valley-phosphor.webp",
+        "misty-valley-sparse.webp",
+        "misty-valley-light.webp"
       ]
     },
     "moon-tonight": {
@@ -1088,6 +1292,23 @@
         "open-sign-light.webp"
       ]
     },
+    "orbit-earth": {
+      "source": "bee951a93dcbec50",
+      "files": [
+        "orbit-earth.webp",
+        "orbit-earth-classic.webp",
+        "orbit-earth-detailed.webp",
+        "orbit-earth-blocks.webp",
+        "orbit-earth-braille.webp",
+        "orbit-earth-dots.webp",
+        "orbit-earth-dither.webp",
+        "orbit-earth-tiles.webp",
+        "orbit-earth-bricks.webp",
+        "orbit-earth-phosphor.webp",
+        "orbit-earth-sparse.webp",
+        "orbit-earth-light.webp"
+      ]
+    },
     "orbit-loader": {
       "source": "6f391f9a7d131730",
       "files": [
@@ -1190,6 +1411,23 @@
         "parcel-run-light.webp"
       ]
     },
+    "pendant-lamp": {
+      "source": "5e9bd045235ffcda",
+      "files": [
+        "pendant-lamp.webp",
+        "pendant-lamp-classic.webp",
+        "pendant-lamp-detailed.webp",
+        "pendant-lamp-blocks.webp",
+        "pendant-lamp-braille.webp",
+        "pendant-lamp-dots.webp",
+        "pendant-lamp-dither.webp",
+        "pendant-lamp-tiles.webp",
+        "pendant-lamp-bricks.webp",
+        "pendant-lamp-phosphor.webp",
+        "pendant-lamp-sparse.webp",
+        "pendant-lamp-light.webp"
+      ]
+    },
     "pendulum-clock": {
       "source": "10095f10560292a3",
       "files": [
@@ -1275,6 +1513,23 @@
         "pulse-wave-light.webp"
       ]
     },
+    "quiet-coast": {
+      "source": "a783327b6acf9919",
+      "files": [
+        "quiet-coast.webp",
+        "quiet-coast-classic.webp",
+        "quiet-coast-detailed.webp",
+        "quiet-coast-blocks.webp",
+        "quiet-coast-braille.webp",
+        "quiet-coast-dots.webp",
+        "quiet-coast-dither.webp",
+        "quiet-coast-tiles.webp",
+        "quiet-coast-bricks.webp",
+        "quiet-coast-phosphor.webp",
+        "quiet-coast-sparse.webp",
+        "quiet-coast-light.webp"
+      ]
+    },
     "rain-glass": {
       "source": "803f2f64b70253c8",
       "files": [
@@ -1290,6 +1545,23 @@
         "rain-glass-phosphor.webp",
         "rain-glass-sparse.webp",
         "rain-glass-light.webp"
+      ]
+    },
+    "ramen-bowl": {
+      "source": "5ba9a72c0d304ac3",
+      "files": [
+        "ramen-bowl.webp",
+        "ramen-bowl-classic.webp",
+        "ramen-bowl-detailed.webp",
+        "ramen-bowl-blocks.webp",
+        "ramen-bowl-braille.webp",
+        "ramen-bowl-dots.webp",
+        "ramen-bowl-dither.webp",
+        "ramen-bowl-tiles.webp",
+        "ramen-bowl-bricks.webp",
+        "ramen-bowl-phosphor.webp",
+        "ramen-bowl-sparse.webp",
+        "ramen-bowl-light.webp"
       ]
     },
     "reaching-hands": {
@@ -1394,6 +1666,23 @@
         "ripple-field-light.webp"
       ]
     },
+    "river-cabin": {
+      "source": "f939f7ba0b8b816d",
+      "files": [
+        "river-cabin.webp",
+        "river-cabin-classic.webp",
+        "river-cabin-detailed.webp",
+        "river-cabin-blocks.webp",
+        "river-cabin-braille.webp",
+        "river-cabin-dots.webp",
+        "river-cabin-dither.webp",
+        "river-cabin-tiles.webp",
+        "river-cabin-bricks.webp",
+        "river-cabin-phosphor.webp",
+        "river-cabin-sparse.webp",
+        "river-cabin-light.webp"
+      ]
+    },
     "rocket-launch": {
       "source": "a98dab2d24b6f85a",
       "files": [
@@ -1477,6 +1766,23 @@
         "sheep-hill-phosphor.webp",
         "sheep-hill-sparse.webp",
         "sheep-hill-light.webp"
+      ]
+    },
+    "shield-dome": {
+      "source": "b919309dfd0d1902",
+      "files": [
+        "shield-dome.webp",
+        "shield-dome-classic.webp",
+        "shield-dome-detailed.webp",
+        "shield-dome-blocks.webp",
+        "shield-dome-braille.webp",
+        "shield-dome-dots.webp",
+        "shield-dome-dither.webp",
+        "shield-dome-tiles.webp",
+        "shield-dome-bricks.webp",
+        "shield-dome-phosphor.webp",
+        "shield-dome-sparse.webp",
+        "shield-dome-light.webp"
       ]
     },
     "signal-lost": {
@@ -1790,6 +2096,23 @@
         "torus-knot-phosphor.webp",
         "torus-knot-sparse.webp",
         "torus-knot-light.webp"
+      ]
+    },
+    "track-bike": {
+      "source": "d96856e9a4368919",
+      "files": [
+        "track-bike.webp",
+        "track-bike-classic.webp",
+        "track-bike-detailed.webp",
+        "track-bike-blocks.webp",
+        "track-bike-braille.webp",
+        "track-bike-dots.webp",
+        "track-bike-dither.webp",
+        "track-bike-tiles.webp",
+        "track-bike-bricks.webp",
+        "track-bike-phosphor.webp",
+        "track-bike-sparse.webp",
+        "track-bike-light.webp"
       ]
     },
     "tuna-wave": {

@@ -32,9 +32,10 @@ export type RideHeroProps = {
 const CSS = `
 .rh-hero{--rh-shade:#0B0D0B;--rh-ink:#F2F4EE;--rh-ink-2:rgba(242,244,238,.72);--rh-lime:#C8F03C;--rh-card:rgba(20,24,20,.62);--rh-display:ui-sans-serif,"Helvetica Neue",Arial,system-ui,sans-serif;--rh-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--rh-shade);color:var(--rh-ink);font-family:var(--rh-sans)}
-.rh-bg{position:absolute;inset:0;z-index:-2}.rh-scene{height:100%}
-.rh-bg button[aria-label$=" animation"]{background:rgba(11,13,11,.7)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:999px!important;padding:5px 12px!important}
-.rh-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 40% 40% at 18% 28%,rgba(11,13,11,.82),rgba(11,13,11,0) 90%),linear-gradient(180deg,rgba(11,13,11,.6),rgba(11,13,11,0) 14%)}
+.rh-hero>*{position:relative;z-index:1}
+.rh-bg{position:absolute;inset:0;z-index:auto}.rh-scene{height:100%}
+.rh-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(11,13,11,.7)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:999px!important;padding:5px 12px!important}
+.rh-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 40% 40% at 18% 28%,rgba(11,13,11,.82),rgba(11,13,11,0) 90%),linear-gradient(180deg,rgba(11,13,11,.6),rgba(11,13,11,0) 14%)}
 .rh-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:22px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .rh-brand{display:inline-flex;align-items:center;gap:10px;color:inherit;font-family:var(--rh-display);font-size:24px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 .rh-brand i{width:12px;height:12px;border-radius:50%;background:var(--rh-lime);box-shadow:0 0 14px var(--rh-lime)}
@@ -48,6 +49,7 @@ const CSS = `
 .rh-btn svg{transition:transform .15s}.rh-btn:hover svg{transform:translateX(3px)}
 .rh-ghost{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;border:1.5px solid rgba(242,244,238,.4);color:inherit;font-size:16px;font-weight:600;text-decoration:none;transition:background-color .15s}
 .rh-ghost:hover{background:rgba(255,255,255,.08)}
+.rh-main{pointer-events:none}.rh-main>*{pointer-events:auto}
 .rh-main{flex:1;display:flex;align-items:flex-start;justify-content:space-between;gap:32px;width:100%;max-width:1440px;margin:0 auto;padding:clamp(32px,7vh,72px) clamp(20px,4vw,64px) 40px;box-sizing:border-box}
 .rh-copy{max-width:540px}
 .rh-eyebrow{margin:0 0 16px;font-size:14px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--rh-lime)}

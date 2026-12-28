@@ -16,6 +16,10 @@ const LINE_BELOW: Record<string, string> = {
 };
 /** Bright or busy at the bottom left: the card lays a shade there, so the name reads. */
 const SHADED = new Set(["paper-plane", "record-player", "window-seat", "service-rack", "prize-wheel", "desk-lamp", "paper-shredder", "stage-curtain", "birthday-cake", "daylight-map", "data-skyline", "speed-dial", "instant-photo", "pool-race", "marble-run", "good-dog", "cookie-bites", "slide-projector"]);
+/** Whole landscapes and rooms: a low shade along the bottom edge, as under a film's title. */
+const LOW_SHADE = new Set(["misty-valley", "quiet-coast", "alpine-meadow", "island-grove", "city-park", "lily-pond", "river-cabin", "lone-tree", "orbit-earth", "pendant-lamp"]);
+/** Pale scenes: the card's words are dark ink, on a light shade. */
+const PALE = new Set(["marble-arch", "light-fibres", "glass-mind", "track-bike", "ramen-bowl", "glass-tiles"]);
 
 /**
  * ?p=<slug>&s=<style>: the piece as its card shows it, paused at its posterT, at poster size (1200 wide, or
@@ -41,7 +45,7 @@ export function Poster() {
   if (q.props) return <div data-poster style={{ width: 800 }}><style>{"[data-poster] button{display:none!important}"}</style><piece.Component {...q.props} /></div>;
   const Piece = piece.Component;
   if (q.og) {
-    const dom = DOM_PIECES.has(piece.meta.slug);
+    const dom = DOM_PIECES.has(piece.meta.slug), pale = PALE.has(piece.meta.slug);
     return (
       <div data-poster style={{ width: 1200, height: 630, background: "#000", position: "relative", overflow: "hidden", fontFamily: "var(--font-ui)" }}>
         {/* No pause button, and no clock or caption where the name goes. */}
@@ -51,9 +55,11 @@ export function Poster() {
           <Piece {...piece.defaults} {...(dom ? piece.preview : {})} {...(q.live ? {} : { paused: true, seek: piece.meta.posterT })} className={dom ? undefined : "h-full w-full"} />
         </div>
         {SHADED.has(piece.meta.slug) && <div style={{ position: "absolute", inset: 0, background: "radial-gradient(75% 55% at 10% 100%, rgb(0 0 0 / .92) 35%, transparent)" }} />}
-        <div style={{ position: "absolute", left: 48, bottom: 40, color: "#E8E5DE", textShadow: "0 0 12px #000, 0 0 4px #000" }}>
+        {LOW_SHADE.has(piece.meta.slug) && <div style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgb(0 0 0 / .88), rgb(0 0 0 / .62) 18%, transparent 46%)" }} />}
+        {pale && <div style={{ position: "absolute", inset: 0, background: "radial-gradient(74% 46% at 12% 100%, rgb(255 249 243 / .95) 42%, transparent)" }} />}
+        <div style={{ position: "absolute", left: 48, bottom: 40, color: pale ? "#1C1B19" : "#E8E5DE", textShadow: pale ? "0 0 12px #FFF9F3, 0 0 4px #FFF9F3" : "0 0 12px #000, 0 0 4px #000" }}>
           <div style={{ fontSize: 44, lineHeight: 1.05, fontWeight: 500, letterSpacing: "-0.02em" }}>{piece.meta.name}</div>
-          <div style={{ fontSize: 22, marginTop: 10, color: "#B9B5AC" }}>{piece.meta.use} · AsciiUI</div>
+          <div style={{ fontSize: 22, marginTop: 10, color: pale ? "#4B4742" : "#B9B5AC" }}>{piece.meta.use} · AsciiUI</div>
         </div>
       </div>
     );

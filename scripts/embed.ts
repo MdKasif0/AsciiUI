@@ -97,7 +97,7 @@ writeFileSync(join(tmp, "sizes.json"), JSON.stringify(report, null, 2));
 // The engine chunk is named for the wrapper (ascii-stage); preact/compat lands with mount.
 const sized = (prefix: string) => chunks.filter((c) => c.f.startsWith(prefix)).reduce((s, c) => s + c.size, 0);
 const core = loader + sized("ascii-stage");
-console.log(`embed: public/v1, gzipped: core ${kb(core)} (loader asciiui.js ${kb(loader)} + engine ${kb(sized("ascii-stage"))}), React stand-in preact/compat ${kb(sized("mount"))}, media field ${kb(sized("media-field"))} (only for media pieces); all shared chunks ${kb(engine)}`);
+console.log(`embed: public/v1, gzipped: core ${kb(core)} (loader asciiui.js ${kb(loader)} + engine ${kb(sized("ascii-stage"))}), React stand-in preact/compat ${kb(sized("mount"))}, media field ${kb(sized("media-field"))} (only for media pieces), painted field ${kb(sized("painted-field"))} (only for painted scenes); all shared chunks ${kb(engine)}`);
 console.log(`embed: each piece on top: ${slugs.map((s) => `${s} ${kb(report.pieces[s])}`).join(", ")}`);
 // The budget is for code: the licence header each file starts with (required, about 0.2 KB) is not counted, and nor is
 // the loader's table of names (one short line per piece and component, so it grows with the library, not the engine).
