@@ -65,8 +65,10 @@ function createField() {
   return (c: FieldContext, o: Live, fine: boolean) => {
     const { cols, rows, t, aspect, lum, r, g, b, layer, depth } = c;
     const wide = aspect * (cols / rows), rate = c.clamp(o.rate, 20, 220), last = marks[marks.length - 1];
-    if (!last || t < last.t) marks = [{ t: Math.min(t, 0), beat: 0, rate, state: o.state }];
-    else if (last.rate !== rate || last.state !== o.state) marks = [...marks.slice(-7), { t, beat: beatAt(last, t), rate, state: o.state }];
+    const changed = !!last && (last.rate !== rate || last.state !== o.state);
+    // A change is drawn from now on, after the beats before it. On a stopped stage there is no "from now on": the whole trace changes.
+    if (!last || t < last.t || (changed && c.still)) marks = [{ t: Math.min(t, 0), beat: 0, rate, state: o.state }];
+    else if (changed) marks = [...marks.slice(-7), { t, beat: beatAt(last, t), rate, state: o.state }];
     const when = (at: number) => { let q = marks.length - 1; while (q > 0 && marks[q].t > at) q--; return marks[q]; };
     const volts = (at: number) => {
       const m = when(at), B = beatAt(m, at), n = Math.floor(B), noise = 0.012 * c.noise2(at * 9, 4);

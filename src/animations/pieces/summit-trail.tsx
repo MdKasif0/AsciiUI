@@ -78,9 +78,9 @@ function createField() {
         }
       }
     }
-    // The climber sets off from the bottom when first seen, then walks whenever the number changes.
+    // The climber sets off from the bottom when first seen, then walks whenever the number changes (on a stopped stage, is there at once).
     const target = c.clamp(o.done, 0, n), whole = Math.floor(target), goal = c.mix(at[whole], at[Math.min(n, whole + 1)], target - whole);
-    if (to < 0) { from = 0; went = 0; to = goal; } else if (to !== goal) { from = walked; went = t; to = goal; }
+    if (to < 0) { from = 0; went = 0; to = goal; } else if (to !== goal) { from = walked; went = c.still ? -99 : t; to = goal; }
     const trip = 0.9 + Math.abs(to - from) * 0.022, e0 = c.clamp((t - went) / trip); walked = c.mix(from, to, ease(e0)); moving = e0 < 1 ? 1 : 0;
     const T = rgb(o.trail), D = rgb(o.dawn), top = walked >= at[n] - 0.5 ? 1 : 0, thick = Math.max(0.0055, 0.62 / rows);
 

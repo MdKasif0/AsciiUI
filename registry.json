@@ -7594,6 +7594,447 @@
         "page": "https://asciiui.site/animations/data-skyline/",
         "poster": "https://asciiui.site/posters/data-skyline.webp"
       }
+    },
+    {
+      "name": "instant-photo",
+      "type": "registry:component",
+      "title": "Instant photo",
+      "description": "Someone picks a photo, an instant camera flashes, and the print slides out and develops as the upload goes: a murky sheet, then shapes, then colour, then their real photo. The file is read in the browser and handed to you; send it, and pass back how far it has got. For profile pictures, listings, claims and any form with a photo in it.",
+      "categories": [
+        "animation",
+        "transitions-and-loaders"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/instant-photo.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/instant-photo.tsx"
+        }
+      ],
+      "docs": "Import InstantPhoto from your components folder (ascii/pieces/instant-photo) and place <InstantPhoto />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "instant-photo",
+        "job": "Transitions and loaders",
+        "use": "An upload that develops the visitor's own picture",
+        "tags": [
+          "upload",
+          "photo",
+          "image",
+          "file",
+          "progress",
+          "drop",
+          "avatar",
+          "camera",
+          "form",
+          "loader"
+        ],
+        "aspect": "16 / 9",
+        "component": "InstantPhoto",
+        "page": "https://asciiui.site/animations/instant-photo/",
+        "poster": "https://asciiui.site/posters/instant-photo.webp"
+      }
+    },
+    {
+      "name": "nixie-countdown",
+      "type": "registry:component",
+      "title": "Nixie countdown",
+      "description": "Old numeral tubes on a walnut base, counting down to a real moment: a launch, an event, the end of a sale, or a time that comes round every day, such as the last order for today's post. Each digit is a bent wire glowing in gas, with the dark ones stacked behind it. Give it a plain number instead and the tubes roll to it, for a live total. Days and seconds appear only when they are useful.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/nixie-countdown.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/nixie-countdown.tsx"
+        }
+      ],
+      "docs": "Import NixieCountdown from your components folder (ascii/pieces/nixie-countdown) and place <NixieCountdown />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "nixie-countdown",
+        "job": "Brand and content",
+        "use": "The time left until your launch, in glowing glass tubes",
+        "tags": [
+          "countdown",
+          "timer",
+          "launch",
+          "event",
+          "sale",
+          "coming soon",
+          "deadline",
+          "counter",
+          "number",
+          "nixie",
+          "retro"
+        ],
+        "aspect": "16 / 9",
+        "component": "NixieCountdown",
+        "page": "https://asciiui.site/animations/nixie-countdown/",
+        "poster": "https://asciiui.site/posters/nixie-countdown.webp"
+      }
+    },
+    {
+      "name": "pool-race",
+      "type": "registry:component",
+      "title": "Pool race",
+      "description": "A bar chart says you are three times faster. This lets people feel it. Give it up to six names and their times and each one gets a lane, a swimmer and exactly the speed its number earns: when the first touches the wall, the rest are as far down the pool as they really would be. The times come up as each one finishes, and a table carries the same numbers for screen readers. For benchmarks, plan comparisons, delivery times and before and after.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/pool-race.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/pool-race.tsx"
+        }
+      ],
+      "docs": "Import PoolRace from your components folder (ascii/pieces/pool-race) and place <PoolRace />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "pool-race",
+        "job": "Brand and content",
+        "use": "Your benchmark as a swimming race, at its true speed",
+        "tags": [
+          "benchmark",
+          "comparison",
+          "speed",
+          "performance",
+          "race",
+          "chart",
+          "data",
+          "versus",
+          "swimming",
+          "pool"
+        ],
+        "aspect": "16 / 9",
+        "component": "PoolRace",
+        "page": "https://asciiui.site/animations/pool-race/",
+        "poster": "https://asciiui.site/posters/pool-race.webp"
+      }
+    },
+    {
+      "name": "marble-run",
+      "type": "registry:component",
+      "title": "Marble run",
+      "description": "The section every product page has, set in motion. Your steps are the runs of a wooden marble machine: a gold marble drops in at the first, plays a row of chimes, turns a paddle wheel, rings a bell, loops the loop, and is lifted back to the top. Each step lights up as the marble reaches it, so the eye reads them in order without being told to. Two to five steps, each with a line under it if you like.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/marble-run.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/marble-run.tsx"
+        }
+      ],
+      "docs": "Import MarbleRun from your components folder (ascii/pieces/marble-run) and place <MarbleRun />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "marble-run",
+        "job": "Brand and content",
+        "use": "How it works, as a marble rolling through your steps",
+        "tags": [
+          "how it works",
+          "steps",
+          "process",
+          "features",
+          "onboarding",
+          "marble",
+          "machine",
+          "explainer",
+          "sequence"
+        ],
+        "aspect": "16 / 9",
+        "component": "MarbleRun",
+        "page": "https://asciiui.site/animations/marble-run/",
+        "poster": "https://asciiui.site/posters/marble-run.webp"
+      }
+    },
+    {
+      "name": "plug-socket",
+      "type": "registry:component",
+      "title": "Plug and socket",
+      "description": "A single cable draws your visitor's screen on one side and a cloud on the other, with a plug and a socket hanging loose between them. Left alone it watches the browser's own connection: offline, the plug swings and sparks and the cloud rains; back online, it snaps home and light runs the length of the line. Or tell it the state yourself, to connect a shop, a bank or a calendar. For offline pages, reconnecting, integrations and pairing.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/plug-socket.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/plug-socket.tsx"
+        }
+      ],
+      "docs": "Import PlugSocket from your components folder (ascii/pieces/plug-socket) and place <PlugSocket />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "plug-socket",
+        "job": "Interaction and states",
+        "use": "You're offline, and back again, in one line of cable",
+        "tags": [
+          "offline",
+          "online",
+          "connection",
+          "reconnect",
+          "connect",
+          "integration",
+          "network",
+          "sync",
+          "plug",
+          "error",
+          "state"
+        ],
+        "aspect": "16 / 9",
+        "component": "PlugSocket",
+        "page": "https://asciiui.site/animations/plug-socket/",
+        "poster": "https://asciiui.site/posters/plug-socket.webp"
+      }
+    },
+    {
+      "name": "good-dog",
+      "type": "registry:component",
+      "title": "Good dog",
+      "description": "Ask how it went, and a dog looking over the wall takes the answer to heart. Point at a paw print and its ears, brows, eyes and mouth move with the score: a long face for awful, a tilted head for okay, tongue out and tail going for great. Three to five real radio buttons, so the keyboard and screen readers work as they should. For the end of an order, a support chat or a stay.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/good-dog.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/good-dog.tsx"
+        }
+      ],
+      "docs": "Import GoodDog from your components folder (ascii/pieces/good-dog) and place <GoodDog />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "good-dog",
+        "job": "Interaction and states",
+        "use": "A rating that somebody clearly cares about",
+        "tags": [
+          "rating",
+          "feedback",
+          "survey",
+          "review",
+          "stars",
+          "form",
+          "satisfaction",
+          "character",
+          "mascot",
+          "dog"
+        ],
+        "aspect": "16 / 9",
+        "component": "GoodDog",
+        "page": "https://asciiui.site/animations/good-dog/",
+        "poster": "https://asciiui.site/posters/good-dog.webp"
+      }
+    },
+    {
+      "name": "cookie-bites",
+      "type": "registry:component",
+      "title": "Cookie bites",
+      "description": "A cookie notice people read, because the cookie is right there. Every kind they allow takes a bite; every one they refuse puts it back, so they can see what they are giving away. Refusing is one press, the same size as allowing. It hands you the choice and sets nothing itself. Fits a panel, a phone sheet or a wide strip along the bottom of the page.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/cookie-bites.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/cookie-bites.tsx"
+        }
+      ],
+      "docs": "Import CookieBites from your components folder (ascii/pieces/cookie-bites) and place <CookieBites />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "cookie-bites",
+        "job": "Interaction and states",
+        "use": "A cookie notice where every yes takes a bite",
+        "tags": [
+          "cookies",
+          "consent",
+          "privacy",
+          "gdpr",
+          "banner",
+          "notice",
+          "preferences",
+          "form",
+          "checkbox",
+          "legal"
+        ],
+        "aspect": "16 / 9",
+        "component": "CookieBites",
+        "page": "https://asciiui.site/animations/cookie-bites/",
+        "poster": "https://asciiui.site/posters/cookie-bites.webp"
+      }
+    },
+    {
+      "name": "streak-garden",
+      "type": "registry:component",
+      "title": "Streak garden",
+      "description": "Seven pots on a sunny sill, one for each day. A day that was done is in flower, today's is in bud, and one press tips the watering can and opens it. A missed day isn't a broken chain: it is bare soil with something already coming up. For lessons, workouts, writing, medicine, anything people come back to daily.",
+      "categories": [
+        "animation",
+        "interaction-and-states"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/streak-garden.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/streak-garden.tsx"
+        }
+      ],
+      "docs": "Import StreakGarden from your components folder (ascii/pieces/streak-garden) and place <StreakGarden />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "streak-garden",
+        "job": "Interaction and states",
+        "use": "A week of habits, grown on a window sill",
+        "tags": [
+          "streak",
+          "habit",
+          "daily",
+          "week",
+          "progress",
+          "tracker",
+          "flowers",
+          "garden",
+          "reward",
+          "goal"
+        ],
+        "aspect": "16 / 9",
+        "component": "StreakGarden",
+        "page": "https://asciiui.site/animations/streak-garden/",
+        "poster": "https://asciiui.site/posters/streak-garden.webp"
+      }
+    },
+    {
+      "name": "slide-projector",
+      "type": "registry:component",
+      "title": "Slide projector",
+      "description": "A carousel worth sitting down for. The lights are off, dust drifts through the beam, and each change goes dark, clunks round a notch and swims into focus. A slide is a quote with a name under it, or the address of a picture. It waits while somebody reads, moves by button or arrow key, and never starts by itself for people who asked for less motion. For testimonials, portfolios, case studies and before-and-afters.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/slide-projector.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/slide-projector.tsx"
+        }
+      ],
+      "docs": "Import SlideProjector from your components folder (ascii/pieces/slide-projector) and place <SlideProjector />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "slide-projector",
+        "job": "Brand and content",
+        "use": "Kind words, or your work, one slide at a time",
+        "tags": [
+          "testimonials",
+          "carousel",
+          "slideshow",
+          "quotes",
+          "reviews",
+          "gallery",
+          "portfolio",
+          "projector",
+          "retro",
+          "slides"
+        ],
+        "aspect": "16 / 9",
+        "component": "SlideProjector",
+        "page": "https://asciiui.site/animations/slide-projector/",
+        "poster": "https://asciiui.site/posters/slide-projector.webp"
+      }
+    },
+    {
+      "name": "bookshelf",
+      "type": "registry:component",
+      "title": "Bookshelf",
+      "description": "A page of links people want to browse. Every link is a cloth-bound book under a warm lamp: point at one, or tab to it, and it slides up while a line about it appears below. They are real links, so they open in a new tab, copy and get found by search engines like any other. Somebody small and green lives behind the books. For blogs, documentation, case studies, reading lists and link pages.",
+      "categories": [
+        "animation",
+        "brand-and-content"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/bookshelf.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/bookshelf.tsx"
+        }
+      ],
+      "docs": "Import Bookshelf from your components folder (ascii/pieces/bookshelf) and place <Bookshelf />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "bookshelf",
+        "job": "Brand and content",
+        "use": "Your posts, docs or projects, as books on a shelf",
+        "tags": [
+          "links",
+          "books",
+          "blog",
+          "index",
+          "navigation",
+          "docs",
+          "reading",
+          "library",
+          "resources",
+          "menu"
+        ],
+        "aspect": "16 / 9",
+        "component": "Bookshelf",
+        "page": "https://asciiui.site/animations/bookshelf/",
+        "poster": "https://asciiui.site/posters/bookshelf.webp"
+      }
     }
   ]
 }

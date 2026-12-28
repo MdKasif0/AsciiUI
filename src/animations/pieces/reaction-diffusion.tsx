@@ -60,7 +60,7 @@ function letters(text: string, gw: number, gh: number) {
 }
 
 function createField() {
-  let key = "", sizeKey = "", gw = 0, gh = 0, oldW = 0, oldH = 0, steps = 0;
+  let key = "", sizeKey = "", gw = 0, gh = 0, oldW = 0, oldH = 0, steps = 0, grown = "";
   let u = new Float32Array(0), v = new Float32Array(0), u2 = new Float32Array(0), v2 = new Float32Array(0), seed = new Uint8Array(0);
   let lastPx = -1, lastPy = -1;
 
@@ -106,8 +106,10 @@ function createField() {
     }
     const [F0, K0] = PATTERNS[o.pattern] ?? PATTERNS.coral;
     // Steps follow the clock, so a frame at time t always shows the same state; going back in time replays from the text.
+    // So does a new pattern on a stopped stage: a running one grows it out of the old.
     const target = Math.floor(Math.max(0, c.t) * RATE);
-    if (target < steps) start(c);
+    if (target < steps || (c.still && o.pattern !== grown)) start(c);
+    grown = o.pattern;
     for (let n = Math.min(CAP, target - steps); n > 0; n--) step(F0, K0, c);
     if (target - steps > CAP) steps = target;
     // The pointer paints chemical along its path.

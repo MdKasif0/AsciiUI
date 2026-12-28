@@ -17,8 +17,8 @@ for (const m of META) {
 
 for (const slug of pieceSlugs()) {
   test(`animation ${slug}`, async ({ page }) => {
-    // The wall clock tells the real time, like the countdown above.
-    if (slug === "pendulum-clock") await page.clock.setFixedTime(new Date("2027-02-26T10:09:36Z"));
+    // These read the real time, like the countdown above.
+    if (slug === "pendulum-clock" || slug === "nixie-countdown") await page.clock.setFixedTime(new Date("2027-02-26T10:09:36Z"));
     await page.goto(`/animations/${slug}/`);
     await settle(page);
     await expect(page).toHaveScreenshot(`animation-${slug}.png`);

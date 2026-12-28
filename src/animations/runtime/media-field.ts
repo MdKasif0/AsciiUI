@@ -1,5 +1,5 @@
 import type { FieldContext } from "./core";
-// asciiui-media v1.2.0
+// asciiui-media v1.2.1
 // AsciiUI · AsciiUI media field · https://asciiui.site/animations
 // MIT licence. Free for personal and commercial use. No credit needed.
 
@@ -73,7 +73,7 @@ export function mediaField(src: string | Blob | HTMLVideoElement | HTMLImageElem
 
   // One small canvas per grid size, so two stages (or a row of thumbnails) can share one media source.
   const canvases = new Map<string, OffscreenCanvasRenderingContext2D | CanvasRenderingContext2D>();
-  let lastCall = 0, watching = 0;
+  let lastCall = 0, watching = 0, runner: FieldContext | null = null, ranAt = -Infinity;
   const api: MediaField = {
     element, error: null,
     set: (o) => { opts = { ...opts, ...o }; build(); },
@@ -88,9 +88,13 @@ export function mediaField(src: string | Blob | HTMLVideoElement | HTMLImageElem
       lastCall = performance.now();
       const v = element instanceof HTMLVideoElement ? element : null;
       if (v) watch();
-      if (v?.paused && !api.error) v.play().catch(() => undefined);
       const w0 = v ? v.videoWidth : (element as HTMLImageElement).naturalWidth, h0 = v ? v.videoHeight : (element as HTMLImageElement).naturalHeight;
       const ready = v ? v.readyState >= 2 : (element as HTMLImageElement).complete;
+      if (!ctx.still) { runner = ctx; ranAt = lastCall; }
+      // A stopped stage holds the clip on the frame it has, unless another stage is running the same clip. It still plays
+      // one that has no frame yet: some browsers load none until then.
+      if (v && ctx.still && ready) { if (runner === ctx || lastCall - ranAt > 400) v.pause(); }
+      else if (v?.paused && !api.error) v.play().catch(() => undefined);
       if (!ready || !w0 || !h0 || api.error) { ctx.alpha.fill(0); ctx.pending = !api.error; return; }
       const { cols, rows } = ctx;
       let c2d = canvases.get(`${cols}x${rows}`);

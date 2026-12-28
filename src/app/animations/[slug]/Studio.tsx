@@ -91,7 +91,9 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
   // The piece's own colours (its colour props) show only when the palette keeps the field's colours.
   const own = (settings.palette ?? look.palette) === "source" && settings.color === undefined;
   const value = (k: string): unknown => (k in settings ? settings[k] : k in piece.preview ? piece.preview[k] : k in piece.defaults ? piece.defaults[k] : look[k]);
-  const set = (k: string, v: unknown) => setSettings((o) => { const n = { ...o }; if (v === undefined || JSON.stringify(v) === JSON.stringify((defaults as Record<string, unknown>)[k])) delete n[k]; else n[k] = v; return n; });
+  // A setting back at what the page started with (its demo's value, else the default) is no setting at all.
+  const start = (k: string): unknown => (k in piece.preview ? piece.preview[k] : (defaults as Record<string, unknown>)[k]);
+  const set = (k: string, v: unknown) => setSettings((o) => { const n = { ...o }; if (v === undefined || JSON.stringify(v) === JSON.stringify(start(k))) delete n[k]; else n[k] = v; return n; });
 
   // A light stage stands in for the visitor's own page: the piece goes transparent on it, and the usage says so.
   const setBg = (b: StageBg) => { setBgState(b); set("transparent", b === "black" ? undefined : true); };
@@ -223,8 +225,8 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
 
   const view = (extra: Record<string, unknown>, label?: string) => (
     <div className="relative mx-auto min-w-0 flex-1" style={{ aspectRatio: full ? undefined : aspect, height: full ? "100%" : undefined, maxWidth: full ? undefined : `calc(78svh * ${ratio})` }}>
-      {/* The poster holds the place until the piece's code has loaded and drawn over it. */}
-      <div className="absolute inset-0 bg-cover bg-center" style={dom ? { display: "grid", alignContent: "center" } : convert ? {} : light ? { backgroundImage: settings.asciiStyle || preset !== meta.defaultPreset ? undefined : `url(${posterSrc(slug, "", true)})` } : { backgroundImage: `url(${posterSrc(slug, (settings.asciiStyle as string | undefined) ?? "")})` }}>
+      {/* The poster holds the place until the piece's code has loaded. Then it goes: on a light stage it would show through. */}
+      <div className="absolute inset-0 bg-cover bg-center has-[canvas]:bg-none!" style={dom ? { display: "grid", alignContent: "center" } : convert ? {} : light ? { backgroundImage: settings.asciiStyle || preset !== meta.defaultPreset ? undefined : `url(${posterSrc(slug, "", true)})` } : { backgroundImage: `url(${posterSrc(slug, (settings.asciiStyle as string | undefined) ?? "")})` }}>
         <Piece {...props} {...extra} className={dom ? undefined : "h-full w-full"} />
       </div>
       {label && <span className="absolute top-1 left-1 rounded-xs border border-line bg-stage/80 px-[6px] text-[12px] text-ink-2">{label}</span>}

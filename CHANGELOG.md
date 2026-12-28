@@ -3,6 +3,27 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-28 — Ten animations for the parts every site has
+
+- For what people do on your site: **Instant photo** is an upload that develops the visitor's own picture. **Good dog** asks for a rating,
+  and takes the answer to heart. **Cookie bites** is a cookie notice where every yes takes a bite. **Streak garden** keeps a week of habits
+  as pots on a window sill, where a missed day is something coming up, not a broken chain.
+- For what you want to tell them: **Marble run** rolls a marble through your steps. **Pool race** swims your benchmark at its true speed.
+  **Slide projector** shows kind words, or your work, one slide at a time. **Bookshelf** makes a page of links worth browsing.
+- For the moments around it: **Nixie countdown** counts down to a launch, or to a time that comes round every day, in glowing glass tubes.
+  **Plug and socket** notices when your visitor goes offline, and when they are back.
+- Fixed: with an animation paused, or for a visitor who asks for less motion, a changed setting showed only at the next change. Now it
+  shows at once, and a page that fades from dark to light gets dark ink. The runtime is now `asciiui-core v1.2.3`,
+  `asciiui-stage v1.1.2` and `asciiui-media v1.2.1`; every other frame is the same as before.
+- Fixed: a stopped, see-through animation kept its old ink when a site switched between light and dark at once, with no fade. Now it
+  follows, whether the switch is a class, an attribute, a style or the system's own setting.
+- Fixed: a stopped video in ASCII video, or in Image to ASCII, moved on by half a second with every changed setting. Now it stays on its
+  frame, and Play goes on from there.
+- Fixed: stopped the same way, Summit trail, Heartbeat line, Signal lost and Reaction-diffusion kept their old picture when a number or the
+  pattern changed, and Wordmark assemble, paused, never came together. In Little town, the light under the pin now follows the pin's colour.
+- Fixed: on an animation's page, the White and Checkerboard stages no longer show the poster through the animation, and a still animation
+  gets dark ink there. A setting the page had switched on by itself, such as "Spin by itself" on Prize wheel, can be switched off.
+
 ## 2026-12-27 — Ten animations people can use
 
 - To press: **Prize wheel** gives each prize a slice as wide as its chance, and can land on the one your server picked. **Gift box** opens
