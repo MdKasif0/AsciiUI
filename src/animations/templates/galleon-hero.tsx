@@ -27,9 +27,10 @@ export type GalleonHeroProps = {
 const CSS = `
 .gh-hero{--gh-sky:#16132A;--gh-ink:#FFFFFF;--gh-ink-2:rgba(255,255,255,.82);--gh-accent:#FF8A2A;--gh-cta:#FF4A1C;--gh-display:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito",system-ui,sans-serif;--gh-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);background:var(--gh-sky);color:var(--gh-ink);font-family:var(--gh-sans)}
-.gh-bg{position:absolute;inset:0;z-index:-2}.gh-scene{height:100%}
-.gh-bg button[aria-label$=" animation"]{background:rgba(20,16,40,.6)!important;color:#fff!important;border:1px solid rgba(255,255,255,.24)!important;border-radius:999px!important;padding:5px 12px!important}
-.gh-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 36% 40% at 50% 44%,rgba(22,19,42,.5),rgba(22,19,42,0) 80%),linear-gradient(180deg,rgba(22,19,42,.55),rgba(22,19,42,0) 22%)}
+.gh-hero>*{position:relative;z-index:1}
+.gh-bg{position:absolute;inset:0;z-index:auto}.gh-scene{height:100%}
+.gh-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(20,16,40,.6)!important;color:#fff!important;border:1px solid rgba(255,255,255,.24)!important;border-radius:999px!important;padding:5px 12px!important}
+.gh-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 36% 40% at 50% 44%,rgba(22,19,42,.5),rgba(22,19,42,0) 80%),linear-gradient(180deg,rgba(22,19,42,.55),rgba(22,19,42,0) 22%)}
 .gh-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(20px,4vw,64px);max-width:1200px;margin:0 auto;padding:30px clamp(20px,4vw,48px) 0}
 .gh-side{display:flex;gap:clamp(20px,4vw,56px);margin:0;padding:0;list-style:none}
 .gh-side:first-child{justify-content:flex-end}
@@ -38,6 +39,7 @@ const CSS = `
 .gh-side a[aria-current=page]{color:#fff}
 .gh-side a[aria-current=page]::after{content:"";position:absolute;left:0;right:.14em;bottom:0;height:2px;border-radius:2px;background:var(--gh-accent)}
 .gh-logo{font-family:var(--gh-display);font-size:clamp(18px,1.6vw,22px);font-weight:900;letter-spacing:.06em;color:#fff;text-decoration:none;white-space:nowrap}
+.gh-main{pointer-events:none}.gh-main>*{pointer-events:auto}
 .gh-main{display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(48px,10vh,110px) 20px 90px}
 .gh-title{position:relative;margin:0;font-family:var(--gh-display);font-weight:900;font-size:clamp(56px,9.2vw,132px);line-height:.9;letter-spacing:-.01em;text-transform:uppercase;text-shadow:0 4px 30px rgba(20,10,40,.55)}
 .gh-title span{display:block}

@@ -19,7 +19,7 @@ const runtime = Object.entries(RUNTIME_ITEMS).map(([file, r]) => ({
   title: r.title,
   description: r.description,
   categories: ["runtime"],
-  // The wrapper and the media field both import the engine.
+  // The wrapper, the media field and the painted field all import the engine.
   ...(file === "core.ts" ? {} : { registryDependencies: [itemUrl(RUNTIME_ITEMS["core.ts"].name)] }),
   files: [{ path: `src/animations/runtime/${file}`, type: "registry:lib", target: targets.runtime(file) }],
 }));

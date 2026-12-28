@@ -12,7 +12,7 @@ export function pieceFiles(slug: string): { files: PromptFile[]; component: stri
   const source = read("pieces", `${slug}.tsx`), files: PromptFile[] = [];
   // The engine (core.ts) comes with its React wrapper (ascii-stage.tsx): the wrapper imports it.
   const uses = (name: string): boolean => source.includes(`from "../runtime/${name.replace(/\.tsx?$/, "")}"`) || (name === "core.ts" && uses("ascii-stage.tsx"));
-  for (const name of ["core.ts", "ascii-stage.tsx", "media-field.ts"]) {
+  for (const name of ["core.ts", "ascii-stage.tsx", "media-field.ts", "painted-field.ts"]) {
     if (!uses(name)) continue;
     const text = read("runtime", name);
     files.push({ path: `ascii/runtime/${name}`, source: text, version: versionLine(text) });

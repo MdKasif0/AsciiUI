@@ -31,9 +31,10 @@ export type MotionHeroProps = {
 const CSS = `
 .mo-hero{--mo-shade:#070807;--mo-ink:#F4F5F0;--mo-ink-2:rgba(244,245,240,.66);--mo-lime:#D4FF3A;--mo-display:"Arial Narrow","Helvetica Neue Condensed",ui-sans-serif,system-ui,sans-serif;--mo-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--mo-shade);color:var(--mo-ink);font-family:var(--mo-sans)}
-.mo-bg{position:absolute;inset:0;z-index:-2}.mo-scene{height:100%}
-.mo-bg button[aria-label$=" animation"]{background:rgba(7,8,7,.7)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:999px!important;padding:5px 12px!important}
-.mo-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 46% 24% at 50% 24%,rgba(7,8,7,.78),rgba(7,8,7,0) 90%),linear-gradient(0deg,rgba(7,8,7,.75),rgba(7,8,7,0) 20%)}
+.mo-hero>*{position:relative;z-index:1}
+.mo-bg{position:absolute;inset:0;z-index:auto}.mo-scene{height:100%}
+.mo-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(7,8,7,.7)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:999px!important;padding:5px 12px!important}
+.mo-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 46% 24% at 50% 24%,rgba(7,8,7,.78),rgba(7,8,7,0) 90%),linear-gradient(0deg,rgba(7,8,7,.75),rgba(7,8,7,0) 20%)}
 .mo-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1480px;margin:0 auto;padding:22px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .mo-brand{display:inline-flex;align-items:center;gap:10px;color:inherit;font-family:var(--mo-display);font-size:26px;font-weight:800;font-style:italic;letter-spacing:.06em;text-transform:uppercase;text-decoration:none}
 .mo-brand i{width:22px;height:10px;background:var(--mo-lime);transform:skewX(-24deg)}
@@ -47,6 +48,7 @@ const CSS = `
 .mo-btn svg{transition:transform .15s}.mo-btn:hover svg{transform:translateX(3px)}
 .mo-ghost{display:inline-flex;align-items:center;height:48px;padding:0 26px;border:1.5px solid rgba(244,245,240,.4);color:inherit;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:background-color .15s}
 .mo-ghost:hover{background:rgba(255,255,255,.08)}
+.mo-main{pointer-events:none}.mo-main>*{pointer-events:auto}
 .mo-main{flex:1;display:flex;flex-direction:column;width:100%;max-width:1480px;margin:0 auto;padding:clamp(24px,5vh,56px) clamp(20px,4vw,64px) 36px;box-sizing:border-box}
 .mo-head{text-align:center}
 .mo-eyebrow{margin:0 0 12px;font-size:14px;font-weight:700;letter-spacing:.32em;text-transform:uppercase;color:var(--mo-lime)}

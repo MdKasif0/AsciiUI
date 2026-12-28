@@ -3,6 +3,29 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-28 — Nineteen new heroes, each over a painted scene
+
+- Nineteen more templates, which makes forty-one. Each is a whole hero section with a new animated scene behind it, painted in thousands
+  of coloured characters, with its own type, navigation, phone layout and Copy prompt.
+- Landscapes: **Valley hero** for a friendly app, **Alpine hero** in three calm lines, **Grove hero** beside a mirrored lake, **Park hero**
+  for something bright and public, **River hero** for slow travel, **Coast hero** with a search bar for a trip, and **Writer hero**, where one
+  autumn tree has the hill to itself.
+- For AI and technology: **Mind hero** around a glass brain, **Fibre hero** beside glass fibres with four lights to switch between,
+  **Eclipse hero** inside a dark planet, **Orbit hero** with apps circling the Earth at night, and **Shield hero** over a dome that stops what
+  hits it.
+- For brands and shops: **Ramen hero** serves six bowls, and the broth, the words and the price change with each. **Track hero** has a wind
+  dial and three finishes for its bike. **Glow hero** lights a room in six moods. **Spectrum hero** has a light and a dark mode. **Pond hero**
+  carries a giant wordmark, **Capital hero** sets its words inside a marble arch, and **Pup hero** has a slider for how grumpy it looks.
+- The scenes are animations of their own too, all hero backgrounds with room for a headline: **Misty valley**, **Marble arch**,
+  **Quiet coast**, **Shield dome**, **Alpine meadow**, **Island grove**, **City park**, **Light fibres**, **Glass mind**, **Lily pond**,
+  **Track bike**, **River cabin**, **Grumpy pup**, **Ramen bowl**, **Glass tiles**, **Lone tree**, **Dune eclipse**, **Orbit Earth** and
+  **Pendant lamp**.
+- New in the runtime: `asciiui-paint v1.0.0` turns a scene painted with ordinary canvas calls into characters, and `asciiui-core v1.3.0`
+  can lay a soft wash of colour under them (`wash`, 0 to 1). Every animation you already have draws the same frames as before.
+- Each template preview now loads only its own code.
+- Fixed: on the first twenty-two templates the words covered the scene, so a mouse could not press its Pause button or play with the scene.
+  Now both work. On **Trail hero**, **Agency hero** and **Cinema hero** the button also moved clear of what it sat on.
+
 ## 2026-12-28 — Ten animations for the parts every site has
 
 - For what people do on your site: **Instant photo** is an upload that develops the visitor's own picture. **Good dog** asks for a rating,

@@ -32,10 +32,11 @@ export type InkHeroProps = {
 const CSS = `
 .ih-hero{--ih-paper:#F3ECE0;--ih-ink:#1C1A18;--ih-ink-2:#5A5650;--ih-sun:#E0561A;--ih-band:#141210;--ih-serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,serif;--ih-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--ih-paper);color:var(--ih-ink);font-family:var(--ih-sans)}
-.ih-bg{position:absolute;inset:0;z-index:-2}.ih-scene{height:100%}
-.ih-bg button[aria-label$=" animation"]{background:rgba(243,236,224,.9)!important;color:var(--ih-ink)!important;border:1px solid rgba(28,26,24,.2)!important;border-radius:999px!important;padding:5px 12px!important}
+.ih-hero>*{position:relative;z-index:1}
+.ih-bg{position:absolute;inset:0;z-index:auto}.ih-scene{height:100%}
+.ih-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(243,236,224,.9)!important;color:var(--ih-ink)!important;border:1px solid rgba(28,26,24,.2)!important;border-radius:999px!important;padding:5px 12px!important}
 .ih-bg button[aria-label$=" animation"]{bottom:auto!important;top:96px!important}
-.ih-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 44% 54% at 18% 46%,rgba(243,236,224,.88),rgba(243,236,224,0) 92%)}
+.ih-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 44% 54% at 18% 46%,rgba(243,236,224,.88),rgba(243,236,224,0) 92%)}
 .ih-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:22px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .ih-brand{display:inline-flex;align-items:baseline;gap:2px;color:inherit;font-family:var(--ih-serif);font-size:28px;font-weight:600;text-decoration:none}
 .ih-brand i{width:9px;height:9px;border-radius:50%;background:var(--ih-sun)}
@@ -47,6 +48,7 @@ const CSS = `
 .ih-btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;background:var(--ih-ink);color:var(--ih-paper);font-size:16px;font-weight:600;text-decoration:none;white-space:nowrap;transition:background-color .15s}
 .ih-btn:hover{background:#3A3632}
 .ih-btn svg{transition:transform .15s}.ih-btn:hover svg{transform:translateX(3px)}
+.ih-main{pointer-events:none}.ih-main>*{pointer-events:auto}
 .ih-main{flex:1;display:flex;align-items:center;width:100%;max-width:1440px;margin:0 auto;padding:32px clamp(20px,4vw,64px) 40px;box-sizing:border-box}
 .ih-copy{max-width:600px}
 .ih-eyebrow{margin:0 0 18px;font-size:14px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ih-sun)}

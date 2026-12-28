@@ -33,9 +33,12 @@ export type TrailHeroProps = {
 const CSS = `
 .th-hero{--th-shade:#0E120B;--th-ink:#FFF8EA;--th-ink-2:rgba(255,248,234,.86);--th-cream:#F6E3B8;--th-serif:ui-serif,"Iowan Old Style","Palatino Linotype",Georgia,"Times New Roman",serif;--th-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--th-shade);color:var(--th-ink);font-family:var(--th-sans)}
-.th-bg{position:absolute;inset:0;z-index:-2}.th-scene{height:100%}
-.th-bg button[aria-label$=" animation"]{background:rgba(14,18,11,.6)!important;color:#fff!important;border:1px solid rgba(255,255,255,.24)!important;border-radius:999px!important;padding:5px 12px!important}
-.th-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 44% 52% at 20% 54%,rgba(14,18,11,.72),rgba(14,18,11,.3) 60%,rgba(14,18,11,0) 90%),linear-gradient(180deg,rgba(14,18,11,.45),rgba(14,18,11,0) 16%)}
+.th-hero>*{position:relative;z-index:1}
+.th-bg{position:absolute;inset:0;z-index:auto}.th-scene{height:100%}
+.th-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(14,18,11,.6)!important;color:#fff!important;border:1px solid rgba(255,255,255,.24)!important;border-radius:999px!important;padding:5px 12px!important}
+.th-bg button[aria-label$=" animation"]{right:auto!important;left:8px!important}
+.th-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 44% 52% at 20% 54%,rgba(14,18,11,.72),rgba(14,18,11,.3) 60%,rgba(14,18,11,0) 90%),linear-gradient(180deg,rgba(14,18,11,.45),rgba(14,18,11,0) 16%)}
+.th-main,.th-foot{pointer-events:none}.th-main>*,.th-foot>*{pointer-events:auto}
 .th-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:24px clamp(20px,4vw,72px) 0;box-sizing:border-box}
 .th-brand{display:inline-flex;align-items:center;gap:12px;color:inherit;font-size:28px;font-weight:500;text-decoration:none}
 .th-nav>nav{flex:1;display:flex;justify-content:center}

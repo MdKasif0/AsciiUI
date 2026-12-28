@@ -117,6 +117,25 @@ import CookieBites, { defaults as cookieBitesDefaults, meta as cookieBitesMeta }
 import StreakGarden, { defaults as streakGardenDefaults, meta as streakGardenMeta } from "./pieces/streak-garden";
 import SlideProjector, { defaults as slideProjectorDefaults, meta as slideProjectorMeta } from "./pieces/slide-projector";
 import Bookshelf, { defaults as bookshelfDefaults, meta as bookshelfMeta } from "./pieces/bookshelf";
+import MistyValley, { defaults as mistyValleyDefaults, meta as mistyValleyMeta } from "./pieces/misty-valley";
+import MarbleArch, { defaults as marbleArchDefaults, meta as marbleArchMeta } from "./pieces/marble-arch";
+import QuietCoast, { defaults as quietCoastDefaults, meta as quietCoastMeta } from "./pieces/quiet-coast";
+import ShieldDome, { defaults as shieldDomeDefaults, meta as shieldDomeMeta } from "./pieces/shield-dome";
+import AlpineMeadow, { defaults as alpineMeadowDefaults, meta as alpineMeadowMeta } from "./pieces/alpine-meadow";
+import IslandGrove, { defaults as islandGroveDefaults, meta as islandGroveMeta } from "./pieces/island-grove";
+import CityPark, { defaults as cityParkDefaults, meta as cityParkMeta } from "./pieces/city-park";
+import LightFibres, { defaults as lightFibresDefaults, meta as lightFibresMeta } from "./pieces/light-fibres";
+import GlassMind, { defaults as glassMindDefaults, meta as glassMindMeta } from "./pieces/glass-mind";
+import LilyPond, { defaults as lilyPondDefaults, meta as lilyPondMeta } from "./pieces/lily-pond";
+import TrackBike, { defaults as trackBikeDefaults, meta as trackBikeMeta } from "./pieces/track-bike";
+import RiverCabin, { defaults as riverCabinDefaults, meta as riverCabinMeta } from "./pieces/river-cabin";
+import GrumpyPup, { defaults as grumpyPupDefaults, meta as grumpyPupMeta } from "./pieces/grumpy-pup";
+import RamenBowl, { defaults as ramenBowlDefaults, meta as ramenBowlMeta } from "./pieces/ramen-bowl";
+import GlassTiles, { defaults as glassTilesDefaults, meta as glassTilesMeta } from "./pieces/glass-tiles";
+import LoneTree, { defaults as loneTreeDefaults, meta as loneTreeMeta } from "./pieces/lone-tree";
+import DuneEclipse, { defaults as duneEclipseDefaults, meta as duneEclipseMeta } from "./pieces/dune-eclipse";
+import OrbitEarth, { defaults as orbitEarthDefaults, meta as orbitEarthMeta } from "./pieces/orbit-earth";
+import PendantLamp, { defaults as pendantLampDefaults, meta as pendantLampMeta } from "./pieces/pendant-lamp";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
@@ -248,6 +267,25 @@ export const PIECES: Piece[] = [
   piece(streakGardenMeta, StreakGarden, streakGardenDefaults),
   piece(slideProjectorMeta, SlideProjector, slideProjectorDefaults),
   piece(bookshelfMeta, Bookshelf, bookshelfDefaults),
+  piece(mistyValleyMeta, MistyValley, mistyValleyDefaults),
+  piece(marbleArchMeta, MarbleArch, marbleArchDefaults),
+  piece(quietCoastMeta, QuietCoast, quietCoastDefaults),
+  piece(shieldDomeMeta, ShieldDome, shieldDomeDefaults),
+  piece(alpineMeadowMeta, AlpineMeadow, alpineMeadowDefaults),
+  piece(islandGroveMeta, IslandGrove, islandGroveDefaults),
+  piece(cityParkMeta, CityPark, cityParkDefaults),
+  piece(lightFibresMeta, LightFibres, lightFibresDefaults),
+  piece(glassMindMeta, GlassMind, glassMindDefaults),
+  piece(lilyPondMeta, LilyPond, lilyPondDefaults),
+  piece(trackBikeMeta, TrackBike, trackBikeDefaults),
+  piece(riverCabinMeta, RiverCabin, riverCabinDefaults),
+  piece(grumpyPupMeta, GrumpyPup, grumpyPupDefaults),
+  piece(ramenBowlMeta, RamenBowl, ramenBowlDefaults),
+  piece(glassTilesMeta, GlassTiles, glassTilesDefaults),
+  piece(loneTreeMeta, LoneTree, loneTreeDefaults),
+  piece(duneEclipseMeta, DuneEclipse, duneEclipseDefaults),
+  piece(orbitEarthMeta, OrbitEarth, orbitEarthDefaults),
+  piece(pendantLampMeta, PendantLamp, pendantLampDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);

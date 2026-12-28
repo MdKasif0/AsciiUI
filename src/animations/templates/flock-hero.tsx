@@ -29,9 +29,10 @@ export type FlockHeroProps = {
 const CSS = `
 .fk-hero{--fk-paper:#F6EFE2;--fk-ink:#2A2A22;--fk-ink-2:#5E5A4E;--fk-accent:#4E5A2A;--fk-line:rgba(42,42,34,.22);--fk-serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;--fk-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--fk-paper);color:var(--fk-ink);font-family:var(--fk-sans)}
-.fk-bg{position:absolute;inset:0;z-index:-2}.fk-scene{height:100%}
-.fk-bg button[aria-label$=" animation"]{background:rgba(246,239,226,.86)!important;color:var(--fk-ink)!important;border:1px solid var(--fk-line)!important;border-radius:999px!important;padding:5px 12px!important}
-.fk-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 42% 58% at 20% 54%,rgba(246,239,226,.9),rgba(246,239,226,0) 90%)}
+.fk-hero>*{position:relative;z-index:1}
+.fk-bg{position:absolute;inset:0;z-index:auto}.fk-scene{height:100%}
+.fk-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(246,239,226,.86)!important;color:var(--fk-ink)!important;border:1px solid var(--fk-line)!important;border-radius:999px!important;padding:5px 12px!important}
+.fk-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 42% 58% at 20% 54%,rgba(246,239,226,.9),rgba(246,239,226,0) 90%)}
 .fk-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:26px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .fk-brand{display:inline-flex;align-items:center;gap:8px;color:inherit;font-family:var(--fk-serif);font-size:28px;font-weight:600;text-decoration:none}
 .fk-brand svg{color:var(--fk-accent)}
@@ -41,6 +42,7 @@ const CSS = `
 .fk-links a:hover{border-color:currentColor}
 .fk-cart{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;color:inherit}
 .fk-cart b{position:absolute;top:4px;right:2px;min-width:18px;height:18px;border-radius:999px;background:var(--fk-accent);color:var(--fk-paper);font-size:11px;line-height:18px;text-align:center}
+.fk-main{pointer-events:none}.fk-main>*{pointer-events:auto}
 .fk-main{flex:1;display:flex;align-items:center;width:100%;max-width:1440px;margin:0 auto;padding:32px clamp(20px,4vw,64px) 56px;box-sizing:border-box}
 .fk-copy{max-width:600px}
 .fk-eyebrow{display:flex;align-items:center;gap:14px;margin:0 0 22px;font-family:var(--fk-serif);font-size:14px;letter-spacing:.24em;text-transform:uppercase;color:var(--fk-ink-2)}

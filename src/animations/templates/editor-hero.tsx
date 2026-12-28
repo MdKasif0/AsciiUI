@@ -30,9 +30,10 @@ export type EditorHeroProps = {
 const CSS = `
 .eh-hero{--eh-shade:#0A140E;--eh-ink:#F4EADA;--eh-ink-2:rgba(244,234,218,.74);--eh-accent:#F0A020;--eh-glass:rgba(10,20,14,.55);--eh-display:ui-sans-serif,"Helvetica Neue",Arial,system-ui,sans-serif;--eh-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--eh-shade);color:var(--eh-ink);font-family:var(--eh-sans)}
-.eh-bg{position:absolute;inset:0;z-index:-2}.eh-scene{height:100%}
-.eh-bg button[aria-label$=" animation"]{background:rgba(10,20,14,.7)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:999px!important;padding:5px 12px!important}
-.eh-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,rgba(10,20,14,.88),rgba(10,20,14,.55) 30%,rgba(10,20,14,0) 52%),linear-gradient(180deg,rgba(10,20,14,.6),rgba(10,20,14,0) 16%)}
+.eh-hero>*{position:relative;z-index:1}
+.eh-bg{position:absolute;inset:0;z-index:auto}.eh-scene{height:100%}
+.eh-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(10,20,14,.7)!important;color:#fff!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:999px!important;padding:5px 12px!important}
+.eh-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:linear-gradient(0deg,rgba(10,20,14,.88),rgba(10,20,14,.55) 30%,rgba(10,20,14,0) 52%),linear-gradient(180deg,rgba(10,20,14,.6),rgba(10,20,14,0) 16%)}
 .eh-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:22px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .eh-brand{display:inline-flex;align-items:center;gap:10px;color:inherit;font-family:var(--eh-display);font-size:24px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
 .eh-brand i{width:14px;height:18px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:repeating-linear-gradient(90deg,var(--eh-accent) 0 3px,var(--eh-ink) 3px 6px)}
@@ -46,6 +47,7 @@ const CSS = `
 .eh-btn svg{transition:transform .15s}.eh-btn:hover svg{transform:translateX(3px)}
 .eh-ghost{display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;background:var(--eh-glass);box-shadow:inset 0 0 0 1.5px rgba(244,234,218,.4);color:inherit;font-size:16px;font-weight:600;text-decoration:none;backdrop-filter:blur(8px);transition:background-color .15s}
 .eh-ghost:hover{background:rgba(244,234,218,.12)}
+.eh-main{pointer-events:none}.eh-main>*{pointer-events:auto}
 .eh-main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;width:100%;max-width:1440px;margin:0 auto;padding:40px clamp(20px,4vw,64px) clamp(32px,5vh,56px);box-sizing:border-box;text-align:center}
 .eh-title{display:flex;flex-wrap:wrap;justify-content:center;gap:0 .32em;margin:0;font-family:var(--eh-display);font-weight:800;font-size:clamp(48px,8vw,132px);line-height:.92;letter-spacing:-.03em;text-transform:uppercase}
 .eh-title span:last-child{color:var(--eh-accent)}

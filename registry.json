@@ -58,6 +58,25 @@
       ]
     },
     {
+      "name": "ascii-paint",
+      "type": "registry:lib",
+      "title": "AsciiUI painted field",
+      "description": "Paints a whole scene with the browser's canvas brush and turns it into a field for AsciiStage: layers are painted once and kept, moving parts every frame.",
+      "categories": [
+        "runtime"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/runtime/painted-field.ts",
+          "type": "registry:lib",
+          "target": "@components/ascii/runtime/painted-field.ts"
+        }
+      ]
+    },
+    {
       "name": "line-spinner",
       "type": "registry:component",
       "title": "Line spinner",
@@ -8034,6 +8053,825 @@
         "component": "Bookshelf",
         "page": "https://asciiui.site/animations/bookshelf/",
         "poster": "https://asciiui.site/posters/bookshelf.webp"
+      }
+    },
+    {
+      "name": "misty-valley",
+      "type": "registry:component",
+      "title": "Misty valley",
+      "description": "A bright morning valley painted leaf by leaf, then drawn in fine, colourful characters: an old tree sways, mist lies between the hills, clouds and birds drift, and sunlight follows your pointer over the grass. The sky stays calm for your headline.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/misty-valley.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/misty-valley.tsx"
+        }
+      ],
+      "docs": "Import MistyValley from your components folder (ascii/pieces/misty-valley) and place <MistyValley />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "misty-valley",
+        "job": "Hero backgrounds",
+        "use": "A sunlit valley with misty hills and an old tree in the wind",
+        "tags": [
+          "landscape",
+          "nature",
+          "valley",
+          "trees",
+          "morning",
+          "light",
+          "colourful",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "MistyValley",
+        "page": "https://asciiui.site/animations/misty-valley/",
+        "poster": "https://asciiui.site/posters/misty-valley.webp"
+      }
+    },
+    {
+      "name": "marble-arch",
+      "type": "registry:component",
+      "title": "Marble arch",
+      "description": "Classical marble carved in characters: a coffered arch, Corinthian columns, laurel wreaths and two draped statues. The sun crosses it slowly, dust turns in the light, and a warm lamp follows your pointer over the relief. The arch itself is empty, for your headline.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/marble-arch.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/marble-arch.tsx"
+        }
+      ],
+      "docs": "Import MarbleArch from your components folder (ascii/pieces/marble-arch) and place <MarbleArch />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "marble-arch",
+        "job": "Hero backgrounds",
+        "use": "A carved marble arch with two statues, lit by your pointer",
+        "tags": [
+          "marble",
+          "architecture",
+          "classical",
+          "statue",
+          "arch",
+          "finance",
+          "light",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "MarbleArch",
+        "page": "https://asciiui.site/animations/marble-arch/",
+        "poster": "https://asciiui.site/posters/marble-arch.webp"
+      }
+    },
+    {
+      "name": "quiet-coast",
+      "type": "registry:component",
+      "title": "Quiet coast",
+      "description": "A quiet bay as the sun goes down, painted in coloured characters: swells rise, break and run up the sand, a lighthouse turns its lamp, clouds glow pink, and gorse and lavender move in the wind in front. The sky and the sea stay calm for your headline.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/quiet-coast.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/quiet-coast.tsx"
+        }
+      ],
+      "docs": "Import QuietCoast from your components folder (ascii/pieces/quiet-coast) and place <QuietCoast />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "quiet-coast",
+        "job": "Hero backgrounds",
+        "use": "A bay at sunset with rolling surf and a lighthouse",
+        "tags": [
+          "coast",
+          "sea",
+          "sunset",
+          "beach",
+          "lighthouse",
+          "travel",
+          "landscape",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "QuietCoast",
+        "page": "https://asciiui.site/animations/quiet-coast/",
+        "poster": "https://asciiui.site/posters/quiet-coast.webp"
+      }
+    },
+    {
+      "name": "shield-dome",
+      "type": "registry:component",
+      "title": "Shield dome",
+      "description": "A dome of hexagon cells stands in the clouds over a city at night. Streaks come in and burst on it, light runs out across the cells from every hit, the base glows red, and the cells under your pointer wake up. The night above it is yours for a headline.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/shield-dome.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/shield-dome.tsx"
+        }
+      ],
+      "docs": "Import ShieldDome from your components folder (ascii/pieces/shield-dome) and place <ShieldDome />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "shield-dome",
+        "job": "Hero backgrounds",
+        "use": "A vast dome of cells above the clouds that stops what hits it",
+        "tags": [
+          "security",
+          "shield",
+          "dome",
+          "hexagon",
+          "night",
+          "city",
+          "technology",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "ShieldDome",
+        "page": "https://asciiui.site/animations/shield-dome/",
+        "poster": "https://asciiui.site/posters/shield-dome.webp"
+      }
+    },
+    {
+      "name": "alpine-meadow",
+      "type": "registry:component",
+      "title": "Alpine meadow",
+      "description": "A high valley at golden hour in fine coloured characters: pink limestone peaks, a stone hut, golden oaks, and row upon row of daisies, scabious and poppies that sway in the wind and lean away from your pointer. The wide pale sky is yours for a short headline.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/alpine-meadow.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/alpine-meadow.tsx"
+        }
+      ],
+      "docs": "Import AlpineMeadow from your components folder (ascii/pieces/alpine-meadow) and place <AlpineMeadow />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "alpine-meadow",
+        "job": "Hero backgrounds",
+        "use": "Evening light on a mountain meadow full of wild flowers",
+        "tags": [
+          "mountain",
+          "meadow",
+          "flowers",
+          "nature",
+          "sunset",
+          "calm",
+          "landscape",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "AlpineMeadow",
+        "page": "https://asciiui.site/animations/alpine-meadow/",
+        "poster": "https://asciiui.site/posters/alpine-meadow.webp"
+      }
+    },
+    {
+      "name": "island-grove",
+      "type": "registry:component",
+      "title": "Island grove",
+      "description": "An autumn grove on the shore of a lake, painted leaf by leaf in coloured characters: every tree stirs by itself, the water carries the whole scene upside down in moving ripples, and your pointer sends out rings. The left side stays open for your headline.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/island-grove.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/island-grove.tsx"
+        }
+      ],
+      "docs": "Import IslandGrove from your components folder (ascii/pieces/island-grove) and place <IslandGrove />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "island-grove",
+        "job": "Hero backgrounds",
+        "use": "A white cottage under autumn trees, mirrored in a still lake",
+        "tags": [
+          "lake",
+          "autumn",
+          "trees",
+          "reflection",
+          "cottage",
+          "boat",
+          "nature",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "IslandGrove",
+        "page": "https://asciiui.site/animations/island-grove/",
+        "poster": "https://asciiui.site/posters/island-grove.webp"
+      }
+    },
+    {
+      "name": "city-park",
+      "type": "registry:component",
+      "title": "City park",
+      "description": "A park on a perfect day, painted in coloured characters: cumulus over a glass skyline, a fountain playing in its pond, two cyclists riding round it, trees that sway together and a bench waiting in the sun. The blue sky is yours for a headline.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/city-park.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/city-park.tsx"
+        }
+      ],
+      "docs": "Import CityPark from your components folder (ascii/pieces/city-park) and place <CityPark />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "city-park",
+        "job": "Hero backgrounds",
+        "use": "A sunny park with a fountain, cyclists and a city skyline",
+        "tags": [
+          "park",
+          "city",
+          "skyline",
+          "trees",
+          "fountain",
+          "sunny",
+          "blue sky",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "CityPark",
+        "page": "https://asciiui.site/animations/city-park/",
+        "poster": "https://asciiui.site/posters/city-park.webp"
+      }
+    },
+    {
+      "name": "light-fibres",
+      "type": "registry:component",
+      "title": "Light fibres",
+      "description": "A thick bundle of dark ribbed fibres hangs in warm haze, painted in coloured characters. Light runs down each one and flares at its tip, the bundle sways, and the fibres near your pointer lean towards it. The left side stays open for a bold headline. Change the light, and the whole bundle takes the colour.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/light-fibres.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/light-fibres.tsx"
+        }
+      ],
+      "docs": "Import LightFibres from your components folder (ascii/pieces/light-fibres) and place <LightFibres />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "light-fibres",
+        "job": "Hero backgrounds",
+        "use": "A bundle of glass fibres with light burning at the tips",
+        "tags": [
+          "fibre",
+          "light",
+          "glow",
+          "gold",
+          "technology",
+          "ai",
+          "abstract",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "LightFibres",
+        "page": "https://asciiui.site/animations/light-fibres/",
+        "poster": "https://asciiui.site/posters/light-fibres.webp"
+      }
+    },
+    {
+      "name": "glass-mind",
+      "type": "registry:component",
+      "title": "Glass mind",
+      "description": "A brain seen from the side, blown in thin coloured glass and painted in characters: every fold has its own light, thoughts run along the seams, and the fold under your pointer wakes up. Silk moves slowly underneath. For AI, research and anything that thinks.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/glass-mind.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/glass-mind.tsx"
+        }
+      ],
+      "docs": "Import GlassMind from your components folder (ascii/pieces/glass-mind) and place <GlassMind />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "glass-mind",
+        "job": "Hero backgrounds",
+        "use": "A brain of coloured glass with light passing through its folds",
+        "tags": [
+          "brain",
+          "mind",
+          "ai",
+          "glass",
+          "glow",
+          "research",
+          "abstract",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "GlassMind",
+        "page": "https://asciiui.site/animations/glass-mind/",
+        "poster": "https://asciiui.site/posters/glass-mind.webp"
+      }
+    },
+    {
+      "name": "lily-pond",
+      "type": "registry:component",
+      "title": "Lily pond",
+      "description": "Looking down into a deep pond, painted in coloured characters: a net of sunlight slides over the bottom, two koi swim under the lily pads, lotus flowers rock on the water, and rings spread from your pointer. The dark water carries white words well, however large.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/lily-pond.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/lily-pond.tsx"
+        }
+      ],
+      "docs": "Import LilyPond from your components folder (ascii/pieces/lily-pond) and place <LilyPond />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "lily-pond",
+        "job": "Hero backgrounds",
+        "use": "A dark green pond with koi, lotus and moving light",
+        "tags": [
+          "pond",
+          "water",
+          "koi",
+          "lotus",
+          "lily pad",
+          "nature",
+          "dark",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "LilyPond",
+        "page": "https://asciiui.site/animations/lily-pond/",
+        "poster": "https://asciiui.site/posters/lily-pond.webp"
+      }
+    },
+    {
+      "name": "track-bike",
+      "type": "registry:component",
+      "title": "Track bike",
+      "description": "A polished track bike with red tyres stands in front of one giant word, painted in coloured characters. The wheels turn with the wind, silk ribbons fly past, and the light on the chrome follows your pointer. Chrome, gold or black: the finish, the paint and the word are yours.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/track-bike.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/track-bike.tsx"
+        }
+      ],
+      "docs": "Import TrackBike from your components folder (ascii/pieces/track-bike) and place <TrackBike />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "track-bike",
+        "job": "Hero backgrounds",
+        "use": "A chrome track bike in front of one giant word",
+        "tags": [
+          "bike",
+          "bicycle",
+          "chrome",
+          "product",
+          "red",
+          "wind",
+          "launch",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "TrackBike",
+        "page": "https://asciiui.site/animations/track-bike/",
+        "poster": "https://asciiui.site/posters/track-bike.webp"
+      }
+    },
+    {
+      "name": "river-cabin",
+      "type": "registry:component",
+      "title": "River cabin",
+      "description": "An autumn valley painted like an old travel poster in coloured characters: a log cabin with lit windows and a smoking chimney, scarlet and amber trees, blue hills, and a river that glitters as it runs past. The sky stays calm for your headline.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/river-cabin.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/river-cabin.tsx"
+        }
+      ],
+      "docs": "Import RiverCabin from your components folder (ascii/pieces/river-cabin) and place <RiverCabin />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "river-cabin",
+        "job": "Hero backgrounds",
+        "use": "A log cabin above a winding river in autumn",
+        "tags": [
+          "cabin",
+          "river",
+          "autumn",
+          "travel",
+          "forest",
+          "nature",
+          "cosy",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "RiverCabin",
+        "page": "https://asciiui.site/animations/river-cabin/",
+        "poster": "https://asciiui.site/posters/river-cabin.webp"
+      }
+    },
+    {
+      "name": "grumpy-pup",
+      "type": "registry:component",
+      "title": "Grumpy pup",
+      "description": "A big fluffy puppy in a red knitted sweater, every hair painted in coloured characters. It breathes, blinks and twitches its nose, its eyes follow your pointer, and its ears lift when you come near. It is not impressed. For games, brands with a character and pages that dare to be funny.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/grumpy-pup.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/grumpy-pup.tsx"
+        }
+      ],
+      "docs": "Import GrumpyPup from your components folder (ascii/pieces/grumpy-pup) and place <GrumpyPup />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "grumpy-pup",
+        "job": "Hero backgrounds",
+        "use": "A deeply unimpressed puppy whose eyes follow the pointer",
+        "tags": [
+          "dog",
+          "puppy",
+          "character",
+          "mascot",
+          "fur",
+          "red",
+          "playful",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "GrumpyPup",
+        "page": "https://asciiui.site/animations/grumpy-pup/",
+        "poster": "https://asciiui.site/posters/grumpy-pup.webp"
+      }
+    },
+    {
+      "name": "ramen-bowl",
+      "type": "registry:component",
+      "title": "Ramen bowl",
+      "description": "A blue and white bowl of ramen, painted in coloured characters: noodles, pork, a soft egg, bamboo and fish cake in clear broth. Steam curls up and bends round your pointer, oil rings wander, and cherry petals fall. The word and the broth are yours, so one scene can serve a whole menu.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/ramen-bowl.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/ramen-bowl.tsx"
+        }
+      ],
+      "docs": "Import RamenBowl from your components folder (ascii/pieces/ramen-bowl) and place <RamenBowl />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "ramen-bowl",
+        "job": "Hero backgrounds",
+        "use": "A steaming bowl of ramen in front of one giant word",
+        "tags": [
+          "ramen",
+          "food",
+          "noodles",
+          "restaurant",
+          "steam",
+          "japan",
+          "warm",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "RamenBowl",
+        "page": "https://asciiui.site/animations/ramen-bowl/",
+        "poster": "https://asciiui.site/posters/ramen-bowl.webp"
+      }
+    },
+    {
+      "name": "glass-tiles",
+      "type": "registry:component",
+      "title": "Glass tiles",
+      "description": "Rounded glass tiles float in a grid that fades into the page, painted in coloured characters. They ride a slow swell, light runs along their edges, and the ones under your pointer rise and glow. On white they look like sweets; on a dark page they glow. The top stays clear for your headline.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/glass-tiles.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/glass-tiles.tsx"
+        }
+      ],
+      "docs": "Import GlassTiles from your components folder (ascii/pieces/glass-tiles) and place <GlassTiles />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "glass-tiles",
+        "job": "Hero backgrounds",
+        "use": "A floor of glowing glass tiles, from green to blue to orange",
+        "tags": [
+          "glass",
+          "tiles",
+          "gradient",
+          "isometric",
+          "colour",
+          "design",
+          "saas",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "GlassTiles",
+        "page": "https://asciiui.site/animations/glass-tiles/",
+        "poster": "https://asciiui.site/posters/glass-tiles.webp"
+      }
+    },
+    {
+      "name": "lone-tree",
+      "type": "registry:component",
+      "title": "Lone tree",
+      "description": "A lone tree on a hillside, half green and half on fire, painted leaf by leaf in coloured characters. The crown stirs in the wind, leaves swing down and settle, light runs over the grass, and leaves flutter away from your pointer. The sky is almost empty, for a clear headline and a quiet product.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/lone-tree.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/lone-tree.tsx"
+        }
+      ],
+      "docs": "Import LoneTree from your components folder (ascii/pieces/lone-tree) and place <LoneTree />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "lone-tree",
+        "job": "Hero backgrounds",
+        "use": "One autumn tree on a hill under a pale, open sky",
+        "tags": [
+          "tree",
+          "autumn",
+          "hill",
+          "halftone",
+          "calm",
+          "minimal",
+          "nature",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "LoneTree",
+        "page": "https://asciiui.site/animations/lone-tree/",
+        "poster": "https://asciiui.site/posters/lone-tree.webp"
+      }
+    },
+    {
+      "name": "dune-eclipse",
+      "type": "registry:component",
+      "title": "Dune eclipse",
+      "description": "A planet eclipses its sun above a desert of violet sand, painted in coloured characters. The first light slides along the rim towards your pointer, dune crests catch fire, sand smokes off them, and a small moon follows its orbit. The dark disc is made to hold a headline.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/dune-eclipse.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/dune-eclipse.tsx"
+        }
+      ],
+      "docs": "Import DuneEclipse from your components folder (ascii/pieces/dune-eclipse) and place <DuneEclipse />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "dune-eclipse",
+        "job": "Hero backgrounds",
+        "use": "A dark planet rising over glowing violet dunes",
+        "tags": [
+          "eclipse",
+          "planet",
+          "space",
+          "dunes",
+          "desert",
+          "night",
+          "purple",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "DuneEclipse",
+        "page": "https://asciiui.site/animations/dune-eclipse/",
+        "poster": "https://asciiui.site/posters/dune-eclipse.webp"
+      }
+    },
+    {
+      "name": "orbit-earth",
+      "type": "registry:component",
+      "title": "Orbit Earth",
+      "description": "The Earth turns at night under a red sky, painted in coloured characters: city lights glitter on real coastlines, a thin rim of light burns at its edge, and eight app tiles ride two orbits behind and in front of it. The black above stays clear for a bold headline.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/orbit-earth.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/orbit-earth.tsx"
+        }
+      ],
+      "docs": "Import OrbitEarth from your components folder (ascii/pieces/orbit-earth) and place <OrbitEarth />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "orbit-earth",
+        "job": "Hero backgrounds",
+        "use": "The Earth at night with apps in orbit around it",
+        "tags": [
+          "earth",
+          "globe",
+          "space",
+          "orbit",
+          "apps",
+          "integrations",
+          "night",
+          "red",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "OrbitEarth",
+        "page": "https://asciiui.site/animations/orbit-earth/",
+        "poster": "https://asciiui.site/posters/orbit-earth.webp"
+      }
+    },
+    {
+      "name": "pendant-lamp",
+      "type": "registry:component",
+      "title": "Pendant lamp",
+      "description": "A sage green room painted in coloured characters: an alabaster lamp swings gently over a glass panel with four small lamps, leaves throw moving shadows in the window light, and a bouclé chair catches the glow. Turn the sun down and the lamps take over.",
+      "categories": [
+        "animation",
+        "hero-backgrounds"
+      ],
+      "registryDependencies": [
+        "https://asciiui.site/r/ascii-core.json",
+        "https://asciiui.site/r/ascii-stage.json",
+        "https://asciiui.site/r/ascii-paint.json"
+      ],
+      "files": [
+        {
+          "path": "src/animations/pieces/pendant-lamp.tsx",
+          "type": "registry:component",
+          "target": "@components/ascii/pieces/pendant-lamp.tsx"
+        }
+      ],
+      "docs": "Import PendantLamp from your components folder (ascii/pieces/pendant-lamp) and place <PendantLamp />.\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "meta": {
+        "kind": "animation",
+        "slug": "pendant-lamp",
+        "job": "Hero backgrounds",
+        "use": "A sunlit room with a glowing alabaster lamp",
+        "tags": [
+          "lamp",
+          "light",
+          "room",
+          "interior",
+          "furniture",
+          "shop",
+          "plants",
+          "green",
+          "hero"
+        ],
+        "aspect": "16 / 9",
+        "component": "PendantLamp",
+        "page": "https://asciiui.site/animations/pendant-lamp/",
+        "poster": "https://asciiui.site/posters/pendant-lamp.webp"
       }
     }
   ]

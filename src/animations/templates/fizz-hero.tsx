@@ -31,9 +31,10 @@ export type FizzHeroProps = {
 const CSS = `
 .fz-hero{--fz-backdrop:#0A2490;--fz-ink:#FFFFFF;--fz-ink-2:rgba(255,255,255,.78);--fz-accent:#FFD23A;--fz-display:ui-rounded,"SF Pro Rounded","Arial Rounded MT Bold","Nunito",system-ui,sans-serif;--fz-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--fz-backdrop);color:var(--fz-ink);font-family:var(--fz-sans)}
-.fz-bg{position:absolute;inset:0;z-index:-2}.fz-scene{height:100%}
-.fz-bg button[aria-label$=" animation"]{background:rgba(10,36,144,.7)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:999px!important;padding:5px 12px!important}
-.fz-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 44% 20% at 50% 16%,rgba(10,36,144,.75),rgba(10,36,144,0) 92%),linear-gradient(0deg,rgba(10,36,144,.7),rgba(10,36,144,0) 22%)}
+.fz-hero>*{position:relative;z-index:1}
+.fz-bg{position:absolute;inset:0;z-index:auto}.fz-scene{height:100%}
+.fz-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(10,36,144,.7)!important;color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:999px!important;padding:5px 12px!important}
+.fz-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 44% 20% at 50% 16%,rgba(10,36,144,.75),rgba(10,36,144,0) 92%),linear-gradient(0deg,rgba(10,36,144,.7),rgba(10,36,144,0) 22%)}
 .fz-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:22px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .fz-brand{color:inherit;font-family:var(--fz-display);font-size:30px;font-weight:900;letter-spacing:.02em;text-transform:uppercase;text-decoration:none}
 .fz-nav>nav{flex:1;display:flex;justify-content:center}
@@ -43,6 +44,7 @@ const CSS = `
 .fz-links a[aria-current=page]{color:var(--fz-backdrop);background:#fff}
 .fz-cart{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#fff;color:var(--fz-backdrop);transition:transform .15s}
 .fz-cart:hover{transform:scale(1.05)}
+.fz-main{pointer-events:none}.fz-main>*{pointer-events:auto}
 .fz-main{flex:1;display:flex;flex-direction:column;align-items:center;width:100%;max-width:1440px;margin:0 auto;padding:clamp(12px,3vh,36px) clamp(20px,4vw,64px) 36px;box-sizing:border-box;text-align:center}
 .fz-title{margin:0;font-family:var(--fz-display);font-weight:900;font-size:clamp(44px,6.6vw,108px);line-height:.95;letter-spacing:-.01em;text-transform:uppercase;text-shadow:0 4px 0 rgba(0,0,0,.18)}
 .fz-title span{color:var(--fz-accent)}

@@ -31,9 +31,10 @@ export type SeriesHeroProps = {
 const CSS = `
 .sr-hero{--sr-paper:#F1E8D8;--sr-ink:#1E3452;--sr-ink-2:#4E5E72;--sr-accent:#E0561A;--sr-display:"Arial Black","Helvetica Neue",Impact,ui-sans-serif,system-ui,sans-serif;--sr-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--sr-paper);color:var(--sr-ink);font-family:var(--sr-sans)}
-.sr-bg{position:absolute;inset:0;z-index:-2}.sr-scene{height:100%}
-.sr-bg button[aria-label$=" animation"]{background:rgba(241,232,216,.85)!important;color:var(--sr-ink)!important;border:1px solid rgba(30,52,82,.2)!important;border-radius:999px!important;padding:5px 12px!important}
-.sr-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 46% 64% at 18% 56%,rgba(241,232,216,.86),rgba(241,232,216,0) 92%)}
+.sr-hero>*{position:relative;z-index:1}
+.sr-bg{position:absolute;inset:0;z-index:auto}.sr-scene{height:100%}
+.sr-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(241,232,216,.85)!important;color:var(--sr-ink)!important;border:1px solid rgba(30,52,82,.2)!important;border-radius:999px!important;padding:5px 12px!important}
+.sr-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 46% 64% at 18% 56%,rgba(241,232,216,.86),rgba(241,232,216,0) 92%)}
 .sr-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:22px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .sr-brand{display:inline-flex;align-items:center;gap:10px;color:inherit;font-family:var(--sr-display);font-size:22px;letter-spacing:.02em;text-transform:uppercase;text-decoration:none}
 .sr-brand i{width:22px;height:22px;border-radius:50%;background:var(--sr-accent)}
@@ -48,6 +49,7 @@ const CSS = `
 .sr-btn svg{transition:transform .15s}.sr-btn:hover svg{transform:translateX(3px)}
 .sr-ghost{display:inline-flex;align-items:center;height:48px;padding:0 22px;border:2px solid var(--sr-ink);color:inherit;font-size:15px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:background-color .15s}
 .sr-ghost:hover{background:rgba(30,52,82,.08)}
+.sr-main{pointer-events:none}.sr-main>*{pointer-events:auto}
 .sr-main{flex:1;display:flex;align-items:center;width:100%;max-width:1440px;margin:0 auto;padding:32px clamp(20px,4vw,64px) 48px;box-sizing:border-box}
 .sr-copy{max-width:640px}
 .sr-eyebrow{margin:0 0 18px;font-size:14px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--sr-accent)}

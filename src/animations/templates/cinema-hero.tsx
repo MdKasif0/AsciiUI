@@ -33,9 +33,11 @@ export type CinemaHeroProps = {
 const CSS = `
 .ch-hero{--ch-night:#1C2238;--ch-ink:#FBF3EA;--ch-ink-2:rgba(251,243,234,.78);--ch-accent:#F6E7C8;--ch-line:rgba(251,243,234,.3);--ch-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;--ch-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--ch-night);color:var(--ch-ink);font-family:var(--ch-sans)}
-.ch-bg{position:absolute;inset:0;z-index:-2}.ch-scene{height:100%}
-.ch-bg button[aria-label$=" animation"]{background:rgba(20,24,42,.7)!important;color:#fff!important;border:1px solid var(--ch-line)!important;border-radius:999px!important;padding:5px 12px!important;bottom:96px!important}
-.ch-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 46% 56% at 22% 56%,rgba(16,18,34,.78),rgba(16,18,34,0) 92%),linear-gradient(180deg,rgba(16,18,34,.6),rgba(16,18,34,0) 16%,rgba(16,18,34,0) 78%,rgba(16,18,34,.7))}
+.ch-hero>*{position:relative;z-index:1}
+.ch-bg{position:absolute;inset:0;z-index:auto}.ch-scene{height:100%}
+.ch-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(20,24,42,.7)!important;color:#fff!important;border:1px solid var(--ch-line)!important;border-radius:999px!important;padding:5px 12px!important;bottom:96px!important}
+@media (max-width:1100px){.ch-bg button[aria-label$=" animation"]{bottom:auto!important;top:84px!important}}
+.ch-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 46% 56% at 22% 56%,rgba(16,18,34,.78),rgba(16,18,34,0) 92%),linear-gradient(180deg,rgba(16,18,34,.6),rgba(16,18,34,0) 16%,rgba(16,18,34,0) 78%,rgba(16,18,34,.7))}
 .ch-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:24px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .ch-brand{display:inline-flex;align-items:center;gap:10px;color:inherit;font-family:var(--ch-serif);font-size:24px;font-style:italic;text-decoration:none}
 .ch-nav>nav{flex:1;display:flex;justify-content:center}
@@ -45,6 +47,7 @@ const CSS = `
 .ch-links a[aria-current=page]{color:var(--ch-ink);border:1px solid var(--ch-line)}
 .ch-icon{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:999px;border:1px solid var(--ch-line);color:inherit;transition:background-color .15s}
 .ch-icon:hover{background:rgba(251,243,234,.1)}
+.ch-main{pointer-events:none}.ch-main>*{pointer-events:auto}
 .ch-main{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,320px);align-items:end;gap:40px;width:100%;max-width:1440px;margin:0 auto;padding:32px clamp(20px,4vw,64px) 32px;box-sizing:border-box}
 .ch-year{display:flex;align-items:center;gap:14px;margin:0 0 14px;font-size:15px;letter-spacing:.1em;color:var(--ch-ink-2)}
 .ch-year::after{content:"";width:48px;height:1px;background:currentColor}

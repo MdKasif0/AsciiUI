@@ -121,8 +121,13 @@ copied into the visitor's project with every piece, so it stays readable.
   the engine flips each glyph's colour to the one with the same contrast on white,
   keeping its hue, and leaves out glow, scanlines and grain. A piece that draws the
   picture's own colours (true colour) keeps them.
-- Each runtime file's second line is its version (`// asciiui-core v1.2.3`,
-  `// asciiui-stage v1.1.2`, `// asciiui-media v1.2.1`): the copy prompt tells the AI to
+- A painted scene (`painted-field.ts`) starts as canvas 2D drawing on a 1600 × 900 artboard, with one pixel per
+  character cell. What stays still is painted once per size and kept; what moves is painted every frame. The field then
+  gives each cell the character and the ink that add up to the painted colour. With `wash` on the stage, that colour also
+  lies under the characters, smoothed, so the scene reads as a picture from a step back and as text up close. A washed
+  stage keeps its characters on a layer of their own and redraws only the cells that changed.
+- Each runtime file's second line is its version (`// asciiui-core v1.3.0`,
+  `// asciiui-stage v1.1.2`, `// asciiui-media v1.2.1`, `// asciiui-paint v1.0.0`): the copy prompt tells the AI to
   keep an existing copy with the same line. Bump it whenever the file changes.
 - Where a browser lacks a feature it degrades quietly: no `ctx.filter`
   (older Safari) means a softer glow from two smoothed scalings; no WebM
@@ -134,7 +139,8 @@ A template is one file in `src/animations/templates/<slug>.tsx` that imports a p
 a section over it, with its own CSS in a `<style>` tag (classes prefixed per template) and every
 word as a prop. Its entry in `src/lib/templates.ts` names the piece; the page, the Copy prompt
 (`src/lib/template-prompt.ts`) and the zip (`pnpm templates`, run by predev and prebuild into
-`public/templates/`, not committed) all read the same files. `pnpm check:prompts` checks the
+`public/templates/`, not committed) all read the same files. `src/animations/templates/index.ts` loads each one with an
+import of its own, so a preview page carries only its own template. `pnpm check:prompts` checks the
 prompt carries every file byte for byte, with its licence header.
 
 ## Install channels

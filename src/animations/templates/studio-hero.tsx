@@ -33,9 +33,11 @@ export type StudioHeroProps = {
 const CSS = `
 .sh-hero{--sh-paper:#F6ECE6;--sh-ink:#2A1A14;--sh-ink-2:#6A5248;--sh-accent:#E0621E;--sh-card:rgba(255,250,246,.62);--sh-sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   position:relative;isolation:isolate;overflow:hidden;min-height:clamp(640px,100svh,980px);display:flex;flex-direction:column;background:var(--sh-paper);color:var(--sh-ink);font-family:var(--sh-sans)}
-.sh-bg{position:absolute;inset:0;z-index:-2}.sh-scene{height:100%}
-.sh-bg button[aria-label$=" animation"]{background:rgba(255,255,255,.75)!important;color:var(--sh-ink)!important;border:1px solid rgba(42,26,20,.16)!important;border-radius:999px!important;padding:5px 12px!important}
-.sh-veil{position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 42% 56% at 16% 52%,rgba(246,236,230,.85),rgba(246,236,230,0) 90%)}
+.sh-hero>*{position:relative;z-index:1}
+.sh-bg{position:absolute;inset:0;z-index:auto}.sh-scene{height:100%}
+.sh-bg button[aria-label$=" animation"]{z-index:2!important;background:rgba(255,255,255,.75)!important;color:var(--sh-ink)!important;border:1px solid rgba(42,26,20,.16)!important;border-radius:999px!important;padding:5px 12px!important}
+.sh-veil{position:absolute;inset:0;z-index:auto;pointer-events:none;background:radial-gradient(ellipse 42% 56% at 16% 52%,rgba(246,236,230,.85),rgba(246,236,230,0) 90%)}
+.sh-main{pointer-events:none}.sh-main>*{pointer-events:auto}
 .sh-nav{display:flex;align-items:center;gap:24px;width:100%;max-width:1440px;margin:0 auto;padding:22px clamp(20px,4vw,64px) 0;box-sizing:border-box}
 .sh-brand{display:inline-flex;align-items:center;gap:10px;color:inherit;font-size:22px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
 .sh-logo{width:26px;height:26px;border-radius:50%;border:6px solid var(--sh-accent);box-sizing:border-box}
