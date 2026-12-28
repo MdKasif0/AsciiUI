@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { CATEGORIES, META, type AsciiCategory } from "@/ascii/meta";
 import { buildPrompt } from "@/lib/build-prompt";
 import { pieceFiles } from "@/lib/animation-files";
@@ -6,11 +5,11 @@ import { pieceSlugs, readPieceDefaults, readPieceMeta } from "@/lib/animation-me
 import { buildAnimationPrompt } from "@/lib/animation-prompt";
 import { pageMeta } from "@/lib/site";
 import { cn } from "@/lib/cn";
-import { HeroSpecimen, type SpecimenItem } from "@/components/home/HeroSpecimen";
+import { HeroWorlds, type World } from "@/components/home/HeroWorlds";
 import { TEMPLATES, templateBySlug } from "@/lib/templates";
 import { TOOLS } from "@/lib/tools";
 import { TemplateShowcase } from "@/components/home/TemplateShowcase";
-import { LiveAnimation } from "@/components/home/LiveAnimation";
+import { AnimationsSection } from "@/components/home/AnimationsSection";
 import { HowItWorks, type HowPiece } from "@/components/home/HowItWorks";
 import { IndexSection } from "@/components/home/IndexSection";
 import { PromptProof } from "@/components/home/PromptProof";
@@ -25,26 +24,30 @@ export const metadata = pageMeta({
 });
 
 /** The templates under the before and after, picked by hand. */
-const SHOWN_TEMPLATES = ["standout-hero", "ride-hero"];
+const SHOWN_TEMPLATES = ["glow-hero", "alpine-hero"];
 
-/** "Pick one. Copy. Paste.": nine scenes that fill a portrait frame and appear nowhere else on the page. */
-const HOW = ["koi-pond", "balloon-canopy", "campfire", "ringed-planet", "pagoda-dusk", "lantern-bridge", "desert-highway", "solar-eclipse", "rocket-launch"];
-const howPiece = (slug: string): HowPiece => {
+/** "Pick one. Copy. Paste.": eight painted scenes that appear nowhere else on the page, where the subject of each is, in % across, and which are pale. */
+const HOW: [slug: string, at: number, pale?: boolean][] = [
+  ["quiet-coast", 62], ["grumpy-pup", 50], ["dune-eclipse", 50], ["ramen-bowl", 52, true], ["glass-mind", 52, true], ["glass-tiles", 45, true], ["track-bike", 50, true], ["marble-arch", 100, true],
+];
+const howPiece = ([slug, at, pale]: (typeof HOW)[number]): HowPiece => {
   const { name, use } = readPieceMeta(slug), source = pieceFiles(slug).files.at(-1)!.source;
-  const flat = source.replace(/\s+/g, " "), code = flat.slice(0, 5600).padEnd(5600, flat); // a short file starts over, so the picture is whole
-  return { slug, name, use, lines: source.trimEnd().split("\n").length, code };
+  const flat = source.replace(/\s+/g, " "), code = flat.slice(0, 5700).padEnd(5700, flat); // a short file starts over, so the picture is whole
+  return { slug, name, use, at, pale, lines: source.trimEnd().split("\n").length, code };
 };
 
 /** The prompt section: this animation, with these settings, inside the prompt that carries both. */
-const SHOWCASE = "globe";
-const SHOWCASE_SETTINGS = { lines: "#A8A399", arcColor: "#F6C21C", focus: 0.5, labels: false, spin: 12 };
-/** "Selected components": six of the strongest, picked by hand. The first is shown large. */
-const PICKS = ["orbiting-box", "candles", "ticket-stub", "stat-strip", "terminal-window", "block-banner"];
+const SHOWCASE = "record-player";
+const SHOWCASE_SETTINGS = { colour: "#F6C21C" };
+/** "Selected components": seven of the finest, picked by hand, in the order of the wall's cells. */
+const PICKS = ["seat-map", "weather-card", "password-field", "payment-card", "audio-player", "sankey-chart", "color-picker"];
+/** Shown but not usable here: nobody should type a password or a card number into a home page. */
+const SHOW_ONLY = ["password-field", "payment-card"];
 
-/** The component each category shows in the index. */
-const INDEX_SHOW: Record<AsciiCategory, string> = {
-  loaders: "line-spinner", text: "scramble-reveal", buttons: "bracket-button", cards: "terminal-demo", dividers: "wave-divider", empty: "not-found",
-  data: "bar-chart", live: "bubble-plot", explain: "flow-map", lettering: "countdown", interface: "keycaps", forms: "date-picker",
+/** The component each category shows in the index, none of them seen elsewhere on this page. Some take a colour, and a larger size. */
+const INDEX_SHOW: Record<AsciiCategory, [slug: string, color?: string, maxFont?: number]> = {
+  loaders: ["bouncing-ball", "#F6C21C"], text: ["glitch-text", "#F6C21C", 96], buttons: ["slide-button"], cards: ["pricing-card"], dividers: ["scissors-cut-line", "#F6C21C"], empty: ["empty-inbox"],
+  data: ["donut-chart"], live: ["process-monitor"], explain: ["org-chart"], lettering: ["display-title"], interface: ["avatar-group"], forms: ["star-rating"],
 };
 
 /** The hero's facts row. Icons are drawn here on a 24-unit grid: brackets, a spark, a stack, a bolt. */
@@ -57,67 +60,31 @@ const FACTS = (components: number, animations: number) => [
 
 const meta = (slug: string) => META.find((m) => m.slug === slug)!;
 
-/** The hero's live preview, in order: three templates, an animation and a component. Each line is its own. */
-const ON_STAGE: [SpecimenItem["kind"], string][] = [
-  ["template", "meadow-hero"],
-  ["animation", "firefly-swarm"],
-  ["template", "galleon-hero"],
-  ["template", "ink-hero"],
-  ["component", "job-queue"],
-];
-const specimen = (): SpecimenItem[] =>
-  ON_STAGE.map(([kind, slug]) => {
-    if (kind === "template") {
-      const t = TEMPLATES.find((x) => x.slug === slug)!;
-      return { kind, slug, name: t.name, note: t.use, href: `/templates/${slug}/` };
-    }
-    if (kind === "animation") {
-      const m = readPieceMeta(slug);
-      return { kind, slug, name: m.name, note: m.use, href: `/animations/${slug}/` };
-    }
-    // A component's description can run long: keep its first clauses, up to 70 characters, so the stage keeps its room.
-    const m = meta(slug), d = m.description, cut = d.length > 70 ? d.lastIndexOf(", ", 70) : -1;
-    return { kind, slug, name: m.name, note: cut > 0 ? `${d.slice(0, cut)}.` : d, href: `/components/${slug}/` };
-  });
-
+/** The worlds behind the hero's headline, in the owner's order: each a template's own scene. */
+const WORLDS: Record<string, Pick<World, "veil" | "light" | "deep">> = {
+  "pond-hero": { veil: "#02140E" },
+  "valley-hero": { veil: "#EAF1FA", light: true },
+  "shield-hero": { veil: "#050A18" },
+  "river-hero": { veil: "#FBF0DC", light: true },
+  "park-hero": { veil: "#04264C", deep: true },
+};
+const worlds = (): World[] => Object.entries(WORLDS).map(([slug, look]) => {
+  const t = templateBySlug(slug)!;
+  return { slug, name: t.name, piece: t.piece, ...look };
+});
 
 export default function Home() {
-  const medusa = readPieceMeta("medusa");
+  const earth = readPieceMeta("orbit-earth");
   const showcase = readPieceMeta(SHOWCASE);
-  const cabin = readPieceMeta("cabin-sunset");
-  const pieces = pieceSlugs().map(readPieceMeta);
+  const finale = readPieceMeta("tokyo-fireworks");
   return (
     <>
-      {/* ── Hero: a terminal on an editorial grid. Prompt headline, live preview, facts. ── */}
-      <section className="hero-dots relative overflow-hidden border-b border-line">
-        <div className="relative mx-auto max-w-content bg-stage px-2 font-mono sm:px-3">
-          <div className="grid gap-6 pt-5 pb-6 sm:pt-8 lg:grid-cols-12 lg:gap-4 lg:pb-8">
-            <div className="flex flex-col justify-center lg:col-span-6">
-              <div className="grid grid-cols-[auto_minmax(0,1fr)] gap-x-[12px] sm:gap-x-2">
-                <span aria-hidden="true" className="heading pt-[0.15em] text-[clamp(28px,3.4vw,48px)] leading-[1.15] text-accent">&gt;</span>
-                <h1 className="heading text-[clamp(36px,4.6vw,66px)] leading-[1.08] text-balance">
-                  <span className="text-accent">ASCII</span> art components and animations for your website.<span aria-hidden="true" className="cursor-blink ml-[0.1em]" />
-                </h1>
-                <p className="col-start-2 mt-3 max-w-[52ch] text-[15px] leading-[1.75] text-ink-2 sm:text-[16px]">
-                  A library of original, ready-to-use ASCII UI components and animations. Copy a prompt, paste it into your AI tool, and ship it in minutes.
-                </p>
-                <div className="col-start-2 mt-4 flex flex-wrap gap-2">
-                  <Link href="/components/" className="hero-btn bg-accent text-stage hover:bg-accent/85">
-                    <span aria-hidden="true">[</span> Browse Components <span aria-hidden="true">→ ]</span>
-                  </Link>
-                  <Link href="/animations/" className="hero-btn border border-ink text-ink hover:bg-panel">
-                    <span aria-hidden="true">[</span> Explore Animations <span aria-hidden="true">]</span>
-                  </Link>
-                </div>
-              </div>
-            </div>
-            <HeroSpecimen items={specimen()} className="lg:col-span-6 lg:self-stretch" />
-          </div>
-
+      {/* ── Hero: one headline, and behind it one template's world after another. Then the facts. ── */}
+      <HeroWorlds worlds={worlds()} />
+      <div className="hero-dots border-b border-line">
+        <div className="mx-auto max-w-content bg-stage px-2 font-mono sm:px-3">
           {/* Four facts, each true by construction: counts come from the sources. */}
-          <div className="relative border-t border-line">
-            <span aria-hidden="true" className="absolute -top-[9px] -left-[5px] text-[14px] leading-none text-ink-2">+</span>
-            <span aria-hidden="true" className="absolute -top-[9px] -right-[5px] text-[14px] leading-none text-ink-2">+</span>
+          <div className="relative">
             <ul className="grid sm:grid-cols-2 lg:grid-cols-4">
               {FACTS(META.length, pieceSlugs().length).map((f, n) => (
                 <li key={f.title} className={cn(
@@ -139,7 +106,7 @@ export default function Home() {
             </ul>
           </div>
         </div>
-      </section>
+      </div>
 
       <TemplateShowcase
         total={TEMPLATES.length}
@@ -153,32 +120,8 @@ export default function Home() {
         })}
       />
 
-      {/* ── Animations: one line, one button and one piece on the bare black, then the tools in a single row. ── */}
-      <section aria-labelledby="animations-title" className="hero-dots mt-10 border-y border-line lg:mt-[128px]">
-        <div className="mx-auto max-w-content bg-stage px-2 font-mono sm:px-3">
-          <div className="relative lg:flex lg:min-h-[640px] lg:items-center">
-            <div className="relative z-10 max-w-[440px] pt-8 lg:py-10">
-              <h2 id="animations-title" className="heading text-[clamp(40px,4.6vw,66px)] leading-[1.05]">
-                ASCII that <span className="text-accent">moves</span>.
-              </h2>
-              <p className="mt-3 text-[15px] leading-[1.75] text-ink-2 sm:text-[16px]">
-                {pieces.length} animated pieces for real pages: hero backgrounds, logos, loaders and 404s.
-              </p>
-              <Link href="/animations/" className="hero-btn mt-5 bg-accent text-stage hover:bg-accent/85">
-                <span aria-hidden="true">[</span> Browse Animations <span aria-hidden="true">→ ]</span>
-              </Link>
-            </div>
-            <LiveAnimation slug="medusa" name={medusa.name} use={medusa.use} focus={0.56} className="relative h-[452px] pb-5 lg:absolute lg:inset-y-0 lg:right-0 lg:left-[40%] lg:h-auto lg:pb-0" />
-          </div>
-
-          <div className="flex flex-col gap-1 border-t border-line py-4 text-[14px] sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-[15px]">
-            <p className="leading-[1.75] text-ink-2">Make your own: {TOOLS.length} free tools turn your words, pictures and clips into ASCII art.</p>
-            <Link href="/tools/" className="inline-flex h-4 shrink-0 items-center gap-[0.6ch] self-start text-ink underline-offset-4 hover:underline sm:self-auto">
-              <span aria-hidden="true">[</span> Open the Tools <span aria-hidden="true">→ ]</span>
-            </Link>
-          </div>
-        </div>
-      </section>
+      {/* ── Animations: a second hero. The Earth turns over the whole screen, under the headline. ── */}
+      <AnimationsSection slug="orbit-earth" name={earth.name} use={earth.use} animations={pieceSlugs().length} tools={TOOLS.length} />
 
       <HowItWorks pieces={HOW.map(howPiece)} components={META.length} animations={pieceSlugs().length} />
 
@@ -190,18 +133,18 @@ export default function Home() {
         })}
       />
 
-      <SelectedComponents cards={PICKS.map((slug) => ({ slug, name: meta(slug).name, prompt: buildPrompt(meta(slug)) }))} />
+      <SelectedComponents cards={PICKS.map((slug) => ({ slug, name: meta(slug).name, prompt: buildPrompt(meta(slug)), show: SHOW_ONLY.includes(slug) }))} />
 
       <IndexSection
         entries={[
           ...(Object.keys(CATEGORIES) as AsciiCategory[]).map((id) => ({
-            href: `/components/?c=${id}`, name: CATEGORIES[id], count: META.filter((m) => m.category === id).length, show: INDEX_SHOW[id], showName: meta(INDEX_SHOW[id]).name,
+            href: `/components/?c=${id}`, name: CATEGORIES[id], count: META.filter((m) => m.category === id).length, show: INDEX_SHOW[id][0], color: INDEX_SHOW[id][1], maxFont: INDEX_SHOW[id][2], showName: meta(INDEX_SHOW[id][0]).name,
           })),
-          { href: "/components/", name: "Everything", count: META.length, show: "wave-bars", showName: meta("wave-bars").name },
+          { href: "/components/", name: "Everything", count: META.length, show: "treemap", showName: meta("treemap").name },
         ]}
       />
 
-      <StartHere slug="cabin-sunset" name={cabin.name} use={cabin.use} />
+      <StartHere slug="tokyo-fireworks" name={finale.name} use={finale.use} />
     </>
   );
 }

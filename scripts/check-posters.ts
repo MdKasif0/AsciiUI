@@ -1,7 +1,8 @@
 // pnpm check:posters — runs before every build. Fails when a piece has no poster or its source changed since its
-// posters were made. Posters are never rendered in the hosted build: run `pnpm posters` on your machine and commit them.
+// posters were made, and the same for the pictures of the templates (pnpm stills). Posters are never rendered in the hosted build: run `pnpm posters` on your machine and commit them.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { stillProblems } from "./still-files.ts";
 import { pieceSlugs, postersDir, posterFiles, readManifest, sourceHash, versionsPath, versionsText } from "./poster-files.ts";
 
 const { pieces } = readManifest();
@@ -17,8 +18,9 @@ if (!problems.length) {
   if (process.argv.includes("--write-versions")) writeFileSync(versionsPath, versionsText());
   else if (!existsSync(versionsPath) || readFileSync(versionsPath, "utf8") !== versionsText()) problems.push("src/animations/poster-versions.json is out of date. Run pnpm posters:versions and commit it.");
 }
+problems.push(...stillProblems());
 if (problems.length) {
   console.error(problems.join("\n"));
   process.exit(1);
 }
-console.log(`Posters are up to date for all ${pieceSlugs().length} pieces.`);
+console.log(`Posters are up to date for all ${pieceSlugs().length} pieces, and the pictures of the templates.`);

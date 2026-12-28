@@ -19,8 +19,8 @@ export function TextShow() {
   const { art } = renderText(word, font, { gap: 1, leading: 1, align: "center", max: 0, frame: "none", fill: "", ink: { mode: "auto", from: "", to: "", dir: "across" }, type: { rows: 8, style: "sharp", family: "monospace" } });
   return (
     <>
-      <div className="overflow-hidden rounded-xl border border-line bg-stage">
-        <div className="grid h-[240px] items-center px-3 sm:h-[420px] sm:px-6">{art.ch.some((c) => c.trim() && c !== "\u2800") ? <ArtCanvas art={art} paper={PAPER} min={2} max={22} label={`${word} in the ${font.name} font`} /> : <p role="status" className="mx-auto max-w-[36ch] text-center text-[15px] leading-[1.6] text-ink-2">These fonts have the letters on an English keyboard. Open the tool to set this in a real typeface.</p>}</div>
+      <div className="flex flex-col overflow-hidden rounded-xl border border-line bg-stage lg:aspect-[1280/1175]">
+        <div className="grid h-[240px] items-center px-3 sm:h-[420px] sm:px-5 lg:h-auto lg:min-h-0 lg:flex-1">{art.ch.some((c) => c.trim() && c !== "\u2800") ? <ArtCanvas art={art} paper={PAPER} min={2} max={22} label={`${word} in the ${font.name} font`} /> : <p role="status" className="mx-auto max-w-[36ch] text-center text-[15px] leading-[1.6] text-ink-2">These fonts have the letters on an English keyboard. Open the tool to set this in a real typeface.</p>}</div>
         <div className="flex items-center gap-2 border-t border-line p-1 pl-2">
           <label htmlFor="show-text" className="font-mono text-[18px] text-accent"><span aria-hidden="true">&gt;</span><span className="sr-only">Your text</span></label>
           <input id="show-text" value={text} maxLength={14} autoComplete="off" spellCheck={false} placeholder="Type a word" onChange={(e) => setText(e.target.value)} className="h-[48px] min-w-0 flex-1 bg-transparent font-mono text-[18px] text-ink outline-none placeholder:text-ink-2" />

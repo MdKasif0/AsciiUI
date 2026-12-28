@@ -1,12 +1,14 @@
 // What the channels hand out: the Copy prompt text, the registry JSON, the script tag, and the reduced-motion poster.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { gzipSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
 import { registryItemSchema } from "shadcn/schema";
 import { META } from "../src/ascii/meta.ts";
 import { buildPrompt } from "../src/lib/build-prompt.ts";
 import { pieceFiles } from "../src/lib/animation-files.ts";
 import { installCommand, registryName } from "../src/lib/install.ts";
+import { latest } from "../src/lib/new.ts";
 import { TEMPLATES } from "../src/lib/templates.ts";
 import { headerFiles } from "../scripts/license-headers.ts";
 import { settle } from "./settle.ts";
@@ -212,4 +214,141 @@ test.describe("template Pause button", () => {
       }
     });
   }
+});
+
+// The New section shows the latest release while it counts as new, and gives way to a search or a filter.
+test.describe("New section", () => {
+  const shown = (page: Page) => page.locator("section[aria-labelledby=new] h3");
+
+  test("Templates: the latest ones, and nothing twice", async ({ page }) => {
+    const news = latest("template", TEMPLATES.map((t) => t.slug));
+    await page.goto("/templates/");
+    await expect(shown(page)).toHaveText(TEMPLATES.filter((t) => news.has(t.slug)).map((t) => t.name));
+    await expect(page.locator("#all h3")).toHaveCount(TEMPLATES.length);
+  });
+
+  test("Templates: a theme filters, and the pictures switch the live window", async ({ page }) => {
+    await page.goto("/templates/");
+    const dark = TEMPLATES.filter((t) => t.tags.includes("dark")).map((t) => t.name).sort();
+    await page.getByRole("group", { name: "Theme" }).getByRole("button", { name: /^Dark/ }).click();
+    await expect(page.locator("#all h3")).toHaveCount(dark.length);
+    expect((await page.locator("#all h3").allInnerTexts()).sort()).toEqual(dark);
+    await expect(page).toHaveURL(/\?t=dark$/);
+    await page.reload();
+    await expect(page.locator("#all h3")).toHaveCount(dark.length);
+    const shield = page.getByRole("list", { name: "Template on show" }).getByRole("button", { name: "Shield hero" });
+    await shield.click();
+    await expect(shield).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator("iframe[title='Shield hero, live preview']")).toHaveCSS("opacity", "1");
+  });
+
+  test("Templates: one card runs while pointed at, and none under reduced motion", async ({ page }) => {
+    const frames = page.locator("#all iframe"), card = page.locator("#all article");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/templates/");
+    await card.nth(1).hover();
+    await expect(frames).toHaveCount(1);
+    await expect(frames).toHaveCSS("opacity", "1");
+    await page.locator("#page-title").hover();
+    await expect(frames).toHaveCount(0);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await card.nth(1).hover();
+    await page.waitForTimeout(600);
+    await expect(frames).toHaveCount(0);
+  });
+
+  for (const [path, label, name] of [["animations", "Animation on show", "Ringed planet"], ["components", "Component on show", "Signature pad"]]) {
+    test(`${label}: the pictures switch the window`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.goto(`/${path}/`);
+      const pick = page.getByRole("list", { name: label }).getByRole("button", { name, exact: true }), top = page.locator("section[aria-labelledby=page-title]");
+      await pick.click();
+      await expect(pick).toHaveAttribute("aria-pressed", "true");
+      await expect(top.getByRole("link", { name, exact: true })).toBeVisible();
+      if (path === "animations") await expect(top.locator("canvas")).toBeVisible();
+      expect(errors).toEqual([]);
+    });
+  }
+
+  test("Components: hidden by a search and a category", async ({ page }) => {
+    const news = latest("component", META.map((m) => m.slug));
+    test.skip(!news.size, "nothing is new today");
+    await page.goto("/components/");
+    expect((await shown(page).allInnerTexts()).sort()).toEqual(META.filter((m) => news.has(m.slug)).map((m) => m.name).sort()); // one of them leads, large
+    // Typing before the page is ready is lost, so type again until it takes.
+    await expect(async () => {
+      await page.getByLabel("Search components").fill("");
+      await page.getByLabel("Search components").fill("chart");
+      await expect(shown(page)).toHaveCount(0, { timeout: 1000 });
+    }).toPass({ timeout: 15_000 });
+    await page.getByLabel("Search components").fill("");
+    await expect(shown(page)).toHaveCount(news.size);
+    await page.getByRole("group", { name: "Category" }).getByRole("button").nth(1).click();
+    await expect(shown(page)).toHaveCount(0);
+  });
+
+  test("Animations: the rest on request, and a piece's two cards never play together", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await page.goto("/animations/");
+    const more = page.getByRole("button", { name: /^Show all \d+ new pieces$/ });
+    test.skip(!(await shown(page).count()), "nothing is new today");
+    if (await more.count()) {
+      const all = Number(/\d+/.exec(await more.innerText())![0]);
+      expect(await shown(page).count()).toBeLessThan(all);
+      await more.click();
+      await expect(shown(page)).toHaveCount(all);
+      await page.getByRole("button", { name: "Show fewer" }).click();
+      await expect(more).toBeVisible();
+    }
+    await shown(page).first().hover();
+    await expect(page.locator("article").getByText("Live", { exact: true })).toHaveCount(1);
+  });
+});
+
+// What a visitor waits for: cards are pictures, not a live page each, and no page carries the whole library's code.
+test.describe("page weight", () => {
+  test("template cards are pictures that exist", async ({ page, request }) => {
+    await page.goto("/templates/");
+    await expect(page.locator("#all img")).toHaveCount(TEMPLATES.length);
+    await expect(page.locator("#all iframe")).toHaveCount(0);
+    const files = await page.locator("#all img").evaluateAll((all) => (all as HTMLImageElement[]).flatMap((i) => i.srcset.split(", ").map((s) => s.split(" ")[0])));
+    expect(files).toHaveLength(TEMPLATES.length * 2);
+    for (const status of await Promise.all(files.map(async (f) => (await request.get(f)).status()))) expect(status).toBe(200);
+  });
+
+  test("a live preview takes over from its picture", async ({ page }) => {
+    await page.goto("/templates/valley-hero/");
+    await expect(page.locator("main iframe")).toHaveCSS("opacity", "1");
+  });
+
+  test("a plain page loads under 300 KB of scripts", async ({ request }) => {
+    const html = await (await request.get("/about/")).text();
+    const scripts = [...new Set(html.match(/\/_next\/static\/[^"\\]+\.js/g))];
+    expect(scripts.length).toBeGreaterThan(0);
+    const sizes = await Promise.all(scripts.map(async (s) => gzipSync(await (await request.get(s)).body()).length));
+    expect(sizes.reduce((a, b) => a + b, 0) / 1024).toBeLessThan(300);
+  });
+});
+
+test("search shows the highlighted result, filters by kind and opens it", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/license/");
+  await page.getByRole("button", { name: /Search/ }).click();
+  const panel = page.getByRole("dialog", { name: "Search AsciiUI" }), input = panel.getByRole("combobox"), options = panel.getByRole("option");
+  await expect(options).toHaveCount(12);
+  await input.fill("moon tonight");
+  await expect(options.first()).toContainText("Moon tonight");
+  await expect(panel.locator('img[src*="/posters/moon-tonight.webp"]')).toBeVisible();
+  await input.fill("treemap");
+  await panel.getByRole("button", { name: /^Components/ }).click();
+  await expect(options.first()).toContainText("Treemap");
+  await expect(panel.locator("[inert] pre").first()).toBeVisible();
+  await input.fill("zzzz");
+  await expect(panel.getByText("Nothing for “zzzz”")).toBeVisible();
+  await input.fill("treemap");
+  await input.press("Enter");
+  await expect(page).toHaveURL(/\/components\/treemap\/$/);
+  expect(errors).toEqual([]);
 });

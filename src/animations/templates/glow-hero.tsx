@@ -177,14 +177,14 @@ const watch = (run: () => void) => {
 };
 
 export default function GlowHero({
-  brand = "Acme",
+  brand = "Glimmora",
   links = [{ label: "Lights", href: "#lights" }, { label: "Collections", href: "#collections" }, { label: "Spaces", href: "#spaces" }, { label: "About", href: "#about" }],
   current = "Lights",
   kicker = "Modern lighting",
   word = "glow",
   title = "Thoughtful lighting for warmer, brighter spaces.",
   cta = { label: "Explore collection", href: "#collection" },
-  store = { label: "Acme store", href: "#store" },
+  store = { label: "Glimmora store", href: "#store" },
   moods = MOODS,
   mood = 1,
   lamps = [

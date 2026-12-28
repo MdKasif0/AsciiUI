@@ -18,6 +18,7 @@ const eslintConfig = defineConfig([
     // Generated: the registry, the script-tag build and the MCP package's output.
     "public/r/**",
     "public/v1/**",
+    "public/python/runtime-*/**",
     "packages/*/dist/**",
   ]),
 ]);

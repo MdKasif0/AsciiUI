@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { SectionRail } from "@/components/editorial/Editorial";
-import { Breadcrumb } from "@/components/page/Page";
+import { PageBody, PageHead, wall } from "@/components/page/Page";
+import { Scene } from "@/components/page/Scene";
+import { readPieceMeta } from "@/lib/animation-meta";
 import { AnalyticsChoice } from "@/components/GoogleAnalytics";
 import { EVENTS, UMAMI_WEBSITE_ID, type EventName } from "@/lib/analytics";
 import { buttonClasses } from "@/components/ui/Button";
@@ -30,7 +31,7 @@ const WHEN = {
   export_webm: "You record an animation as a video.",
   convert_used: "You try your own image or video in a piece or a tool. Only the fact that you did: your file never leaves your browser.",
   download_template: "You download a template as a zip.",
-  tool_export: "You copy or save what a tool made. Only the tool and the kind of file, such as text-to-ascii-png: never your words or your picture.",
+  tool_export: "You copy or save what a tool made. Only the tool and the kind of file, such as text-to-ascii-png: never your words, your picture or your video.",
 } satisfies Record<EventName, string>;
 
 const SENT: [string, string][] = [
@@ -71,48 +72,40 @@ const SECTIONS = [
 function Section({ n, children }: { n: number; children: ReactNode }) {
   const [id, title] = SECTIONS[n];
   return (
-    <section aria-labelledby={id} className="scroll-mt-12">
-      <SectionRail index={String(n + 1).padStart(2, "0")} title={title} id={id} />
+    <section aria-labelledby={id}>
+      <h2 id={id} className="heading scroll-mt-12 text-[clamp(38px,3.8vw,54px)] leading-[0.95] text-balance">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>
   );
 }
 
 export default function PrivacyPage() {
+  const owl = readPieceMeta("night-owl");
   return (
-    <div className="mx-auto max-w-content px-2 pt-4 pb-10 sm:px-3 sm:pt-6 sm:pb-14">
-      <Breadcrumb page="Privacy" />
+    <PageBody>
+      <PageHead
+        title={<>Counts, never <span className="text-accent">names</span>.</>}
+        lede="AsciiUI uses Google Analytics to see which pages people read and which pieces they copy. It sets two cookies, and you can turn it off below."
+      />
+      <p className="mx-auto mt-3 max-w-[60ch] text-center text-[15px] leading-[1.7] text-balance text-ink-2">
+        The site works the same with it off. Visits only count on asciiui.site, never on test copies of the site. Last updated{" "}
+        <time dateTime={UPDATED.iso} className="text-ink">{UPDATED.label}</time>.
+      </p>
 
-      <header className="mt-4 grid gap-4 lg:grid-cols-12 lg:gap-6">
-        <div className="lg:col-span-8">
-          <h1 className="heading text-[clamp(40px,4.4vw,64px)] leading-[1.02] text-balance">
-            We count visits and copies, never <span className="text-accent">names</span>.
-          </h1>
-          <p className="mt-3 max-w-[58ch] text-[16px] leading-[1.7] text-ink-2 sm:text-[18px]">
-            AsciiUI uses Google Analytics to see which pages people read and which pieces they copy. It sets two cookies, and you can turn it off below.
-          </p>
-        </div>
-        <div className="flex flex-col justify-end gap-2 lg:col-span-4">
-          <p className="text-[14px] leading-[1.7] text-ink-2 sm:text-[15px]">
-            The site works the same with it off. Visits only count on asciiui.site, never on test copies of the site.
-          </p>
-          <p className="font-mono text-[13px] text-ink-2">
-            Last updated <time dateTime={UPDATED.iso} className="text-ink">{UPDATED.label}</time>
-          </p>
-        </div>
-      </header>
+      {/* The owl plays a visitor filling in a form: it watches, and covers its eyes at the password. */}
+      <Scene slug="night-owl" name={owl.name} use={owl.use} className="mt-6 aspect-[4/3] sm:aspect-[21/9] lg:mt-7" />
 
       {/* At a glance */}
-      <dl className="mt-6 grid grid-cols-2 gap-1 sm:mt-8 lg:grid-cols-4 lg:gap-2">
+      <dl className={`${wall} mt-2 grid-cols-2 lg:grid-cols-4`}>
         {FACTS.map(([value, label]) => (
-          <div key={label} className="flex flex-col-reverse justify-end gap-1 rounded-lg border border-line bg-panel p-2 sm:p-3">
-            <dt className="text-[14px] leading-[1.5] text-ink-2 sm:text-[15px]">{label}</dt>
-            <dd className="heading nums text-[clamp(36px,3.6vw,52px)] leading-none text-ink">{value}</dd>
+          <div key={label} className="flex flex-col-reverse justify-between gap-3 p-2 sm:p-3 lg:min-h-[240px] lg:p-4">
+            <dt className="text-[14px] leading-[1.55] text-ink-2 sm:text-[16px]">{label}</dt>
+            <dd className="heading nums text-[clamp(56px,7vw,104px)] leading-[0.8] text-ink">{value}</dd>
           </div>
         ))}
       </dl>
 
-      <div className="mt-8 grid gap-6 sm:mt-10 lg:grid-cols-12 lg:gap-6">
+      <div className="mt-10 grid gap-6 lg:mt-[144px] lg:grid-cols-12 lg:gap-6">
         {/* On this page */}
         <nav aria-label="On this page" className="hidden lg:col-span-3 lg:block">
           <div className="sticky top-12">
@@ -130,7 +123,7 @@ export default function PrivacyPage() {
           </div>
         </nav>
 
-        <div className="flex min-w-0 flex-col gap-8 lg:col-span-9 lg:gap-10">
+        <div className="flex min-w-0 flex-col gap-8 lg:col-span-9 lg:gap-[112px]">
           <Section n={0}>
             <AnalyticsChoice />
             <p className="mt-2 max-w-[68ch] text-[14px] leading-[1.7] text-ink-2 sm:text-[15px]">
@@ -140,9 +133,9 @@ export default function PrivacyPage() {
 
           <Section n={1}>
             <p className="mb-3 max-w-[68ch] text-[15px] leading-[1.7] text-ink sm:text-[16px]">With Google Analytics on, this goes to Google:</p>
-            <dl className="grid gap-1 sm:grid-cols-2 sm:gap-2">
+            <dl className={`${wall} sm:grid-cols-2`}>
               {SENT.map(([k, v]) => (
-                <div key={k} className="rounded-lg border border-line p-2 sm:p-3">
+                <div key={k} className="p-2 sm:p-3">
                   <dt className="text-[16px] font-medium text-ink">{k}</dt>
                   <dd className="mt-1 text-[14px] leading-[1.65] text-ink-2 sm:text-[15px]">{v}</dd>
                 </div>
@@ -154,7 +147,7 @@ export default function PrivacyPage() {
             <p className="max-w-[68ch] text-[15px] leading-[1.7] text-ink sm:text-[16px]">
               With Google Analytics on, each of these sends its name and the slug of the piece (its name in the address, like box-card), with the same page details as a page view. Nothing else.
             </p>
-            <div className="mt-3 overflow-hidden rounded-lg border border-line">
+            <div className="mt-3 overflow-hidden rounded-xl border border-line">
               <table className="w-full border-collapse text-left">
                 <caption className="sr-only">Click events and when they are sent</caption>
                 <thead className="bg-panel">
@@ -178,9 +171,9 @@ export default function PrivacyPage() {
           </Section>
 
           <Section n={3}>
-            <ul className="grid gap-1 sm:grid-cols-2 sm:gap-2">
+            <ul className={`${wall} sm:grid-cols-2`}>
               {NEVER.map((n) => (
-                <li key={n} className="flex items-start gap-2 rounded-lg border border-line p-2 sm:p-3">
+                <li key={n} className="flex items-start gap-2 p-2 sm:p-3">
                   <span aria-hidden="true" className="grid size-3 shrink-0 place-items-center rounded-full border border-line text-[13px] leading-none text-ink-2">×</span>
                   <span className="text-[15px] leading-[1.6] text-ink">{n}</span>
                 </li>
@@ -189,7 +182,7 @@ export default function PrivacyPage() {
           </Section>
 
           <Section n={4}>
-            <div className="grid gap-2 rounded-lg border border-line bg-panel p-2 sm:p-4 lg:grid-cols-12 lg:gap-4">
+            <div className="grid gap-2 rounded-xl border border-line bg-panel p-2 sm:p-4 lg:grid-cols-12 lg:gap-4">
               <p className="text-[15px] leading-[1.75] text-ink sm:text-[16px] lg:col-span-7">
                 The counts are stored by Google, on its own servers, under{" "}
                 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:no-underline">Google&apos;s privacy terms <span aria-hidden="true">↗</span></a>. Records of single visits are deleted after about 14 months at most; only totals stay. We use them to decide what to make next.
@@ -201,7 +194,7 @@ export default function PrivacyPage() {
           </Section>
 
           <Section n={5}>
-            <div className="flex flex-col gap-2 rounded-lg border border-line p-2 sm:flex-row sm:items-center sm:justify-between sm:p-4">
+            <div className="flex flex-col gap-2 rounded-xl border border-line p-2 sm:flex-row sm:items-center sm:justify-between sm:p-4">
               <p className="max-w-[56ch] text-[15px] leading-[1.7] text-ink sm:text-[16px]">
                 Something unclear, or something you think should not be counted? Ask in the open, where the answer helps the next person too.
               </p>
@@ -212,6 +205,6 @@ export default function PrivacyPage() {
           </Section>
         </div>
       </div>
-    </div>
+    </PageBody>
   );
 }

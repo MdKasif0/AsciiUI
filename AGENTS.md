@@ -22,7 +22,7 @@ their AI coding tool, and gets that exact component in their own website.
   Machine copies of a page (`.md`, `/r/*`, `llms*.txt`, the feed) get `X-Robots-Tag: noindex` in `public/_headers`. Detail
   pages carry their props (`Reference`, from `src/lib/docs.ts`) and schema.org data (`DetailJsonLd`). Never print the same
   long text on many pages: a template's prompt shows 80 lines until asked (`long` on a `CodeTabs` tab).
-- Fonts: JetBrains Mono variable (ASCII art and code), VT323 (headings) and
+- Fonts: JetBrains Mono variable (ASCII art and code), Geist Pixel Square (headings; the owner's choice, 2026-12-29) and
   Instrument Sans variable (everything else), all self-hosted via `next/font/local`
   from `src/fonts/`, each with its `OFL.txt`. Never switch JetBrains Mono to the
   Google Fonts version: its subsets can drop box-drawing characters and break
@@ -61,7 +61,9 @@ their AI coding tool, and gets that exact component in their own website.
    and the "update baselines" label on the pull request (linux), then re-run Visual tests.
 8. Growth, all static: `/changelog` and `/changelog.xml` come from CHANGELOG.md (`src/lib/changelog.ts`,
    `scripts/feeds.ts`), so every release needs a "## YYYY-MM-DD — Title" entry. "New" marks items added after
-   `LAUNCH` (`src/lib/new.ts`) within 14 days, from `src/data/added.json`. `/showcase` reads
+   `LAUNCH` (`src/lib/new.ts`) within 14 days, from `src/data/added.json`
+   (components, pieces and templates). Each library page opens with a New section, only the latest release (`latest()`): on
+   Templates its items leave the main list, on the other two they stay in their categories as well. `/showcase` reads
    `src/data/showcase.json`: only sites whose owner asked through the issue form, never invented ones.
    "Made by" comes from `src/data/credits.json` (default: the owner). `/pro` is a plan, with no form and no
    prices; `/custom` takes requests through `.github/ISSUE_TEMPLATE/custom.yml`. Both are linked only from the
@@ -71,7 +73,7 @@ their AI coding tool, and gets that exact component in their own website.
 
 One design system for the whole site: home, Components, Animations, the 404.
 There is no older system left; don't bring one back (no mono interface text
-other than VT323 headings, no uppercase labels).
+other than Geist Pixel headings, no uppercase labels).
 
 - Mood: calm and editorial. The pieces are the show; the page around them is
   quiet. Not a neon hacker theme.
@@ -84,7 +86,7 @@ other than VT323 headings, no uppercase labels).
   site's main colour, used sparingly: primary buttons, the current page in the header,
   anything on, selected or active (chips, filters, tabs, menu rows: `--stage` text on
   `--accent`), the block cursors, and one highlighted word or number in a heading.
-  On the home page also: the hero's fact icons, its `>` and the first of its window's three dots. Body text stays ink.
+  On the home page also: the facts' icons under the hero, and its `>`. Body text stays ink.
   Every other page: one yellow word in its title, yellow section numbers where it has them (`SectionRail`), and
   Copy prompt as the yellow button on detail pages (`quiet-primary` in the Studio's compact size).
   Components and pieces keep their own palettes (`currentColor`, presets).
@@ -97,8 +99,8 @@ other than VT323 headings, no uppercase labels).
   curves stay concentric; a box that clips its content (a card's poster, a table's rows) adds `overflow-hidden`.
   Buttons joined into one switch use `segment` from `Button.tsx`, so only the outer ends are rounded.
 - Type: JetBrains Mono only inside ASCII art and code blocks. Page titles and
-  section headings are VT323, through the `heading` utility (one weight, no
-  tracking, drawn at 125% so it matches the sizes around it); small headings that
+  section headings are Geist Pixel, through the `heading` utility (one weight, no
+  tracking; VT323 stays only as a typeface in Text to ASCII); small headings that
   act as labels or card names (15px and under) stay Instrument Sans. All other
   interface text (navigation, labels, body, buttons) is Instrument Sans.
   Sentence case everywhere. No all-caps labels, no wide tracking on labels, no
@@ -108,45 +110,61 @@ other than VT323 headings, no uppercase labels).
   Instrument Sans with a small count beside each, then the search box and GitHub as an icon on the right. The current page
   is in ink with a 2px yellow line on the bar's lower edge. About is not in it: it is in the footer, under More. On phones
   search, GitHub and the menu are three icon buttons.
-- The terminal frame (owner's mockup, 2026-12-18): the home hero speaks in JetBrains Mono, as a terminal, and its buttons
-  sit in square brackets (the brackets `aria-hidden`). It opens straight on the headline: no strip of facts above it (the
-  owner's choice, 2026-12-27). The logo is `Logo` in `src/components/Logo.tsx` (the owner's design, 2026-12-19: a pixel A in yellow brackets, inside a
-  dashed box with crosses at its corners; `compact`, without the box, under about 80px tall, so in the header and the
-  favicon). In the header the name stands beside it in VT323. `Wordmark`, in the same file, is the name in heavy letters,
-  as on the social image; the footer prints it in dots. And the hero uses the mockup's Title Case labels and
-  "→" on its main button. Its corners follow the scale above. The home page's animations section, after the templates,
-  is deliberately bare (the owner's choice, 2026-12-19: clean, minimal): a short VT323 line, one sentence, one
-  button, Medusa swimming on the black with no window around it, and the tools as a single row. Don't add
-  tiles, frames or a second button back.
+- The terminal frame (owner's mockup, 2026-12-18): the home hero speaks in JetBrains Mono, as a terminal. Its
+  buttons do not (the owner's choice, 2026-12-28: professional, no square brackets): `ActionLink` (`src/components/ui/`) is the one large button of
+  the site, in Instrument Sans, yellow or frosted, with an arrow drawn as an icon when it leads on. It opens straight on the headline: no strip of facts above it (the
+  owner's choice, 2026-12-27). The logo is `Logo` in `src/components/Logo.tsx` (the owner's design, 2026-12-29: a
+  terminal prompt in pixels, ">" and "_", all yellow: `--accent` on the site, the artwork's own `#FEE005` on black in the favicon,
+  the phone icon and the README). In the header the name stands beside it in Geist Pixel. `Wordmark`, in the same file, is the name in heavy letters,
+  as on the social image; the footer prints it in dots. And the hero uses the mockup's Title Case labels. Its corners follow the scale above. The home page's animations section, after the templates
+  (`AnimationsSection`; the owner's choice, 2026-12-28: like the hero), is a second hero: Orbit Earth over the whole screen,
+  a very large Geist Pixel line centred in its open sky, one sentence, one button, and a bar along its foot with the tools, the
+  piece's name and Pause. The button stays clear of the planet. Don't add tiles, frames or a second button back.
+- The home page's hero (the owner's choice, 2026-12-28: "changing worlds"): `HeroWorlds`, one headline, centred (the owner's choice, 2026-12-29), over the full-width scene of
+  one new template after another (`WORLDS` in page.tsx: the owner's five, in the owner's order).
+  Every 8 s the old scene breaks into characters outwards from the headline's cursor (`shatter.ts`) and the next is underneath,
+  already drawn; only then does the old one stop. A bright world sets `light`: black words, "ASCII" marked in yellow. `veil` is
+  the scene's own shade under the header, the words and the menu (the owner tried the hero without it and kept it, 2026-12-29). It fills the whole screen (the owner's choice): it runs up behind the header, which is
+  see-through and takes the scene's colours only at the top of the home page (`data-header`, in globals.css), and becomes the usual
+  bar on scrolling. The menu at its foot names the worlds, links to the template on screen and has Pause. The tour
+  stops when a visitor picks one, points at the menu, pauses, scrolls away or asks for reduced motion (which swaps at once).
 - The home page below the hero (the owner's choice, 2026-12-19: clean, minimal, less dense): one idea per screen,
-  big VT323 type and real art on bare black, held by 1px `--line` hairlines. No drawings of windows, no facts strips,
+  big Geist Pixel type and real art on bare black, held by 1px `--line` hairlines. No drawings of windows, no facts strips,
   no numbered rails, no icons, one button at most per section, and nothing said twice on the page. In order:
   `TemplateShowcase`: `HeroCompare`, Dusk hero as a before and after (the owner's picture, then the
   same picture drawn live by the engine in any of its ten styles, `HeroAscii`, under one set of words; drag, tap or
   arrow keys), then two whole heroes (`SHOWN_TEMPLATES` in page.tsx), each its preview page in a frame with
-  `?still=1&embed=1`, run by the message in `src/lib/preview-message.ts` while pointed at or focused; the
-  animations section; `HowItWorks` ("Pick one. Copy. Paste.", done instead of described: nine real
-  animations to press (`HOW` in page.tsx), the chosen one drawn in its own source code, then running; on phones the last
-  two sit side by side under the tiles, so a press shows its result); `PromptProof`
-  (Network globe turning inside its own prompt: the prompt the button copies, `SHOWCASE_SETTINGS` included, set in two
-  columns that wrap around the globe with `shape-outside`; three phrases stay lit, and no line is cut); `SelectedComponents` (six live tiles, `PICKS` in page.tsx, the first large; five on tablets, four on
-  phones); `IndexSection` (a hairline list of every category with its real count; on wide screens the hovered or
-  focused one shows a live component, `INDEX_SHOW`); `StartHere` (one line, one button, Cabin sunset edge to edge).
-- The supporting pages (About, Install, Changelog, Showcase, Custom work, Pro, Licence; the owner's request, 2026-12-19:
-  professional, premium) share one frame, `src/components/page/Page.tsx`: a breadcrumb, one very large VT323 line, a
-  sentence and one button, then sections under a hairline (`PageSection`, `Rows`, `Columns`). Each makes its point with
-  one real piece, never a drawing: Install shows Ringed planet beside the three ways to get it (`InstallWays`, the real
-  prompt, command and tag); Changelog groups releases by day, folds long ones and gives each the posters of the
-  animations it names in bold (`src/lib/release-art.ts`: a bold name in CHANGELOG.md also links to its page); Showcase
-  is one open place until `showcase.json` has a site; Custom draws the name a visitor types (`BrandStage`, never sent);
-  Pro sits in the dark disc of Solar eclipse; Licence has MIT turning in 3D. Canvas text can't read a CSS variable:
-  give a piece's `font` a real family, not `var(--…)`.
+  `?still=1&embed=1`, loaded when first pointed at or focused (a picture until then) and run by the message in `src/lib/preview-message.ts`; the
+  animations section; `HowItWorks` ("Pick one. Copy. Paste.", done instead of described: eight
+  painted scenes to press (`HOW` in page.tsx: where the subject is, and `pale` for a bright one) and one large picture, drawn in its own
+  source code under "Copy." and running under "Paste."; the code draws back to the middle in view and on each press
+  (`.how-code`), at once under reduced motion; the picture is 16:9, or a square cut from it on phones, so both halves line up); `PromptProof`
+  (Record player, edge to edge, its deck fading to black behind the words, and under them the prompt the button copies,
+  `SHOWCASE_SETTINGS` included, in small type that fades out, since it goes on; the piece here is never one a template uses: the
+  owner's choice, 2026-12-29); `SelectedComponents` (seven colourful components on one wall of joined cells, `PICKS` in
+  page.tsx; they work in place, except the ones that ask for a password or a card, `SHOW_ONLY`; six on tablets, five on phones);
+  `IndexSection` (one frame: a menu of every category with its real count, the chosen row yellow, beside a large live component of it,
+  `INDEX_SHOW`; on narrow screens the stage sticks at the top and the row passing by chooses). No component shows twice on the page; `StartHere` (the finale: Tokyo fireworks over the whole
+  screen, one line, one button, and a press on the sky sends up a shell).
+- The supporting pages (About, Install, Changelog, Showcase, Custom work, Pro, Licence, Privacy; the owner's requests, 2026-12-19 and
+  2026-12-29: professional, premium) share one frame, `src/components/page/Page.tsx`, and open like the library pages: one very large
+  centred Geist Pixel line, a sentence and one button (`PageHead`), then sections with large headings and no hairline between them
+  (`PageSection`; beside its content, the heading stays in view). Content sits in one rounded frame of joined cells (`wall`, `Rows`,
+  `Columns`) or is pictures that lead somewhere (`PictureCards`). No breadcrumb (tools' own pages keep theirs). Each makes its point with
+  one real piece, never a drawing (`Scene`: a piece edge to edge in a frame): Install shows Ringed planet beside the three ways to get it
+  (`InstallWays`, the real prompt, command and tag); Changelog groups releases by day, folds long ones and gives each the posters of the
+  animations it names in bold, the latest one large (`src/lib/release-art.ts`: a bold name in CHANGELOG.md also links to its page);
+  Showcase is a theatre curtain that opens on the first free place until `showcase.json` has a site; Custom draws the name a visitor types
+  (`BrandStage`, never sent) and ends under Aurora range; Pro sits in the dark disc of Solar eclipse; Licence has MIT turning in 3D;
+  Privacy has Night owl, which covers its eyes at a password. Server pages take a poster's address from `poster` in `src/lib/poster.ts`.
+  Canvas text can't read a CSS variable: give a piece's `font` a real family, not `var(--…)`.
   About opens on one screen: the title on the left, the two people on the right at equal size (the owner's choice,
   2026-12-19), and never says how many pieces anyone made. Names, roles and accounts are in `src/lib/people.ts`. Their pictures (`public/people/`) dissolve into characters and are drawn whole in them
   when pointed at or pressed (`Portrait`, on `PictureAscii`, which the Tools page also uses). Add a person only when
   the owner asks, with accounts that person lists publicly.
-- The site footer (`SiteFooter`, a halftone wordmark footer, 2026-12-19): the brand line and three plain mono link
-  columns (Library, Project, More) with real counts, a row with the copyright and Back to top, then
+- The site footer (`SiteFooter`; the owner's request, 2026-12-29: premium, and the dots stay): a band of the four libraries in the
+  header's order, each a cell with its real count in very large Geist Pixel that fills yellow when pointed at; the brand line in Geist Pixel beside
+  two mono link columns (Project, More); a row with the copyright and Back to top; then
   the name (`Wordmark`) printed in dots across the full width and cropped by the bottom edge (`HalftoneLogo`: dots sampled from
   `Wordmark`, ink and yellow; the pointer parts them on springs and they warm to yellow, a click sends a ring; it draws
   only while something moves, and is a still print under reduced motion). About, Custom work and Pro stay in it.
@@ -167,6 +185,10 @@ other than VT323 headings, no uppercase labels).
   stopped stage too (`ctx.still`: paused, or reduced motion): no time passes there, so an eased value goes to its goal.
 - Decorative low-contrast text goes in an `inert`, `aria-hidden` container, or
   axe flags its contrast.
+- Search (`src/components/CommandMenu.tsx`; the owner's request, 2026-12-29: premium) is one wide panel: a large Geist Pixel line to type in,
+  yellow filters by kind with counts, the results, and beside them the highlighted one as a picture, or live if it is a component (from
+  768px up). It opens on a short hand-picked list, `OPENING`. The items come from `searchItems` in `SiteHeader`; the components' code
+  loads only when the panel opens. Custom work and Pro stay out of it.
 - Search opens as a blueprint (`src/components/SearchBlueprint.tsx`, `.bp-*` in
   `globals.css`): a dotted construction frame, corner handles, guides, a dot grid and
   the measured size of the panel's parts, then the panel wipes in and the drawing
@@ -184,15 +206,11 @@ other than VT323 headings, no uppercase labels).
 
 ## Layout of the code
 
-- `src/app/layout.tsx` — root layout: header (`SiteHeader`: the logo, Components, Animations, Templates, Tools, Search and the GitHub icon; below 768px the links are in `HeaderMenu`) and footer
+- `src/app/layout.tsx` — root layout: header (`SiteHeader`: the logo, Templates, Animations, Components, Tools (the owner's order), Search and the GitHub icon; below 768px the links are in `HeaderMenu`) and footer
 - `src/components/ui/` — reusable `Button`, `Chip`, `Panel`
-- `src/app/page.tsx` — home page. The hero: a large `>` prompt
-  headline in VT323 with a cursor (no logo: the header has it, the owner's choice, 2026-12-19), two
-  bracketed buttons, and a facts row whose counts come from the sources (a dot field sits
-  only in the margins, `.hero-dots`). `src/components/home/` holds its sections, with
-  `HeroSpecimen` (the "Live Preview" window: real templates, an animation and a component from `ON_STAGE` in
-  page.tsx, each with its own line and page, a menu of their names; pauses on hover, focus, button and reduced motion),
-  `LiveAnimation` (an unframed piece, Medusa and Cabin sunset, with its name and a quiet
+- `src/app/page.tsx` — home page. The hero is `HeroWorlds`, then a facts row whose
+  counts come from the sources (a dot field sits only in the margins, `.hero-dots`). `src/components/home/` holds its sections, with
+  `LiveAnimation` (an unframed piece, Orbit Earth and Tokyo fireworks, with its name and a quiet
   Pause button; `.own-controls` hides the stage's own, and it starts paused under reduced
   motion). Any button that replaces the stage's own needs `useStagePlay` (`src/lib/use-stage-play.ts`), or Play does
   nothing under reduced motion
@@ -263,10 +281,18 @@ other than VT323 headings, no uppercase labels).
   (`/lab/pieces/?p=<slug>`) shows each piece with every prop as a control, a frame
   width switch (full, 768, 375) and the fps readout. `src/app/lab/poster/` is the
   full-bleed frame the poster script captures.
-- `src/components/library/Shell.tsx` — `LibraryHero` (both library pages: VT323 title with an accent word,
-  `HeroActions`, facts in a box or an open row, GitHub, Docs and the install command) and `FeatureFrame`
-  (the featured window). `FeaturedPieces` gives each animation its own play bar (clock, a 30 s scrubber like
-  the Studio's, Pause); `SunArt` is the text sun beside the titles.
+- The three library pages (the owner's request, 2026-12-29: better, premium, and all three alike) open the same way (`LibraryTop` in
+  `src/components/library/Shell.tsx`): one very large centred Geist Pixel line, a sentence and one yellow button, then eight small pictures
+  (`PickStrip`) that switch what one large window shows, under a row with its name and "Get this one" (`OnShowBar`, both in `OnShow.tsx`).
+  Each page's list is its `SHOW`. Templates: `TemplateFrame` with `picks`. Animations: `PiecesOnShow`, with Pause (none that a template uses).
+  Components: `ComponentsOnShow`, working in place, its pictures the components themselves, paused (they hold buttons, so the strip's
+  button lies over them, never around them). Then one slim sticky filter row (`Filters.tsx`: plain words, the chosen one a
+  yellow block with its count, no brackets), and sections with `SectionHead` (a large Geist Pixel name, its count small and
+  yellow beside it). Animations has `LookStrip`, the ten looks as joined cells. Card sizes are the owner's choice (2026-12-29): on
+  Animations and Components three across with a section's first card large (`LEAD`, chosen in `LEADS`); on Templates every card is small,
+  four across, and runs its real page while pointed at (`LiveStill`, shared with the home page: one at a time, after 250 ms, gone when the
+  pointer leaves). Its themes (`?t=`) come from the templates' tags. No facts boxes, install chips or drawn windows on these pages.
+  `useAtTop` and `useWholeCells` (`src/lib/`) serve every full-screen scene.
 - `src/app/animations/` — the grid (job filters with counts, a style row that shows
   every card in one style, search on "/", all in `?j=&s=` and `#q=`) and the static
   `[slug]` pages (`Studio.tsx`: stage with a play bar, fullscreen and Compare, the
@@ -289,15 +315,19 @@ other than VT323 headings, no uppercase labels).
 - Templates (`/templates/`): whole sections of a page (a hero, for now) over a piece. One file each in
   `src/animations/templates/<slug>.tsx`, importing its piece from `../pieces/` (so users get `ascii/templates`,
   `ascii/pieces`, `ascii/runtime`), React only, its CSS in a `<style>` tag with prefixed classes, every word a prop,
-  colours as CSS variables. A placeholder brand ("Acme"), never a real company's name or logo. Listed in
+  colours as CSS variables. A placeholder brand, never a real company's name or logo:
+  each template has its own invented one (the owner's request, 2026-12-29; search the web for a new name first), and so do the customers in its
+  logo row; the first twenty-two still say "Acme". A longer name must leave the menu button on a 360px screen. Listed in
   `src/lib/templates.ts` (pure data) and `src/animations/templates/index.ts` (components for the preview page).
   `/templates/<slug>/preview/` is the template alone (noindex; the site's header and footer hide there), shown in
   an iframe at desktop and phone widths (`TemplateFrame`). The prompt is `src/lib/template-prompt.ts` with the files
   from `src/lib/template-files.ts`; `scripts/templates.ts` (`pnpm templates`, predev and prebuild) writes the zip to
   `public/templates/` (not committed). check:prompts and the licence-header check cover templates. Each entry
   in `templates.ts` gives its class prefix, usage example, props, CSS variables and scene props for the prompt and
-  README. Every template takes `scene` (the piece's props); cards load the preview with `?still=1` (`PreviewHost`),
-  which pauses it. `index.ts` loads each template with its own `next/dynamic` import, written out one by one, so a
+  README. Every template takes `scene` (the piece's props); cards show a picture (`TemplateStill`), never a preview
+  page: one page per card took 9 s to show. `pnpm stills [slug…]` makes the pictures (`public/posters/templates/`, hashes in
+  `src/data/template-stills.json`) on your machine after a template or its piece changes; check:posters fails until you do. A live
+  preview shows the same picture until its scene has drawn (`DRAWN_MESSAGE`). `?still=1` pauses a preview (`PreviewHost`). `index.ts` loads each template with its own `next/dynamic` import, written out one by one, so a
   preview page carries only its own code. A template that covers its scene with words must let the pointer through to
   it: the scene's layer takes no `z-index`, its Pause button gets one above the words, and the words' own box has
   `pointer-events: none` with `auto` on what is inside. Sample figures and customers' names in a template are placeholders:
@@ -307,14 +337,20 @@ other than VT323 headings, no uppercase labels).
   list: the hub, header count, footer, search, sitemap and llms.txt read it. A new tool is an entry there, a page in
   `src/app/tools/<slug>/` inside `ToolPage` (`src/components/tools/`), and its entry in the
   hub's `SHOW`.
-  - The hub (the owner's request, 2026-12-19: professional, premium) shows each tool working, not described: the name,
-    one line and one button on one side, the live stage with ten chips under it on the other, sides swapping. Image to
-    ASCII is the owner's picture before and after (`ImageShow`: the converter's own piece, with settings its panel
-    offers); Text to ASCII draws what is typed (`TextShow`). `src/components/Compare.tsx` is the one before and after
+  - The hub (the owner's request, 2026-12-29: premium) shows each tool working, not described: a very large centred title,
+    then Video to ASCII over the full width (`VideoShow`: a clip before and after, the right half converted ahead of time by
+    the tool's own Python, so the hub never loads Python), then Image to ASCII (`ImageShow`: the owner's picture before and
+    after) beside Text to ASCII (`TextShow`), chips under each, then a table of what each tool gives (`TAKE`). `src/components/Compare.tsx` is the one before and after
     slider, shared with the home page's hero; `src/lib/whole-cells.ts` sizes a stage so no seams show.
-  - Image to ASCII is the one converter, for images and short videos: the animation Studio in convert mode on the ASCII
-    video piece, with `DropZone` (drop, paste, samples, the 60 s / 1080p limits). Don't build a second one (the owner's
-    choice, 2026-12-19). Samples in `public/convert/` are drawn by `scripts/convert-samples.ts`; `/convert/` only redirects.
+  - Video to ASCII (the owner's request, 2026-12-29: with a Python library) is Python in the visitor's browser: Pyodide and
+    NumPy in a worker run `public/python/ascii_video.py`, which visitors can also download (a terminal player and a
+    web-page export). Never a server, never an upload. Python only picks characters and colours; `painter.ts` draws. The
+    runtime (16 MB, only that page loads it) is built by `scripts/python.ts` and not committed; NumPy's wheel is in `vendor/`.
+    `PAGE` in the Python file repeats `painter.ts` in plain JavaScript: change both together. The sample clips
+    (`public/video/`, `scripts/video-samples.ts`) are scenes painted for the site's own animations. See `docs/INTERNALS.md`.
+  - Image to ASCII is the converter for images, and still takes short videos: the animation Studio in convert mode on the ASCII
+    video piece, with `DropZone` (drop, paste, samples, the 60 s / 1080p limits). Don't build a second one for
+    images (the owner's choice, 2026-12-19). Samples in `public/convert/` are drawn by `scripts/convert-samples.ts`; `/convert/` only redirects.
   - Text to ASCII is `TextTool`. Its engine is in `src/tools/`, with no React, and all but `typeface.ts` runs in plain
     Node (so it imports with `.ts`): `art.ts` (the `Art` grid: characters, colours, line height; frames and gradients),
     `letters.ts` (the hand-drawn alphabets; original, never a FIGlet font), `fonts.ts` (`FONTS`, most of them one
@@ -338,7 +374,8 @@ other than VT323 headings, no uppercase labels).
   `src/lib/animation-files.ts` reads the files a piece needs. `pnpm check:prompts`
   also checks every animation prompt carries its files byte for byte and that its
   usage reads back to the settings.
-- `src/components/CommandMenu.tsx` — Cmd+K / Ctrl+K search across components
+- `src/components/CommandMenu.tsx` — Cmd+K / Ctrl+K search across the library. It is on every page: the header hands it names from the
+  server, and nothing in it (or in the layout) may import `src/animations/registry.ts`, which carries every piece's code
 - `src/ascii/<slug>.tsx` — one self-contained component per file (React only).
   `src/ascii/meta.ts` holds the library metadata with no React imports;
   `src/ascii/registry.ts` joins it with the components.

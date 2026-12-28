@@ -1,30 +1,40 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 import { Columns, PageBody, PageHead } from "@/components/page/Page";
 import { ImageShow } from "@/components/tools/ImageShow";
 import { TextShow } from "@/components/tools/TextShow";
+import { VideoShow } from "@/components/tools/VideoShow";
+import { ActionLink } from "@/components/ui/ActionLink";
 import { cn } from "@/lib/cn";
 import { pageMeta, site } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
 
 export const metadata = pageMeta({
   title: "Free ASCII art tools",
-  description: "Turn your own words, pictures and videos into ASCII art, free and in your browser. Copy the result as text or code, or save it as PNG, SVG, HTML or a terminal file.",
+  description: "Turn your own videos, pictures and words into ASCII art, free and in your browser. Save the result as a video, a web page, PNG or SVG, or copy it as text or code.",
   path: "/tools/",
 });
 
-/** Each tool working on this page, and what goes in and comes out. A tool without an entry still gets its words and button. */
-const SHOW: Record<string, { stage: ReactNode; takes: string; gives: string }> = {
+/** Each tool working on this page, and what you can take from it (the rows of `TAKE`). A tool without an entry still gets its words and button. */
+const SHOW: Record<string, { stage: ReactNode; wide?: boolean; gives: readonly string[] }> = {
+  "video-to-ascii": {
+    wide: true,
+    stage: <VideoShow name="koi" alt="Koi swimming between lily pads and lotus flowers in dark green water" />,
+    gives: ["Video", "PNG", "Plain text", "Web page", "Python"],
+  },
   "image-to-ascii": {
     stage: <ImageShow src="/media/kind-creatures.webp" width={1280} height={1175} alt="A website's opening screen: the words Smarter minds, a kinder tomorrow over four furry creatures peeking out from a sunlit stone wall" />,
-    takes: "JPG, PNG, WebP, MP4 and MOV",
-    gives: "PNG, WebM, text and code for your site",
+    gives: ["Video", "PNG", "Plain text", "React"],
   },
-  "text-to-ascii": { stage: <TextShow />, takes: "Any words, up to 300 characters", gives: "Text, comments, code, HTML, PNG, SVG and ANSI" },
+  "text-to-ascii": { stage: <TextShow />, gives: ["PNG", "SVG", "Plain text", "Web page", "React", "Terminal colours"] },
 };
 
+const TAKE = [
+  ["Video", "WebM or MP4"], ["PNG", "one sharp picture"], ["SVG", "at any size"], ["Plain text", "to paste anywhere"],
+  ["Web page", "one HTML file"], ["React", "code for your site"], ["Python", "for your terminal"], ["Terminal colours", "an ANSI file"],
+] as const;
+
 const PROMISES = [
-  ["Private", "Everything runs in this browser tab. Your words and files are never uploaded."],
+  ["Private", "Everything runs in this browser tab. Your videos, pictures and words are never uploaded."],
   ["Free", "No account, no limit on how often, and no watermark on what you save."],
   ["Yours", "Use what you make anywhere, commercial work included."],
 ] as const;
@@ -32,29 +42,59 @@ const PROMISES = [
 export default function ToolsPage() {
   return (
     <PageBody>
-      <PageHead page="Tools" title={<>Make your <span className="text-accent">own</span>.</>} lede="Free tools that turn your pictures, clips and words into ASCII art, and let you take the result anywhere." />
-      {TOOLS.map((t, i) => {
-        const show = SHOW[t.slug], flip = i % 2 === 1;
-        return (
-          // On phones: the words, the tool working, then what goes in and out. On wide screens the tool takes one side.
-          <section key={t.slug} aria-labelledby={t.slug} className={cn("grid gap-x-6 gap-y-4 border-t border-line pt-5 lg:grid-cols-12 lg:grid-rows-[auto_1fr] lg:pt-6", i ? "mt-8 lg:mt-[112px]" : "mt-6 lg:mt-8")}>
-            <div className={cn("min-w-0 lg:col-span-5 lg:row-start-1", flip && "lg:col-start-8")}>
-              <h2 id={t.slug} className="heading text-[clamp(44px,4.6vw,66px)] leading-[0.95]">{t.name}</h2>
-              <p className="mt-2 max-w-[36ch] text-[17px] leading-[1.6] text-pretty text-ink-2 lg:text-[18px]">{t.use}</p>
-              <Link href={`/tools/${t.slug}/`} aria-label={`Open the tool: ${t.name}`} className="hero-btn mt-3 border border-ink text-ink hover:bg-panel lg:mt-4"><span aria-hidden="true">[</span> Open the tool <span aria-hidden="true">]</span></Link>
-            </div>
-            {show && (
-              <>
-                <div className={cn("min-w-0 lg:col-span-7 lg:row-span-2 lg:row-start-1", flip ? "lg:col-start-1" : "lg:col-start-6")}>{show.stage}</div>
-                <dl className={cn("divide-y divide-line border-y border-line text-[15px] leading-[1.6] lg:col-span-5 lg:row-start-2 lg:self-end", flip && "lg:col-start-8")}>
-                  {[["Takes", show.takes], ["Gives", show.gives]].map(([k, v]) => <div key={k} className="grid grid-cols-[72px_minmax(0,1fr)] gap-2 py-[14px]"><dt className="text-ink-2">{k}</dt><dd className="text-ink">{v}</dd></div>)}
-                </dl>
-              </>
-            )}
-          </section>
-        );
-      })}
-      <section aria-labelledby="promises" className="mt-8 lg:mt-[112px]">
+      <PageHead title={<>Make your <span className="text-accent">own</span>.</>} lede="Your videos, pictures and words, in characters. Free, and nothing leaves your browser.">
+        <ActionLink href={`/tools/${TOOLS[0].slug}/`} arrow>Try {TOOLS[0].name}</ActionLink>
+      </PageHead>
+
+      <div className="mt-7 grid gap-x-4 gap-y-9 lg:mt-9 lg:grid-cols-2 lg:gap-y-[128px]">
+        {TOOLS.map((t) => {
+          const show = SHOW[t.slug];
+          return (
+            <section key={t.slug} aria-labelledby={t.slug} className={cn("flex min-w-0 flex-col", show?.wide && "lg:col-span-2")}>
+              <div className={cn("mb-3 flex flex-col gap-2 sm:mb-4", show?.wide ? "sm:flex-row sm:items-end sm:justify-between" : "sm:flex-row sm:items-end sm:justify-between lg:min-h-[112px]")}>
+                <div>
+                  <h2 id={t.slug} className={cn("heading leading-[0.95]", show?.wide ? "text-[clamp(44px,5.4vw,80px)]" : "text-[clamp(44px,4.2vw,60px)]")}>{t.name}</h2>
+                  <p className="mt-1 text-[16px] leading-[1.6] text-pretty text-ink-2 sm:text-[17px]">{t.use}</p>
+                </div>
+                <ActionLink href={`/tools/${t.slug}/`} aria-label={`Open ${t.name}`} look="quiet" arrow className="shrink-0 self-start sm:self-end">Open</ActionLink>
+              </div>
+              {show?.stage}
+            </section>
+          );
+        })}
+      </div>
+
+      <section aria-labelledby="take" className="mt-10 lg:mt-[144px]">
+        <h2 id="take" className="heading text-[clamp(42px,5vw,72px)] leading-[0.95]">Take it <span className="text-accent">anywhere</span>.</h2>
+        <div className="mt-3 overflow-hidden rounded-xl border border-line sm:mt-4">
+          <table className="w-full border-collapse text-left">
+            <thead>
+              <tr className="border-b border-line">
+                <td className="p-2 sm:px-3" />
+                {TOOLS.map((t) => <th key={t.slug} scope="col" className="relative w-[20%] border-l border-line px-[4px] py-2 text-center text-[14px] font-medium text-ink sm:w-[21%] sm:text-[16px]">{t.name.split(" ")[0]}<span className="max-md:sr-only"> to ASCII</span></th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {TAKE.map(([kind, what]) => (
+                <tr key={kind} className="border-b border-line transition-colors duration-150 last:border-0 hover:bg-panel">
+                  <th scope="row" className="px-2 py-[14px] font-normal sm:px-3"><span className="text-[16px] font-medium text-ink sm:text-[17px]">{kind}</span><span className="ml-[10px] text-[14px] text-ink-2 max-sm:ml-0 max-sm:block sm:text-[15px]">{what}</span></th>
+                  {TOOLS.map((t) => {
+                    const yes = SHOW[t.slug]?.gives.includes(kind);
+                    return (
+                      <td key={t.slug} className="relative border-l border-line text-center">
+                        <span className="sr-only">{yes ? "Yes" : "No"}</span>
+                        {yes ? <svg aria-hidden="true" viewBox="0 0 24 24" className="mx-auto size-3 text-accent" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg> : <span aria-hidden="true" className="mx-auto block h-px w-[12px] bg-line" />}
+                      </td>
+                    );
+                  })}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section aria-labelledby="promises" className="mt-10 lg:mt-[144px]">
         <h2 id="promises" className="sr-only">Good to know</h2>
         <Columns items={PROMISES} />
       </section>

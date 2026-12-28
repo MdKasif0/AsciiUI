@@ -471,7 +471,7 @@ cta={{ label: "Explore work", href: "/work" }}`,
     tags: ["hero", "landing page", "saas", "ai", "nature", "morning", "light", "green", "colourful"],
     parts: ["Navigation with a login button and a phone menu", "Badge", "Serif headline with two icon tiles and a brush underline", "Lede and two actions", "Three benefits", "Customer logos over the grass", "The animated Misty valley scene, with its Pause button"],
     prefix: "vh-",
-    example: `brand="Acme"
+    example: `brand="Ringvale"
 title={["Automate", "sales calls"]}
 accent="with smart AI."
 cta={{ label: "Get started", href: "/signup" }}`,
@@ -491,7 +491,7 @@ cta={{ label: "Get started", href: "/signup" }}`,
     tags: ["hero", "landing page", "finance", "investment", "law", "classical", "marble", "light", "luxury"],
     parts: ["Frosted navigation with a pill for the current page and two buttons", "Badge between two rules", "Serif headline with an underlined bronze line", "Lede and two actions", "Four figures with dividers", "The animated Marble arch scene, with its Pause button"],
     prefix: "cp-",
-    example: `brand="Acme Capital"
+    example: `brand="Corvane Capital"
 title="Capital for"
 accent="what comes next"
 cta={{ label: "Our approach", href: "/approach" }}`,
@@ -511,7 +511,7 @@ cta={{ label: "Our approach", href: "/approach" }}`,
     tags: ["hero", "landing page", "travel", "booking", "search", "sea", "sunset", "dark", "colourful"],
     parts: ["Navigation with the current page underlined and a contact button", "Eyebrow, serif headline and a gold brush stroke", "Glass search bar with place, dates and guests", "Two actions", "Three promises with icons", "The animated Quiet coast scene, with its Pause button"],
     prefix: "qc-",
-    example: `brand="Acme Stays"
+    example: `brand="Shorelark"
 title="Find your"
 accent="quiet coast"
 cta={{ label: "Start your journey", href: "/stays" }}`,
@@ -531,7 +531,7 @@ cta={{ label: "Start your journey", href: "/stays" }}`,
     tags: ["hero", "landing page", "security", "ai", "saas", "dome", "night", "dark", "red"],
     parts: ["Navigation with drop-down menus and two buttons", "Outlined badge with a shield", "Two-line headline with a red word over a drawn arc", "Lede and two actions", "Four features with icons and dividers", "The animated Shield dome scene, with its Pause button"],
     prefix: "sd-",
-    example: `brand="Acme"
+    example: `brand="Halvenward"
 title={["Shield everything", "the company"]}
 accent="runs"
 cta={{ label: "Book a demo", href: "/demo" }}`,
@@ -570,7 +570,7 @@ cta={{ label: "Get started", href: "/signup" }}`,
     tags: ["hero", "landing page", "saas", "ai", "nature", "autumn", "lake", "light", "colourful"],
     parts: ["Navigation with drop-down menus and two buttons", "Badge with a leaf", "Heavy three-line headline with a green last line", "Lede and two actions", "Three two-line features with dividers", "Customer logos over the water", "The animated Island grove scene, with its Pause button"],
     prefix: "gr-",
-    example: `brand="Acme"
+    example: `brand="Arborel"
 title={["Grow", "intelligence on"]}
 accent="your own soil."
 cta={{ label: "Start building", href: "/signup" }}`,
@@ -590,7 +590,7 @@ cta={{ label: "Start building", href: "/signup" }}`,
     tags: ["hero", "landing page", "saas", "marketing", "city", "park", "sky", "blue", "colourful"],
     parts: ["Navigation with a button and a round menu", "Outlined badge", "Light headline with a hand-drawn gold ring round the last word", "Lede and two actions", "Three benefits with dividers", "Customer logos with dividers", "The animated City park scene, with its Pause button"],
     prefix: "pk-",
-    example: `brand="Acme"
+    example: `brand="Kindlane"
 title={["Turn happy customers", "into instant"]}
 accent="trust."
 cta={{ label: "Get started", href: "/signup" }}`,
@@ -610,7 +610,7 @@ cta={{ label: "Get started", href: "/signup" }}`,
     tags: ["hero", "landing page", "ai", "editorial", "studio", "glow", "abstract", "light", "interactive"],
     parts: ["Sunburst logo with a version tag", "Pill navigation and a button", "Staggered headline with an italic serif word", "Lede and two actions", "An index of links with hairlines", "A counter that switches between four lights", "Share and scroll buttons", "The animated Light fibres scene, with its Pause button"],
     prefix: "fb-",
-    example: `brand="ACME_AI"
+    example: `brand="FILAMIR"
 title={["Where AI", "merges"]}
 accent="with"
 titleEnd={["your", "vision."]}
@@ -631,7 +631,7 @@ cta={{ label: "Get started", href: "/signup" }}`,
     tags: ["hero", "landing page", "ai", "research", "brain", "glass", "glow", "light", "editorial"],
     parts: ["Quartered logo, a drop-down menu and two buttons", "Badge with a spark", "Three-line serif headline that ends in bronze italics", "Lede and two actions", "Three qualities in soft icon tiles", "The animated Glass mind scene, with its Pause button"],
     prefix: "md-",
-    example: `brand="Acme"
+    example: `brand="Thoughtmere"
 title={["AI that", "understands"]}
 accent="before it responds"
 cta={{ label: "Start your journey", href: "/signup" }}`,
@@ -651,7 +651,7 @@ cta={{ label: "Start your journey", href: "/signup" }}`,
     tags: ["hero", "landing page", "studio", "journal", "water", "koi", "green", "glass", "interactive"],
     parts: ["Lotus logo, lower-case navigation, search and menu", "Giant wordmark over the water", "A glass radio card that plays, seeks, skips and repeats", "Italic serif headline, text and a button", "The animated Lily pond scene, with its Pause button"],
     prefix: "pd-",
-    example: `brand="acme"
+    example: `brand="nuphar"
 title="the shallow end"
 lede="A small archive of sunlight, silt and things that drift."
 cta={{ label: "Enter the archive", href: "/archive" }}`,
@@ -671,7 +671,7 @@ cta={{ label: "Enter the archive", href: "/archive" }}`,
     tags: ["hero", "landing page", "product", "shop", "bike", "sport", "red", "interactive", "bold"],
     parts: ["Round logo, a drop-down menu and a garage pill", "Series title between two red rules", "Wind reading, model, price and a save button", "Compass, a table of specs and three finishes that repaint the bike", "A wind ruler that spins the wheels up", "The animated Track bike scene, with its Pause button"],
     prefix: "tk-",
-    example: `brand="Acme"
+    example: `brand="VELORN"
 series="Tempo"
 model={{ name: "Keirin track", text: "One gear. No brakes. No opinions." }}
 price={{ label: "In your garage", amount: "€3,800", href: "/buy" }}`,
@@ -691,7 +691,7 @@ price={{ label: "In your garage", amount: "€3,800", href: "/buy" }}`,
     tags: ["hero", "landing page", "travel", "retreat", "autumn", "cabin", "river", "light", "colourful"],
     parts: ["Blob logo, a drop-down menu and two buttons", "Peach badge with a mountain", "Two-line serif headline with an underlined italic word", "Lede and a single button", "The animated River cabin scene, with its Pause button"],
     prefix: "rv-",
-    example: `brand="Acme"
+    example: `brand="Slowbrook"
 title="Made for travellers who’d rather"
 accent="drift"
 titleEnd="than rush."
@@ -712,7 +712,7 @@ cta={{ label: "Find your stay", href: "/stays" }}`,
     tags: ["hero", "landing page", "game", "character", "dog", "red", "playful", "bold", "interactive"],
     parts: ["Pill navigation around a centred logo", "Badge with a paw", "Three-line heavy headline that ends in yellow", "Text and two actions", "A slider that sets how grumpy he is", "A crowd of small portraits", "Three cards with pictures", "The animated Grumpy pup scene, with its Pause button"],
     prefix: "pu-",
-    example: `brand="Acme"
+    example: `brand="Grumpkin"
 title={["Sit.", "Stay."]}
 accent="Judge."
 cta={{ label: "Start now", href: "/play" }}`,
@@ -732,7 +732,7 @@ cta={{ label: "Start now", href: "/play" }}`,
     tags: ["hero", "landing page", "restaurant", "food", "menu", "japan", "warm", "interactive", "product"],
     parts: ["Steaming logo, navigation and a ticket that counts", "Departure line, a heavy name and an italic line", "Text, price, add button and save button", "Six small bowls with their times", "A list of toppings with counts", "A pager for the bowls", "The animated Ramen bowl scene, with its Pause button"],
     prefix: "rm-",
-    example: `brand="Acme"
+    example: `brand="SUZUMEN"
 start={1}
 add="Add to ticket"
 ticket={{ label: "Ticket", href: "/checkout" }}`,
@@ -752,7 +752,7 @@ ticket={{ label: "Ticket", href: "/checkout" }}`,
     tags: ["hero", "landing page", "saas", "design system", "brand", "colourful", "glass", "dark mode", "interactive"],
     parts: ["Logo, a drop-down menu, a light and dark switch and two buttons", "Outlined badge with a star", "Two-line headline with a red to orange word", "Lede and two actions", "Three facts with icons", "The animated Glass tiles scene, with its Pause button"],
     prefix: "sp-",
-    example: `brand="Acme"
+    example: `brand="Swatchen"
 title="Bring every brand shade into"
 accent="harmony"
 cta={{ label: "Start your system", href: "/signup" }}`,
@@ -772,11 +772,11 @@ cta={{ label: "Start your system", href: "/signup" }}`,
     tags: ["hero", "landing page", "writing", "ai", "calm", "tree", "autumn", "light", "minimal"],
     parts: ["Pill logo, navigation and two buttons", "Outlined badge with a star", "Two-line headline with one orange word", "Lede and two actions", "Coordinates with thin crosses", "A row of logos", "The animated Lone tree scene, with its Pause button"],
     prefix: "wr-",
-    example: `brand="Acme"
+    example: `brand="Quillmere"
 title="The AI"
 accent="workspace"
 titleEnd="for one thing at a time."
-cta={{ label: "Explore Acme", href: "/signup" }}`,
+cta={{ label: "Explore Quillmere", href: "/signup" }}`,
     props: ["brand", "links", "login", "start", "badge", "title", "accent", "titleEnd", "lede", "cta", "secondary", "place", "logos"],
     cssVars: ["--wr-paper", "--wr-ink", "--wr-ink-2", "--wr-accent", "--wr-line", "--wr-sans", "--wr-mono"],
     sceneProps: ["wind", "paperColor"],
@@ -793,7 +793,7 @@ cta={{ label: "Explore Acme", href: "/signup" }}`,
     tags: ["hero", "landing page", "ai", "platform", "space", "planet", "dark", "purple", "cinematic"],
     parts: ["Bolt logo, navigation and two buttons", "Trust line with three round marks", "Two-line headline with a peach word", "Lede and two actions", "Four numbers with icons", "The animated Dune eclipse scene, with its Pause button"],
     prefix: "ec-",
-    example: `brand="Acme"
+    example: `brand="Eclivane"
 title="Intelligence designed to"
 accent="evolve"
 cta={{ label: "Get started", href: "/signup" }}`,
@@ -813,7 +813,7 @@ cta={{ label: "Get started", href: "/signup" }}`,
     tags: ["hero", "landing page", "ai", "agents", "automation", "earth", "space", "red", "dark"],
     parts: ["Petal logo, a drop-down menu and two buttons", "Badge with a glowing star", "Heavy two-line headline with a red word over a brush stroke", "Lede and two actions", "The animated Orbit Earth scene, with its Pause button"],
     prefix: "ob-",
-    example: `brand="Acme"
+    example: `brand="Orbelo"
 title={["Agents that think", "Work that"]}
 accent="ships"
 cta={{ label: "Get started", href: "/signup" }}`,
@@ -833,7 +833,7 @@ cta={{ label: "Get started", href: "/signup" }}`,
     tags: ["hero", "landing page", "shop", "interior", "lamp", "furniture", "green", "warm", "interactive"],
     parts: ["Script logo, navigation, search and a bag", "Icon rail", "Hand-drawn script word, a line and a button", "Six moods that light the room", "Four lamps with prices, and arrows that light one at a time", "The animated Pendant lamp scene, with its Pause button"],
     prefix: "gw-",
-    example: `brand="Acme"
+    example: `brand="Glimmora"
 word="glow"
 title="Thoughtful lighting for warmer, brighter spaces."
 cta={{ label: "Explore collection", href: "/shop" }}`,

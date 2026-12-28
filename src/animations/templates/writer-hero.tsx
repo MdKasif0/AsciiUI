@@ -84,6 +84,7 @@ const CSS = `
 /* On very wide screens the section grows taller, so the words stay clear of the scene. */
 @media (min-aspect-ratio:2/1) and (min-width:1200px){.wr-hero{min-height:clamp(100svh,50vw,1400px)}}
 @media (max-width:1000px){.wr-nav,.wr-main{padding-inline:max(20px,3vw)}.wr-nav{gap:10px}.wr-brand{margin-right:auto}.wr-nav .wr-btn+.wr-btn{margin-left:0}}
+@media (max-width:380px){.wr-nav .wr-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.wr-hero :is(a,button,svg){transition:none}.wr-btn:hover,.wr-btn:hover svg{transform:none!important}}
 `;
 
@@ -106,7 +107,7 @@ const Mark = ({ n }: { n: number }) => (
 );
 
 export default function WriterHero({
-  brand = "Acme",
+  brand = "Quillmere",
   links = [{ label: "Product", href: "#product" }, { label: "Pricing", href: "#pricing" }, { label: "Manifesto", href: "#manifesto" }, { label: "About us", href: "#about" }],
   login = { label: "Sign in", href: "#login" },
   start = { label: "Get started", href: "#start" },
@@ -115,10 +116,10 @@ export default function WriterHero({
   accent = "workspace",
   titleEnd = "for one thing at a time.",
   lede = "A quiet AI companion for essays, deep thinking and writing worth a second draft.",
-  cta = { label: "Explore Acme", href: "#explore" },
+  cta = { label: "Explore Quillmere", href: "#explore" },
   secondary = { label: "Watch overview", href: "#overview" },
   place = ["35.6762° N", "139.6503° E"],
-  logos = ["Acme Labs", "Acme Cloud", "Acme Post"],
+  logos = ["Inkfield", "Paperwren", "Marginel"],
   scene,
 }: WriterHeroProps) {
   return (

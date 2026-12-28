@@ -35,7 +35,7 @@ const FAQ = [
 export default function ImageToAsciiPage() {
   const slug = "ascii-video", { files, component } = pieceFiles(slug);
   return (
-    <ToolPage slug="image-to-ascii" title={<>Image to <span className="text-accent">ASCII</span></>} lede={<>Turn a picture or a short video into ASCII art, live, in ten glyph styles. Then save it, copy it as text, or put it on your site as an <TextLink href={`/animations/${slug}/`}>ASCII video</TextLink> piece.</>} steps={STEPS} faq={FAQ}>
+    <ToolPage slug="image-to-ascii" title={<>Image to <span className="text-accent">ASCII</span></>} lede={<>A picture in, characters out, in ten glyph styles. Save it, copy it as text, or put it on your site. Have a clip? Use <TextLink href="/tools/video-to-ascii/">Video to ASCII</TextLink>.</>} steps={STEPS} faq={FAQ}>
       <Studio entry={{ meta: readPieceMeta(slug), defaults: readPieceDefaults(slug) }} component={component} files={files} convert={{ samples: SAMPLES }} />
     </ToolPage>
   );

@@ -63,7 +63,7 @@ export function TextField({ label, value, onChange, ...rest }: { label: string; 
   return <input type="text" aria-label={label} value={value} autoComplete="off" spellCheck={false} onChange={(e) => onChange(e.target.value)} className={cn(field, "font-mono")} {...rest} />;
 }
 
-function Colour({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+export function Colour({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   return <input type="color" aria-label={label} value={value} onChange={(e) => onChange(e.target.value)} className="h-[40px] w-full min-w-0 cursor-pointer overflow-hidden rounded-sm border border-line bg-stage" />;
 }
 

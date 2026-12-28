@@ -13,13 +13,16 @@ const tag = "pointer-events-none absolute bottom-1 z-20 inline-flex h-[28px] ite
  * The picture on the left of a line, `after` (the same picture in ASCII) on the right, loaded only when it is near.
  * Drag anywhere, tap, or use the arrow keys on the handle to move the line. `children` lie over both halves.
  */
-export function Compare({ src, alt, name, width, height, after, children, className, ref }: {
+export function Compare({ src, alt, name, width, height, after, before, noun = "picture", children, className, ref }: {
   src: string;
   alt: string;
   name: string;
   width: number;
   height: number;
   after: ReactNode;
+  /** Something else to show on the left, such as a video; `src` is then its picture until it is near. */
+  before?: ReactNode;
+  noun?: string;
   children?: ReactNode;
   className?: string;
   ref?: Ref<HTMLDivElement>;
@@ -55,6 +58,7 @@ export function Compare({ src, alt, name, width, height, after, children, classN
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- static export: next/image has no optimiser here */}
       <img src={src} alt={alt} width={width} height={height} loading="lazy" draggable={false} className="absolute inset-0 h-full w-full object-cover" />
+      {near && before}
       <div className="absolute inset-0 bg-[var(--after,var(--color-stage))]" style={{ clipPath: `inset(0 0 0 ${at}%)` }}>{near && after}</div>
       {children}
       <span className={cn(tag, "left-1 transition-opacity duration-150 sm:left-2", at < 12 && "opacity-0")}>Before</span>
@@ -63,11 +67,11 @@ export function Compare({ src, alt, name, width, height, after, children, classN
         <div
           role="slider"
           tabIndex={0}
-          aria-label={`${name}: picture before, ASCII after`}
+          aria-label={`${name}: ${noun} before, ASCII after`}
           aria-valuemin={0}
           aria-valuemax={100}
           aria-valuenow={Math.round(at)}
-          aria-valuetext={`${Math.round(at)}% picture, ${Math.round(100 - at)}% ASCII`}
+          aria-valuetext={`${Math.round(at)}% ${noun}, ${Math.round(100 - at)}% ASCII`}
           onKeyDown={(e) => { if (e.key in keys) { e.preventDefault(); setAt(Math.min(100, Math.max(0, keys[e.key]))); } }}
           className="pointer-events-auto absolute top-[48%] left-1/2 grid size-5 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border border-ink bg-stage text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:size-6"
         >

@@ -69,6 +69,39 @@ test.describe("pages", () => {
     }).toBeGreaterThan(12);
   });
 
+  test("Video to ASCII starts Python, converts a dropped clip and saves it", async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.goto("/tools/video-to-ascii/");
+    const save = page.getByRole("region", { name: "Take it" }), html = save.getByRole("button", { name: "Web page (HTML)" });
+    await expect(html).toBeEnabled({ timeout: 60_000 });
+    await page.locator("input[type=file]").setInputFiles(join(process.cwd(), "public/media/ascii-video-demo.mp4"));
+    await expect(page.getByText("ascii-video-demo.mp4", { exact: true })).toBeVisible();
+    await page.getByRole("button", { name: "Braille" }).click();
+    await expect.poll(async () => {
+      await save.getByRole("button", { name: /^(Copy frame as text|✓ Copied)$/ }).click();
+      return /[\u2801-\u28ff]/.test(await page.evaluate(() => navigator.clipboard.readText()));
+    }, { timeout: 20_000 }).toBe(true);
+    await expect(html).toBeEnabled();
+    const [file] = await Promise.all([page.waitForEvent("download", { timeout: 60_000 }), html.click()]);
+    expect(file.suggestedFilename()).toBe("ascii-video-demo-ascii.html");
+    // The saved page plays on its own: its canvas holds more than one colour.
+    const errors: string[] = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.setContent(readFileSync((await file.path())!, "utf8"));
+    await expect.poll(() => page.evaluate(() => {
+      const c = document.querySelector("canvas")!, d = c.getContext("2d")!.getImageData(0, 0, c.width, c.height).data, seen = new Set<number>();
+      for (let i = 0; i < d.length; i += 4000) seen.add((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]);
+      return seen.size;
+    })).toBeGreaterThan(20);
+    expect(errors).toEqual([]);
+  });
+
+  test("a picture dropped on Video to ASCII is turned away with a reason", async ({ page }) => {
+    await page.goto("/tools/video-to-ascii/");
+    await page.locator("input[type=file]").setInputFiles(join(process.cwd(), "public/media/studio-ring.jpg"));
+    await expect(page.getByText("This tool takes videos")).toBeVisible();
+  });
+
   test("the Tools page has a working before and after, and draws what is typed", async ({ page }) => {
     await page.goto("/tools/");
     const line = page.getByRole("slider", { name: /Image to ASCII/ });

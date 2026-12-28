@@ -12,11 +12,18 @@ export type Tool = {
 
 export const TOOLS: Tool[] = [
   {
+    slug: "video-to-ascii",
+    name: "Video to ASCII",
+    use: "Drop in a clip and watch it play in characters.",
+    description: "Turn a video into ASCII art in your browser, with Python and NumPy, in six looks. Your file never leaves your device. Save it as a video, a web page that plays by itself, a PNG or text.",
+    tags: ["video", "clip", "movie", "film", "gif", "converter", "convert", "mp4", "mov", "webm", "python", "numpy", "terminal"],
+  },
+  {
     slug: "image-to-ascii",
     name: "Image to ASCII",
-    use: "Drop a picture or a short video and watch it turn into characters.",
-    description: "Turn an image or video into ASCII art in your browser, in ten glyph styles. Your file never leaves your device. Save a PNG or WebM, copy it as text, or put it on your site.",
-    tags: ["image", "photo", "picture", "video", "clip", "converter", "convert", "png", "jpg", "mp4", "mov", "logo"],
+    use: "Drop in a picture and watch it turn into characters.",
+    description: "Turn an image into ASCII art in your browser, in ten glyph styles. Your file never leaves your device. Save a PNG, copy it as text, or put it on your site.",
+    tags: ["image", "photo", "picture", "converter", "convert", "png", "jpg", "webp", "logo"],
   },
   {
     slug: "text-to-ascii",

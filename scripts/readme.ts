@@ -1,7 +1,7 @@
 // pnpm readme [name…] [--base=http://localhost:3000] — run on your machine, never in CI or the hosted build.
 //
 // Draws the README's pictures from the site itself and writes them to .github/readme/ (not part of the website): the
-// moving scenes, the charts (counted from the sources), and stills of the home page and two templates. The logo
+// moving scenes, the charts (counted from the sources), and stills of the home page and four templates. The logo
 // (logo.svg) and the banner (banner.webp, also the social image) are the owner's, and stay as they are. Run it
 // after adding items or changing what they show, then commit the folder. Needs Google Chrome, ffmpeg and img2webp
 // (macOS: brew install ffmpeg webp).
@@ -12,9 +12,9 @@ import { join } from "node:path";
 import { chromium, type Page } from "playwright";
 import { root } from "./poster-files.ts";
 
-/** The scenes in the gallery: slug, the second each starts from, and props that suit a small picture (no labels; columns that fill 640px exactly). */
-const SCENES: [string, number, object?][] = [["solar-eclipse", 3], ["campfire", 2], ["koi-pond", 4], ["ringed-planet", 6, { callouts: false }], ["desert-highway", 1, { cols: 128 }], ["lantern-bridge", 2]];
-const TEMPLATES = ["ride-hero", "galleon-hero"];
+/** The scenes in the gallery: slug, the second each starts from, and props that suit a small picture. */
+const SCENES: [string, number, object?][] = [["orbit-earth", 4], ["quiet-coast", 6], ["lily-pond", 4], ["record-player", 6], ["river-cabin", 4], ["tokyo-fireworks", 8]];
+const TEMPLATES = ["pond-hero", "coast-hero", "shield-hero", "river-hero"];
 const FPS = 12, FADE = 8; // frames that blend into the start, so a scene that never repeats still loops softly
 
 const args = process.argv.slice(2), only = args.filter((a) => !a.startsWith("--")), want = (name: string) => !only.length || only.includes(name);
@@ -87,24 +87,25 @@ for (const [slug, start, props] of SCENES) {
   const page = await open(`/lab/poster/?p=${slug}&clip=1&w=640&h=400${props ? `&props=${encodeURIComponent(JSON.stringify(props))}` : ""}`, 800, 700);
   await page.locator("[data-poster]").waitFor({ timeout: 60_000 });
   await round(page, "[data-poster]", "");
-  await loop(slug, page, "[data-poster]", start, 4, 55);
+  await loop(slug, page, "[data-poster]", start, 4, 30);
   await page.close();
 }
 if (want("how")) {
   const page = await open("/", 1440, 1000, 2);
-  const list = "section[aria-labelledby=how-title] ol";
-  await round(page, list, "background: #000; padding: 40px;");
-  // A still has nothing to press: no hints or Pause button, and headings that fit the padded width.
-  await page.addStyleTag({ content: `${list} h3 { font-size: 64px !important } ${list} li > div > p:last-child, ${list} button:not([aria-pressed]), ${list} .justify-between { display: none !important } ${list} .pb-5 { padding-bottom: 0 !important }` });
-  await page.locator(list).scrollIntoViewIfNeeded();
-  await sleep(4000);
-  await still("how", page, list);
+  const how = "section[aria-labelledby=how-title]";
+  await round(page, how, "background: #000; margin-top: 64px; padding: 48px !important; width: 1360px; max-width: none !important; box-sizing: border-box;");
+  // A still has nothing to pause.
+  await page.addStyleTag({ content: `${how} button:not([aria-pressed]) { display: none !important }` });
+  await page.locator(how).scrollIntoViewIfNeeded();
+  await sleep(6000); // the code has drawn back to the middle, and the scene has started
+  await still("how", page, how);
   await page.close();
 }
 if (want("components")) {
   const page = await open("/", 1440, 1200, 2);
   const grid = "section[aria-labelledby=featured-title] ul";
-  await round(page, grid, "background: #000;");
+  await round(page, grid, "");
+  await page.addStyleTag({ content: `${grid} li button[aria-label^="Copy prompt"] { visibility: hidden !important }` });
   await page.locator(grid).scrollIntoViewIfNeeded();
   await sleep(4000);
   await still("components", page, grid);

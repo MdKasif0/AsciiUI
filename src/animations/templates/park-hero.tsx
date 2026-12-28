@@ -84,6 +84,7 @@ const CSS = `
 @media (max-width:1000px){.pk-nav>nav{display:none}.pk-small{display:block}}
 @media (max-width:640px){.pk-title{font-size:clamp(38px,11vw,52px);line-height:1.04}.pk-title span{display:inline}.pk-benefits{display:none}.pk-main{padding-bottom:48px}.pk-logos{gap:8px 20px}.pk-logos li{padding:0;border:0!important;font-size:15px}.pk-veil{background:linear-gradient(180deg,rgba(6,56,116,.62),rgba(6,56,116,.5) 44%,rgba(6,56,116,0) 60%),linear-gradient(0deg,rgba(8,30,14,.86),rgba(8,30,14,.68) 13%,rgba(8,30,14,0) 26%)}}
 @media (max-width:1000px){.pk-nav,.pk-main{padding-inline:max(20px,3vw)}.pk-nav{gap:10px}.pk-brand{margin-right:auto}.pk-nav .pk-btn+.pk-btn{margin-left:0}}
+@media (max-width:380px){.pk-nav .pk-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.pk-hero :is(a,button,svg){transition:none}.pk-btn:hover,.pk-btn:hover svg{transform:none!important}}
 `;
 
@@ -112,7 +113,7 @@ const Icon = ({ name, size = 22 }: { name: keyof typeof ICONS; size?: number }) 
 );
 
 export default function ParkHero({
-  brand = "Acme",
+  brand = "Kindlane",
   links = [{ label: "Product", href: "#product" }, { label: "Use cases", href: "#cases" }, { label: "Pricing", href: "#pricing" }, { label: "Resources", href: "#resources" }],
   more = [{ label: "About us", href: "#about" }, { label: "Help centre", href: "#help" }, { label: "Contact", href: "#contact" }],
   action = { label: "Get started", href: "#start" },
@@ -123,7 +124,7 @@ export default function ParkHero({
   cta = { label: "Get started", href: "#start" },
   demo = { label: "Watch demo", href: "#demo" },
   benefits = [{ icon: "bolt", label: "Collect faster" }, { icon: "layers", label: "Build trust" }, { icon: "bars", label: "Grow your name" }],
-  logos = ["Acme Labs", "Acme Cloud", "Acme Post", "Acme Works"],
+  logos = ["Marvessa", "Quillon", "Strandby", "Fennimar"],
   scene,
 }: ParkHeroProps) {
   return (

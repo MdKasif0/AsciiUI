@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { Portrait } from "@/components/about/Portrait";
-import { Breadcrumb, Columns, PageBody, PageButton, PageSection, TextLink } from "@/components/page/Page";
+import { Columns, PageBody, PageButton, PageSection, TextLink } from "@/components/page/Page";
 import { readPieceMeta } from "@/lib/animation-meta";
 import { profileUrl } from "@/lib/credits";
 import { CONTRIBUTOR, FOUNDER, type Person } from "@/lib/people";
@@ -24,10 +24,10 @@ function Profile({ person, size, look, children }: { person: Person; size: numbe
       <h2 className="heading mt-3 text-[38px] leading-[0.95] sm:text-[clamp(30px,2.35vw,34px)]">{person.name}</h2>
       <p className="mt-[6px] text-[15px] text-ink">{person.role}</p>
       <p className="mt-[10px] mb-2 text-[15px] leading-[1.65] text-pretty text-ink-2">{children}</p>
-      <ul className="mt-auto divide-y divide-line border-y border-line">
+      <ul className="mt-auto divide-y divide-line overflow-hidden rounded-md border border-line">
         {accounts.map(([where, handle, href]) => (
           <li key={where}>
-            <a href={href} target="_blank" rel="noopener noreferrer" className="group/link grid grid-cols-[56px_minmax(0,1fr)_auto] items-baseline gap-1 py-[12px] text-[14px] transition-colors duration-150 hover:text-accent">
+            <a href={href} target="_blank" rel="noopener noreferrer" className="group/link grid grid-cols-[56px_minmax(0,1fr)_auto] items-baseline gap-1 px-2 py-[12px] text-[14px] transition-colors duration-150 hover:bg-panel hover:text-accent focus-visible:outline-offset-[-3px]">
               <span className="text-ink-2">{where}</span>
               <span className="truncate font-mono">{handle}</span>
               <span aria-hidden="true" className="font-mono text-ink-2 transition-colors duration-150 group-hover/link:text-accent">↗</span>
@@ -53,10 +53,9 @@ export default function AboutPage() {
       {/* One screen: the title and the line about AsciiUI on the left, both people whole on the right. */}
       <div className="grid gap-x-6 gap-y-5 lg:grid-cols-12">
         <header className="flex min-w-0 flex-col lg:col-span-5">
-          <Breadcrumb page="About" />
-          <h1 className="heading mt-4 text-[clamp(52px,5.4vw,78px)] leading-[0.95] lg:mt-5">Two people, <br className="sm:max-lg:hidden" />one <span className="text-accent">library</span>.</h1>
-          {/* Between the same hairlines as the accounts beside it. */}
-          <p className="mt-3 text-[17px] leading-[1.6] text-pretty text-ink-2 max-lg:max-w-[44ch] lg:mt-auto lg:flex lg:min-h-[95px] lg:items-center lg:border-y lg:border-line lg:text-[16px] xl:text-[18px]">
+          <h1 className="heading text-[clamp(54px,5.4vw,78px)] leading-[0.88]">Two people, <br className="sm:max-lg:hidden" />one <span className="text-accent">library</span>.</h1>
+          {/* At the height of the accounts beside it. */}
+          <p className="mt-3 text-[17px] leading-[1.6] text-pretty text-ink max-lg:max-w-[44ch] lg:mt-auto lg:flex lg:min-h-[95px] lg:items-center lg:text-[18px] xl:text-[20px]">
             AsciiUI is a free, open source library of original ASCII art for websites. These are the people who make it.
           </p>
         </header>
@@ -73,7 +72,7 @@ export default function AboutPage() {
 
       <PageSection id="join" wide title={<>You could be <span className="text-accent">next</span>.</>} lede="AsciiUI is open to anyone who likes making things out of characters.">
         <Columns items={JOIN} ordered />
-        <div className="mt-4 flex flex-wrap gap-2"><PageButton href={`${site.github}/blob/main/CONTRIBUTING.md`}>Start Contributing</PageButton></div>
+        <div className="mt-4 flex flex-wrap justify-center gap-2"><PageButton href={`${site.github}/blob/main/CONTRIBUTING.md`}>Start Contributing</PageButton></div>
       </PageSection>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ "@context": "https://schema.org", "@type": "Organization", name: site.name, url: site.url, sameAs: [site.github], founder: person(FOUNDER), member: person(CONTRIBUTOR) }).replace(/</g, "\\u003c") }} />
     </PageBody>

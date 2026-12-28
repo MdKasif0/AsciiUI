@@ -100,7 +100,7 @@ const Spark = () => (
 );
 
 export default function OrbitHero({
-  brand = "Acme",
+  brand = "Orbelo",
   links = [
     { label: "Agents", href: "#agents", menu: [{ label: "Sales", href: "#sales" }, { label: "Support", href: "#support" }, { label: "Research", href: "#research" }] },
     { label: "Automation", href: "#automation" },

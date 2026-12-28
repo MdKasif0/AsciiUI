@@ -116,18 +116,18 @@ const Icon = ({ name, size = 22 }: { name: keyof typeof ICONS; size?: number }) 
 );
 
 export default function ValleyHero({
-  brand = "Acme",
+  brand = "Ringvale",
   links = [{ label: "Product", href: "#product" }, { label: "Features", href: "#features" }, { label: "Pricing", href: "#pricing" }, { label: "Solutions", href: "#solutions" }],
   action = { label: "Log in", href: "#login" },
   badge = "AI-powered call automation",
   title = ["Automate", "sales calls"],
   accent = "with smart AI.",
-  lede = "Acme sorts every message, marks the ones that matter and drafts the replies, so your team spends less time in the call log.",
+  lede = "Ringvale sorts every message, marks the ones that matter and drafts the replies, so your team spends less time in the call log.",
   cta = { label: "Get started", href: "#start" },
   secondary = { label: "See how it works", href: "#how" },
   benefits = [{ icon: "bolt", label: "Faster responses" }, { icon: "layers", label: "Sorted for you" }, { icon: "shield", label: "Private by default" }],
   trust = "Trusted by modern teams",
-  logos = ["Acme Labs", "Acme Cloud", "Acme Post", "Acme Works"],
+  logos = ["Tolvane", "Brightfen", "Okerra", "Pellmont"],
   scene,
 }: ValleyHeroProps) {
   return (

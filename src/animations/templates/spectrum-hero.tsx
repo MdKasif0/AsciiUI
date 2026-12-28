@@ -127,7 +127,7 @@ const Icon = ({ name, size = 22 }: { name: keyof typeof ICONS; size?: number }) 
 );
 
 export default function SpectrumHero({
-  brand = "Acme",
+  brand = "Swatchen",
   links = [
     { label: "Product", href: "#product", menu: [{ label: "Colours", href: "#colours" }, { label: "Type", href: "#type" }, { label: "Components", href: "#components" }] },
     { label: "Showcase", href: "#showcase" },
@@ -139,7 +139,7 @@ export default function SpectrumHero({
   badge = "Design • Build • Scale on-brand",
   title = "Bring every brand shade into",
   accent = "harmony",
-  lede = "Acme keeps your colours, type and components in one living system, so every team builds on-brand.",
+  lede = "Swatchen keeps your colours, type and components in one living system, so every team builds on-brand.",
   cta = { label: "Start your system", href: "#start" },
   secondary = { label: "Explore a live brand", href: "#demo" },
   facts = [

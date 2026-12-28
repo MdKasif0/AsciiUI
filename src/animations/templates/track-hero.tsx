@@ -159,7 +159,7 @@ const FINISHES: Finish[] = [
 const POINTS = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
 
 export default function TrackHero({
-  brand = "ACME",
+  brand = "VELORN",
   links = [
     { label: "Bikes", href: "#bikes", menu: [{ label: "Track", href: "#track" }, { label: "Road", href: "#road" }, { label: "City", href: "#city" }] },
     { label: "Specs", href: "#specs" },

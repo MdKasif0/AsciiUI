@@ -66,8 +66,12 @@ test("a search stays after the #, where analytics can't read it", async ({ page 
   for (const [path, label, filter] of [["/components/", "Search components", "c=loaders"], ["/animations/", "Search animations", "j=hero"]]) {
     const box = page.getByLabel(label).first();
     await page.goto(path);
-    await box.fill("wave box");
-    await expect(page).toHaveURL(`${path}#q=wave+box`);
+    // Typing before the page is ready is lost, so type again until it takes.
+    await expect(async () => {
+      await box.fill("");
+      await box.fill("wave box");
+      await expect(page).toHaveURL(`${path}#q=wave+box`, { timeout: 1000 });
+    }).toPass({ timeout: 15_000 });
     await page.goto("/about/");
     await page.goto(`${path}?${filter}#q=wave`);
     await expect(box).toHaveValue("wave");

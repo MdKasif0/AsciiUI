@@ -19,7 +19,7 @@ const SHADED = new Set(["paper-plane", "record-player", "window-seat", "service-
 /** Whole landscapes and rooms: a low shade along the bottom edge, as under a film's title. */
 const LOW_SHADE = new Set(["misty-valley", "quiet-coast", "alpine-meadow", "island-grove", "city-park", "lily-pond", "river-cabin", "lone-tree", "orbit-earth", "pendant-lamp"]);
 /** Pale scenes: the card's words are dark ink, on a light shade. */
-const PALE = new Set(["marble-arch", "light-fibres", "glass-mind", "track-bike", "ramen-bowl", "glass-tiles"]);
+const PALE = new Set(["ink-cloud", "lotus-camera", "tuna-wave", "marble-arch", "light-fibres", "glass-mind", "track-bike", "ramen-bowl", "glass-tiles"]);
 
 /**
  * ?p=<slug>&s=<style>: the piece as its card shows it, paused at its posterT, at poster size (1200 wide, or
@@ -94,7 +94,7 @@ function Clip({ piece, w, h, preset, light, props }: { piece: (typeof PIECES)[nu
       {f.end > 0 && (
         <div style={{ position: "absolute", inset: 0, background: "#000", opacity: f.end, display: "grid", placeContent: "center", justifyItems: "center", gap: Math.round(w * 0.03), color: "#E8E5DE" }}>
           <div style={{ display: "flex", alignItems: "center", gap: Math.round(w * 0.018), fontSize: Math.round(w * 0.085), fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1 }}>
-            <Logo compact className="h-[1em] w-auto" />
+            <Logo className="h-[0.8em] w-auto" />
             AsciiUI
           </div>
           <div style={{ fontSize: Math.round(w * 0.034), color: "#8C8982" }}>{url}</div>

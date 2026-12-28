@@ -7,90 +7,91 @@ import { TEMPLATES } from "@/lib/templates";
 import { TOOLS } from "@/lib/tools";
 import { BackToTop, HalftoneLogo } from "./HalftoneLogo";
 
-// The site footer: the brand line and three plain link columns, a row with the copyright and Back to top,
-// then the name printed in halftone dots across the full width, cropped by the bottom edge. Every link and count is real.
-
-const link = "inline-block py-[4px] text-ink transition-colors duration-150 hover:text-accent";
+// The site footer: a band with the four libraries and their real counts, large, on shared hairlines; the brand line in the
+// heading face beside two plain link columns; a row with the copyright and Back to top; then the name printed in
+// halftone dots across the full width, cropped by the bottom edge.
 
 function Item({ href, external, children }: { href: string; external?: boolean; children: ReactNode }) {
-  const inner = (
-    <>
-      {children}
-      {external && <span aria-hidden="true"> ↗</span>}
-    </>
-  );
+  const className = "inline-block py-[5px] text-ink transition-colors duration-150 hover:text-accent";
   return (
     <li>
       {external ? (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={link}>
-          {inner}
+        <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+          {children}
+          <span aria-hidden="true"> ↗</span>
         </a>
       ) : (
-        <Link href={href} className={link}>
-          {inner}
+        <Link href={href} className={className}>
+          {children}
         </Link>
       )}
     </li>
   );
 }
 
-function Title({ children }: { children: ReactNode }) {
+function Column({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <h2 className="text-[14px] text-ink-2 sm:text-[15px]">{children}</h2>
+    <nav aria-label={title} className="min-w-0">
+      <h2 className="text-[14px] text-ink-2">{title}</h2>
+      <ul className="mt-2 text-[15px]">{children}</ul>
+    </nav>
   );
 }
 
-const col = "min-w-0";
-
 export function SiteFooter() {
-  const animations = pieceSlugs().length;
+  const libraries = [
+    { href: "/templates/", name: "Templates", count: TEMPLATES.length },
+    { href: "/animations/", name: "Animations", count: pieceSlugs().length },
+    { href: "/components/", name: "Components", count: META.length },
+    { href: "/tools/", name: "Tools", count: TOOLS.length },
+  ];
   return (
-    <footer className="relative overflow-hidden border-t border-line bg-stage">
-      <div className="mx-auto max-w-content px-2 pt-8 font-mono sm:px-3 sm:pt-10">
-        <div className="grid grid-cols-2 gap-x-2 gap-y-6 sm:grid-cols-3 lg:grid-cols-[minmax(0,1.35fr)_repeat(3,minmax(0,1fr))] lg:gap-x-4">
-          <div className="col-span-2 min-w-0 sm:col-span-3 lg:col-span-1 lg:pr-4">
-            <Title>{site.name}</Title>
-            <p className="mt-2 max-w-[46ch] text-[14px] leading-[1.75] text-ink-2 sm:text-[15px]">
-              Original ASCII art for the web. Free and open source.
-            </p>
-          </div>
+    <footer className="relative overflow-hidden border-t border-line bg-stage font-mono">
+      <nav aria-label="Library" className="border-b border-line">
+        <ul className="mx-auto grid max-w-content grid-cols-2 gap-px bg-line lg:grid-cols-4 xl:border-x xl:border-line">
+          {libraries.map((l) => (
+            <li key={l.href} className="bg-stage">
+              <Link
+                href={l.href}
+                className="group flex h-full flex-col justify-between gap-3 px-2 pt-2 pb-1 transition-colors duration-150 hover:bg-accent hover:text-stage focus-visible:outline-offset-[-3px] sm:gap-5 sm:px-3 sm:pt-3 sm:pb-2"
+              >
+                <span className="flex items-center justify-between gap-1 text-[15px] sm:text-[16px]">
+                  {l.name}
+                  <svg aria-hidden="true" viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 fill-none stroke-current stroke-2 text-ink-2 transition-[color,translate] duration-150 group-hover:translate-x-[4px] group-hover:text-stage">
+                    <path d="M4 12h16M13 5l7 7-7 7" />
+                  </svg>
+                </span>
+                <span className="heading nums text-[clamp(64px,9vw,128px)] leading-[0.8]">{l.count}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
 
-          <nav aria-label="Library" className={col}>
-            <Title>Library</Title>
-            <ul className="mt-2 text-[14px] sm:text-[15px]">
-              <Item href="/components/">Components ({META.length})</Item>
-              <Item href="/animations/">Animations ({animations})</Item>
-              <Item href="/templates/">Templates ({TEMPLATES.length})</Item>
-              <Item href="/tools/">Tools ({TOOLS.length})</Item>
-              <Item href="/install/">Install</Item>
-            </ul>
-          </nav>
-
-          <nav aria-label="Project" className={col}>
-            <Title>Project</Title>
-            <ul className="mt-2 text-[14px] sm:text-[15px]">
-              <Item href="/changelog/">Changelog</Item>
-              <Item href="/showcase/">Showcase</Item>
-              <Item href={site.github} external>GitHub</Item>
-              <Item href={`${site.github}/blob/main/CONTRIBUTING.md`} external>Contribute</Item>
-            </ul>
-          </nav>
-
-          <nav aria-label="More" className={col}>
-            <Title>More</Title>
-            <ul className="mt-2 text-[14px] sm:text-[15px]">
-              <Item href="/about/">About</Item>
-              <Item href="/custom/">Custom work</Item>
-              <Item href="/pro/">Pro</Item>
-              <Item href="/license/">Licence</Item>
-              <Item href="/privacy/">Privacy</Item>
-            </ul>
-          </nav>
+      <div className="mx-auto max-w-content px-2 pt-6 sm:px-3 sm:pt-8">
+        <div className="grid grid-cols-2 gap-x-2 gap-y-6 lg:grid-cols-[minmax(0,1fr)_200px_200px] lg:gap-x-4">
+          <p className="heading col-span-2 text-[clamp(34px,4vw,56px)] leading-[1.02] lg:col-span-1">
+            Original ASCII art <br />for the web. <br /><span className="text-ink-2">Free and open source.</span>
+          </p>
+          <Column title="Project">
+            <Item href="/install/">Install</Item>
+            <Item href="/changelog/">Changelog</Item>
+            <Item href="/showcase/">Showcase</Item>
+            <Item href={site.github} external>GitHub</Item>
+            <Item href={`${site.github}/blob/main/CONTRIBUTING.md`} external>Contribute</Item>
+          </Column>
+          <Column title="More">
+            <Item href="/about/">About</Item>
+            <Item href="/custom/">Custom work</Item>
+            <Item href="/pro/">Pro</Item>
+            <Item href="/license/">Licence</Item>
+            <Item href="/privacy/">Privacy</Item>
+          </Column>
         </div>
 
-        <div className="mt-6 flex flex-col gap-2 pt-3 text-[13px] sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-[14px]">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line pt-2 text-[13px] sm:mt-8 sm:text-[14px]">
           <p className="text-ink-2">© 2026 Md Kasif Uddin · MIT licence</p>
-          <BackToTop className="self-start text-ink-2 transition-colors duration-150 hover:text-ink sm:self-auto" />
+          <BackToTop className="py-[5px] text-ink transition-colors duration-150 hover:text-accent" />
         </div>
       </div>
 

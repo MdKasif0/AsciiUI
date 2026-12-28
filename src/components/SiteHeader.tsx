@@ -2,30 +2,53 @@ import Link from "next/link";
 import { META } from "@/ascii/meta";
 import { site } from "@/lib/site";
 import { pieceSlugs, readPieceMeta } from "@/lib/animation-meta";
+import { poster } from "@/lib/poster";
+import STILLS from "@/data/template-stills.json";
 import { TEMPLATES } from "@/lib/templates";
 import { TOOLS } from "@/lib/tools";
-import { CommandMenu } from "./CommandMenu";
+import { CommandMenu, type Item } from "./CommandMenu";
 import { HeaderMenu } from "./HeaderMenu";
 import { Logo } from "./Logo";
 import { NavLink } from "./NavLink";
 
+/** Everything search can find besides the components, each with its picture. */
+function searchItems(): Item[] {
+  const page = (label: string, href: string, note: string, keywords: string, piece: string): Item => ({ id: `p-${href}`, kind: "Pages", label, hint: "Page", note, href, keywords, art: poster(piece) });
+  return [
+    ...TEMPLATES.map((t): Item => ({ id: `t-${t.slug}`, kind: "Templates", label: t.name, hint: "Template", note: t.use, href: `/templates/${t.slug}/`, keywords: [t.description, ...t.tags].join(" "), art: `/posters/templates/${t.slug}.webp?v=${(STILLS as Record<string, { v: string }>)[t.slug]?.v ?? "0"}` })),
+    ...pieceSlugs().map(readPieceMeta).map((m): Item => ({ id: `a-${m.slug}`, kind: "Animations", label: m.name, hint: m.job, note: m.use, href: `/animations/${m.slug}/`, keywords: [m.description, ...m.tags].join(" "), art: poster(m.slug) })),
+    ...TOOLS.map((t): Item => ({ id: `tool-${t.slug}`, kind: "Tools", label: t.name, hint: "Tool", note: t.use, href: `/tools/${t.slug}/`, keywords: [t.description, ...t.tags].join(" "), art: poster(t.slug === "text-to-ascii" ? "logo-3d" : "ascii-video") })),
+    page("All templates", "/templates/", "Whole hero sections, words and scene in place.", "hero sections landing page zip", "quiet-coast"),
+    page("All animations", "/animations/", "Living scenes and moving parts, with a studio for each.", "animated pieces studio backgrounds", "koi-pond"),
+    page("All components", "/components/", "Single files, from buttons to charts.", "library browse", "bookshelf"),
+    page("All tools", "/tools/", "Turn your own pictures, clips and words into ASCII.", "free generator converter text image video", "ascii-video"),
+    page("Install", "/install/", "A prompt, a command or a script tag.", "shadcn webflow framer wordpress setup html", "ringed-planet"),
+    page("Changelog", "/changelog/", "Every release, newest first.", "new updates releases rss", "record-player"),
+    page("Showcase", "/showcase/", "Sites made with AsciiUI, and how to add yours.", "examples submit", "stage-curtain"),
+    page("About", "/about/", "The two people who make AsciiUI.", "people team founder contributor kasif sarthak contact", "aurora-range"),
+    page("Licence", "/license/", "MIT: free for anything, no credit needed.", "license commercial legal", "logo-3d"),
+    page("Privacy", "/privacy/", "What the site counts, and how to turn it off.", "cookies analytics tracking", "solar-eclipse"),
+    page("Home", "/", "Back to the start.", "start", "tokyo-fireworks"),
+  ];
+}
+
 // Plain words, quiet until hovered. The page you are on is in full ink, with a yellow line on the bar's edge.
 const navLink = "relative inline-flex h-8 items-center gap-[6px] text-[15px] font-medium text-ink-2 transition-colors duration-150 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:after:absolute aria-[current=page]:after:inset-x-0 aria-[current=page]:after:-bottom-px aria-[current=page]:after:h-[2px] aria-[current=page]:after:bg-accent";
 
-/** Sticky, translucent bar: the logo and the name, the four libraries, Cmd+K search and GitHub. About is in the footer. */
+/** Sticky, translucent bar (see-through over the home page's hero, in globals.css): the logo and the name, the four libraries, Cmd+K search and GitHub. About is in the footer. */
 export function SiteHeader() {
   const pages: { href: string; label: string; count: number }[] = [
-    { href: "/components/", label: "Components", count: META.length },
-    { href: "/animations/", label: "Animations", count: pieceSlugs().length },
     { href: "/templates/", label: "Templates", count: TEMPLATES.length },
+    { href: "/animations/", label: "Animations", count: pieceSlugs().length },
+    { href: "/components/", label: "Components", count: META.length },
     { href: "/tools/", label: "Tools", count: TOOLS.length },
   ];
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-stage/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-stage/85 backdrop-blur-md transition-colors duration-150">
       <div className="mx-auto flex h-8 max-w-content items-center justify-between gap-2 px-2 sm:px-3">
         <div className="flex items-center gap-3 lg:gap-5">
           <Link href="/" className="flex shrink-0 items-center gap-[10px] text-ink" aria-label={`${site.name} home`}>
-            <Logo compact className="h-[26px] w-auto sm:h-[30px]" />
+            <Logo className="h-[22px] w-auto sm:h-[26px]" />
             <span aria-hidden="true" className="heading relative -top-px text-[24px] leading-none sm:text-[26px]">{site.name}</span>
           </Link>
           <nav aria-label="Main" className="hidden items-center gap-3 md:flex lg:gap-4">
@@ -38,8 +61,7 @@ export function SiteHeader() {
           </nav>
         </div>
         <div className="-mr-[10px] flex shrink-0 items-center gap-[4px] sm:gap-1">
-          <CommandMenu pieces={pieceSlugs().map(readPieceMeta).map((m) => ({ id: `a-${m.slug}`, label: m.name, hint: "Animation", href: `/animations/${m.slug}/`, keywords: [m.use, m.description, ...m.tags].join(" ") })).concat(
-            TEMPLATES.map((t) => ({ id: `t-${t.slug}`, label: t.name, hint: "Template", href: `/templates/${t.slug}/`, keywords: [t.use, t.description, ...t.tags].join(" ") })))} />
+          <CommandMenu items={searchItems()} />
           <a href={site.github} target="_blank" rel="noopener noreferrer" aria-label={`${site.name} on GitHub`} className="inline-flex size-5 items-center justify-center rounded-sm text-ink-2 transition-colors duration-150 hover:bg-panel hover:text-ink">
             <GitHubMark />
           </a>
