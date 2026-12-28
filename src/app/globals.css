@@ -2,7 +2,8 @@
 
 /* ── Design tokens ─────────────────────────────────────────────────────── */
 
-:root {
+:root,
+header dialog { /* search opens from the header, which borrows the hero's colours on the home page */
   /* The whole palette (AGENTS.md, Design rules). No accent colour: the pieces are the colour. */
   --stage: #000000; /* page background, and behind every animation */
   --panel: #141416; /* raised surfaces */
@@ -32,8 +33,8 @@
   --color-transparent: transparent;
   --color-current: currentColor;
 
-  /* JetBrains Mono only for ASCII art and code; VT323 for headings (the heading utility); everything else is Instrument Sans. */
-  --font-display: var(--font-vt323), ui-monospace, monospace;
+  /* JetBrains Mono only for ASCII art and code; Geist Pixel for headings (the heading utility); everything else is Instrument Sans. */
+  --font-display: var(--font-geist-pixel), ui-monospace, monospace;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --font-sans: var(--font-ui);
   --font-ui: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
@@ -131,13 +132,13 @@
 }
 
 /*
- * Page and section headings in VT323. It has one weight, so nothing synthetic, and a pixel face reads
+ * Page and section headings in Geist Pixel, Square. It has one weight, so nothing synthetic, and a pixel face reads
  * best untracked: --tw-tracking overrides the tight letter-spacing the display sizes carry.
  */
 @utility heading {
   font-family: var(--font-display);
   font-weight: 400;
-  font-variant-ligatures: none; /* VT323 squeezes fi and fl into one letter's width */
+  font-variant-ligatures: none; /* fi and fl keep their pixels apart */
   font-synthesis: none;
   --tw-tracking: 0;
   letter-spacing: 0;
@@ -181,8 +182,6 @@
   }
 }
 
-/* The "_" cut into the logo's A blinks like the cursor (it fills in, then opens again). */
-
 /* ── Home hero ─────────────────────────────────────────────────────────── */
 
 /* A faint dot field in the margins beside the content column (the column itself is solid --stage). */
@@ -190,6 +189,74 @@
   background-color: var(--stage);
   background-image: radial-gradient(circle, var(--line) 1px, transparent 1.2px);
   background-size: 16px 16px;
+}
+
+/* The first world's picture, where its live scene will be: a tall screen shows 540 units of sky above the 900 of the picture. */
+.hero-first { height: 62.5%; object-position: 54% 100%; mask-image: linear-gradient(transparent, #000 22%); }
+@media (min-width: 1024px) { .hero-first { height: 100%; mask-image: none; } }
+
+/* The hero's scene, quieter under the header, the menu and the words: those are in the middle of wide screens, on top on narrow ones.
+   shatter.ts draws the same veil into the picture it breaks. */
+.hero-veil {
+  --under: linear-gradient(180deg, color-mix(in srgb, var(--veil) 72%, transparent), transparent 112px),
+    linear-gradient(0deg, color-mix(in srgb, var(--veil) 88%, transparent), color-mix(in srgb, var(--veil) 72%, transparent) 56px, transparent 112px);
+  background: var(--under), linear-gradient(180deg, color-mix(in srgb, var(--veil) calc(78% * var(--side)), transparent) 46%, transparent 76%);
+}
+@media (min-width: 1024px) {
+  .hero-veil { background: var(--under), radial-gradient(ellipse 60% 56% at 50% 38%, color-mix(in srgb, var(--veil) calc(70% * var(--side)), transparent) 20%, color-mix(in srgb, var(--veil) calc(42% * var(--side)), transparent) 58%, transparent); }
+}
+
+/* "ASCII that moves": the scene, quieter behind the words at the top and the bar at the foot. */
+.moves-veil {
+  background: linear-gradient(0deg, color-mix(in srgb, var(--stage) 88%, transparent), color-mix(in srgb, var(--stage) 72%, transparent) 56px, transparent 128px),
+    linear-gradient(180deg, color-mix(in srgb, var(--stage) 70%, transparent) 30%, transparent 58%);
+}
+
+/* "Now make it yours": the bay fades into the footer under it. */
+.finale { mask-image: linear-gradient(0deg, transparent, #000 22%, #000 84%, transparent); }
+@media (min-width: 1024px) {
+  .finale { mask-image: linear-gradient(0deg, transparent, #000 22%); }
+}
+
+/* "Pick one. Copy. Paste.": the scene in its own code lies over the running one, and thins out from left to right around
+   --cut. In view, or on a new pick, it starts whole and draws back to the middle. */
+@property --cut { syntax: "<percentage>"; inherits: false; initial-value: 52%; }
+.how-code { --cut: 125%; mask-image: linear-gradient(90deg, #000 calc(var(--cut) - 16%), transparent calc(var(--cut) + 12%)); }
+.how-code[data-seen] { --cut: 52%; animation: how-run 1.4s cubic-bezier(0.3, 0, 0.1, 1) backwards; }
+@keyframes how-run { from { --cut: 125%; } }
+@media (prefers-reduced-motion: reduce) {
+  .how-code, .how-code[data-seen] { --cut: 52%; animation: none; }
+}
+
+/* "What you copy is what ships": Record player, without its own words. On wide screens it is a little larger than the
+   section, the record at the left and the arm's foot just left of the words, and the deck fades to black where the words are. */
+.proof-stage [data-words] { display: none; }
+.proof-stage > * { mask-image: linear-gradient(0deg, transparent 4%, #000 34%); }
+.proof-type { mask-image: linear-gradient(180deg, #000 45%, transparent); }
+@media (min-width: 1024px) {
+  .proof-stage > * {
+    --w: min(110vw, 1900px);
+    top: 50% !important; left: calc(min(62vw, 48vw + 200px) - 0.66 * var(--w)) !important; width: var(--w) !important; height: calc(var(--w) * 0.5625) !important; translate: 0 -50%;
+    mask-image: linear-gradient(90deg, #000 58%, rgb(0 0 0 / 0.16) 74%, transparent 90%);
+  }
+}
+
+/* At the top of the home page the header has no bar of its own: the hero's scene runs behind it. Its colours follow the
+   scene. Scrolling, or opening the phone menu, brings the bar back. */
+body:has([data-header]) > header:not(:has([aria-controls="site-menu"][aria-expanded="true"])) {
+  background: transparent;
+  border-color: transparent;
+  backdrop-filter: none;
+  --ink-2: var(--ink);
+  --panel: rgb(0 0 0 / 0.4);
+  --line: rgb(232 229 222 / 0.3);
+}
+body:has([data-header="light"]) > header:not(:has([aria-controls="site-menu"][aria-expanded="true"])) {
+  --ink: #000000;
+  --accent: #000000; /* the logo: yellow is lost on a bright sky */
+  --stage: transparent;
+  --panel: rgb(255 255 255 / 0.5);
+  --line: rgb(0 0 0 / 0.3);
 }
 
 /* A thin yellow scrubber: the track fills to --fill, with a narrow upright thumb. */
@@ -216,21 +283,24 @@
   }
 }
 
-@utility hero-btn {
+/* The large button (ActionLink). */
+@utility action-link {
   display: inline-flex;
   height: 48px;
   align-items: center;
-  gap: 0.6ch;
-  padding-inline: 24px;
+  justify-content: center;
+  gap: 10px;
+  padding-inline: 22px;
   border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
+  letter-spacing: -0.005em;
   white-space: nowrap;
-  transition: background-color var(--duration), color var(--duration);
   @media (width >= 40rem) {
-    height: 56px;
-    font-size: 17px;
+    height: 52px;
+    padding-inline: 26px;
+    font-size: 16px;
   }
 }
 
@@ -268,7 +338,7 @@
 .crop-mark[data-at="bl"] { bottom: -6px; left: -6px; }
 .crop-mark[data-at="br"] { bottom: -6px; right: -6px; }
 
-/* A one-off fade for swapped content (the hero specimen). */
+/* A one-off fade for swapped content. */
 @keyframes fade-in {
   from {
     opacity: 0;

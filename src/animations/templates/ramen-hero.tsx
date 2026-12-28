@@ -102,6 +102,8 @@ const CSS = `
 /* On very wide screens the scene keeps its framing in the middle, and its sides fade into the background. */
 @media (min-aspect-ratio:2/1) and (min-height:640px){.rm-bg,.rm-veil{left:50%;right:auto;width:calc(clamp(640px,100svh,1400px)*1.78);transform:translateX(-50%)}.rm-bg div{background:none!important}.rm-bg canvas,.rm-veil{-webkit-mask-image:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000);mask-image:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000)}}
 @media (max-width:1000px){.rm-nav,.rm-main{padding-inline:max(20px,3vw)}.rm-nav{gap:10px}.rm-brand{margin-right:auto}.rm-nav .rm-btn+.rm-btn{margin-left:0}}
+@media (max-width:480px){.rm-brand{font-size:23px}.rm-brand svg{width:34px;height:34px}}
+@media (max-width:380px){.rm-brand{font-size:20px}.rm-brand svg{width:26px;height:26px}}
 @media (prefers-reduced-motion:reduce){.rm-hero :is(a,button,svg){transition:none}.rm-btn:hover,.rm-btn:hover svg{transform:none!important}}
 `;
 
@@ -144,7 +146,7 @@ const Mini = ({ broth, dark }: { broth: string; dark?: boolean }) => (
 );
 
 export default function RamenHero({
-  brand = "ACME",
+  brand = "SUZUMEN",
   links = [
     { label: "Departures", href: "#" }, { label: "The pull", href: "#pull" }, { label: "18 hours", href: "#hours" },
     { label: "Build a bowl", href: "#build" }, { label: "Last stop", href: "#stop" },

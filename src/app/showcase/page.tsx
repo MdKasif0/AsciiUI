@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { poster } from "@/lib/poster";
 import { META } from "@/ascii/meta";
-import { LiveAnimation } from "@/components/home/LiveAnimation";
-import { Columns, PageBody, PageButton, PageHead, PageSection, TextLink } from "@/components/page/Page";
+import { ArtPreview } from "@/components/library/ArtPreview";
+import { Columns, PageBody, PageButton, PageHead, PageSection, PictureCards, TextLink } from "@/components/page/Page";
+import { Scene } from "@/components/page/Scene";
+import { TemplateStill } from "@/components/templates/TemplateStill";
 import { pieceSlugs, readCatalog, readPieceMeta } from "@/lib/animation-meta";
 import { SHOWCASE, SUBMIT_URL, type ShowcaseEntry } from "@/lib/showcase";
 import { pageMeta } from "@/lib/site";
@@ -56,16 +58,16 @@ function Site({ e }: { e: ShowcaseEntry }) {
 }
 
 export default function ShowcasePage() {
-  const wordmark = readPieceMeta("wordmark-assemble"), empty = SHOWCASE.length === 0;
-  const start: [string, string, number][] = [
-    ["Components", "/components/", META.length],
-    ["Animations", "/animations/", pieceSlugs().length],
-    ["Templates", "/templates/", TEMPLATES.length],
+  const curtain = readPieceMeta("stage-curtain"), empty = SHOWCASE.length === 0;
+  const start = [
+    { href: "/templates/", name: "Templates", note: `${TEMPLATES.length} whole heroes, words and scene in place.`, picture: <TemplateStill slug="coast-hero" sizes="(min-width: 640px) 33vw, 100vw" /> },
+    // eslint-disable-next-line @next/next/no-img-element -- a static export: posters are plain WebP files
+    { href: "/animations/", name: "Animations", note: `${pieceSlugs().length} living scenes and moving parts.`, picture: <img src={poster("bookshelf")} alt="" width={1200} height={675} loading="lazy" /> },
+    { href: "/components/", name: "Components", note: `${META.length} single files, from buttons to charts.`, picture: <ArtPreview slug="treemap" maxFont={14} inert className="h-full p-2" /> },
   ];
   return (
     <PageBody>
       <PageHead
-        page="Showcase"
         title={<>Made with <span className="text-accent">AsciiUI</span>.</>}
         lede={empty ? "Real sites that use AsciiUI go here, each with its owner's permission. The first place is open." : "Real sites that use AsciiUI components and animations, each shown with its owner's permission."}
       >
@@ -73,14 +75,9 @@ export default function ShowcasePage() {
       </PageHead>
 
       {empty ? (
-        <LiveAnimation
-          slug="wordmark-assemble" name={wordmark.name} use={wordmark.use}
-          settings={{ text: "Your site", ariaLabel: "Your site" }}
-          stage="h-full bg-none!" controls="right-2 bottom-1 sm:right-3"
-          className="relative mt-5 h-[260px] overflow-hidden rounded-xl border border-dashed border-ink-2/60 sm:h-[440px] lg:mt-7 lg:h-[600px]"
-        />
+        <Scene slug="stage-curtain" name={curtain.name} use={curtain.use} settings={{ title: "Your site here", subtitle: "The first place is open", duration: 3.4 }} className="mt-6 aspect-[4/3] sm:aspect-video lg:mt-7" />
       ) : (
-        <section aria-labelledby="sites" className="mt-5 lg:mt-7">
+        <section aria-labelledby="sites" className="mt-6 lg:mt-7">
           <h2 id="sites" className="sr-only">Sites</h2>
           <ul className="grid gap-x-3 gap-y-5 sm:grid-cols-2">{SHOWCASE.map((e) => <Site key={e.id} e={e} />)}</ul>
         </section>
@@ -90,17 +87,8 @@ export default function ShowcasePage() {
         <Columns items={STEPS} ordered />
       </PageSection>
 
-      <PageSection id="start" title={<>Nothing to show <span className="text-accent">yet</span>?</>} lede="Start with a piece, or take a whole hero.">
-        <ul className="divide-y divide-line border-b border-line lg:-mt-2">
-          {start.map(([name, href, n]) => (
-            <li key={href}>
-              <Link href={href} className="group flex items-baseline justify-between gap-2 py-2 transition-colors duration-150 hover:text-accent sm:py-3">
-                <span className="heading text-[clamp(34px,4.2vw,60px)] leading-[1]">{name}</span>
-                <span className="nums font-mono text-[15px] text-ink-2">{n}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+      <PageSection id="start" wide title={<>Nothing to show <span className="text-accent">yet</span>?</>} lede="Start with a piece, or take a whole hero.">
+        <PictureCards items={start} />
       </PageSection>
     </PageBody>
   );

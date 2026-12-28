@@ -3,6 +3,45 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-29 — Video to ASCII
+
+- A new tool: **Video to ASCII**. Drop in a clip of up to a minute and it plays in characters, in six looks: Sharp, Classic, Blocks, Braille, Outline and Digital.
+- It is real Python, with NumPy, running in your browser. Your video is never uploaded.
+- Save the result as a video, a picture, plain text, or a web page: one small file that plays by itself.
+- The Python file is yours to download. It plays videos in colour in a terminal, and writes the same web page.
+- Headings across the site are set in Geist Pixel, a pixel typeface with softer, wider letters.
+- The Tools page is redrawn: every tool works right there, at full size, with a table of what you can take from each.
+
+## 2026-12-28 — The latest release, first
+
+- Templates, Components and Animations each open with a **New** section: the latest release in one place, before everything else. It stays for
+  14 days, and steps aside when you search or filter.
+- The nineteen new heroes are there on Templates, no longer at the end of one long list.
+- The home page opens inside the new heroes, filling the whole screen, header included. The headline stays put in the middle while the scene behind it
+  breaks into characters and becomes the next one: **Pond hero**, **Valley hero**, **Shield hero**, **River hero** and **Park hero**. Pick one below it, and take it from there.
+- The header lists Templates first, then Animations, Components and Tools. The home page's main button now opens Templates. The large buttons across the site are redrawn: plain words, no square brackets.
+- Further down the home page, **Glow hero** and **Alpine hero** are the two whole heroes to try.
+- "ASCII that moves" on the home page now fills the screen, like the top of the page: **Orbit Earth** turns under the headline, with apps riding round it.
+- "Pick one. Copy. Paste." is one large picture now: pick from eight new scenes, such as **Quiet coast** or **Grumpy pup**, and watch it go
+  from its own source code to the running animation.
+- "What you copy is what ships" has a turntable: **Record player** spins from edge to edge, beside the real prompt that draws it.
+- "Selected components" on the home page is a wall you can use: **Seat map**, **Weather card**, **Audio player**, **Colour picker** and more, large and in colour.
+- "Find it by category" shows a large live component for every category, on phones too.
+- The home page ends in **Tokyo fireworks**, over the whole screen. Press the sky to send one up.
+- A new footer: the four libraries with their counts, large, above the name in dots.
+- The Templates, Animations and Components pages are redrawn, and open alike: eight of each to switch between by their pictures, one running
+  large. Templates has filters by theme, and small cards that come alive when you point at them. All three have simpler filters and
+  larger section names.
+- A new logo: a terminal prompt drawn in pixels, in the header, the browser tab and on a phone's home screen.
+- Search is a wide panel now: filter by templates, animations, components, tools or pages, and see each result in a picture before you open it.
+- Install, Changelog, Showcase, About, Custom work, Pro, Licence and Privacy are redrawn to match, each with a scene of its own: a curtain
+  opens on the free place in the showcase, and on Privacy an owl covers its eyes at the password.
+- Each of the new heroes has a name of its own in place of "Acme", such as Ringvale, Corvane Capital and Shorelark, and so do the customers in
+  their logo rows. All of them are invented: change one prop and it is yours.
+- Templates show at once. Each card on the Templates page was a whole live page, and now it is a picture of one; live previews show the same
+  picture until their scene has drawn.
+- Every page is lighter by about 400 KB: the search menu was loading the code of all the animations just to list their names.
+
 ## 2026-12-28 — Nineteen new heroes, each over a painted scene
 
 - Nineteen more templates, which makes forty-one. Each is a whole hero section with a new animated scene behind it, painted in thousands

@@ -1,22 +1,40 @@
-import Link from "next/link";
-import { LiveAnimation } from "@/components/home/LiveAnimation";
+"use client";
 
-// "Start here", the home page's closing section: one line, one button, and a landscape from edge to edge
-// that runs into the footer.
+import { useRef } from "react";
+import { ActionLink } from "@/components/ui/ActionLink";
+import { LiveAnimation } from "@/components/home/LiveAnimation";
+import { cn } from "@/lib/cn";
+import { FILL, useWholeCells } from "@/lib/use-whole-cells";
+
+// "Now make it yours", the home page's finale: fireworks over the whole screen, the words in the sky beside the tower,
+// and the bay fading into the footer. The sky is the visitor's too: a press anywhere in it sends up a shell.
+
+/** Where the words sit on a wide screen, in % of the stage: the fireworks thin out behind them. */
+const WORDS = { x: 0, y: 12, w: 52, h: 52 };
+/** On a narrow one the words come first, and the city starts this far down. */
+const DROP = 0.32;
 
 export function StartHere({ slug, name, use }: { slug: string; name: string; use: string }) {
+  const box = useRef<HTMLElement>(null);
+  const size = useWholeCells(box, DROP);
   return (
-    <section aria-labelledby="cta-title" className="pt-10 font-mono lg:pt-[176px]">
-      <div className="relative z-10 flex flex-col items-center px-2 text-center">
-        <h2 id="cta-title" className="heading text-[clamp(48px,7.4vw,104px)] leading-[0.95]">
-          Now make it <span className="text-accent">yours</span>.
+    <section ref={box} aria-labelledby="cta-title" style={size.vars} className="relative mt-10 h-svh min-h-[640px] overflow-hidden border-t border-line bg-stage font-mono lg:mt-[144px]">
+      {size.cols > 0 && (
+        <LiveAnimation
+          slug={slug} name={name} use={use} settings={{ rate: 1.5, cols: size.cols, safeArea: size.wide ? WORDS : undefined }}
+          className="absolute inset-x-0 top-[32%] bottom-0 lg:top-0" stage={cn("finale h-full bg-none!", FILL)}
+          controls="right-2 bottom-2 z-20 text-ink! sm:right-3 sm:text-[14px]! xl:right-[calc(50vw-616px)]"
+        />
+      )}
+      {/* The pointer goes through the words to the sky, except on the button. */}
+      <div className="pointer-events-none relative z-10 mx-auto max-w-content px-2 pt-[clamp(56px,8svh,96px)] max-lg:text-center lg:pt-[clamp(96px,17svh,184px)] sm:px-3">
+        <h2 id="cta-title" className="heading text-[clamp(60px,min(9.4vw,17svh),144px)] leading-[0.9]">
+          Now make <br />it <span className="text-accent">yours</span>.
         </h2>
-        <p className="mt-3 text-[15px] leading-[1.75] text-ink-2 sm:text-[16px]">Free for any project. No sign-up.</p>
-        <Link href="/components/" className="hero-btn mt-4 bg-accent text-stage hover:bg-accent/85">
-          <span aria-hidden="true">[</span> Browse Components <span aria-hidden="true">→ ]</span>
-        </Link>
+        <p className="mt-3 text-[15px] leading-[1.75] sm:text-[17px]">Free for any project. No sign-up.</p>
+        <ActionLink href="/components/" arrow className="pointer-events-auto mt-3 sm:mt-4">Browse Components</ActionLink>
       </div>
-      <LiveAnimation slug={slug} name={name} use={use} controls="right-1 bottom-2 bg-stage px-1 sm:right-2" className="relative mx-auto mt-3 h-[340px] max-w-[1600px] pb-5 sm:aspect-[16/9] sm:h-auto sm:pb-0" />
+      <p className="pointer-events-none absolute bottom-2 left-2 z-10 flex h-4 items-center text-[13px] motion-reduce:hidden sm:left-3 sm:text-[14px] xl:left-[calc(50vw-616px)]">Press the sky<span className="max-sm:sr-only">&nbsp;for a firework</span></p>
     </section>
   );
 }

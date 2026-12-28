@@ -7,10 +7,11 @@ import EmptyInbox from "@/ascii/empty-inbox";
 import { CopyButton } from "@/components/CopyButton";
 import { ArtPreview } from "@/components/library/ArtPreview";
 import { ChipRow, FilterBar, FilterChip, SearchBox, scrollToResults, useSlashFocus } from "@/components/library/Filters";
-import { CardFrame, SectionHead, Tag, cardGrid } from "@/components/library/Shell";
+import { CardFrame, LEAD, SectionHead, Tag, cardGrid, leads, withLead } from "@/components/library/Shell";
 import { buttonClasses } from "@/components/ui/Button";
 import { CATEGORY_NOTES } from "@/lib/library-notes";
-import { isNew } from "@/lib/new";
+import { cn } from "@/lib/cn";
+import { isNew, latest } from "@/lib/new";
 import { POPULARITY_READY, byCopies, isPopular } from "@/lib/popularity";
 import { readSearch, writeParams } from "@/lib/search-url";
 
@@ -18,7 +19,12 @@ type Category = AsciiCategory | "all";
 type LibraryProps = { prompts: Record<string, string> };
 
 const ORDER = Object.keys(CATEGORIES) as AsciiCategory[];
+const NEWS = latest("component", META.map((m) => m.slug));
+/** The component that leads each category, large, and the one that leads the latest release while it is in it. */
+const NEW_LEAD = "event-calendar";
+const LEADS = ["orbiting-box", "block-banner", "slide-button", "weather-card", "treemap", "process-monitor", "org-chart", "display-title", "event-calendar", "seat-map"];
 const isCategory = (c: string | null): c is AsciiCategory => !!c && c in CATEGORIES;
+const cell = "flex min-w-0 [&>*]:flex-1";
 const plural = (n: number) => `${n} ${n === 1 ? "component" : "components"}`;
 
 /** Reads the search (#q=), ?c= and ?sort= once; after that the view owns them and writes them back. */
@@ -34,16 +40,16 @@ function matches(meta: AsciiMeta, words: string[]) {
   return words.every((w) => hay.includes(w));
 }
 
-/** A component live on a black stage, its name and description underneath, and "Copy prompt" beside them. */
-function LibraryCard({ meta, prompt }: { meta: AsciiMeta; prompt: string }) {
+/** A component live on a black stage, its name and description underneath, and "Copy prompt" beside them. `tag` is off in the New section; `lead` is the large first card. */
+function LibraryCard({ meta, prompt, tag = true, lead = false }: { meta: AsciiMeta; prompt: string; tag?: boolean; lead?: boolean }) {
   return (
     <CardFrame
       name={meta.name}
       href={`/components/${meta.slug}/`}
       note={meta.description}
-      stage={<ArtPreview slug={meta.slug} maxFont={16} className="aspect-[4/3] p-3" inert />}
+      stage={<ArtPreview slug={meta.slug} maxFont={lead ? 34 : 19} className={cn("aspect-[4/3] p-3", lead && "lg:absolute lg:inset-0 lg:aspect-auto lg:p-6")} inert />}
       aside={<>
-        {isNew("component", meta.slug) ? <Tag strong>New</Tag> : isPopular("component", meta.slug) && <Tag>Popular</Tag>}
+        {tag && isNew("component", meta.slug) ? <Tag strong>New</Tag> : isPopular("component", meta.slug) && <Tag>Popular</Tag>}
         <CopyButton size="sm" text={prompt} label="Copy prompt" announce={`Prompt for ${meta.name} copied`} dialogTitle={`Prompt for ${meta.name}`} event={{ name: "copy_prompt", slug: meta.slug }} />
       </>}
     />
@@ -69,33 +75,41 @@ export function LibraryView({ prompts, initialQuery, initialCategory, initialCop
   const count = (c: AsciiCategory) => found.filter((m) => m.category === c).length;
   // One section per category, in library order; "Most copied" is a single ranked list instead.
   const groups = copied
-    ? [{ id: "copied", index: 1, title: "Most copied", note: "Ranked by how often their prompt is copied.", items: byCopies(inCategory, "component", (m) => m.slug) }]
+    ? [{ id: "copied", title: "Most copied", note: "Ranked by how often their prompt is copied.", items: byCopies(inCategory, "component", (m) => m.slug) }]
     : ORDER.filter((c) => category === "all" || c === category)
-      .map((c) => ({ id: c as string, index: ORDER.indexOf(c) + 1, title: CATEGORIES[c] as string, note: CATEGORY_NOTES[c], items: inCategory.filter((m) => m.category === c) }))
+      .map((c) => ({ id: c as string, title: CATEGORIES[c] as string, note: CATEGORY_NOTES[c], items: withLead(inCategory.filter((m) => m.category === c), (m) => LEADS.includes(m.slug)) }))
       .filter((g) => g.items.length);
+  // The latest release, before the categories, while nothing is searched or filtered. Its items stay in their categories too.
+  const fresh = category === "all" && !words.length && !copied ? withLead(META.filter((m) => NEWS.has(m.slug)), (m) => m.slug === NEW_LEAD) : [];
   const showAll = category !== "all" && <button type="button" onClick={() => changeCategory("all")} className={buttonClasses({ size: "sm" })}>Show all</button>;
 
   return (
-    <div id="library" className="mt-8 scroll-mt-8 sm:mt-10">
+    <div id="library" className="scroll-mt-8">
       <FilterBar>
-        <div className="flex items-center justify-between gap-2">
-          <SearchBox inputRef={search} value={query} onChange={changeQuery} label="Search components" placeholder={`Search ${META.length} components`} className="w-full sm:w-[264px]" />
-          {POPULARITY_READY && <FilterChip on={copied} onClick={toggleCopied}>Most copied</FilterChip>}
-        </div>
+          <SearchBox inputRef={search} value={query} onChange={changeQuery} label="Search components" placeholder="Search" className="w-full lg:w-[144px]" />
         <ChipRow label="Category">
           <FilterChip on={category === "all"} count={found.length} onClick={() => changeCategory("all")}>All</FilterChip>
           {ORDER.map((c) => <FilterChip key={c} on={category === c} count={count(c)} onClick={() => changeCategory(c)}>{CATEGORIES[c]}</FilterChip>)}
+          {POPULARITY_READY && <FilterChip on={copied} onClick={toggleCopied}>Most copied</FilterChip>}
         </ChipRow>
       </FilterBar>
       <p role="status" aria-live="polite" className="sr-only">
         {plural(inCategory.length)}{category !== "all" && ` in ${CATEGORIES[category]}`}{words.length > 0 && ` matching “${query.trim()}”`}
       </p>
 
-      {groups.length ? groups.map((g) => (
-        <section key={g.id} aria-labelledby={`c-${g.id}`} className="mt-6 sm:mt-8">
-          <SectionHead index={g.index} id={`c-${g.id}`} title={g.title} note={words.length ? `Matching “${query.trim()}”` : g.note} count={plural(g.items.length)} action={showAll} />
+      {fresh.length > 0 && (
+        <section aria-labelledby="new" className="mt-7 sm:mt-10">
+          <SectionHead id="new" title="New" note="The latest components." count={plural(fresh.length)} />
           <ul className={cardGrid}>
-            {g.items.map((m) => <li key={m.slug} className="flex min-w-0 [&>*]:flex-1"><LibraryCard meta={m} prompt={prompts[m.slug]} /></li>)}
+            {fresh.map((m, i) => <li key={m.slug} className={cn(cell, !i && leads(fresh.length) && LEAD)}><LibraryCard meta={m} prompt={prompts[m.slug]} tag={false} lead={!i && leads(fresh.length)} /></li>)}
+          </ul>
+        </section>
+      )}
+      {groups.length ? groups.map((g) => (
+        <section key={g.id} aria-labelledby={`c-${g.id}`} className="mt-7 sm:mt-10">
+          <SectionHead id={`c-${g.id}`} title={g.title} note={words.length ? `Matching “${query.trim()}”` : g.note} count={plural(g.items.length)} action={showAll} />
+          <ul className={cardGrid}>
+            {g.items.map((m, i) => <li key={m.slug} className={cn(cell, !i && leads(g.items.length) && LEAD)}><LibraryCard meta={m} prompt={prompts[m.slug]} lead={!i && leads(g.items.length)} /></li>)}
           </ul>
         </section>
       )) : (

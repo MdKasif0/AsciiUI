@@ -1,107 +1,50 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ActionLink } from "@/components/ui/ActionLink";
 import { cn } from "@/lib/cn";
-import { site } from "@/lib/site";
-import { InstallChip } from "./InstallChip";
 
-/**
- * The frame shared by /components and /animations: a split hero (words, numbers and the install line on the
- * left, a live featured piece filling the right), then the sticky filter bar and one numbered section per category.
- */
-export function LibraryHero({ crumb, title, lede, actions, stats, install, feature, art, open = false, titleClassName }: {
-  /** The page's short name, for the breadcrumb. */
-  crumb: string;
-  title: ReactNode;
-  lede: ReactNode;
-  actions: ReactNode;
-  stats: [value: string, label: string][];
-  /** Which kind the install command is for, and the item it shows before the featured frame says otherwise. */
-  install: { kind: "component" | "animation"; first: string };
-  feature: ReactNode;
-  /** A drawing beside the title on wide screens (decoration). */
-  art?: ReactNode;
-  /** Facts in an open row with a rule under it, instead of a box. */
-  open?: boolean;
-  titleClassName?: string;
-}) {
-  const chip = "inline-flex h-[44px] shrink-0 items-center gap-1 rounded-sm border border-ink/60 px-2 font-mono text-[14px] font-medium text-ink transition-colors duration-150 hover:bg-panel sm:text-[15px]";
+/** The opening of a library page: its name, very large and centred, a sentence and one button, then something real on show. */
+export function LibraryTop({ title, lede, browse, children }: { title: ReactNode; lede: string; browse: { href: string; label: string }; children: ReactNode }) {
   return (
-    <div className="grid gap-5 lg:grid-cols-12 lg:gap-5">
-      <div className="relative flex min-w-0 flex-col lg:col-span-5">
-        <nav aria-label="Breadcrumb">
-          <ol className="flex items-center gap-1 font-mono text-[14px] text-ink-2 sm:text-[15px]">
-            <li><Link href="/" className="transition-colors duration-150 hover:text-ink">Home</Link></li>
-            <li aria-hidden="true">/</li>
-            <li aria-current="page" className="font-medium text-ink">{crumb}</li>
-          </ol>
-        </nav>
-        {art}
-        <h1 className={cn("heading relative mt-3 leading-[0.98]", titleClassName ?? "text-[clamp(52px,6.2vw,92px)]")}>{title}</h1>
-        <p className="mt-4 max-w-[48ch] text-[16px] leading-[1.65] text-ink-2 sm:text-[18px]">{lede}</p>
-        <div className="mt-4 flex flex-wrap gap-2">{actions}</div>
-        <dl className={cn("mt-4 grid grid-cols-4", open ? "border-b border-ink/40 pt-1 pb-3" : "rounded-md border border-ink/60 py-2")}>
-          {stats.map(([value, label], n) => (
-            <div key={label} className={cn("flex min-w-0 flex-col-reverse justify-end gap-[6px] px-[8px] sm:px-2", n > 0 && "border-l border-ink/30", open && "py-[6px]")}>
-              <dt className="text-[12px] leading-tight text-ink sm:text-[14px]">{label}</dt>
-              <dd className={cn("nums font-mono text-[24px] leading-none font-medium sm:text-[32px]", (n === 0 || n === stats.length - 1) ? "text-accent" : "text-ink")}>{value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-3 flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2 lg:mt-auto lg:pt-3">
-          <div className="flex gap-1 sm:gap-2">
-            <a href={site.github} target="_blank" rel="noopener noreferrer" className={chip}>GitHub <span aria-hidden="true">↗</span></a>
-            <Link href="/install/" className={chip}>Docs</Link>
-          </div>
-          <InstallChip kind={install.kind} fallback={install.first} />
-        </div>
+    <section aria-labelledby="page-title" className="pt-6 sm:pt-8 lg:pt-9">
+      <div className="flex flex-col items-center text-center">
+        <h1 id="page-title" className="heading text-[clamp(54px,7.6vw,112px)] leading-[0.88]">{title}</h1>
+        <p className="mt-3 max-w-[56ch] font-mono text-[15px] leading-[1.75] text-balance sm:text-[16px]">{lede}</p>
+        <ActionLink href={browse.href} arrow className="mt-3">{browse.label}</ActionLink>
       </div>
-      <div className="min-w-0 lg:col-span-7">{feature}</div>
-    </div>
+      <div className="mt-6 sm:mt-7">{children}</div>
+    </section>
   );
 }
 
-/** The library heroes' two buttons, in the terminal frame: browse the list (the accent), then what's new. */
-export function HeroActions({ href, count }: { href: string; count: number }) {
-  const btn = "inline-flex h-[52px] items-center gap-[10px] rounded-sm px-3 font-mono text-[15px] font-semibold transition-colors duration-150 sm:text-[16px]";
-  return (
-    <>
-      <a href={href} className={cn(btn, "bg-accent text-stage hover:bg-accent/85")}>
-        <span aria-hidden="true">[</span> Browse all {count} <span aria-hidden="true">→ ]</span>
-      </a>
-      <Link href="/changelog/" className={cn(btn, "border border-ink/70 text-ink hover:bg-panel")}>
-        <span aria-hidden="true">[</span> What&apos;s new <span aria-hidden="true">]</span>
-      </Link>
-    </>
-  );
-}
-
-/** "01  Hero backgrounds" over a one-line note, with the count and an optional action on the right. */
-export function SectionHead({ index, id, title, note, count, action }: {
-  index: number;
+/** A section of a library page: its name, very large, with how many it holds, and a one-line note. */
+export function SectionHead({ id, title, note, count, action }: {
   id: string;
   title: string;
   note?: string;
+  /** "12 pieces": the number stands beside the title, the words are for screen readers. */
   count: string;
   action?: ReactNode;
 }) {
+  const [n, ...unit] = count.split(" ");
   return (
-    <div className="mb-3 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between sm:gap-2">
-      <div className="min-w-0">
-        <h2 id={id} className="heading flex items-baseline gap-2 text-title">
-          <span aria-hidden="true" className="nums font-sans text-[15px] font-normal tracking-normal text-ink-2">{String(index).padStart(2, "0")}</span>
-          {title}
-        </h2>
-        {note && <p className="mt-1 text-[15px] text-ink-2 sm:pl-[calc(2ch+16px)]">{note}</p>}
+    <div className="mb-3 flex flex-col gap-x-4 gap-y-1 sm:mb-4 lg:flex-row lg:items-end lg:justify-between">
+      <div className="flex items-start gap-[12px]">
+        <h2 id={id} className="heading text-[clamp(42px,5vw,72px)] leading-[0.95]">{title}</h2>
+        <p className="nums font-mono text-[15px] text-accent sm:mt-[4px] sm:text-[17px]">{n}<span className="sr-only"> {unit.join(" ")}</span></p>
       </div>
-      <div className="flex shrink-0 items-center gap-2">
-        <span className="nums text-small text-ink-2">{count}</span>
+      <div className="flex items-center gap-2 text-[15px] text-ink-2 sm:text-[16px] lg:pb-[6px]">
+        {note && <p className="text-balance">{note}</p>}
         {action}
       </div>
     </div>
   );
 }
 
-/** Uniform card: a stage on black, then a caption bar. The name link covers the whole card. */
+/**
+ * A card: the picture or the live component in a rounded frame, its name and a note plainly under it. The name's link covers
+ * the whole card. A lead card (LEAD on its grid cell) stretches its frame, so its stage should fill it from lg up.
+ */
 export function CardFrame({ stage, name, href, note, aside, className }: {
   stage: ReactNode;
   name: string;
@@ -111,14 +54,14 @@ export function CardFrame({ stage, name, href, note, aside, className }: {
   className?: string;
 }) {
   return (
-    <article className={cn("group relative flex min-w-0 flex-col overflow-hidden rounded-lg border border-line bg-stage transition-colors duration-150 hover:border-ink-2 has-[a:focus-visible]:border-ink", className)}>
-      {stage}
-      <div className="flex min-h-[64px] items-center justify-between gap-2 border-t border-line px-2 py-[12px] transition-colors duration-150 group-hover:bg-panel">
+    <article className={cn("group relative flex min-w-0 flex-col", className)}>
+      <div className="relative flex-1 overflow-hidden rounded-lg border border-line bg-stage transition-colors duration-150 group-hover:border-ink-2 group-has-[a:focus-visible]:border-ink">{stage}</div>
+      <div className="flex items-start justify-between gap-2 pt-[12px]">
         <div className="min-w-0">
-          <h3 className="truncate text-[15px] leading-snug text-ink">
+          <h3 className="truncate text-[16px] leading-snug font-medium text-ink transition-colors duration-150 group-hover:text-accent">
             <Link href={href} className="after:absolute after:inset-0 focus-visible:outline-none">{name}</Link>
           </h3>
-          <p className="truncate text-small text-ink-2">{note}</p>
+          <p className="truncate text-[14px] leading-[1.6] text-ink-2">{note}</p>
         </div>
         {aside && <div className="relative z-10 flex shrink-0 items-center gap-1">{aside}</div>}
       </div>
@@ -132,4 +75,9 @@ export function Tag({ children, strong }: { children: ReactNode; strong?: boolea
 }
 
 /** The card grid: three across on wide screens, two on tablets, one on phones. */
-export const cardGrid = "grid gap-2 sm:grid-cols-2 lg:grid-cols-3";
+export const cardGrid = "grid gap-x-2 gap-y-4 sm:grid-cols-2 lg:grid-cols-3";
+/** The grid cell of a section's first card, twice the size of the rest, where there are enough to stand beside it. */
+export const LEAD = "sm:col-span-2 lg:row-span-2";
+export const leads = (n: number) => n >= 3;
+/** A list with the one to lead it moved to the front. */
+export const withLead = <T,>(list: T[], isLead: (item: T) => boolean) => [...list.filter(isLead), ...list.filter((x) => !isLead(x))];

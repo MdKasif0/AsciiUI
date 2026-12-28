@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://asciiui.site"><img src=".github/readme/logo.svg" alt="The AsciiUI logo: a pixel A in yellow brackets, inside a dashed box" width="132"></a>
+<a href="https://asciiui.site"><img src=".github/readme/logo.svg" alt="The AsciiUI logo: a yellow terminal prompt drawn in pixels" width="132"></a>
 
 <br>
 
@@ -8,10 +8,10 @@
 
 <br>
 
-**Free, original ASCII art for real websites: components, animations, templates and tools.**<br>
+**Free, original ASCII art for real websites: templates, animations, components and tools.**<br>
 Find one you like, copy its prompt, and your AI coding tool adds it to your project.
 
-[**Website**](https://asciiui.site) · [Components](https://asciiui.site/components/) · [Animations](https://asciiui.site/animations/) · [Templates](https://asciiui.site/templates/) · [Tools](https://asciiui.site/tools/) · [Contribute](CONTRIBUTING.md)
+[**Website**](https://asciiui.site) · [Templates](https://asciiui.site/templates/) · [Animations](https://asciiui.site/animations/) · [Components](https://asciiui.site/components/) · [Tools](https://asciiui.site/tools/) · [Contribute](CONTRIBUTING.md)
 
 </div>
 
@@ -24,20 +24,20 @@ and speed, and take it with you.
 
 <table>
 <tr>
-<td align="center" width="33%"><a href="https://asciiui.site/animations/solar-eclipse/"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/solar-eclipse-still.webp"><img src=".github/readme/solar-eclipse.webp" alt="The sun's corona streaming around a dark moon" width="100%"></picture></a><br><sub>Solar eclipse</sub></td>
-<td align="center" width="33%"><a href="https://asciiui.site/animations/campfire/"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/campfire-still.webp"><img src=".github/readme/campfire.webp" alt="A campfire flickering under the stars" width="100%"></picture></a><br><sub>Campfire</sub></td>
-<td align="center" width="33%"><a href="https://asciiui.site/animations/koi-pond/"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/koi-pond-still.webp"><img src=".github/readme/koi-pond.webp" alt="Koi circling between lily pads" width="100%"></picture></a><br><sub>Koi pond</sub></td>
+<td align="center" width="33%"><a href="https://asciiui.site/animations/orbit-earth/"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/orbit-earth-still.webp"><img src=".github/readme/orbit-earth.webp" alt="The Earth at night with a red rim, and app tiles riding round it" width="100%"></picture></a><br><sub>Orbit Earth</sub></td>
+<td align="center" width="33%"><a href="https://asciiui.site/animations/quiet-coast/"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/quiet-coast-still.webp"><img src=".github/readme/quiet-coast.webp" alt="Surf rolling into a bay at sunset, below a small lighthouse" width="100%"></picture></a><br><sub>Quiet coast</sub></td>
+<td align="center" width="33%"><a href="https://asciiui.site/animations/lily-pond/"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/lily-pond-still.webp"><img src=".github/readme/lily-pond.webp" alt="A koi swimming between lily pads and pink lotus flowers" width="100%"></picture></a><br><sub>Lily pond</sub></td>
 </tr>
 <tr>
-<td align="center" width="33%"><a href="https://asciiui.site/animations/ringed-planet/"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/ringed-planet-still.webp"><img src=".github/readme/ringed-planet.webp" alt="A banded planet turning inside its rings" width="100%"></picture></a><br><sub>Ringed planet</sub></td>
-<td align="center" width="33%"><a href="https://asciiui.site/animations/desert-highway/"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/desert-highway-still.webp"><img src=".github/readme/desert-highway.webp" alt="A road running to a low sun between desert hills" width="100%"></picture></a><br><sub>Desert highway</sub></td>
-<td align="center" width="33%"><a href="https://asciiui.site/animations/lantern-bridge/"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/lantern-bridge-still.webp"><img src=".github/readme/lantern-bridge.webp" alt="Lanterns swaying on a red bridge at dusk" width="100%"></picture></a><br><sub>Lantern bridge</sub></td>
+<td align="center" width="33%"><a href="https://asciiui.site/animations/record-player/"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/record-player-still.webp"><img src=".github/readme/record-player.webp" alt="A record turning on a wooden turntable" width="100%"></picture></a><br><sub>Record player</sub></td>
+<td align="center" width="33%"><a href="https://asciiui.site/animations/river-cabin/"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/river-cabin-still.webp"><img src=".github/readme/river-cabin.webp" alt="A log cabin with lit windows among autumn trees, above a river" width="100%"></picture></a><br><sub>River cabin</sub></td>
+<td align="center" width="33%"><a href="https://asciiui.site/animations/tokyo-fireworks/"><picture><source media="(prefers-reduced-motion: reduce)" srcset=".github/readme/tokyo-fireworks-still.webp"><img src=".github/readme/tokyo-fireworks.webp" alt="Fireworks bursting over a city bay at night" width="100%"></picture></a><br><sub>Tokyo fireworks</sub></td>
 </tr>
 </table>
 
 ## How it works
 
-<a href="https://asciiui.site"><img src=".github/readme/how.webp" alt="Pick one: nine animations to choose from. Copy: one click copies a prompt with the full source inside. Paste: your AI coding tool adds that exact file to your project." width="100%"></a>
+<a href="https://asciiui.site"><img src=".github/readme/how.webp" alt="Pick one: eight scenes to choose from. Copy: one click copies a prompt with the full source inside. Paste: your AI coding tool adds that exact file to your project. Below, one large scene is half its own source code and half the running animation." width="100%"></a>
 
 The preview, the prompt and the code you install all come from the same source file, so what you see is what you get.
 
@@ -90,23 +90,29 @@ The [install guide](https://asciiui.site/install/) covers each way in full.
 
 | | What you get |
 | :-- | :-- |
-| [**100 components**](https://asciiui.site/components/) | Loaders, buttons, cards, charts, forms, live data and lettering. Each is one React file. |
+| [**41 templates**](https://asciiui.site/templates/) | Whole hero sections over a live scene, each with its own type, navigation and phone layout. Copy one prompt or download the zip. |
 | [**134 animations**](https://asciiui.site/animations/) | Hero backgrounds, logos, image cards, transitions and 404 scenes, in 10 glyph styles. |
-| [**41 templates**](https://asciiui.site/templates/) | Whole hero sections over a live scene. Copy one prompt or download the zip. |
-| [**2 tools**](https://asciiui.site/tools/) | Turn [images and short videos](https://asciiui.site/tools/image-to-ascii/) or [text](https://asciiui.site/tools/text-to-ascii/) into ASCII in your browser. Nothing is uploaded. |
-
-### Components
-
-<a href="https://asciiui.site/components/"><img src=".github/readme/components.webp" alt="Six components: Orbiting box, Candles, Ticket stub, Stat strip, Terminal window and Block-letter banner" width="100%"></a>
+| [**100 components**](https://asciiui.site/components/) | Loaders, buttons, cards, charts, forms, live data and lettering. Each is one React file. |
+| [**3 tools**](https://asciiui.site/tools/) | Turn [videos](https://asciiui.site/tools/video-to-ascii/), [images](https://asciiui.site/tools/image-to-ascii/) or [text](https://asciiui.site/tools/text-to-ascii/) into ASCII in your browser. Nothing is uploaded. |
 
 ### Templates
 
 <table>
 <tr>
-<td width="50%"><a href="https://asciiui.site/templates/ride-hero/"><img src=".github/readme/ride-hero.webp" alt="Ride hero: an e-bike drawn in characters behind a headline, two buttons and three figures" width="100%"></a></td>
-<td width="50%"><a href="https://asciiui.site/templates/galleon-hero/"><img src=".github/readme/galleon-hero.webp" alt="Galleon hero: a game studio's headline over a galleon in a cove at dusk" width="100%"></a></td>
+<td width="50%"><a href="https://asciiui.site/templates/pond-hero/"><img src=".github/readme/pond-hero.webp" alt="Pond hero: a headline over dark water with koi, lily pads and lotus flowers" width="100%"></a></td>
+<td width="50%"><a href="https://asciiui.site/templates/coast-hero/"><img src=".github/readme/coast-hero.webp" alt="Coast hero: a travel headline and a search bar over a bay at sunset" width="100%"></a></td>
+</tr>
+<tr>
+<td width="50%"><a href="https://asciiui.site/templates/shield-hero/"><img src=".github/readme/shield-hero.webp" alt="Shield hero: a headline over a glowing dome under a night sky" width="100%"></a></td>
+<td width="50%"><a href="https://asciiui.site/templates/river-hero/"><img src=".github/readme/river-hero.webp" alt="River hero: a headline over a cabin and a river in autumn" width="100%"></a></td>
 </tr>
 </table>
+
+<sub>The brands, customers and figures in the templates are invented. Change the words and they are yours.</sub>
+
+### Components
+
+<a href="https://asciiui.site/components/"><img src=".github/readme/components.webp" alt="Seven components on one wall: Seat map, Weather card, Password field, Payment card, Audio player, Sankey chart and Colour picker" width="100%"></a>
 
 ## Made for real pages
 
@@ -148,6 +154,7 @@ pnpm preview        # serves out/ on http://localhost:3000
 | `pnpm new:component <slug>` | Starts a component from a template and registers it |
 | `pnpm new:piece <slug>` | Starts an animation from a template and registers it |
 | `pnpm posters <slug>` | Draws an animation's posters and social card |
+| `pnpm stills <slug>` | Draws the pictures of a template |
 | `pnpm readme` | Redraws the scenes, charts and screenshots in this README (needs ffmpeg and img2webp) |
 | `pnpm clip <slug>` | Makes an MP4 of an animation and a draft post for X (needs ffmpeg) |
 | `pnpm clip:new` | Makes clips for every animation added since the last git tag |
@@ -166,7 +173,8 @@ pnpm preview        # serves out/ on http://localhost:3000
 | `src/animations/pieces/` | The animations, one file each |
 | `src/animations/runtime/` | The canvas engine they share |
 | `src/animations/templates/` | The page templates |
-| `src/tools/` | The text to ASCII engine |
+| `src/tools/` | The text to ASCII engine, and the page's side of Video to ASCII |
+| `public/python/` | `ascii_video.py`, the Python that Video to ASCII runs in the browser |
 | `src/app/` | The website's pages |
 | `packages/mcp/` | An MCP server for AI tools, not on npm yet |
 
@@ -211,7 +219,7 @@ Founding Contributor<br>
 ## Licence and privacy
 
 The code and art are [MIT](LICENSE): use them in any project, commercial or not, with no credit needed. Keep the two-line
-header in each file. The fonts (JetBrains Mono, VT323 and Instrument Sans) keep their own open licence, OFL 1.1.
+header in each file. The fonts (JetBrains Mono, Geist Pixel, Instrument Sans and VT323) keep their own open licence, OFL 1.1.
 [Read it in plain English](https://asciiui.site/license/).
 
 The website counts page views and a few clicks with Google Analytics, which sets two cookies. You can turn it off on the

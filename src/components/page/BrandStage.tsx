@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 // component: it is never sent, stored or counted.
 
 const LOOKS = ["detailed", "blocks", "braille", "dots", "tiles"] as const;
-const FIRST = "Acme";
+const FIRST = "Yours";
 
 export function BrandStage({ name, use }: { name: string; use: string }) {
   const [text, setText] = useState(FIRST), [look, setLook] = useState<(typeof LOOKS)[number]>("detailed");

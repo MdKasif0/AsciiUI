@@ -22,7 +22,7 @@ function release(id: string) {
   emit();
 }
 
-/** Whether this card may run now. `wants` comes from hover, focus or (on touch) being centred in view. */
+/** Whether this card may run now. `id` is the card's, not the piece's: a new piece has two cards. `wants` comes from hover, focus or (on touch) being centred in view. */
 export function useLive(id: string, wants: boolean) {
   useEffect(() => {
     if (wants) request(id);

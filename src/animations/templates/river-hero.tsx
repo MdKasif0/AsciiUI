@@ -77,6 +77,7 @@ const CSS = `
 @media (max-width:1000px){.rv-nav>nav,.rv-nav .rv-line{display:none}.rv-menu{display:block}}
 @media (max-width:640px){.rv-title{font-size:clamp(40px,12vw,56px)}.rv-main{padding-bottom:300px}.rv-veil{background:linear-gradient(180deg,rgba(250,243,230,.5),rgba(250,243,230,.72) 26%,rgba(250,243,230,.6) 48%,rgba(250,243,230,0) 64%)}}
 @media (max-width:1000px){.rv-nav,.rv-main{padding-inline:max(20px,3vw)}.rv-nav{gap:10px}.rv-brand{margin-right:auto}.rv-nav .rv-btn+.rv-btn{margin-left:0}}
+@media (max-width:480px){.rv-nav .rv-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.rv-hero :is(a,button,svg){transition:none}.rv-btn:hover,.rv-btn:hover svg{transform:none!important}}
 `;
 
@@ -89,7 +90,7 @@ const Down = () => (
 );
 
 export default function RiverHero({
-  brand = "Acme",
+  brand = "Slowbrook",
   links = [
     { label: "Journeys", href: "#journeys", menu: [{ label: "Rivers", href: "#rivers" }, { label: "Mountains", href: "#mountains" }, { label: "Coast", href: "#coast" }] },
     { label: "Stays", href: "#stays" },

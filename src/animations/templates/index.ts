@@ -4,7 +4,7 @@ import dynamic from "next/dynamic";
 import type { ComponentType } from "react";
 
 /** Every template takes `scene`, the props for the piece behind it. */
-type Template = ComponentType<{ scene?: { paused?: boolean } }>;
+type Template = ComponentType<{ scene?: { paused?: boolean; onStats?: () => void } }>;
 const lazy = (load: () => Promise<{ default: Template }>) => dynamic(load);
 
 /** One loader per template. Each import() is written out so the bundler makes one chunk per template. */

@@ -26,13 +26,24 @@ export const instrumentSans = localFont({
   fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
-// VT323 (see src/fonts/vt323/README.md), for headings only. One weight. Its capitals sit small in the em
-// (cap height 560 of 1000, Instrument Sans about 700), so it is drawn at 125% to keep heading sizes as they were.
+// Geist Pixel, Square (see src/fonts/geist-pixel/README.md), for headings only. One weight.
+export const geistPixel = localFont({
+  src: "../fonts/geist-pixel/GeistPixel-Square.woff2",
+  weight: "400",
+  style: "normal",
+  display: "swap",
+  variable: "--font-geist-pixel",
+  fallback: ["ui-monospace", "Menlo", "Consolas", "monospace"],
+  adjustFontFallback: false,
+});
+
+// VT323 (see src/fonts/vt323/README.md), only for the Terminal style of Text to ASCII, so it loads there and nowhere else.
 export const vt323 = localFont({
   src: "../fonts/vt323/VT323-Regular.woff",
   weight: "400",
   style: "normal",
   display: "swap",
+  preload: false,
   variable: "--font-vt323",
   fallback: ["ui-monospace", "Menlo", "Consolas", "monospace"],
   adjustFontFallback: false,

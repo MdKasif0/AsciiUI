@@ -1,27 +1,14 @@
 import { useId } from "react";
+import { cn } from "@/lib/cn";
 
-/** The logo's shapes, measured from the owner's artwork. src/app/icon.svg and .github/readme/logo.svg repeat them. */
-const A = "M563 359H764V447H824V551H878V770H923V857H788V748H539V857H403V770H449V551H503V447H563ZM592 447V551H539V661H788V551H735V447Z";
-const BRACKETS = "M378 239H218A46 46 0 0 0 172 285V944A46 46 0 0 0 218 990H378V909H261V320H378ZM947 239H1103A46 46 0 0 1 1149 285V944A46 46 0 0 1 1103 990H947V909H1059V320H947Z";
+/** The logo's shape, on the owner's artwork (1254 square), its steps evened out so they stay sharp when small. src/app/icon.svg and .github/readme/logo.svg repeat it. */
+const PROMPT = "M128 257H272V313H344V369H416V425H488V481H560V537H632V705H560V761H488V817H416V873H344V929H272V985H128V873H200V817H272V761H344V705H416V649H488V593H416V537H344V481H272V425H200V369H128V257ZM662 826H1131V870H1177V925H1131V966H662V925H616V870H662Z";
 
-/**
- * The AsciiUI logo (the owner's design, 2026-12-19): a pixel A in yellow brackets, inside a dashed selection box with a
- * cross at each corner. The box's lines need about 80px of height to read; `compact` leaves it out below that (the
- * header, the favicon). The A and the box are currentColor, the brackets --accent.
- */
-export function Logo({ className, compact = false }: { className?: string; compact?: boolean }) {
+/** The AsciiUI logo (the owner's design, 2026-12-29): a terminal prompt in pixels, ">" and "_", in --accent. */
+export function Logo({ className }: { className?: string }) {
   return (
-    <svg viewBox={compact ? "172 239 977 751" : "23 28 1277 1125"} className={className} aria-hidden="true" focusable="false">
-      {!compact && (
-        <g fill="none" stroke="currentColor">
-          <path d="M151 68.5H1171M151 1112.5H1171" strokeWidth="9" strokeDasharray="37 33.14" />
-          <path d="M27.5 127V1054M1294.5 127V1054" strokeWidth="9" strokeDasharray="40 33.92" />
-          <path d="M47 93Q37 99 33 109M1275 93Q1285 99 1289 109M47 1088Q37 1082 33 1072M1275 1088Q1285 1082 1289 1072" strokeWidth="9" />
-          <path d="M57 68H119M88 36V100M1204 68H1266M1235 36V100M57 1112H119M88 1080V1144M1204 1112H1266M1235 1080V1144" strokeWidth="16" strokeLinecap="round" />
-        </g>
-      )}
-      <path className="text-accent" fill="currentColor" d={BRACKETS} />
-      <path fill="currentColor" fillRule="evenodd" d={A} />
+    <svg viewBox="128 257 1049 728" className={cn("text-accent", className)} aria-hidden="true" focusable="false">
+      <path fill="currentColor" d={PROMPT} />
     </svg>
   );
 }

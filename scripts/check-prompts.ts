@@ -139,9 +139,10 @@ if (existsSync(v1)) {
 // showcase entries are complete, use real items and have their screenshot.
 const items = new Set([...META.map((m) => `component:${m.slug}`), ...pieces.map((p) => `animation:${p}`)]);
 const json = <T,>(p: string) => JSON.parse(readFileSync(join(process.cwd(), p), "utf8")) as T;
+const dated = new Set([...items, ...TEMPLATES.map((t) => `template:${t.slug}`)]);
 const added = json<Record<string, string>>("src/data/added.json");
-for (const i of items) if (!/^\d{4}-\d{2}-\d{2}$/.test(added[i] ?? "")) failures.push(`src/data/added.json: no date for ${i} (YYYY-MM-DD)`);
-for (const k of Object.keys(added)) if (!items.has(k)) failures.push(`src/data/added.json: ${k} isn't a component or piece`);
+for (const i of dated) if (!/^\d{4}-\d{2}-\d{2}$/.test(added[i] ?? "")) failures.push(`src/data/added.json: no date for ${i} (YYYY-MM-DD)`);
+for (const k of Object.keys(added)) if (!dated.has(k)) failures.push(`src/data/added.json: ${k} isn't a component, piece or template`);
 const credits = json<Record<string, string>>("src/data/credits.json"), readme = readFileSync(join(process.cwd(), "README.md"), "utf8");
 for (const k of Object.keys(credits)) if (!items.has(k)) failures.push(`src/data/credits.json: ${k} isn't a component or piece`);
 for (const handle of new Set(Object.values(credits))) {

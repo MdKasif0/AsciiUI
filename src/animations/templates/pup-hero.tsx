@@ -120,6 +120,7 @@ const CSS = `
 /* On very wide screens the scene keeps its framing in the middle, and its sides fade into the background. */
 @media (min-aspect-ratio:2/1) and (min-height:640px){.pu-bg,.pu-veil{left:50%;right:auto;width:calc(clamp(640px,100svh,1400px)*1.78);transform:translateX(-50%)}.pu-bg div{background:none!important}.pu-bg canvas,.pu-veil{-webkit-mask-image:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000);mask-image:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000)}}
 @media (max-width:1000px){.pu-nav,.pu-main{padding-inline:max(20px,3vw)}.pu-nav{gap:10px}.pu-brand{margin-right:auto}.pu-nav .pu-btn+.pu-btn{margin-left:0}}
+@media (max-width:480px){.pu-brand{gap:7px;font-size:21px}.pu-brand svg{width:22px;height:22px}}
 @media (prefers-reduced-motion:reduce){.pu-hero :is(a,button,svg){transition:none}.pu-btn:hover,.pu-btn:hover svg{transform:none!important}}
 `;
 
@@ -162,7 +163,7 @@ const Bone = () => (
 const CROWD = [["#F7E3C9", "#C47C3A", 0], ["#EFD6BA", "#8A4A22", 3], ["#F9EBD6", "#D9A25A", -3], ["#F4E8D8", "#B79B82", 2], ["#FFF3E2", "#E6C49C", -2]] as const;
 
 export default function PupHero({
-  brand = "Acme",
+  brand = "Grumpkin",
   links = [{ label: "Home", href: "#" }, { label: "Story", href: "#story" }, { label: "Squad", href: "#squad" }],
   current = "Home",
   more = [{ label: "Missions", href: "#missions" }, { label: "Playground", href: "#playground" }],
@@ -176,7 +177,7 @@ export default function PupHero({
   grump = 0.8,
   moods = ["01 Unmoved", "02 Outraged"],
   crowd = "+12k",
-  news = { title: "The Acme mission starts now", text: "No tail wagging around." },
+  news = { title: "The Grumpkin mission starts now", text: "No tail wagging around." },
   cards = [
     { title: "Face the grumpy trials", href: "#trials", picture: "pup" },
     { title: "The most judged pup has arrived", href: "#arrived", picture: "side" },

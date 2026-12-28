@@ -128,7 +128,7 @@ const Icon = ({ name, size = 22 }: { name: keyof typeof ICONS; size?: number }) 
 );
 
 export default function GroveHero({
-  brand = "Acme",
+  brand = "Arborel",
   links = [
     { label: "Platform", href: "#platform", menu: [{ label: "Hosting", href: "#hosting" }, { label: "Training", href: "#training" }, { label: "Security", href: "#security" }] },
     { label: "Models", href: "#models" },
@@ -141,12 +141,12 @@ export default function GroveHero({
   badge = "Private AI infrastructure",
   title = ["Grow", "intelligence on"],
   accent = "your own soil.",
-  lede = "Acme gives teams the models, tools and private infrastructure to grow AI from what they already know.",
+  lede = "Arborel gives teams the models, tools and private infrastructure to grow AI from what they already know.",
   cta = { label: "Start building", href: "#start" },
   secondary = { label: "Talk to sales", href: "#sales" },
   features = [{ icon: "layers", lines: ["Your models,", "your data"] }, { icon: "lock", lines: ["Private and secure", "by design"] }, { icon: "bolt", lines: ["Built for", "real teams"] }],
   trust = "Trusted by leading teams",
-  logos = ["Acme Labs", "Acme Cloud", "Acme Post", "Acme Works"],
+  logos = ["Nordfen", "Calderwyn", "Hollowick", "Varrowe"],
   scene,
 }: GroveHeroProps) {
   return (

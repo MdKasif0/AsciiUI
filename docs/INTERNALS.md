@@ -157,10 +157,22 @@ Every item installs several ways, all from the same source files as the preview:
 - **Copy prompt** on every page, and `llms.txt` / `llms-full.txt` / `<page>.md` for AI tools
   (`pnpm llms`).
 
+## Video to ASCII
+
+`public/python/ascii_video.py` does the converting. The page runs that file in a worker (`public/python/worker.mjs`) with
+[Pyodide](https://pyodide.org) and NumPy, and visitors can download it and run it themselves. `src/tools/video/` is the
+page's side: `python.ts` talks to the worker, `session.ts` plays the video, hands over frames and saves files, `painter.ts`
+draws, and `recording.ts` reads the clips the Tools page shows.
+
+`pnpm python` (also before `dev` and `build`) puts the runtime in `public/python/runtime-<version>/`, which is not
+committed: Pyodide from npm, and its NumPy build from `vendor/`, checked against Pyodide's own checksum. To update it,
+change the package, `PYODIDE` in `python.ts` and the wheel together. After a change to `ascii_video.py`, run
+`node scripts/video-samples.ts koi` and `node scripts/tool-pictures.ts` with the dev server running.
+
 ## The README's pictures
 
 `pnpm readme` draws the README's pictures from the site itself: the moving scenes, the charts, the home page's parts and
-two templates. The logo and the banner are finished artwork, so it leaves those alone. It writes them to `.github/readme/`, which is not part of the website. Each loop has a
+four templates. The logo and the banner are finished artwork, so it leaves those alone. It writes them to `.github/readme/`, which is not part of the website. Each loop has a
 still for visitors who prefer reduced motion. Name some to redraw only those (`pnpm readme charts campfire`), and pass
 `--base=http://localhost:3000` to use a dev server that is already running.
 

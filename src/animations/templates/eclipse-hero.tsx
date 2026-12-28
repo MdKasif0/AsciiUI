@@ -110,7 +110,7 @@ const Icon = ({ name, size = 22 }: { name: keyof typeof ICONS; size?: number }) 
 );
 
 export default function EclipseHero({
-  brand = "Acme",
+  brand = "Eclivane",
   links = [{ label: "Home", href: "#" }, { label: "Product", href: "#product" }, { label: "Case studies", href: "#cases" }, { label: "Contact", href: "#contact" }],
   current = "Home",
   login = { label: "Sign in", href: "#login" },

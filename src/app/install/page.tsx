@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { InstallWays, type Way } from "@/components/page/InstallWays";
-import { PageBody, PageButton, PageHead, PageSection, Rows, TextLink } from "@/components/page/Page";
+import { PageBody, PageButton, PageHead, PageSection, Rows, TextLink, wall } from "@/components/page/Page";
 import { Snippet } from "@/components/Snippet";
 import { pieceFiles } from "@/lib/animation-files";
 import { readPieceDefaults, readPieceMeta } from "@/lib/animation-meta";
@@ -109,23 +109,22 @@ export default function InstallPage() {
   return (
     <PageBody>
       <PageHead
-        page="Install"
         title={<>Three ways <span className="text-accent">in</span>.</>}
         lede="Use a prompt, a command or a script tag. All three carry the same source files, so you get what you see here."
       >
-        <PageButton href="/animations/" quiet>Pick a Piece</PageButton>
+        <PageButton href="/animations/">Pick a Piece</PageButton>
       </PageHead>
 
-      <div className="mt-5 lg:mt-7"><InstallWays ways={ways} piece={{ slug: PIECE, name: meta.name, use: meta.use }} settings={SETTINGS} /></div>
-      <p className="mt-2 max-w-[70ch] text-[15px] leading-[1.7] text-ink-2">
+      <div className="mt-6 lg:mt-7"><InstallWays ways={ways} piece={{ slug: PIECE, name: meta.name, use: meta.use }} settings={SETTINGS} /></div>
+      <p className="mx-auto mt-3 max-w-[70ch] text-center text-[15px] leading-[1.7] text-balance text-ink-2 sm:text-[16px]">
         Every component and animation page has these same choices. On an animation, your settings are already filled in.
       </p>
 
       <PageSection id="builders" wide title={<>On your site <span className="text-accent">builder</span></>} lede="The script tag, step by step.">
-        <div className="grid border-y border-line max-lg:divide-y max-lg:divide-line lg:grid-cols-3 lg:divide-x lg:divide-line">
+        <div className={`${wall} lg:grid-cols-3`}>
           {GUIDES.map((g) => (
-            <article key={g.id} aria-labelledby={g.id} className="flex min-w-0 flex-col gap-3 py-4 lg:px-3 lg:first:pl-0 lg:last:pr-0">
-              <h3 id={g.id} className="heading scroll-mt-12 text-[clamp(30px,2.9vw,40px)] leading-[1]">{g.name}</h3>
+            <article key={g.id} aria-labelledby={g.id} className="flex min-w-0 flex-col gap-3 p-2 sm:p-3 lg:p-4">
+              <h3 id={g.id} className="heading scroll-mt-12 text-[clamp(38px,3.4vw,50px)] leading-[1]">{g.name}</h3>
               <ol className="flex flex-col gap-[12px]">
                 {g.steps.map((s, k) => (
                   <li key={k} className="grid grid-cols-[16px_1fr] gap-1 text-[15px] leading-[1.65] text-ink">

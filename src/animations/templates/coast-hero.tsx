@@ -116,7 +116,7 @@ const Icon = ({ name, size = 22 }: { name: keyof typeof ICONS; size?: number }) 
 );
 
 export default function CoastHero({
-  brand = "Acme Stays",
+  brand = "Shorelark",
   links = [{ label: "Home", href: "#" }, { label: "Stays", href: "#stays" }, { label: "Experiences", href: "#experiences" }, { label: "About", href: "#about" }],
   current = "Home",
   contact = { label: "Contact us", href: "#contact" },

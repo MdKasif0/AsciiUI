@@ -123,7 +123,7 @@ const LIGHTS: Light[] = [
 ];
 
 export default function FibreHero({
-  brand = "ACME_AI",
+  brand = "FILAMIR",
   version = "v0.1b",
   links = [{ label: "Home", href: "#" }, { label: "Plans", href: "#plans" }, { label: "Services", href: "#services" }, { label: "Contact", href: "#contact" }],
   current = "Home",
@@ -131,7 +131,7 @@ export default function FibreHero({
   title = ["Where AI", "merges"],
   accent = "with",
   titleEnd = ["your", "vision."],
-  lede = "Acme is where your boldest ideas meet their full potential. We give you the tools not just to see the future, but to build it.",
+  lede = "Filamir is where your boldest ideas meet their full potential. We give you the tools not just to see the future, but to build it.",
   cta = { label: "Get started", href: "#start" },
   secondary = { label: "Explore plans", href: "#plans" },
   lights = LIGHTS,

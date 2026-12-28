@@ -104,7 +104,7 @@ const Icon = ({ name, size = 22 }: { name: keyof typeof ICONS; size?: number }) 
 );
 
 export default function CapitalHero({
-  brand = "Acme Capital",
+  brand = "Corvane Capital",
   links = [{ label: "Home", href: "#" }, { label: "Portfolio", href: "#portfolio" }, { label: "Perspective", href: "#perspective" }, { label: "About", href: "#about" }],
   current = "Home",
   login = { label: "Investor login", href: "#login" },

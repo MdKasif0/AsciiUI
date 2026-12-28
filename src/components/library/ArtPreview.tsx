@@ -29,7 +29,7 @@ type ArtPreviewProps = {
  */
 export function ArtPreview({ slug, maxFont = 14, speed, paused = false, color, className, inert, artRef, style }: ArtPreviewProps) {
   const entry = getEntry(slug);
-  const [slotRef, running] = useAnimationSlot<HTMLDivElement>(!!entry?.animated);
+  const [slotRef, running] = useAnimationSlot<HTMLDivElement>(!!entry?.animated && !paused);
   if (!entry) return null;
   const { Component, cols, rows, animated, example } = entry;
   const fontSize = `min(${maxFont}px, calc(100cqw / ${+(cols * 0.6).toFixed(2)}), calc(100cqh / ${rows}))`;

@@ -91,6 +91,7 @@ const CSS = `
 /* On very wide screens the section grows taller, so the words stay clear of the scene. */
 @media (min-aspect-ratio:2/1) and (min-width:1200px){.sd-hero{min-height:clamp(100svh,50vw,1400px)}}
 @media (max-width:1000px){.sd-nav,.sd-main{padding-inline:max(20px,3vw)}.sd-nav{gap:10px}.sd-brand{margin-right:auto}.sd-nav .sd-btn+.sd-btn{margin-left:0}}
+@media (max-width:480px){.sd-nav .sd-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.sd-hero :is(a,button,svg){transition:none}.sd-btn:hover,.sd-btn:hover svg{transform:none!important}}
 `;
 
@@ -125,7 +126,7 @@ const DOME = [[20, 2, 11], [14, 1.5, 9], [8, 1, 7]].flatMap(([r, size, n]) => Ar
 }));
 
 export default function ShieldHero({
-  brand = "Acme",
+  brand = "Halvenward",
   links = [
     { label: "Product", href: "#product", menu: [{ label: "Detection", href: "#detection" }, { label: "Response", href: "#response" }, { label: "Reporting", href: "#reporting" }] },
     { label: "Solutions", href: "#solutions", menu: [{ label: "Cloud", href: "#cloud" }, { label: "Devices", href: "#devices" }, { label: "Email", href: "#email" }] },
@@ -138,7 +139,7 @@ export default function ShieldHero({
   badge = "AI-powered threat protection",
   title = ["Shield everything", "the company"],
   accent = "runs",
-  lede = "Acme watches every cloud, device and inbox, and stops attacks in seconds, before they reach your data.",
+  lede = "Halvenward watches every cloud, device and inbox, and stops attacks in seconds, before they reach your data.",
   cta = { label: "Book a demo", href: "#demo" },
   secondary = { label: "Watch overview", href: "#overview" },
   features = [

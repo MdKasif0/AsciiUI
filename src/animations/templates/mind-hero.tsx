@@ -90,6 +90,7 @@ const CSS = `
 /* On very wide screens the scene keeps its framing in the middle, and its sides fade into the background. */
 @media (min-aspect-ratio:2/1) and (min-height:640px){.md-bg,.md-veil{left:50%;right:auto;width:calc(clamp(640px,100svh,1400px)*1.78);transform:translateX(-50%)}.md-bg div{background:none!important}.md-bg canvas,.md-veil{-webkit-mask-image:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000);mask-image:linear-gradient(90deg,#0000,#000 18%,#000 82%,#0000)}}
 @media (max-width:1000px){.md-nav,.md-main{padding-inline:max(20px,3vw)}.md-nav{gap:10px}.md-brand{margin-right:auto}.md-nav .md-btn+.md-btn{margin-left:0}}
+@media (max-width:480px){.md-nav .md-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.md-hero :is(a,button,svg){transition:none}.md-btn:hover,.md-btn:hover svg{transform:none!important}}
 `;
 
@@ -120,7 +121,7 @@ const Icon = ({ name, size = 22 }: { name: keyof typeof ICONS; size?: number }) 
 );
 
 export default function MindHero({
-  brand = "Acme",
+  brand = "Thoughtmere",
   links = [
     { label: "Platform", href: "#platform", menu: [{ label: "Models", href: "#models" }, { label: "Agents", href: "#agents" }, { label: "Safety", href: "#safety" }] },
     { label: "Research", href: "#research" },
@@ -132,7 +133,7 @@ export default function MindHero({
   badge = "Frontier AI research",
   title = ["AI that", "understands"],
   accent = "before it responds",
-  lede = "Acme learns your context, reasons through complexity and helps move every project forward.",
+  lede = "Thoughtmere learns your context, reasons through complexity and helps move every project forward.",
   cta = { label: "Start your journey", href: "#start" },
   secondary = { label: "Watch demo", href: "#demo" },
   qualities = [
