@@ -107,6 +107,16 @@ import DaylightMap, { defaults as daylightMapDefaults, meta as daylightMapMeta }
 import MoonTonight, { defaults as moonTonightDefaults, meta as moonTonightMeta } from "./pieces/moon-tonight";
 import SpeedDial, { defaults as speedDialDefaults, meta as speedDialMeta } from "./pieces/speed-dial";
 import DataSkyline, { defaults as dataSkylineDefaults, meta as dataSkylineMeta } from "./pieces/data-skyline";
+import InstantPhoto, { defaults as instantPhotoDefaults, meta as instantPhotoMeta } from "./pieces/instant-photo";
+import NixieCountdown, { defaults as nixieCountdownDefaults, meta as nixieCountdownMeta } from "./pieces/nixie-countdown";
+import PoolRace, { defaults as poolRaceDefaults, meta as poolRaceMeta } from "./pieces/pool-race";
+import MarbleRun, { defaults as marbleRunDefaults, meta as marbleRunMeta } from "./pieces/marble-run";
+import PlugSocket, { defaults as plugSocketDefaults, meta as plugSocketMeta } from "./pieces/plug-socket";
+import GoodDog, { defaults as goodDogDefaults, meta as goodDogMeta } from "./pieces/good-dog";
+import CookieBites, { defaults as cookieBitesDefaults, meta as cookieBitesMeta } from "./pieces/cookie-bites";
+import StreakGarden, { defaults as streakGardenDefaults, meta as streakGardenMeta } from "./pieces/streak-garden";
+import SlideProjector, { defaults as slideProjectorDefaults, meta as slideProjectorMeta } from "./pieces/slide-projector";
+import Bookshelf, { defaults as bookshelfDefaults, meta as bookshelfMeta } from "./pieces/bookshelf";
 
 export { JOBS, type Job, type Piece, type PieceMeta } from "./catalog";
 
@@ -228,6 +238,16 @@ export const PIECES: Piece[] = [
   piece(moonTonightMeta, MoonTonight, moonTonightDefaults),
   piece(speedDialMeta, SpeedDial, speedDialDefaults),
   piece(dataSkylineMeta, DataSkyline, dataSkylineDefaults),
+  piece(instantPhotoMeta, InstantPhoto, instantPhotoDefaults),
+  piece(nixieCountdownMeta, NixieCountdown, nixieCountdownDefaults),
+  piece(poolRaceMeta, PoolRace, poolRaceDefaults),
+  piece(marbleRunMeta, MarbleRun, marbleRunDefaults),
+  piece(plugSocketMeta, PlugSocket, plugSocketDefaults),
+  piece(goodDogMeta, GoodDog, goodDogDefaults),
+  piece(cookieBitesMeta, CookieBites, cookieBitesDefaults),
+  piece(streakGardenMeta, StreakGarden, streakGardenDefaults),
+  piece(slideProjectorMeta, SlideProjector, slideProjectorDefaults),
+  piece(bookshelfMeta, Bookshelf, bookshelfDefaults),
 ];
 
 export const pieceBySlug = (slug: string) => PIECES.find((p) => p.meta.slug === slug);

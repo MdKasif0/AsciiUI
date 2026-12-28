@@ -1,5 +1,5 @@
 "use client";
-// asciiui-stage v1.1.1
+// asciiui-stage v1.1.2
 // AsciiUI · AsciiStage runtime · https://asciiui.site/animations
 // MIT licence. Free for personal and commercial use. No credit needed.
 
@@ -28,11 +28,11 @@ export function AsciiStage(props: AsciiStageProps) {
     stage.current = s;
     return () => { s.destroy(); stage.current = null; };
   }, []);
-  // Hand the newest props to the stage after every render, without restarting it.
-  // (Declared after the setup effect so the stage exists when this first runs.)
+  // Hand the newest props to the stage after every render, without restarting it. In a microtask, because a stopped stage
+  // redraws at once and React runs these effects before the piece's own, which may write what its field reads.
   useEffect(() => {
     latest.current = props;
-    stage.current?.update(props);
+    queueMicrotask(() => stage.current?.update(props));
   });
 
   return (

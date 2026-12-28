@@ -57,6 +57,13 @@ export const PREVIEWS: Record<string, Record<string, unknown>> = {
   "gift-box": { demo: true },
   "birthday-cake": { demo: true },
   "speed-dial": { demo: true },
+  "instant-photo": { demo: true },
+  "plug-socket": { status: "demo" },
+  "good-dog": { demo: true },
+  "cookie-bites": { demo: true },
+  "streak-garden": { demo: true },
+  "bookshelf": { demo: true },
+  "pool-race": { repeat: true },
   "daylight-map": { time: "day" },
   "moon-tonight": { date: "month" },
   "web-weaver": {
@@ -178,6 +185,16 @@ export const LOADERS: Record<string, PieceComponent> = {
   "moon-tonight": lazy(() => import("./pieces/moon-tonight")),
   "speed-dial": lazy(() => import("./pieces/speed-dial")),
   "data-skyline": lazy(() => import("./pieces/data-skyline")),
+  "instant-photo": lazy(() => import("./pieces/instant-photo")),
+  "nixie-countdown": lazy(() => import("./pieces/nixie-countdown")),
+  "pool-race": lazy(() => import("./pieces/pool-race")),
+  "marble-run": lazy(() => import("./pieces/marble-run")),
+  "plug-socket": lazy(() => import("./pieces/plug-socket")),
+  "good-dog": lazy(() => import("./pieces/good-dog")),
+  "cookie-bites": lazy(() => import("./pieces/cookie-bites")),
+  "streak-garden": lazy(() => import("./pieces/streak-garden")),
+  "slide-projector": lazy(() => import("./pieces/slide-projector")),
+  "bookshelf": lazy(() => import("./pieces/bookshelf")),
 };
 
 /** A piece from the meta and defaults the server read from its file, with its loader. */

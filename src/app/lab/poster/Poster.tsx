@@ -8,11 +8,14 @@ import { useClip } from "../use-clip";
 import type { PresetName, StyleName } from "@/animations/runtime/ascii-stage";
 
 /** Pieces whose own words sit low in the frame, where the social card puts its name: the card hides them. */
-const WORDS_BELOW = new Set(["parcel-run", "open-sign", "goal-flask", "voice-orb", "status-coin", "vault-door", "balance-scale", "paper-plane", "record-player", "little-town", "window-seat", "service-rack", "waiting-line", "data-skyline"]);
-/** The same, where only one line of a piece's words is in the way. */
-const LINE_BELOW: Record<string, string> = { "gift-box": "[role=status]", "speed-dial": "[aria-hidden] > div:last-child" };
+const WORDS_BELOW = new Set(["parcel-run", "open-sign", "goal-flask", "voice-orb", "status-coin", "vault-door", "balance-scale", "paper-plane", "record-player", "little-town", "window-seat", "service-rack", "waiting-line", "data-skyline", "streak-garden"]);
+/** The same, where only some of a piece's words are in the way. */
+const LINE_BELOW: Record<string, string> = {
+  "gift-box": "[role=status]", "speed-dial": "[aria-hidden] > div:last-child", "nixie-countdown": "[data-name]", "pool-race": "[data-lane]:nth-last-of-type(-n + 2)",
+  "plug-socket": "[data-words]", "good-dog": "[data-paw]", "slide-projector": "[data-count]", "bookshelf": "[data-below]", "streak-garden": "ul",
+};
 /** Bright or busy at the bottom left: the card lays a shade there, so the name reads. */
-const SHADED = new Set(["paper-plane", "record-player", "window-seat", "service-rack", "prize-wheel", "desk-lamp", "paper-shredder", "stage-curtain", "birthday-cake", "daylight-map", "data-skyline", "speed-dial"]);
+const SHADED = new Set(["paper-plane", "record-player", "window-seat", "service-rack", "prize-wheel", "desk-lamp", "paper-shredder", "stage-curtain", "birthday-cake", "daylight-map", "data-skyline", "speed-dial", "instant-photo", "pool-race", "marble-run", "good-dog", "cookie-bites", "slide-projector"]);
 
 /**
  * ?p=<slug>&s=<style>: the piece as its card shows it, paused at its posterT, at poster size (1200 wide, or

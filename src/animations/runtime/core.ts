@@ -1,5 +1,5 @@
-export const ASCIIUI_CORE = "1.2.1";
-// asciiui-core v1.2.1
+export const ASCIIUI_CORE = "1.2.3";
+// asciiui-core v1.2.3
 // AsciiUI · AsciiUI engine · https://asciiui.site/animations
 // MIT licence. Free for personal and commercial use. No credit needed.
 
@@ -31,6 +31,8 @@ export type FieldContext = {
   aspect: number;
   /** Seconds of animated time (scaled by speed), seconds since last frame, frame number. */
   t: number; dt: number; frame: number;
+  /** True on a stopped stage: paused, or still for a visitor who asked for less motion. No time will pass, so show where a change ends. */
+  still: boolean;
   seed: number;
   /** In field cells; inside is false when the pointer is off the stage. */
   pointer: Pointer;
@@ -383,6 +385,9 @@ const toSpecs = (style: AsciiStageProps["style"]) =>
 
 export type Geometry = { cols: number; rows: number; px: number; py: number; ox: number; oy: number; sx: number; sy: number };
 
+/** The element around this one, out through a shadow root too. */
+const above = (el: Element): Element | null => el.parentElement ?? (el.getRootNode() as ShadowRoot).host ?? null;
+
 /**
  * The drawing core, without a loop: size it, then call draw(t) for each frame.
  * The stage uses one; anything else that wants still frames (a row of thumbnails) can make its own.
@@ -547,7 +552,7 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     let c = p.background && p.background !== "transparent" ? cssRgba(p.background) : null;
     if (!c || c[3] < 0.5) {
       c = null;
-      for (let el: Element | null = host; el && !c; el = el.parentElement ?? ((el.getRootNode() as ShadowRoot).host ?? null)) {
+      for (let el: Element | null = host; el && !c; el = above(el)) {
         const v = cssRgba(getComputedStyle(el).backgroundColor);
         if (v && v[3] >= 0.5) c = v;
       }
@@ -647,7 +652,7 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
   }
 
   /** Run the field at time t and draw it. Returns the milliseconds it took. */
-  function draw(t: number, dt = 0, scrollProgress = 0) {
+  function draw(t: number, dt = 0, scrollProgress = 0, still = true) {
     const p = props(), start = performance.now();
     if (W < 1 || H < 1) return 0; // not laid out yet: nothing to size the grid by
     const key = `${JSON.stringify(p.style)}|${p.cols}|${p.minCols}|${p.maxCols}|${p.fontSize}|${p.font}|${p.cellAspect}|${p.letterSpacing}|${p.outlines ? 1 : 0}|${level}|${W}x${H}`;
@@ -659,7 +664,7 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     if (bl !== blendSet) { blendSet = bl; canvas.style.mixBlendMode = bl; }
     const seed = p.seed ?? 1;
     if (seed !== seedKey) { seedKey = seed; Object.assign(ctx, makeNoise(seed)); }
-    Object.assign(ctx, { t, dt, frame, seed, rand: mulberry32((seed * 7919) ^ (frame * 104729)), scrollProgress, pending: false, paper: backdrop.light, trueColour: false });
+    Object.assign(ctx, { t, dt, frame, still, seed, rand: mulberry32((seed * 7919) ^ (frame * 104729)), scrollProgress, pending: false, paper: backdrop.light, trueColour: false });
     const f = ctx;
     f.lum.fill(0); f.alpha.fill(1); f.r.fill(255); f.g.fill(255); f.b.fill(255); f.layer.fill(0); f.depth.fill(-1);
     p.field(ctx);
@@ -753,6 +758,8 @@ export function createRenderer(canvas: HTMLCanvasElement, host: Element, getProp
     text: () => Array.from({ length: rows }, (_, y) => Array.from(drawn.subarray(y * cols, (y + 1) * cols), (s) => (s < 0 ? " " : glyphs[s] ?? " ")).join("").trimEnd()).join("\n"),
     /** What is behind the glyphs, as last looked up: light or not, and its colour. */
     get backdrop() { return backdrop; },
+    /** Look again at what is behind the glyphs. True when it is not what the last frame was drawn for. */
+    look() { const was = backdrop; probedFor = null; probe(props()); return backdrop !== was; },
     dispose() { atlas = scratch = vignette = bevel = null; },
   };
 }
@@ -816,7 +823,7 @@ export function createStage(canvas: HTMLCanvasElement, field: AsciiStageProps["f
   /** Draw one frame, refresh the labels at 10 Hz, keep the stats. */
   function frame(dt: number) {
     const rect = host!.getBoundingClientRect(), vh = innerHeight || 1;
-    const seen = R.backdrop, ms = R.draw(t, dt, clamp((vh - rect.top) / (vh + rect.height)));
+    const seen = R.backdrop, ms = R.draw(t, dt, clamp((vh - rect.top) / (vh + rect.height)), !isRunning());
     if (R.backdrop !== seen) chrome(); // the page behind turned light or dark: the labels' ink follows
     drawn++;
     if (!raf || performance.now() - labelsAt >= 100) { labelsAt = performance.now(); labels(); }
@@ -971,6 +978,14 @@ export function createStage(canvas: HTMLCanvasElement, field: AsciiStageProps["f
     R.pointer.x = (((e.clientX - b.left) * dpr - g.ox) / g.px) * g.sx; R.pointer.y = (((e.clientY - b.top) * dpr - g.oy) / g.py) * g.sy;
   };
   document.addEventListener("visibilitychange", () => sync(), on);
+  // A running stage looks at the page behind it again and again. A stopped one looks when the page may have changed colour:
+  // an attribute on a box around it (a theme's class, data-theme or style), the system's own light or dark setting, and the
+  // end of a transition, since a colour in transition still reads as the old one.
+  const lookAgain = () => { if (alive && !raf && fontReady && R.look()) refresh(); };
+  const around = new MutationObserver(lookAgain);
+  for (let el: Element | null = host; el; el = above(el)) around.observe(el, { attributes: true });
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", lookAgain, on);
+  document.addEventListener("transitionend", (e) => { if (e.propertyName === "background-color") lookAgain(); }, on);
   motion.addEventListener("change", refresh, on);
   // A font that arrives late (font-display: swap, or a glyphFont the page loads after the stage) redraws the glyphs.
   document.fonts.addEventListener("loadingdone", () => { R.refont(); if (alive && !raf && fontReady) frame(0); }, on);
@@ -1007,6 +1022,7 @@ export function createStage(canvas: HTMLCanvasElement, field: AsciiStageProps["f
       clearTimeout(retry);
       ro.disconnect();
       io.disconnect();
+      around.disconnect();
       listeners.abort();
       overlay?.remove(); button?.remove();
       R.dispose();

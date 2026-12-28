@@ -75,7 +75,7 @@ function createField() {
       if (L.kind === 3) { let h = 0.02; for (let n = 0; n < 3; n++) { const px = 0.25 + 0.5 * c.hash(Math.floor(L.id * 999), n, 1), py = 0.25 + 0.5 * c.hash(Math.floor(L.id * 999), n, 2), R = 0.17 + 0.09 * c.hash(Math.floor(L.id * 999), n, 3), d = Math.hypot(fx - px, fy - py); if (d < R) h = Math.max(h, 0.3 + 1.7 * Math.sqrt(R * R - d * d)); } return h; }
       if (fx < 0.1 || fx > 0.9 || fy < 0.1 || fy > 0.9) return 0.02; const w = L.ridge ? fx : fy, chimney = Math.hypot(fx - 0.3, fy - 0.3) < 0.07 && L.roof > 0.4 ? 0.12 : 0; return L.h + (L.roof > 0.16 || L.kind === 5 ? 0.36 * (1 - Math.abs(w - 0.5) / 0.4) : 0) + chimney;
     };
-    const RF = rgb(o.roofs), P = rgb(o.pin), now = `${cols}/${rows}/${seed}/${o.roofs}`, m = cols * rows;
+    const RF = rgb(o.roofs), P = rgb(o.pin), now = `${cols}/${rows}/${seed}/${o.roofs}/${o.pin}`, m = cols * rows;
     if (key !== now) {
       // The town is worked out once per size: for each cell, walk down the line of sight until something is in the way.
       key = now; base = new Float32Array(m); tint = new Uint8ClampedArray(m * 3); near = new Float32Array(m); tag = new Float32Array(m);

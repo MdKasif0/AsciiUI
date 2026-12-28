@@ -187,6 +187,23 @@
         "bloom-branch-light.webp"
       ]
     },
+    "bookshelf": {
+      "source": "490b3d372de00f3d",
+      "files": [
+        "bookshelf.webp",
+        "bookshelf-classic.webp",
+        "bookshelf-detailed.webp",
+        "bookshelf-blocks.webp",
+        "bookshelf-braille.webp",
+        "bookshelf-dots.webp",
+        "bookshelf-dither.webp",
+        "bookshelf-tiles.webp",
+        "bookshelf-bricks.webp",
+        "bookshelf-phosphor.webp",
+        "bookshelf-sparse.webp",
+        "bookshelf-light.webp"
+      ]
+    },
     "cabin-sunset": {
       "source": "e693c738b843afde",
       "files": [
@@ -270,6 +287,23 @@
         "cloudscape-phosphor.webp",
         "cloudscape-sparse.webp",
         "cloudscape-light.webp"
+      ]
+    },
+    "cookie-bites": {
+      "source": "3bf705b02fad16e5",
+      "files": [
+        "cookie-bites.webp",
+        "cookie-bites-classic.webp",
+        "cookie-bites-detailed.webp",
+        "cookie-bites-blocks.webp",
+        "cookie-bites-braille.webp",
+        "cookie-bites-dots.webp",
+        "cookie-bites-dither.webp",
+        "cookie-bites-tiles.webp",
+        "cookie-bites-bricks.webp",
+        "cookie-bites-phosphor.webp",
+        "cookie-bites-sparse.webp",
+        "cookie-bites-light.webp"
       ]
     },
     "crane-stack": {
@@ -544,6 +578,23 @@
         "goal-flask-light.webp"
       ]
     },
+    "good-dog": {
+      "source": "318941262c4a5686",
+      "files": [
+        "good-dog.webp",
+        "good-dog-classic.webp",
+        "good-dog-detailed.webp",
+        "good-dog-blocks.webp",
+        "good-dog-braille.webp",
+        "good-dog-dots.webp",
+        "good-dog-dither.webp",
+        "good-dog-tiles.webp",
+        "good-dog-bricks.webp",
+        "good-dog-phosphor.webp",
+        "good-dog-sparse.webp",
+        "good-dog-light.webp"
+      ]
+    },
     "growing-tree": {
       "source": "a80af34855d4fda2",
       "files": [
@@ -562,7 +613,7 @@
       ]
     },
     "heartbeat-line": {
-      "source": "a2306d980fb18110",
+      "source": "6f35a9a707e85f8c",
       "files": [
         "heartbeat-line.webp",
         "heartbeat-line-classic.webp",
@@ -661,6 +712,23 @@
         "ink-cloud-phosphor.webp",
         "ink-cloud-sparse.webp",
         "ink-cloud-light.webp"
+      ]
+    },
+    "instant-photo": {
+      "source": "5f57858e9acfce30",
+      "files": [
+        "instant-photo.webp",
+        "instant-photo-classic.webp",
+        "instant-photo-detailed.webp",
+        "instant-photo-blocks.webp",
+        "instant-photo-braille.webp",
+        "instant-photo-dots.webp",
+        "instant-photo-dither.webp",
+        "instant-photo-tiles.webp",
+        "instant-photo-bricks.webp",
+        "instant-photo-phosphor.webp",
+        "instant-photo-sparse.webp",
+        "instant-photo-light.webp"
       ]
     },
     "jelly-raid": {
@@ -766,7 +834,7 @@
       ]
     },
     "little-town": {
-      "source": "64175277ced44835",
+      "source": "e3ed1bfaffbc5a25",
       "files": [
         "little-town.webp",
         "little-town-classic.webp",
@@ -831,6 +899,23 @@
         "magnetic-field-phosphor.webp",
         "magnetic-field-sparse.webp",
         "magnetic-field-light.webp"
+      ]
+    },
+    "marble-run": {
+      "source": "c52ba68a6bedf272",
+      "files": [
+        "marble-run.webp",
+        "marble-run-classic.webp",
+        "marble-run-detailed.webp",
+        "marble-run-blocks.webp",
+        "marble-run-braille.webp",
+        "marble-run-dots.webp",
+        "marble-run-dither.webp",
+        "marble-run-tiles.webp",
+        "marble-run-bricks.webp",
+        "marble-run-phosphor.webp",
+        "marble-run-sparse.webp",
+        "marble-run-light.webp"
       ]
     },
     "matrix-rain": {
@@ -969,6 +1054,23 @@
         "night-owl-light.webp"
       ]
     },
+    "nixie-countdown": {
+      "source": "b9fb0e31260c3ee7",
+      "files": [
+        "nixie-countdown.webp",
+        "nixie-countdown-classic.webp",
+        "nixie-countdown-detailed.webp",
+        "nixie-countdown-blocks.webp",
+        "nixie-countdown-braille.webp",
+        "nixie-countdown-dots.webp",
+        "nixie-countdown-dither.webp",
+        "nixie-countdown-tiles.webp",
+        "nixie-countdown-bricks.webp",
+        "nixie-countdown-phosphor.webp",
+        "nixie-countdown-sparse.webp",
+        "nixie-countdown-light.webp"
+      ]
+    },
     "open-sign": {
       "source": "ce9d3940567e206d",
       "files": [
@@ -1105,6 +1207,40 @@
         "pendulum-clock-light.webp"
       ]
     },
+    "plug-socket": {
+      "source": "3ff2936ccb42872e",
+      "files": [
+        "plug-socket.webp",
+        "plug-socket-classic.webp",
+        "plug-socket-detailed.webp",
+        "plug-socket-blocks.webp",
+        "plug-socket-braille.webp",
+        "plug-socket-dots.webp",
+        "plug-socket-dither.webp",
+        "plug-socket-tiles.webp",
+        "plug-socket-bricks.webp",
+        "plug-socket-phosphor.webp",
+        "plug-socket-sparse.webp",
+        "plug-socket-light.webp"
+      ]
+    },
+    "pool-race": {
+      "source": "e6bd0f5d4592300e",
+      "files": [
+        "pool-race.webp",
+        "pool-race-classic.webp",
+        "pool-race-detailed.webp",
+        "pool-race-blocks.webp",
+        "pool-race-braille.webp",
+        "pool-race-dots.webp",
+        "pool-race-dither.webp",
+        "pool-race-tiles.webp",
+        "pool-race-bricks.webp",
+        "pool-race-phosphor.webp",
+        "pool-race-sparse.webp",
+        "pool-race-light.webp"
+      ]
+    },
     "prize-wheel": {
       "source": "799cdc562bab7c17",
       "files": [
@@ -1174,7 +1310,7 @@
       ]
     },
     "reaction-diffusion": {
-      "source": "f3db042298cd71d9",
+      "source": "fb148d23ce9c4b37",
       "files": [
         "reaction-diffusion.webp",
         "reaction-diffusion-classic.webp",
@@ -1344,7 +1480,7 @@
       ]
     },
     "signal-lost": {
-      "source": "208c0b79a57cf821",
+      "source": "826932921287161d",
       "files": [
         "signal-lost.webp",
         "signal-lost-classic.webp",
@@ -1358,6 +1494,23 @@
         "signal-lost-phosphor.webp",
         "signal-lost-sparse.webp",
         "signal-lost-light.webp"
+      ]
+    },
+    "slide-projector": {
+      "source": "d65384417f60a5ef",
+      "files": [
+        "slide-projector.webp",
+        "slide-projector-classic.webp",
+        "slide-projector-detailed.webp",
+        "slide-projector-blocks.webp",
+        "slide-projector-braille.webp",
+        "slide-projector-dots.webp",
+        "slide-projector-dither.webp",
+        "slide-projector-tiles.webp",
+        "slide-projector-bricks.webp",
+        "slide-projector-phosphor.webp",
+        "slide-projector-sparse.webp",
+        "slide-projector-light.webp"
       ]
     },
     "smash-burger": {
@@ -1513,6 +1666,23 @@
         "storm-front-light.webp"
       ]
     },
+    "streak-garden": {
+      "source": "fd521f9a1513a3ea",
+      "files": [
+        "streak-garden.webp",
+        "streak-garden-classic.webp",
+        "streak-garden-detailed.webp",
+        "streak-garden-blocks.webp",
+        "streak-garden-braille.webp",
+        "streak-garden-dots.webp",
+        "streak-garden-dither.webp",
+        "streak-garden-tiles.webp",
+        "streak-garden-bricks.webp",
+        "streak-garden-phosphor.webp",
+        "streak-garden-sparse.webp",
+        "streak-garden-light.webp"
+      ]
+    },
     "studio-bike": {
       "source": "8e8b935a58e12065",
       "files": [
@@ -1531,7 +1701,7 @@
       ]
     },
     "summit-trail": {
-      "source": "ab05d92341b5511a",
+      "source": "09e94c814e930ecd",
       "files": [
         "summit-trail.webp",
         "summit-trail-classic.webp",
@@ -1742,7 +1912,7 @@
       ]
     },
     "wordmark-assemble": {
-      "source": "a4f7874419e8dfab",
+      "source": "0dbdf85b0f0b6e84",
       "files": [
         "wordmark-assemble.webp",
         "wordmark-assemble-classic.webp",

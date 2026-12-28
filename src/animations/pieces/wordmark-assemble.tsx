@@ -75,7 +75,7 @@ type Live = Required<Omit<WordmarkAssembleProps, keyof PieceProps | "onSettled" 
 /** The field, with its own state: the cut word, the progress and whether it has settled. */
 function createField() {
   {
-    let mask: Mask | null = null, P = 0, lastT = -1, armed = false, settled = false;
+    let mask: Mask | null = null, P = 0, lastT = -1, armed = false, settled = false, had: boolean | null = null;
     const ink = [0, 0, 0];
     return (c: FieldContext, o: Live, still: boolean) => {
       const { cols, rows, aspect, t, lum, r, g, b, layer, pointer } = c;
@@ -85,13 +85,16 @@ function createField() {
       for (let k = 0; k < 3; k++) ink[k] = parseInt(hex.slice(k * 2, k * 2 + 2), 16);
 
       // Progress: a pure function of time for "load" (so posters and replays are exact), otherwise eased toward the cue.
-      const dt = lastT < 0 || t < lastT ? 0 : Math.min(0.1, t - lastT);
+      // On a stopped stage there is no time to ease in: a word that is told to assemble is there at once.
+      const first = lastT < 0, dt = first || t < lastT ? 0 : Math.min(0.1, t - lastT);
       lastT = t;
       if (o.cue === "scroll" && c.scrollProgress > 0.18) armed = true;
-      const want = o.cue === "hover" ? pointer.inside : o.cue === "manual" ? !!o.assembled : armed;
+      const want = o.cue === "hover" ? pointer.inside : o.cue === "manual" ? !!o.assembled : armed, told = o.cue === "manual" ? want : null;
       if (still) P = o.cue === "manual" && !o.assembled ? 0 : 1;
       else if (o.cue === "load") P = c.clamp((t - o.delay) / o.duration);
+      else if (c.still && told !== null && (first || told !== had)) P = told ? 1 : 0;
       else P = c.clamp(P + (want ? 1 : -1.4) * (dt / o.duration));
+      had = told;
       if (P >= 1 && !settled) { settled = true; o.onSettled?.(); }
       if (P < 1) settled = false;
 

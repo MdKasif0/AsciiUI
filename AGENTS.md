@@ -163,7 +163,8 @@ other than VT323 headings, no uppercase labels).
   their own render loop: it handles the glyph atlas, off-screen and hidden-tab
   pauses, reduced motion (a poster frame plus a Play button), the pause control
   required by WCAG 2.2.2 and adaptive quality. Pieces are deterministic: use
-  `ctx.rand`, `ctx.hash` and `ctx.t`, never `Math.random()` or `Date.now()`.
+  `ctx.rand`, `ctx.hash` and `ctx.t`, never `Math.random()` or `Date.now()`. A changed setting shows at once on a
+  stopped stage too (`ctx.still`: paused, or reduced motion): no time passes there, so an eased value goes to its goal.
 - Decorative low-contrast text goes in an `inert`, `aria-hidden` container, or
   axe flags its contrast.
 - Search opens as a blueprint (`src/components/SearchBlueprint.tsx`, `.bp-*` in
@@ -210,8 +211,8 @@ other than VT323 headings, no uppercase labels).
   to every piece, so keep them readable. The wrapper re-exports the core by name (no
   `export *` in a "use client" file), so pieces import only `../runtime/ascii-stage`.
   Each file's version line comes second, after its first statement (the shadcn CLI
-  strips comments above a file's first statement): `// asciiui-core v1.2.1`,
-  `// asciiui-stage v1.1.1`, `// asciiui-media v1.2.0`. It lets a prompt say to skip a
+  strips comments above a file's first statement): `// asciiui-core v1.2.3`,
+  `// asciiui-stage v1.1.2`, `// asciiui-media v1.2.1`. It lets a prompt say to skip a
   file the user already has: bump it whenever the file changes. The core holds the 10 styles
   (Classic, Detailed, Blocks, Braille, Round dots, Dither, Tiles, Bricks, Phosphor,
   Sparse), the palettes, the 10 presets (`PRESETS`), callouts, `createRenderer` (the

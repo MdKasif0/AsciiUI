@@ -65,8 +65,11 @@ the new entry up on their own. Project rules and the design system are in
    in `src/animations/controls.ts` (its own settings for the panel) and in
    `ORDER` in `src/lib/animation-meta.ts`.
 3. **Check it**: `pnpm check:prompts`, then the piece in `/lab/pieces/?p=<slug>`
-   for its frame rate (at 4× CPU throttling too), with reduced motion on, and
-   off screen.
+   for its frame rate (at 4× CPU throttling too), off screen, and in the Bricks
+   style: it draws every lit cell at full brightness, so a backdrop has to end
+   before the words begin. Then with reduced motion on: change each setting
+   there, and it must show at once. No time passes on a stopped stage
+   (`ctx.still`), so a value that eases has to go straight to its goal.
 4. **Make its posters on your machine** and commit them:
 
    ```bash
@@ -118,8 +121,8 @@ copied into the visitor's project with every piece, so it stays readable.
   the engine flips each glyph's colour to the one with the same contrast on white,
   keeping its hue, and leaves out glow, scanlines and grain. A piece that draws the
   picture's own colours (true colour) keeps them.
-- Each runtime file's second line is its version (`// asciiui-core v1.2.1`,
-  `// asciiui-stage v1.1.1`, `// asciiui-media v1.2.0`): the copy prompt tells the AI to
+- Each runtime file's second line is its version (`// asciiui-core v1.2.3`,
+  `// asciiui-stage v1.1.2`, `// asciiui-media v1.2.1`): the copy prompt tells the AI to
   keep an existing copy with the same line. Bump it whenever the file changes.
 - Where a browser lacks a feature it degrades quietly: no `ctx.filter`
   (older Safari) means a softer glow from two smoothed scalings; no WebM

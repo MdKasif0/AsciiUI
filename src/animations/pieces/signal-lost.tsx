@@ -59,15 +59,17 @@ function cut(o: Live, cols: number, rows: number, aspect: number) {
 }
 
 function createField() {
-  let cover: Float32Array | null = null, key = "", inst = -1, lastT = -1;
+  let cover: Float32Array | null = null, key = "", inst = -1, was = -1, lastT = -1;
   return (c: FieldContext, o: Live) => {
     const { cols, rows, aspect, t, lum, r, g, b, layer, pointer } = c;
     const k = [o.text, o.font, o.weight, cols, rows, aspect.toFixed(3)].join("|");
     if (k !== key) { key = k; cover = cut(o, cols, rows, aspect); }
     const dt = lastT < 0 || t < lastT ? 0 : Math.min(0.05, t - lastT);
     lastT = t;
-    // Hovering tunes it in; leaving lets it drift back to the set noise.
-    const want = pointer.inside ? 0.06 : c.clamp(o.noise);
+    // Hovering tunes it in; leaving lets it drift back to the set noise. A new setting on a stopped stage shows at once.
+    const set = c.clamp(o.noise), want = pointer.inside ? 0.06 : set;
+    if (c.still && was >= 0 && set !== was) inst = set;
+    was = set;
     inst = inst < 0 ? want : inst + (want - inst) * (1 - Math.exp(-(pointer.inside ? 4 : 1.2) * dt));
     // A burst every second or two: a band of rows jumps sideways for a moment.
     const slot = Math.floor(t / 1.6), into = t / 1.6 - slot, hit = c.hash(slot, 3) > 0.45 ? Math.max(0, 1 - into / 0.16) : 0;

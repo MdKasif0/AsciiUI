@@ -124,6 +124,67 @@ test.describe("reduced motion", () => {
     await expect.poll(frame, { timeout: 5_000 }).not.toBe(still);
   });
 
+  // One piece for each way a change could be missed: a prop read from a ref, a number walked to, one eased to, a trace drawn over time, a pattern grown.
+  for (const [slug, label] of [["birthday-cake", "Number"], ["summit-trail", "Steps done"], ["signal-lost", "Noise"], ["heartbeat-line", "Beats a minute"], ["reaction-diffusion", "Pattern"]] as const) {
+    test(`a changed setting shows at once on a still stage: ${slug}`, async ({ page }) => {
+      await page.goto(`/animations/${slug}/`);
+      await settle(page);
+      const frame = () => page.locator("main canvas").first().evaluate((c) => (c as HTMLCanvasElement).toDataURL());
+      const first = await frame(), setting = page.getByLabel(label, { exact: true }).first();
+      if (slug === "birthday-cake") await setting.fill("7");
+      else if (slug === "reaction-diffusion") await setting.selectOption("maze");
+      else await setting.press("Home"); // a slider's lowest value
+      await expect.poll(frame, { timeout: 3_000 }).not.toBe(first);
+    });
+  }
+
+  test("on White a still stage turns to dark ink, and no poster shows through it", async ({ page }) => {
+    await page.goto("/animations/medusa/");
+    await settle(page);
+    const label = page.locator("main [data-callout] > span").first();
+    await expect(label).toHaveCSS("color", "rgb(232, 229, 222)");
+    await page.getByRole("button", { name: "White", exact: true }).click();
+    await expect(label).toHaveCSS("color", "rgb(27, 26, 23)");
+    const pictures = await page.locator("main canvas").first().evaluate((c) => {
+      const found: string[] = [];
+      for (let e = c.parentElement; e && e.tagName !== "MAIN"; e = e.parentElement) if (getComputedStyle(e).backgroundImage !== "none") found.push(getComputedStyle(e).backgroundImage);
+      return found;
+    });
+    expect(pictures).toEqual([]);
+  });
+
+  // The page switches at once, with no fade: nothing but the change itself tells the stage.
+  for (const way of ["a class", "a wrapper's style", "the system setting"] as const) {
+    test(`a still, see-through stage follows a theme switched by ${way}`, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.route("**/theme-test", (route) => route.fulfill({ contentType: "text/html", body: `<!doctype html><html><title>Theme</title><style>html{background:#111}html.day{background:#fff}@media (prefers-color-scheme:light){html{background:#fff}}</style>
+        <body><div id="wrap"><script type="module" src="/v1/asciiui.js"></script><ascii-piece name="medusa" props='{"transparent":true}'></ascii-piece></div>` }));
+      await page.goto("/theme-test");
+      const label = page.locator("ascii-piece [data-callout] > span").first();
+      await expect(label).toHaveCSS("color", "rgb(232, 229, 222)");
+      if (way === "a class") await page.evaluate(() => document.documentElement.classList.add("day"));
+      else if (way === "a wrapper's style") await page.evaluate(() => { document.getElementById("wrap")!.style.background = "#fff"; });
+      else await page.emulateMedia({ colorScheme: "light" });
+      await expect(label).toHaveCSS("color", "rgb(27, 26, 23)");
+    });
+  }
+
+  test("a still stage holds its video on one frame while a setting changes", async ({ page }) => {
+    await page.addInitScript(() => {
+      const made: HTMLVideoElement[] = ((window as unknown as { __clips: HTMLVideoElement[] }).__clips = []), create = document.createElement.bind(document);
+      document.createElement = ((name: string, options?: ElementCreationOptions) => { const e = create(name, options); if (e instanceof HTMLVideoElement) made.push(e); return e; }) as typeof document.createElement;
+    });
+    const clips = () => page.evaluate(() => (window as unknown as { __clips: HTMLVideoElement[] }).__clips.map((v) => ({ time: v.currentTime, paused: v.paused, ready: v.readyState >= 2 })));
+    await page.goto("/animations/ascii-video/");
+    await settle(page);
+    await expect.poll(async () => { const all = await clips(); return all.length > 0 && all.every((v) => v.ready && v.paused); }, { timeout: 10_000 }).toBe(true);
+    const before = await clips(), stage = page.locator("main canvas").first(), frame = () => stage.evaluate((c) => (c as HTMLCanvasElement).toDataURL()), first = await frame();
+    await page.getByLabel("Contrast", { exact: true }).first().press("End");
+    await expect.poll(frame, { timeout: 3_000 }).not.toBe(first);
+    await page.waitForTimeout(800);
+    expect((await clips()).map((v) => v.time)).toEqual(before.map((v) => v.time));
+  });
+
   test("without reduced motion the stage runs and offers Pause", async ({ browser }) => {
     const context = await browser.newContext({ reducedMotion: "no-preference", viewport: { width: 1200, height: 900 } });
     const page = await context.newPage();
