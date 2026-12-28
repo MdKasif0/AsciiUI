@@ -276,8 +276,12 @@ test.describe("New section", () => {
     test.skip(!news.size, "nothing is new today");
     await page.goto("/components/");
     expect((await shown(page).allInnerTexts()).sort()).toEqual(META.filter((m) => news.has(m.slug)).map((m) => m.name).sort()); // one of them leads, large
-    await page.getByLabel("Search components").fill("chart");
-    await expect(shown(page)).toHaveCount(0);
+    // Typing before the page is ready is lost, so type again until it takes.
+    await expect(async () => {
+      await page.getByLabel("Search components").fill("");
+      await page.getByLabel("Search components").fill("chart");
+      await expect(shown(page)).toHaveCount(0, { timeout: 1000 });
+    }).toPass({ timeout: 15_000 });
     await page.getByLabel("Search components").fill("");
     await expect(shown(page)).toHaveCount(news.size);
     await page.getByRole("group", { name: "Category" }).getByRole("button").nth(1).click();
