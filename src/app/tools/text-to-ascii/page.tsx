@@ -5,7 +5,7 @@ import { pageMeta } from "@/lib/site";
 import { toolBySlug } from "@/lib/tools";
 import { FONTS } from "@/tools/fonts";
 
-export const metadata: Metadata = pageMeta({ title: "Text to ASCII art generator", description: toolBySlug("text-to-ascii").description, path: "/tools/text-to-ascii/" });
+export const metadata: Metadata = pageMeta({ title: "Text to ASCII art generator, free online", description: toolBySlug("text-to-ascii").description, path: "/tools/text-to-ascii/" });
 
 const DRAWN = FONTS.filter((f) => !f.type && f.group !== "code").length;
 

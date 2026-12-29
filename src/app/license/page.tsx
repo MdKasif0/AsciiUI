@@ -9,8 +9,8 @@ import { licenseHeader } from "@/lib/license";
 import { pageMeta, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Licence",
-  description: "AsciiUI's code is MIT: free for personal and commercial use, no credit needed. What that means in plain English, and the licences of the fonts and libraries it ships with.",
+  title: "MIT licence: free for commercial use",
+  description: "AsciiUI's code is MIT: free for personal and commercial use, no credit needed. What that means in plain English, and the licences of its fonts.",
   path: "/license/",
 });
 
@@ -48,7 +48,7 @@ export default function LicensePage() {
       <LiveAnimation
         slug="logo-3d" name={logo.name} use={logo.use}
         settings={{ text: "MIT", ariaLabel: "MIT", depth: 0.5, reflection: false }}
-        stage="h-full bg-none!" controls="right-2 bottom-1 sm:right-3"
+        poster={false} stage="h-full" controls="right-2 bottom-1 sm:right-3"
         className="relative mt-6 h-[260px] overflow-hidden rounded-xl border border-line sm:h-[440px] lg:mt-7 lg:h-[560px]"
       />
 

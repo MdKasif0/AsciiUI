@@ -88,18 +88,18 @@ export default function HoldButton({ label = "Hold to delete", doneLabel = "Dele
   const text = done ? `✓ ${doneLabel}` : phase === "ask" && !holding && p === 0 ? "Click again to confirm" : label;
   const say = text.slice(0, W - 4), from = Math.floor((W - say.length) / 2);
 
-  /** One row of the frame and the words, as runs of lit and unlit cells. The newest lit cell is a spark. */
+  /** One row of the frame and the words, as runs of lit and unlit cells, each keyed by where it starts (a span that slid along the row would count as layout shift). The newest lit cell is a spark. */
   const row = (y: number) => {
-    const runs: [string, "hot" | "line" | "text"][] = [];
+    const runs: [string, "hot" | "line" | "text", number][] = [];
     for (let x = 0; x < W; x++) {
       const i = at.get(y * W + x), on = i !== undefined && i < lit, spark = i !== undefined && i === lit - 1 && !done && p > 0;
       const c = i === undefined ? (y === 2 && x >= from && x < from + say.length ? say[x - from] : " ")
         : spark ? "█" : y === 0 ? (x === 0 ? (on ? "┏" : "╭") : x === W - 1 ? (on ? "┓" : "╮") : on ? "━" : "─")
         : y === H - 1 ? (x === 0 ? (on ? "┗" : "╰") : x === W - 1 ? (on ? "┛" : "╯") : on ? "━" : "─") : on ? "┃" : "│";
       const kind = i === undefined ? "text" : on ? "hot" : "line", last = runs[runs.length - 1];
-      if (last && last[1] === kind) last[0] += c; else runs.push([c, kind]);
+      if (last && last[1] === kind) last[0] += c; else runs.push([c, kind, x]);
     }
-    return runs.map(([s, k], i) => <span key={i} style={k === "hot" ? { color: hot } : k === "line" ? LINE : done ? { color: hot } : undefined}>{s}</span>);
+    return runs.map(([s, k, x]) => <span key={x} style={k === "hot" ? { color: hot } : k === "line" ? LINE : done ? { color: hot } : undefined}>{s}</span>);
   };
   const vars = Object.fromEntries((palette ?? []).slice(0, 4).map((c, i) => [`--ascii-${i + 1}`, c]));
 

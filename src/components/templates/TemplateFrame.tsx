@@ -18,7 +18,7 @@ type Device = keyof typeof DEVICES;
  * scaled to fit, in a window with a Desktop / Phone switch. Its picture stands there until the scene has drawn. Cards use
  * TemplateStill: a page per card is far too much to load.
  */
-export function TemplateFrame({ slug: first, title, picks }: { slug: string; title: string; /** Templates to switch between, as pictures over the window. */ picks?: Pick[] }) {
+export function TemplateFrame({ slug: first, title, alt, picks }: { slug: string; title: string; /** What the picture shows, on the template's own page. */ alt?: string; /** Templates to switch between, as pictures over the window. */ picks?: Pick[] }) {
   const [slug, setSlug] = useState(first), pick = picks?.find((p) => p.slug === slug), name = pick?.name ?? title;
   const [device, setDevice] = useState<Device>("desktop");
   const [width, setWidth] = useState(0);
@@ -61,7 +61,7 @@ export function TemplateFrame({ slug: first, title, picks }: { slug: string; tit
     <div>
       {picks && (
         <PickStrip label="Template on show" picks={picks} value={slug} onPick={setSlug}
-          picture={(p) => <TemplateStill slug={p} sizes="160px" eager className="h-full w-full object-cover" />} />
+          picture={(p) => <TemplateStill slug={p} sizes="thumb" className="h-full w-full object-cover" />} />
       )}
       <div className="overflow-hidden rounded-lg border border-line bg-panel">
         {pick ? <OnShowBar pick={pick} href={`/templates/${slug}/`}>{sizes}</OnShowBar> : (
@@ -76,7 +76,7 @@ export function TemplateFrame({ slug: first, title, picks }: { slug: string; tit
           </div>
         )}
         <div ref={box} className="relative w-full overflow-hidden bg-stage" style={{ height: scale ? d.height * scale + (device === "phone" ? 32 : 0) : undefined, aspectRatio: scale ? undefined : `${d.width} / ${d.height}` }}>
-          {device === "desktop" && <TemplateStill slug={slug} sizes="(min-width: 1280px) 1216px, 100vw" eager className="absolute inset-0 h-full w-full object-cover" />}
+          {device === "desktop" && <TemplateStill slug={slug} alt={alt} sizes="(min-width: 1280px) 1216px, 100vw" eager className="absolute inset-0 h-full w-full object-cover" />}
           {scale > 0 && (
             <div className={cn("relative", device === "phone" && "absolute top-2 left-1/2 overflow-hidden rounded-xl border border-line")} style={device === "phone" ? { width: d.width * scale, height: d.height * scale, transform: "translateX(-50%)" } : undefined}>
               <iframe

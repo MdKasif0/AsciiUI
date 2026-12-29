@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { LOADERS, posterSrc } from "@/animations/catalog";
+import { LOADERS, posterPhone, posterSrc } from "@/animations/catalog";
 import { ActionLink } from "@/components/ui/ActionLink";
 import { cn } from "@/lib/cn";
 import { useAtTop } from "@/lib/use-at-top";
@@ -37,8 +37,11 @@ function Scene({ world, paused, picture, onDrawn }: { world: World; paused: bool
     <div ref={box} data-world={world.slug} className="absolute inset-0" style={{ background: world.veil }}>
       <Piece paused={paused} safeArea={isWide ? SAFE.wide : SAFE.tall} onStats={drawn} className="absolute inset-0 h-full w-full" />
       {picture && (
-        // eslint-disable-next-line @next/next/no-img-element -- static export: a plain WebP file
-        <img src={posterSrc(world.piece)} alt="" fetchPriority="high" className="hero-first absolute inset-x-0 bottom-0 w-full object-cover" />
+        // The largest thing a visitor sees first: phones fetch only the part they show.
+        <picture>
+          <source media="(max-width: 479px)" srcSet={posterPhone(world.piece)} />
+          <img src={posterSrc(world.piece)} alt="" fetchPriority="high" className="hero-first absolute inset-x-0 bottom-0 w-full object-cover" />
+        </picture>
       )}
       <div aria-hidden="true" className="hero-veil pointer-events-none absolute inset-0" style={{ "--veil": world.veil, "--side": sideOf(world) } as React.CSSProperties} />
     </div>

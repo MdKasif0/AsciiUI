@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { DOM_PIECES, posterSrc, type Piece } from "@/animations/catalog";
+import { DOM_PIECES, posterSet, posterSrc, type Piece } from "@/animations/catalog";
 import type { StyleName } from "@/animations/runtime/ascii-stage";
 import { CardFrame, LEAD, Tag } from "@/components/library/Shell";
 import { cn } from "@/lib/cn";
@@ -52,7 +52,7 @@ export function PieceCard({ piece, style, priority, tag = true, lead = false }: 
         stage={
           <div ref={box} className={cn("relative aspect-video overflow-hidden bg-stage", lead && "lg:absolute lg:inset-0 lg:aspect-auto")}>
             {/* eslint-disable-next-line @next/next/no-img-element -- static export: posters are plain WebP files */}
-            <img src={posterSrc(meta.slug, style)} alt="" width={800} height={450} loading={priority ? "eager" : "lazy"} decoding="async"
+            <img src={posterSrc(meta.slug, style)} srcSet={posterSet(meta.slug, { style, portrait })} sizes={lead ? "(min-width: 1024px) 840px, 100vw" : "(min-width: 1024px) 420px, (min-width: 640px) 50vw, 100vw"} alt="" width={800} height={450} loading={priority ? "eager" : "lazy"} decoding="async"
               className={`absolute inset-0 h-full w-full ${portrait ? "object-contain" : "object-cover"}`} />
             {live && (
               <div inert className={`piece-card-live absolute transition-opacity duration-150 ${portrait ? "inset-y-0 left-1/2 aspect-[4/5] -translate-x-1/2" : "inset-0"}`} style={{ opacity: ready || dom ? 1 : 0, display: dom ? "grid" : undefined, alignContent: "center" }}>

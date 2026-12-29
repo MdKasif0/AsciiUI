@@ -12,7 +12,7 @@ export type AudioPlayerProps = {
   note?: string;
   /** How loud the sound is along its length, 0 to 1, any number of values. Leave it out and the shape is worked out from the file when it comes near the screen. */
   peaks?: number[];
-  /** Seconds, if you know it before the file does. */
+  /** Seconds, if you know it before the file does. With this and peaks, nothing is fetched until someone presses play. */
   duration?: number;
   /** Where it starts, in seconds. */
   startAt?: number;
@@ -102,7 +102,7 @@ export default function AudioPlayer({ src, title = "Untitled", note = "", peaks,
       if (now - last < (still ? 250 : 40)) return;
       last = now;
       const a = audio.current;
-      if (a) setState((s) => ({ ...s, time: a.currentTime, beat: still ? 0 : now }));
+      if (a?.readyState) setState((s) => ({ ...s, time: a.currentTime, beat: still ? 0 : now })); // until the file is here, the clock stays where it was put
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -149,7 +149,7 @@ export default function AudioPlayer({ src, title = "Untitled", note = "", peaks,
     <div ref={box} data-copy="grid" role="group" aria-label={`Audio: ${title}`} className={className} style={{ position: "relative", minWidth: 0, width: width === "auto" ? "100%" : undefined, fontFamily: FONT, color: color ?? "var(--ascii-fg, currentColor)", ...vars }}>
       <span ref={probe} aria-hidden="true" style={{ ...PRE, position: "absolute", visibility: "hidden" }}>{"0000000000"}</span>
       {src && !outside ? (
-        <audio ref={audio} src={src} preload="metadata" onLoadedMetadata={(e) => { const a = e.currentTarget, length = a.duration; if (startAt && a.currentTime === 0) a.currentTime = startAt; setState((s) => ({ ...s, length: Number.isFinite(length) ? length : 0, bad: false })); }} onPlay={() => setState((s) => ({ ...s, on: true }))} onPause={(e) => { const t = e.currentTarget.currentTime; setState((s) => ({ ...s, on: false, time: t })); }}
+        <audio ref={audio} src={src} preload={duration ? "none" : "metadata"} onLoadedMetadata={(e) => { const a = e.currentTarget, length = a.duration; if (state.time && a.currentTime === 0) a.currentTime = state.time; setState((s) => ({ ...s, length: Number.isFinite(length) ? length : 0, bad: false })); }} onPlay={() => setState((s) => ({ ...s, on: true }))} onPause={(e) => { const a = e.currentTarget, t = a.readyState ? a.currentTime : null; setState((s) => ({ ...s, on: false, time: t ?? s.time })); }}
           onEnded={() => { setState((s) => ({ ...s, on: false })); onEnded?.(); }} onError={() => setState((s) => ({ ...s, bad: true, on: false }))} />
       ) : null}
       <pre style={{ ...PRE, paddingBlock: 4 }}>

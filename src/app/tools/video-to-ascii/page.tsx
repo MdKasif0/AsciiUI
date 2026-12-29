@@ -6,7 +6,7 @@ import { pageMeta } from "@/lib/site";
 import { toolBySlug } from "@/lib/tools";
 import { DOWNLOAD_MB } from "@/tools/video/python";
 
-export const metadata: Metadata = pageMeta({ title: "Video to ASCII art converter", description: toolBySlug("video-to-ascii").description, path: "/tools/video-to-ascii/" });
+export const metadata: Metadata = pageMeta({ title: "Video to ASCII art converter, free and private", description: toolBySlug("video-to-ascii").description, path: "/tools/video-to-ascii/" });
 
 /** Painted for AsciiUI, by scripts/video-samples.ts. */
 const CLIPS: Clip[] = [

@@ -5,20 +5,26 @@
 // `/components/box-card/`) becomes a link to it; other paths (`/r`, `/v1`) stay plain code.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { animationPage, componentPage } from "./categories.ts";
+import { redirects } from "./redirects.ts";
 
 export type Inline = { kind: "text" | "bold" | "code"; text: string; href?: string };
 export type Release = { id: string; date: string; title: string; items: Inline[][] };
 
 const HEAD = /^## (\d{4}-\d{2}(?:-\d{2})?) — (.+)$/;
 
+/** Where pages that moved are now: a link goes straight there, not through a redirect. */
+const moved = () => new Map(redirects(readFileSync(join(process.cwd(), "public", "_redirects"), "utf8")).map(([from, to]) => [from, to]));
+
 /** The page a path names, with its trailing slash, or undefined when the path isn't a page of this site. */
 export function pagePath(path: string): string | undefined {
   if (!/^\/[a-z0-9/_-]*$/i.test(path)) return undefined;
-  const p = path.replace(/\/+$/, ""), src = join(process.cwd(), "src");
+  const p = path.replace(/\/+$/, ""), src = join(process.cwd(), "src"), now = moved().get(`${p}/`);
+  if (now) return now;
   const [, kind, slug, extra] = p.split("/");
   const page = !p || existsSync(join(src, "app", p, "page.tsx"))
-    || (!extra && kind === "components" && !!slug && existsSync(join(src, "ascii", `${slug}.tsx`)))
-    || (!extra && kind === "animations" && !!slug && existsSync(join(src, "animations", "pieces", `${slug}.tsx`)));
+    || (!extra && kind === "components" && !!slug && (existsSync(join(src, "ascii", `${slug}.tsx`)) || !!componentPage(slug)))
+    || (!extra && kind === "animations" && !!slug && (existsSync(join(src, "animations", "pieces", `${slug}.tsx`)) || !!animationPage(slug)));
   return page ? `${p}/` : undefined;
 }
 

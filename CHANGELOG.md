@@ -3,6 +3,18 @@
 What changed on asciiui.site, newest first. Runtime versions are the first
 line of the files the copy prompt carries.
 
+## 2026-12-29 — A page for every category
+
+- Every category has a page of its own, such as `/components/loaders/`, `/components/charts/`, `/components/forms/` and `/animations/hero-backgrounds/`.
+  Each shows everything in it and answers the questions people ask first.
+- Pages open faster, on phones most of all. The home page is half the download it was, and the Components page answers in half the time.
+- Links to the site have a new picture in chats and posts: its name in the dark disc of **Dune eclipse**, drawn by the site's own engine.
+- The footer lists the categories people look for most, and the three tools.
+- **Weather card**, **Line chart**, **Display title**, **Receipt**, **Drop zone**, **Hold button**, **Range slider**, **Text field** and
+  **Toggle switch** redraw without counting as the page jumping, which Google measures. If you use one, copy it again.
+- **Audio player** fetches nothing until someone presses Play, if you give it the tune's length and peaks.
+- **404 screen** has an `as` prop, for when its title isn't the page's main heading.
+
 ## 2026-12-29 — Video to ASCII
 
 - A new tool: **Video to ASCII**. Drop in a clip of up to a minute and it plays in characters, in six looks: Sharp, Classic, Blocks, Braille, Outline and Digital.
@@ -11,6 +23,7 @@ line of the files the copy prompt carries.
 - The Python file is yours to download. It plays videos in colour in a terminal, and writes the same web page.
 - Headings across the site are set in Geist Pixel, a pixel typeface with softer, wider letters.
 - The Tools page is redrawn: every tool works right there, at full size, with a table of what you can take from each.
+- The site is now hosted on Cloudflare, and the Privacy page says so.
 
 ## 2026-12-28 — The latest release, first
 

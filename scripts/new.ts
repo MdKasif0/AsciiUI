@@ -4,7 +4,7 @@
 // Creates the file from templates/ (with its licence header) and registers it everywhere the site looks, so the new
 // item builds, shows on the site and passes check:prompts straight away. Then you replace the template's art with
 // your own. A piece goes in src/animations/pieces/ and in catalog.ts (LOADERS), registry.ts, controls.ts and ORDER in
-// animation-meta.ts; a component in src/ascii/, meta.ts and registry.ts. Both get today's date in
+// animation-meta.ts; a component in src/ascii/, meta.ts and load-component.ts. Both get today's date in
 // src/data/added.json (for the "New" tag) and, with --author, a credit in src/data/credits.json.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -84,9 +84,7 @@ if (kind === "piece") {
     animated: false,
     usage: \`<${pascal} label="Hello" />\`,
   },`);
-  const reg = read("src/ascii/registry.ts"), lastImport = reg.lastIndexOf('\nimport ', reg.indexOf('from "./meta"'));
-  writes.set("src/ascii/registry.ts", reg.slice(0, lastImport) + `\nimport ${pascal} from "./${slug}";` + reg.slice(lastImport));
-  insert("src/ascii/registry.ts", "const COMPONENTS", "\n};", `\n  "${slug}": ${pascal},`);
+  insert("src/lib/load-component.ts", "const WITH_PAGE", "\n};", `\n  "${slug}": dynamic(() => import("@/ascii/${slug}")),`);
   addJson("src/data/added.json", `component:${slug}`, today);
   if (author) addJson("src/data/credits.json", `component:${slug}`, author);
 }

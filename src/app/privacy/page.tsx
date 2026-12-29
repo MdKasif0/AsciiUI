@@ -10,7 +10,8 @@ import { buttonClasses } from "@/components/ui/Button";
 import { pageMeta, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Privacy",
+  title: "Privacy: what AsciiUI counts and how to turn it off",
+  absoluteTitle: true,
   description: "What AsciiUI counts, in plain English: page views and a few button clicks with Google Analytics, how to turn it off, and what is never collected.",
   path: "/privacy/",
 });
@@ -19,7 +20,7 @@ export const metadata: Metadata = pageMeta({
 if (UMAMI_WEBSITE_ID) throw new Error("/privacy doesn't describe Umami: update src/app/privacy/page.tsx before setting NEXT_PUBLIC_UMAMI_WEBSITE_ID.");
 
 /** The day this page last changed. Change it with the page. */
-const UPDATED = { iso: "2026-12-19", label: "19 December 2026" };
+const UPDATED = { iso: "2026-12-29", label: "29 December 2026" };
 
 // One line per event the site sends (src/lib/analytics.ts). The `satisfies` keeps this list and the code in step.
 const WHEN = {
@@ -188,7 +189,7 @@ export default function PrivacyPage() {
                 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:no-underline">Google&apos;s privacy terms <span aria-hidden="true">↗</span></a>. Records of single visits are deleted after about 14 months at most; only totals stay. We use them to decide what to make next.
               </p>
               <p className="text-[14px] leading-[1.75] text-ink-2 sm:text-[15px] lg:col-span-5 lg:border-l lg:border-line lg:pl-4">
-                The site is hosted on Netlify, which handles each request like any web host. Fonts and images come from asciiui.site itself. The <Link href="/mcp/" className="text-ink underline underline-offset-2 hover:no-underline">MCP server</Link> runs on your machine and sends nothing about your project.
+                The site is hosted on Cloudflare, which handles each request like any web host. Fonts and images come from asciiui.site itself. The <Link href="/mcp/" className="text-ink underline underline-offset-2 hover:no-underline">MCP server</Link> runs on your machine and sends nothing about your project.
               </p>
             </div>
           </Section>

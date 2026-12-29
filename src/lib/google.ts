@@ -16,7 +16,8 @@ declare global {
 
 const listeners = new Set<() => void>();
 let here: Choice | null = null; // this page's answer, for browsers that refuse storage
-let loaded = false;
+let ready = false; // its queue is set up
+let added = false; // its script is on the page
 
 /** Do Not Track and Global Privacy Control both count as a no. */
 const asksNotTo = () => navigator.doNotTrack === "1" || (navigator as Navigator & { globalPrivacyControl?: boolean }).globalPrivacyControl === true;
@@ -47,8 +48,9 @@ const disable = (off: boolean) => { (window as unknown as Record<string, boolean
 
 export function startGoogle() {
   disable(false);
-  if (loaded) return;
-  loaded = true;
+  addScript();
+  if (ready) return;
+  ready = true;
   tuckSearch(); // what someone searched for leaves the address before Google can read it
   window.dataLayer = window.dataLayer ?? [];
   // Google's script reads the arguments object itself: an array is ignored.
@@ -60,15 +62,30 @@ export function startGoogle() {
   // A page of this site that linked here may have had a search in its address.
   if (document.referrer.startsWith(location.origin)) gtag("set", { page_referrer: document.referrer.split(/[?#]/)[0] });
   gtag("js", new Date());
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = `https://www.googletagmanager.com/gtm.js?id=${CONTAINER}`;
-  document.head.append(script);
+}
+
+/** Adds Google's script once the page has a moment to spare, unless the visitor has turned it off by then. */
+function addScript() {
+  whenQuiet(() => {
+    if (added || readChoice() !== "yes") return;
+    added = true;
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${CONTAINER}`;
+    document.head.append(script);
+  });
+}
+
+/** Once the page has loaded and has a moment to spare: Google's script is bigger than most pages here, and nobody waits for it. What happens before then is kept in dataLayer. */
+function whenQuiet(run: () => void) {
+  const soon = () => { if (typeof window.requestIdleCallback === "function") requestIdleCallback(run, { timeout: 4000 }); else setTimeout(run, 1500); }; // Safari has no idle callback
+  if (document.readyState === "complete") soon();
+  else window.addEventListener("load", soon, { once: true });
 }
 
 /** Stops Google for the rest of this page and deletes its cookies. The next page doesn't load it at all. */
 export function stopGoogle() {
-  if (loaded) disable(true);
+  if (ready) disable(true);
   for (const { 0: name } of document.cookie.split("; ").map((c) => c.split("="))) {
     if (name !== "_ga" && !name.startsWith("_ga_")) continue;
     for (const domain of ["", "; domain=asciiui.site"]) document.cookie = `${name}=; path=/; max-age=0${domain}`;

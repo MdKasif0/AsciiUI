@@ -6,7 +6,7 @@ import { buttonClasses } from "@/components/ui/Button";
 import { track } from "@/lib/analytics";
 import { toLines, type Art } from "@/tools/art";
 import { CELL, download, fitSize, paint, TEXT_FORMATS, toAnsi, toHtml, toHtmlPage, toReact, toSvg, toText, type Paper, type TextFormat } from "@/tools/export";
-import { resolveFamily } from "@/tools/typeface";
+import { loadFont, resolveFamily } from "@/tools/typeface";
 import { Field, Select } from "./controls";
 
 const PAD = 1.2;
@@ -33,7 +33,7 @@ export function ExportBar({ art, paper, name, label, tool, children }: {
   const text = () => (copy === "html" ? toHtml(art, paper, label) : copy === "react" ? toReact(art, label) : toText(art, copy));
   const png = async () => {
     const family = resolveFamily("var(--font-jetbrains-mono)"), c = document.createElement("canvas");
-    await document.fonts.load(`${used}px ${family}`);
+    await loadFont(family);
     paint(c, art, paper, used, PAD, family);
     return new Promise<Blob>((done, fail) => c.toBlob((b) => (b ? done(b) : fail(new Error("No picture"))), "image/png"));
   };

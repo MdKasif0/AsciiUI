@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { startTransition, useEffect, useState } from "react";
 import { ChipRow, FilterBar, FilterChip } from "@/components/library/Filters";
 import { SectionHead } from "@/components/library/Shell";
 import { LiveStill } from "@/components/templates/LiveStill";
+import { readParams } from "@/lib/search-url";
 
 export type Theme = { id: string; name: string };
 export type GalleryTemplate = { slug: string; name: string; use: string; themes: string[]; fresh: boolean };
@@ -27,9 +27,13 @@ function Card({ t }: { t: GalleryTemplate }) {
 
 const grid = "grid grid-cols-2 gap-x-[12px] gap-y-3 sm:grid-cols-3 sm:gap-x-2 sm:gap-y-4 lg:grid-cols-4";
 
-/** Every template, by theme (`?t=`): the latest release first, then the rest. A theme shows one list. */
-export function TemplateGalleryView({ templates, themes, initial }: { templates: GalleryTemplate[]; themes: Theme[]; initial: string }) {
-  const [theme, setTheme] = useState(themes.some((t) => t.id === initial) ? initial : "");
+/** Every template, by theme (`?t=`, read when the page opens): the latest release first, then the rest. A theme shows one list. */
+export function TemplateGallery({ templates, themes }: { templates: GalleryTemplate[]; themes: Theme[] }) {
+  const [theme, setTheme] = useState("");
+  useEffect(() => {
+    const t = readParams().params.get("t");
+    if (t) startTransition(() => setTheme(t)); // one that isn't in the list shows everything
+  }, []);
   const pick = (id: string) => {
     setTheme(id);
     window.history.replaceState(null, "", `${window.location.pathname}${id ? `?t=${id}` : ""}`);
@@ -55,8 +59,4 @@ export function TemplateGalleryView({ templates, themes, initial }: { templates:
       ))}
     </div>
   );
-}
-
-export function TemplateGallery(props: { templates: GalleryTemplate[]; themes: Theme[] }) {
-  return <TemplateGalleryView {...props} initial={useSearchParams().get("t") ?? ""} />;
 }

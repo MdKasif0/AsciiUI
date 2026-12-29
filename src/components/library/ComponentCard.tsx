@@ -6,11 +6,10 @@ import { cn } from "@/lib/cn";
 import { ArtPreview } from "./ArtPreview";
 import { isNew } from "@/lib/new";
 import { isPopular } from "@/lib/popularity";
+import { promptSrc } from "@/lib/prompt-src";
 
 type ComponentCardProps = {
   meta: AsciiMeta;
-  /** The finished prompt, built at build time from the component's source file. */
-  prompt: string;
   headingLevel?: "h2" | "h3";
   /** "feature" grows the stage to fill a tall bento cell. */
   size?: "default" | "feature";
@@ -22,7 +21,7 @@ type ComponentCardProps = {
  * "Copy prompt", in its own rounded border, for a card grid.
  * The name link stretches over the whole card; the copy button sits above it.
  */
-export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2", size = "default", className }: ComponentCardProps) {
+export function ComponentCard({ meta, headingLevel: Heading = "h2", size = "default", className }: ComponentCardProps) {
   const no = catalogueNo(META.findIndex((m) => m.slug === meta.slug));
   const feature = size === "feature";
   return (
@@ -53,7 +52,7 @@ export function ComponentCard({ meta, prompt, headingLevel: Heading = "h2", size
           </Link>
         </Heading>
         <div className="relative z-10 shrink-0">
-          <CopyButton size="sm" text={prompt} label="Copy prompt" announce={`Prompt for ${meta.name} copied`} dialogTitle={`Prompt for ${meta.name}`} event={{ name: "copy_prompt", slug: meta.slug }} />
+          <CopyButton size="sm" src={promptSrc(meta.slug)} label="Copy prompt" announce={`Prompt for ${meta.name} copied`} dialogTitle={`Prompt for ${meta.name}`} event={{ name: "copy_prompt", slug: meta.slug }} />
         </div>
       </div>
     </article>

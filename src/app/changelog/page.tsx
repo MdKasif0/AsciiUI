@@ -8,7 +8,7 @@ import { releaseArt } from "@/lib/release-art";
 import { pageMeta } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Changelog",
+  title: "Changelog: new ASCII components and animations",
   description: "Every release of AsciiUI, newest first: new components and animations, and what changed on the site and in the runtime.",
   path: "/changelog/",
 });

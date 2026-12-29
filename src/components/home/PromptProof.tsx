@@ -1,4 +1,5 @@
 import { CopyButton } from "@/components/CopyButton";
+import { promptSrc } from "@/lib/prompt-src";
 import { LiveAnimation } from "./LiveAnimation";
 
 // "What you copy is what ships" on the home page: a record turning on its deck, the oldest perfect copy there is, large
@@ -11,7 +12,7 @@ export function PromptProof({ slug, name, use, settings, prompt }: { slug: strin
     <section aria-labelledby="proof-title" className="relative mt-10 overflow-hidden bg-stage font-mono lg:mt-[144px] lg:h-[clamp(640px,56vw,1080px)]">
       <LiveAnimation
         slug={slug} name={name} use={use} settings={settings}
-        className="relative aspect-[0.89] sm:aspect-[1.2] lg:absolute lg:inset-0 lg:aspect-auto" stage="proof-stage h-full bg-none!"
+        className="relative aspect-[0.89] sm:aspect-[1.2] lg:absolute lg:inset-0 lg:aspect-auto" poster={false} stage="proof-stage h-full"
         controls="right-2 bottom-1 z-20 text-ink! sm:right-3 xl:right-[calc(50vw-616px)]"
       />
       <div className="pointer-events-none relative z-10 mx-auto flex max-w-content flex-col px-2 pb-5 sm:px-3 lg:h-full lg:pt-[clamp(56px,6vw,104px)] lg:pb-7 lg:pl-[calc(min(64vw,50vw+200px)-max(0px,50vw-640px))]">
@@ -22,7 +23,7 @@ export function PromptProof({ slug, name, use, settings, prompt }: { slug: strin
           The real prompt for {name}. All {prompt.trimEnd().split("\n").length.toLocaleString("en")} lines go with you.
         </p>
         <CopyButton
-          text={prompt}
+          src={promptSrc("home")}
           label="Copy prompt"
           announce={`Prompt for ${name} copied`}
           dialogTitle={`Prompt for ${name}`}

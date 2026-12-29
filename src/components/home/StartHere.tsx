@@ -22,7 +22,7 @@ export function StartHere({ slug, name, use }: { slug: string; name: string; use
       {size.cols > 0 && (
         <LiveAnimation
           slug={slug} name={name} use={use} settings={{ rate: 1.5, cols: size.cols, safeArea: size.wide ? WORDS : undefined }}
-          className="absolute inset-x-0 top-[32%] bottom-0 lg:top-0" stage={cn("finale h-full bg-none!", FILL)}
+          className="absolute inset-x-0 top-[32%] bottom-0 lg:top-0" poster={false} stage={cn("finale h-full", FILL)}
           controls="right-2 bottom-2 z-20 text-ink! sm:right-3 sm:text-[14px]! xl:right-[calc(50vw-616px)]"
         />
       )}

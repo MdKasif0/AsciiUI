@@ -18,9 +18,11 @@ export function LibraryTop({ title, lede, browse, children }: { title: ReactNode
 }
 
 /** A section of a library page: its name, very large, with how many it holds, and a one-line note. */
-export function SectionHead({ id, title, note, count, action }: {
+export function SectionHead({ id, title, href, note, count, action }: {
   id: string;
   title: string;
+  /** The section's own page, if it has one: its name leads there. */
+  href?: string;
   note?: string;
   /** "12 pieces": the number stands beside the title, the words are for screen readers. */
   count: string;
@@ -30,7 +32,7 @@ export function SectionHead({ id, title, note, count, action }: {
   return (
     <div className="mb-3 flex flex-col gap-x-4 gap-y-1 sm:mb-4 lg:flex-row lg:items-end lg:justify-between">
       <div className="flex items-start gap-[12px]">
-        <h2 id={id} className="heading text-[clamp(42px,5vw,72px)] leading-[0.95]">{title}</h2>
+        <h2 id={id} className="heading text-[clamp(42px,5vw,72px)] leading-[0.95]">{href ? <Link href={href} className="transition-colors duration-150 hover:text-accent">{title}</Link> : title}</h2>
         <p className="nums font-mono text-[15px] text-accent sm:mt-[4px] sm:text-[17px]">{n}<span className="sr-only"> {unit.join(" ")}</span></p>
       </div>
       <div className="flex items-center gap-2 text-[15px] text-ink-2 sm:text-[16px] lg:pb-[6px]">

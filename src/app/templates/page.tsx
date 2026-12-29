@@ -1,16 +1,15 @@
-import { Suspense } from "react";
+import { ListJsonLd } from "@/components/JsonLd";
 import { LibraryTop } from "@/components/library/Shell";
 import { TemplateFrame } from "@/components/templates/TemplateFrame";
 import { latest } from "@/lib/new";
 import { pageMeta } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
-import { TemplateGallery, TemplateGalleryView } from "./TemplateGallery";
+import { TemplateGallery } from "./TemplateGallery";
 
-export const metadata = pageMeta({
-  title: "Templates",
-  description: "Whole sections of a website over animated ASCII: copy one prompt into your AI coding tool, or download the zip. React only, no CSS framework.",
-  path: "/templates/",
-});
+const TITLE = `${TEMPLATES.length} ASCII hero section templates for React`;
+const DESCRIPTION = "Whole hero sections over animated ASCII art, with the words, buttons and scene in place. Copy one prompt or download the zip. React only, no CSS framework.";
+
+export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: "/templates/" });
 
 /** The templates to try at the top of the page, each a different world. */
 const SHOW = ["glow-hero", "valley-hero", "shield-hero", "capital-hero", "coast-hero", "pup-hero", "fizz-hero", "eclipse-hero"];
@@ -33,16 +32,14 @@ export default function TemplatesPage() {
 
   return (
     <div className="mx-auto max-w-content px-2 pb-10 font-ui text-ink sm:px-3 sm:pb-14">
+      <ListJsonLd trail={[["Templates", "/templates/"]]} name={TITLE} description={DESCRIPTION} items={TEMPLATES.map((t) => [t.name, `/templates/${t.slug}/`])} />
       <LibraryTop title={<>Whole <span className="text-accent">heroes</span>, ready.</>} browse={{ href: "#all", label: `Browse all ${TEMPLATES.length}` }}
-        lede={`${TEMPLATES.length} first screens with the words, buttons and living scene in place. Copy one prompt, or download the files.`}>
+        lede={`${TEMPLATES.length} ASCII hero sections with the words, buttons and living scene in place. Copy one prompt, or download the files.`}>
         <TemplateFrame slug={picks[0].slug} title={picks[0].name} picks={picks} />
       </LibraryTop>
 
       <div className="mt-7 sm:mt-10">
-        {/* The theme lives in the URL; useSearchParams needs a Suspense boundary in a static export. */}
-        <Suspense fallback={<TemplateGalleryView templates={templates} themes={themes} initial="" />}>
-          <TemplateGallery templates={templates} themes={themes} />
-        </Suspense>
+        <TemplateGallery templates={templates} themes={themes} />
       </div>
     </div>
   );

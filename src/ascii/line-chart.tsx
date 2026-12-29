@@ -192,7 +192,8 @@ export default function LineChart({ series = [], labels = [], unit = "", decimal
     const to = { ArrowLeft: read - 1, ArrowRight: read + 1, ArrowDown: read - 1, ArrowUp: read + 1, Home: 0, End: count - 1, PageUp: read + Math.ceil(count / 10), PageDown: read - Math.ceil(count / 10) }[e.key];
     if (to !== undefined) { e.preventDefault(); setAt(Math.max(0, Math.min(count - 1, to))); } else if (e.key === "Escape") setAt(null);
   };
-  const merged = (cells: Cell[]) => cells.reduce<Cell[]>((out, [c, s]) => { const p = out[out.length - 1]; if (p && p[1] === s) p[0] += c; else out.push([c, s]); return out; }, []);
+  // Each run is keyed by where it starts: a span that slid along its row would count as layout shift.
+  const merged = (cells: Cell[]) => cells.reduce<[...Cell, number][]>((out, [c, s], x) => { const p = out[out.length - 1]; if (p && p[1] === s) p[0] += c; else out.push([c, s, x]); return out; }, []);
   // The key doubles as the readout: the point under the crosshair, or the newest. It wraps between lines, never inside one.
   const keyed = list.map((s, n) => ({ n, text: `${single ? "" : s.name + " "}${fmt(s.values[read])}` }));
   const keyRows: (typeof keyed)[] = [[]];
@@ -211,7 +212,7 @@ export default function LineChart({ series = [], labels = [], unit = "", decimal
         style={{ ...PRE, width: `${W}ch`, paddingBottom: 4, cursor: "crosshair", touchAction: "pan-y" }}
       >
         <span aria-hidden="true">
-          {g.map((cells, y) => <span key={y}>{merged(cells).map(([c, s], i) => <span key={i} style={s}>{c}</span>)}{"\n"}</span>)}
+          {g.map((cells, y) => <span key={y}>{merged(cells).map(([c, s, x]) => <span key={x} style={s}>{c}</span>)}{"\n"}</span>)}
           {labels.length ? <span style={DIM}>{foot.join("")}</span> : null}
         </span>
       </pre>

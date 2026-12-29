@@ -9,9 +9,11 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: `${site.name} — ASCII art UI components`, template: `%s · ${site.name}` },
+  title: { default: `${site.name}: ASCII art components and animations for React`, template: `%s · ${site.name}` },
   description: site.description,
   applicationName: site.name,
+  // Results may show a large picture and as much text as they like. A page that asks not to be listed (robots: { index: false }) replaces this.
+  robots: { "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   openGraph: { type: "website", siteName: site.name, locale: "en_US", images: [ogImage] },
   twitter: { card: "summary_large_image", images: [ogImage.url] },
 };

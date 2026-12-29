@@ -513,7 +513,7 @@ const ENTRIES: AsciiMeta[] = [
     cols: 72,
     rows: 2,
     animated: true,
-    usage: `<StatusTicker live items={[{ label: "Status", text: "All systems normal", tone: "good" }, { label: "New", text: "Dark mode is here", href: "/changelog" }, { label: "Maintenance", text: "Sunday 02:00–03:00 UTC", tone: "warn" }]} /> {/* sample data */}`,
+    usage: `<StatusTicker live items={[{ label: "Status", text: "All systems normal", tone: "good" }, { label: "New", text: "Dark mode is here", href: "/changelog/" }, { label: "Maintenance", text: "Sunday 02:00–03:00 UTC", tone: "warn" }]} /> {/* sample data */}`,
   },
   {
     slug: "countdown",

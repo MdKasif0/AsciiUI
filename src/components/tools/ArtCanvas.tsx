@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 import type { Art } from "@/tools/art";
 import { CELL, paint, type Paper } from "@/tools/export";
-import { resolveFamily } from "@/tools/typeface";
+import { loadFont, resolveFamily } from "@/tools/typeface";
 
 /**
  * A drawing on a canvas as wide as its container, drawn by the same painter as the PNG: cells are whole device pixels, so
@@ -17,7 +17,7 @@ export function ArtCanvas({ art, paper, min = 5, max = 24, label, className }: {
     const watch = new ResizeObserver(([e]) => setWidth(Math.floor(e.contentRect.width)));
     watch.observe(box.current!);
     const family = resolveFamily("var(--font-jetbrains-mono)");
-    void document.fonts.load(`20px ${family}`).catch(() => {}).then(() => setFont(family));
+    void loadFont(family).then(() => setFont(family));
     return () => watch.disconnect();
   }, []);
 

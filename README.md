@@ -4,7 +4,7 @@
 
 <br>
 
-<a href="https://asciiui.site"><img src=".github/readme/banner.webp" alt="AsciiUI: ASCII art for your website. Below the name, a yellow sun sets behind mountains and a lit cabin by a lake, all drawn in characters." width="100%"></a>
+<a href="https://asciiui.site"><img src=".github/readme/banner.webp" alt="AsciiUI, with its yellow pixel prompt: ASCII art for your website. Below the name, a yellow sun sets behind mountains and a lit cabin by a lake, all drawn in characters." width="100%"></a>
 
 <br>
 
@@ -181,7 +181,7 @@ pnpm preview        # serves out/ on http://localhost:3000
 </details>
 
 Built with Next.js 16 (static export), React 19, TypeScript and Tailwind CSS v4. How it all works inside is in
-[docs/INTERNALS.md](docs/INTERNALS.md), and moving the hosting from Netlify to Cloudflare is in [DEPLOY.md](DEPLOY.md).
+[docs/INTERNALS.md](docs/INTERNALS.md), and how the site gets onto Cloudflare is in [DEPLOY.md](DEPLOY.md).
 
 ## Contribute
 

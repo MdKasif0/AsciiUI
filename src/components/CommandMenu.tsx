@@ -4,28 +4,24 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncEx
 import { createPortal } from "react-dom";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
-import { CATEGORIES, META, type AsciiCategory } from "@/ascii/meta";
 import { cn } from "@/lib/cn";
+import type { Kind, SearchItem } from "@/lib/search-items";
 import { BLUEPRINT_MS, SearchBlueprint, type Box } from "@/components/SearchBlueprint";
 
 /** Fetched only once the panel is open: it brings the code of every component. */
 const ArtPreview = dynamic(() => import("@/components/library/ArtPreview").then((m) => m.ArtPreview), { ssr: false });
 
-export type Kind = "Templates" | "Animations" | "Components" | "Tools" | "Pages";
-/** `art` is a picture's address; `show` is a component, drawn live. */
-export type Item = { id: string; kind: Kind; label: string; hint: string; note: string; href: string; keywords: string; art?: string; show?: string };
+type Item = SearchItem;
+type Opening = { opening: Item[]; counts: [Kind, number][] };
 
-const KINDS: Kind[] = ["Templates", "Animations", "Components", "Tools", "Pages"];
-/** What the panel opens with, before anything is typed: a few of each kind, by id. */
-const OPENING = ["t-coast-hero", "t-park-hero", "t-shield-hero", "a-koi-pond", "a-record-player", "a-little-town", "treemap", "seat-map", "tool-image-to-ascii", "tool-text-to-ascii", "p-/install/", "p-/changelog/"];
-
-const COMPONENTS: Item[] = [
-  ...META.map((m): Item => ({ id: m.slug, kind: "Components", label: m.name, hint: CATEGORIES[m.category], note: m.description, href: `/components/${m.slug}/`, keywords: m.tags.join(" "), show: m.slug })),
-  ...(Object.entries(CATEGORIES) as [AsciiCategory, string][]).map(([id, label]): Item => {
-    const all = META.filter((m) => m.category === id);
-    return { id: `c-${id}`, kind: "Pages", label, hint: "Category", note: `All ${all.length} of them, on one page.`, href: `/components/?c=${id}`, keywords: "", show: all[0]?.slug };
-  }),
-];
+/** The whole list (public/search.json, written by scripts/llms.ts), read once, when someone reaches for search. */
+let everything: Item[] | null = null, reading: Promise<Item[]> | null = null;
+function read() {
+  reading ??= fetch("/search.json").then((r) => { if (!r.ok) throw new Error(`search.json: ${r.status}`); return r.json() as Promise<Item[]>; }).then((all) => (everything = all));
+  reading.catch(() => { reading = null; }); // the next try asks again
+  return reading;
+}
+const readAhead = () => { read().catch(() => {}); };
 
 /** Names first, then words found anywhere. Every word must match. */
 function search(query: string, all: Item[]): Item[] {
@@ -46,10 +42,10 @@ const isMac = () => /Mac|iPhone|iPad/.test(navigator.platform || navigator.userA
 
 /**
  * Header button plus a Cmd+K / Ctrl+K command search (combobox with a listbox), with the highlighted result shown beside the list.
- * `items` (everything but the components) is read on the server. Never import the pieces' registry here: this menu is on every
- * page, and that would send the code of every animation with it. The components' code is fetched when the panel opens.
+ * Every page carries only the rows it opens with and the number of each kind. Never import the pieces' registry or the library's
+ * META here, or pass the whole list in: this menu is on every page. The components' code is fetched when the panel opens.
  */
-export function CommandMenu({ items }: { items: Item[] }) {
+export function CommandMenu(props: Opening) {
   const [open, setOpen] = useState(false);
   const mac = useSyncExternalStore(() => () => {}, isMac, () => true);
 
@@ -57,6 +53,7 @@ export function CommandMenu({ items }: { items: Item[] }) {
     const onKey = (e: globalThis.KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        readAhead();
         setOpen((o) => !o);
       }
     };
@@ -68,6 +65,8 @@ export function CommandMenu({ items }: { items: Item[] }) {
     <>
       <button
         type="button"
+        onPointerEnter={readAhead}
+        onFocus={readAhead}
         onClick={() => setOpen(true)}
         aria-haspopup="dialog"
         aria-keyshortcuts={mac ? "Meta+K" : "Control+K"}
@@ -78,24 +77,31 @@ export function CommandMenu({ items }: { items: Item[] }) {
         <kbd className="ml-auto hidden rounded-xs border border-line bg-stage px-[6px] py-[2px] font-sans text-[12px] sm:inline">{mac ? "⌘ K" : "Ctrl K"}</kbd>
       </button>
       {/* In the body, not the header: over a bright scene on the home page the header changes its colours. */}
-      {open && createPortal(<Palette items={items} onClose={() => setOpen(false)} />, document.body)}
+      {open && createPortal(<Palette {...props} onClose={() => setOpen(false)} />, document.body)}
     </>
   );
 }
 
-function Palette({ items, onClose }: { items: Item[]; onClose: () => void }) {
+function Palette({ opening, counts, onClose }: Opening & { onClose: () => void }) {
   const router = useRouter();
   const dialog = useRef<HTMLDialogElement>(null);
   const list = useRef<HTMLUListElement>(null);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const [kind, setKind] = useState<Kind | null>(null);
-  const all = useMemo(() => { const every = [...items, ...COMPONENTS]; return KINDS.flatMap((k) => every.filter((i) => i.kind === k)); }, [items]);
-  const found = useMemo(() => search(query, all), [query, all]);
+  // Until the list is here the panel has its opening rows, and the counts it came with.
+  const [all, setAll] = useState(everything), [lost, setLost] = useState(false);
+  useEffect(() => {
+    let here = true;
+    read().then((list) => here && setAll(list), () => here && setLost(true));
+    return () => { here = false; };
+  }, []);
+  const found = useMemo(() => search(query, all ?? opening), [query, all, opening]);
   const results = useMemo(() => {
     if (kind) return found.filter((i) => i.kind === kind);
-    return query.trim() ? found : OPENING.flatMap((id) => found.find((i) => i.id === id) ?? []);
-  }, [found, kind, query]);
+    return query.trim() ? found : opening;
+  }, [found, kind, query, opening]);
+  const count = (k: Kind | null) => all ? (k ? found.filter((i) => i.kind === k) : found).length : counts.reduce((n, [c, of]) => n + (!k || c === k ? of : 0), 0);
   const shown = results[active];
   const base = useId();
   const optionId = (i: number) => `${base}-opt-${i}`;
@@ -175,12 +181,12 @@ function Palette({ items, onClose }: { items: Item[]; onClose: () => void }) {
           </button>
         </div>
         <div role="group" aria-label="Show" className="flex gap-[4px] overflow-x-auto border-y border-line bg-stage px-1 py-1 [scrollbar-width:none] sm:px-2">
-          {[null, ...KINDS].map((k) => (
+          {[null, ...counts.map(([k]) => k)].map((k) => (
             <button
               key={k ?? "all"} type="button" aria-pressed={kind === k} onClick={() => (setKind(k), setActive(0))}
               className={cn("flex h-4 shrink-0 items-baseline gap-[6px] rounded-sm px-[12px] text-[14px] leading-[32px] font-medium transition-colors duration-150 focus-visible:outline-offset-[-2px] max-sm:h-5 max-sm:leading-[40px]", kind === k ? "bg-accent text-stage" : "text-ink-2 hover:text-ink")}
             >
-              {k ?? "All"} <span className={cn("nums text-[12px]", kind === k ? "text-stage" : "text-ink-2")}>{k ? found.filter((i) => i.kind === k).length : found.length}</span>
+              {k ?? "All"} <span className={cn("nums text-[12px]", kind === k ? "text-stage" : "text-ink-2")}>{count(k)}</span>
             </button>
           ))}
         </div>
@@ -207,8 +213,8 @@ function Palette({ items, onClose }: { items: Item[]; onClose: () => void }) {
             </ul>
           ) : (
             <div id={`${base}-list`} role="status" className="flex flex-col items-center justify-center p-3 text-center md:col-span-2">
-              <p className="heading max-w-full text-[clamp(32px,4vw,48px)] leading-[1] break-words">Nothing for “{query.trim()}”</p>
-              <p className="mt-2 text-[15px] text-ink-2">Try one shorter word: moon, button, chart.</p>
+              <p className="heading max-w-full text-[clamp(32px,4vw,48px)] leading-[1] break-words">{all ? `Nothing for “${query.trim()}”` : lost ? "Search didn’t load" : "Looking…"}</p>
+              <p className="mt-2 text-[15px] text-ink-2">{all ? "Try one shorter word: moon, button, chart." : lost ? "Check your connection, close this and try again." : "Reading the list."}</p>
             </div>
           )}
           {shown && (
@@ -227,7 +233,7 @@ function Palette({ items, onClose }: { items: Item[]; onClose: () => void }) {
         </div>
         <p className="flex justify-between gap-2 border-t border-line px-3 py-[12px] text-[13px] text-ink-2 max-sm:hidden">
           <span>Up and Down to move, Enter to open</span>
-          <span className="nums" role="status">{found.length} {query.trim() ? (found.length === 1 ? "result" : "results") : "things to find"}</span>
+          <span className="nums" role="status">{count(null)} {all && query.trim() ? (found.length === 1 ? "result" : "results") : "things to find"}</span>
         </p>
       </div>
       {plan && <SearchBlueprint {...plan} />}

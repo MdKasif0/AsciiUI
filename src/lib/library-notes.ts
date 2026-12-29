@@ -26,6 +26,10 @@ export const JOB_NOTES: Record<Job, string> = {
   "Interaction and states": "Pieces that answer the cursor, and error pages worth a pause.",
 };
 
+/** The component that leads each category, large, and the piece that leads each job: in the libraries and on the category pages. */
+export const COMPONENT_LEADS = ["orbiting-box", "block-banner", "slide-button", "weather-card", "treemap", "process-monitor", "org-chart", "display-title", "event-calendar", "seat-map"];
+export const PIECE_LEADS = ["tokyo-fireworks", "little-town", "stage-curtain", "night-owl"];
+
 /** A few characters of each look, for its filter chip. */
 export const STYLE_SWATCHES: Record<StyleName, string> = {
   classic: ":=#@", detailed: "il8@", blocks: "░▒▓█", braille: "⣀⣤⣶⣿", dots: "·•●",

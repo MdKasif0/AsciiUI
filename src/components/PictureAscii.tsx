@@ -21,7 +21,7 @@ export function PictureAscii({ src, look = "detailed", cell, contrast = 1, gamma
     <div ref={box} className="own-controls absolute inset-0 overflow-hidden">
       {fit && (
         <div className="absolute" style={fit.box}>
-          <LazyPiece slug="ascii-video" src={src} alt="" labels={[]} timer={false} interactive={false} paused asciiStyle={look} cols={fit.cols} contrast={contrast} gamma={gamma} glow={glow} className="h-full w-full bg-none!" />
+          <LazyPiece slug="ascii-video" poster={false} src={src} alt="" labels={[]} timer={false} interactive={false} paused asciiStyle={look} cols={fit.cols} contrast={contrast} gamma={gamma} glow={glow} className="h-full w-full" />
         </div>
       )}
     </div>

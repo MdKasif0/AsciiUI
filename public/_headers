@@ -1,4 +1,4 @@
-# AsciiUI: response headers, read by Cloudflare Workers Static Assets (and Netlify, which uses the same syntax).
+# AsciiUI: response headers, read by Cloudflare Workers Static Assets (Netlify, the old host, uses the same syntax).
 # A path on its own line, then indented "Name: value" lines; * matches the rest of a path. Every matching block applies.
 # Cache-Control is set by exactly one block per path, so values never get joined.
 
@@ -56,7 +56,17 @@
   X-Robots-Tag: noindex
 /changelog.xml
   X-Robots-Tag: noindex
+# What the site's own buttons read when they are reached for: a card's prompt, and the search list.
+/prompts/*
+  X-Robots-Tag: noindex
+/search.json
+  X-Robots-Tag: noindex
 
 # The script tag's pieces read the pixels of AsciiUI's demo media from other sites.
 /media/*
   Access-Control-Allow-Origin: *
+
+# The Worker's own address shows the same site, so results should only list asciiui.site. Keep this block last: Netlify
+# has no rules for whole addresses.
+https://:version.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

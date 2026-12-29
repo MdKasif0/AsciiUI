@@ -11,7 +11,7 @@ export function Scene({ slug, name, use, settings, className, children }: { slug
   return (
     <div ref={box} style={size.vars} className={cn("relative overflow-hidden rounded-xl border border-line bg-stage", className)}>
       {size.cols > 0 && (
-        <LiveAnimation slug={slug} name={name} use={use} settings={{ ...settings, cols: size.cols }} className="absolute inset-0" stage={cn("h-full bg-none!", FILL)}
+        <LiveAnimation slug={slug} name={name} use={use} settings={{ ...settings, cols: size.cols }} poster={false} className="absolute inset-0" stage={cn("h-full", FILL)}
           controls="right-1 bottom-1 z-10 gap-[12px]! rounded-full bg-stage/80 px-[12px] text-ink! [&>button]:w-auto" />
       )}
       {children && <div className="pointer-events-none relative flex h-full flex-col items-center px-2 text-center [&_a]:pointer-events-auto">{children}</div>}

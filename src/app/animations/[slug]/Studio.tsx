@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { CONTROLS, type Control } from "@/animations/controls";
-import { lazyPiece, posterSrc, STYLE_LABELS, STYLE_NAMES, type PieceMeta } from "@/animations/catalog";
+import { lazyPiece, posterSet, posterSrc, STYLE_LABELS, STYLE_NAMES, type PieceMeta } from "@/animations/catalog";
 import { PALETTES, PRESETS, type PaletteName, type PresetName, type StyleName } from "@/animations/runtime/ascii-stage";
 import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
@@ -11,6 +11,7 @@ import { buttonClasses, segment } from "@/components/ui/Button";
 import { CHILDREN, buildAnimationPrompt, usage, type PromptFile } from "@/lib/animation-prompt";
 import { PACKAGE_MANAGERS, installCommand, registryName, scriptTag, type PackageManager } from "@/lib/install";
 import { cn } from "@/lib/cn";
+import { posterAlt } from "@/lib/seo";
 import { BackgroundSwitch, stageStyle, type StageBg } from "@/components/StageBackground";
 import { DropZone, type Picked, type Sample } from "@/components/tools/DropZone";
 import { stageOf } from "@/animations/runtime/core";
@@ -223,10 +224,14 @@ export function Studio({ entry, component, files, convert }: { entry: { meta: Pi
     </div>
   );
 
+  // On a light stage only the piece's own look has a poster.
+  const poster = dom || convert || (light && (settings.asciiStyle || preset !== meta.defaultPreset)) ? "" : posterSrc(slug, light ? "" : (settings.asciiStyle as string | undefined) ?? "", light);
   const view = (extra: Record<string, unknown>, label?: string) => (
     <div className="relative mx-auto min-w-0 flex-1" style={{ aspectRatio: full ? undefined : aspect, height: full ? "100%" : undefined, maxWidth: full ? undefined : `calc(78svh * ${ratio})` }}>
-      {/* The poster holds the place until the piece's code has loaded. Then it goes: on a light stage it would show through. */}
-      <div className="absolute inset-0 bg-cover bg-center has-[canvas]:bg-none!" style={dom ? { display: "grid", alignContent: "center" } : convert ? {} : light ? { backgroundImage: settings.asciiStyle || preset !== meta.defaultPreset ? undefined : `url(${posterSrc(slug, "", true)})` } : { backgroundImage: `url(${posterSrc(slug, (settings.asciiStyle as string | undefined) ?? "")})` }}>
+      {/* The poster holds the place until the piece's code has loaded. Then it goes: on a light stage it would show through. A real picture, with words, so image search finds it. */}
+      <div className="absolute inset-0 has-[canvas]:[&>img]:hidden" style={dom ? { display: "grid", alignContent: "center" } : undefined}>
+        {/* eslint-disable-next-line @next/next/no-img-element -- static export: posters are plain WebP files */}
+        {poster && <img src={poster} srcSet={posterSet(slug, { style: settings.asciiStyle as string | undefined, light, portrait: ratio < 1 })} sizes="(min-width: 1024px) 840px, 100vw" alt={posterAlt(meta)} fetchPriority="high" className="absolute inset-0 h-full w-full object-cover" />}
         <Piece {...props} {...extra} className={dom ? undefined : "h-full w-full"} />
       </div>
       {label && <span className="absolute top-1 left-1 rounded-xs border border-line bg-stage/80 px-[6px] text-[12px] text-ink-2">{label}</span>}

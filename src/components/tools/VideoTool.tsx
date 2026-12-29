@@ -6,7 +6,7 @@ import { buttonClasses } from "@/components/ui/Button";
 import { track } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { download } from "@/tools/export";
-import { resolveFamily } from "@/tools/typeface";
+import { loadFont, resolveFamily } from "@/tools/typeface";
 import { createPainter } from "@/tools/video/painter";
 import { DOWNLOAD_MB, LOOKS, type Converted, type Look } from "@/tools/video/python";
 import { createSession, videoFormat, type Phase, type Session, type Settings } from "@/tools/video/session";
@@ -66,7 +66,7 @@ export function VideoTool({ clips }: { clips: Clip[] }) {
     let live = true;
     if (video.current!.readyState >= 1) measure(video.current!); // it loaded before this script did
     const mono = resolveFamily("var(--font-jetbrains-mono)");
-    void document.fonts.load(`500 20px ${mono}`).catch(() => {}).then(() => {
+    void loadFont(mono, 500).then(() => {
       if (!live) return;
       setFamily(mono);
       setFormat(videoFormat());

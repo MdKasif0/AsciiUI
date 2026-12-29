@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { stripHeader } from "../src/lib/license.ts";
+import { TEMPLATES } from "../src/lib/templates.ts";
 
 export const root = process.cwd();
 export const postersDir = join(root, "public", "posters");
@@ -34,6 +35,27 @@ export const pieceAspect = (slug: string) => /aspect: "([\d. ]+\/[\d. ]+)"/.exec
 
 /** The default look, one per glyph style (canvas pieces), and the light poster: transparent on white. */
 export const posterFiles = (slug: string) => [...(isDomPiece(slug) ? [""] : ["", ...styleNames()]), "light"].map((s) => `${slug}${s ? `-${s}` : ""}.webp`);
+
+/**
+ * The default look again, 720 px wide, for phones, cards and thumbnails: a third of the weight. It is made from the big
+ * one, so its address carries the same version.
+ */
+export const SMALL = 720;
+export const smallPoster = (slug: string) => `${slug}-small.webp`;
+/** And 400 px wide, for the strips of little pictures: a dozen KB each. */
+export const THUMB = 400;
+export const thumbPoster = (slug: string) => `${slug}-thumb.webp`;
+/** The first world behind the home page's headline: the first of `WORLDS` in src/app/page.tsx. Its picture is what a visitor sees first, so phones get only the part they show. */
+export const heroPiece = () => {
+  const first = /const WORLDS[^{]*\{\s*"([\w-]+)"/.exec(readFileSync(join(root, "src", "app", "page.tsx"), "utf8"))?.[1], piece = TEMPLATES.find((t) => t.slug === first)?.piece;
+  if (!piece) throw new Error("No first world in WORLDS, src/app/page.tsx");
+  return piece;
+};
+/** 640 × 675 of the 1200 × 675 poster, cut where `.hero-first` in globals.css holds it (54% across). */
+export const PHONE = { x: 302, width: 640 };
+export const phonePoster = (slug: string) => `${slug}-phone.webp`;
+/** The pictures made from the big ones. */
+export const madeFrom = (slug: string) => [smallPoster(slug), thumbPoster(slug), ...(slug === heroPiece() ? [phonePoster(slug)] : [])];
 
 export function readManifest(): Manifest {
   try { return JSON.parse(readFileSync(manifestPath, "utf8")) as Manifest; } catch { return { pieces: {} }; }

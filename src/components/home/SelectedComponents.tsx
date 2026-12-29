@@ -2,6 +2,7 @@ import Link from "next/link";
 import { CopyButton } from "@/components/CopyButton";
 import { ArtPreview } from "@/components/library/ArtPreview";
 import { cn } from "@/lib/cn";
+import { promptSrc } from "@/lib/prompt-src";
 
 // "Selected components" on the home page: seven components picked by hand, large, on one wall whose cells share their
 // hairlines, each cell the shape of what it holds. They are the real components and most of them work here: pick a seat,
@@ -9,7 +10,7 @@ import { cn } from "@/lib/cn";
 // whole cell is the link. A thumb
 // scrolling past always scrolls. Six on tablets, five on phones, where the widest chart would be too small to read.
 
-export type SelectedCard = { slug: string; name: string; prompt: string; show?: boolean };
+export type SelectedCard = { slug: string; name: string; show?: boolean };
 
 /** Each cell's place on the wall, in the order of the cards. */
 const CELLS = [
@@ -48,7 +49,7 @@ export function SelectedComponents({ cards }: { cards: SelectedCard[] }) {
               <CopyButton
                 size="sm"
                 variant="ghost"
-                text={c.prompt}
+                src={promptSrc(c.slug)}
                 announce={`Prompt for ${c.name} copied`}
                 aria-label={`Copy prompt for ${c.name}`}
                 label="Copy prompt"

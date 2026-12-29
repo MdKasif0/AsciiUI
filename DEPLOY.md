@@ -1,12 +1,23 @@
-# Deploying asciiui.site to Cloudflare
+# How asciiui.site is deployed
 
 The site is a static export (`out/`). Cloudflare serves it with **Workers Static Assets**: no Worker script, just
 `wrangler.jsonc`, plus `public/_headers` and `public/_redirects`, which the build copies into `out/`. Cloudflare's own
 docs recommend Workers over Pages for new static sites.
 
-You do these steps by hand once. After that, every push to `main` deploys itself (`.github/workflows/deploy.yml`).
+The site has run on Cloudflare since 2026-12-29. Every push to `main` deploys itself (`.github/workflows/deploy.yml`), in
+about two minutes. To deploy by hand, run `pnpm run deploy` (not `pnpm deploy`, which is a built-in pnpm command): it
+runs `pnpm build && wrangler deploy`.
 
-Today the site runs on Netlify. Keep Netlify running until step 8.
+The move (steps 1 to 7) is done. The steps stay here as the record of how it is set up, and for setting it up again. Two
+settings in them were not confirmed: two-factor sign-in (step 1) and the SSL mode **Full** (step 7). Still open: step 9,
+turning off Netlify, the old host. Step 8 is optional.
+
+What is set in Cloudflare's dashboard and not in this repository:
+
+- `asciiui.site` is a custom domain of the `asciiui` Worker.
+- A redirect rule sends `www.asciiui.site` to `asciiui.site`.
+- **Always Use HTTPS** is on.
+- The nameservers at Hostinger are Cloudflare's, so DNS records are edited in Cloudflare.
 
 ## 1. Create the Cloudflare account
 
@@ -17,7 +28,8 @@ Today the site runs on Netlify. Keep Netlify running until step 8.
 
 1. In the dashboard: **Add a domain** (or **Websites → Add a site**). Enter `asciiui.site` and choose the **Free** plan.
 2. Cloudflare scans your DNS records from Hostinger. Look through the list:
-   - Keep every **MX**, **TXT** and other mail record exactly as imported (for example SPF and DKIM), or email stops.
+   - Keep every **MX** and **TXT** record exactly as imported: they prove the site to Google and stop others sending
+     email in its name.
    - The `asciiui.site` and `www` records that point at Netlify can stay for now. Set their cloud to **grey (DNS
      only)** so Netlify keeps serving the site unchanged while you switch.
 3. Cloudflare then shows **two nameservers**, for example `ada.ns.cloudflare.com` and `bob.ns.cloudflare.com`. Copy
@@ -74,14 +86,16 @@ Until both secrets below exist, the Deploy workflow skips itself on every push a
 
 Do this once the domain shows **Active** (step 3).
 
-1. In Cloudflare **DNS → Records**, delete the `asciiui.site` and `www` records that point at Netlify. Cloudflare won't
-   attach a domain that already has a record.
-2. Go to **Workers & Pages → asciiui → Settings → Domains & Routes → Add → Custom domain**. Enter `asciiui.site` and
-   add it. Do the same for `www.asciiui.site`.
-
-   Cloudflare creates the DNS records and the certificates itself.
-
-(Instead, you can uncomment the `routes` block in `wrangler.jsonc`, commit it, and let the next deploy attach both.)
+1. In Cloudflare **DNS → Records**, delete the `asciiui.site` record that points at Netlify. Cloudflare won't attach a
+   domain that already has a record. Leave the `www` record.
+2. Straight away, go to **Workers & Pages → asciiui → Settings → Domains & Routes → Add → Custom domain**. Enter
+   `asciiui.site` and add it. Cloudflare creates the DNS record and the certificate itself. The site has no address in
+   between, and some DNS services remember that for up to 30 minutes.
+3. Send `www` to it. Don't add `www` as a custom domain: it would be a second copy of the site.
+   - **Rules → Redirect Rules → Create**, with the **Redirect from WWW to root** template. Request URL
+     `https://www.asciiui.site/*`, target URL `https://asciiui.site/${1}`, status 301.
+   - **DNS → Records**: set the `www` record's cloud to **orange (Proxied)**. The rule only works through Cloudflare, and
+     needs the record to exist, but nothing is fetched from where it points.
 
 ## 7. Check HTTPS
 
@@ -93,7 +107,7 @@ curl -sI https://asciiui.site/
 curl -sI http://asciiui.site/
 ```
 
-The first should return `HTTP/2 200`. The second should redirect to `https://`: if it doesn't, turn on **SSL/TLS →
+The first should return `HTTP/2 200` and `server: cloudflare`. The second should redirect to `https://`: if it doesn't, turn on **SSL/TLS →
 Edge Certificates → Always Use HTTPS**.
 
 Then, in **SSL/TLS → Overview**, set the mode to **Full**. Finally, check the headers on one asset, one JSON file and
@@ -131,8 +145,8 @@ describe it on `/privacy` first; the build fails until you do.
 
 It's safe to delete the Netlify site once **all** of these are true:
 
-- `https://asciiui.site` has been served by Cloudflare for a few days. In the response headers, `server: cloudflare`
-  appears and `x-nf-request-id` doesn't.
+- `https://asciiui.site` has been served by Cloudflare for a few days (since 2026-12-29). In the response headers,
+  `server: cloudflare` appears and `x-nf-request-id` doesn't.
 - The Deploy workflow has shipped at least one change on its own.
 - In GitHub **Settings → Branches → main**, the required status check is now `Visual tests`. Today it's Netlify's
   `netlify/asciiui/deploy-preview`. Once Netlify is gone that check never reports again, so no pull request could be
@@ -140,4 +154,5 @@ It's safe to delete the Netlify site once **all** of these are true:
 
 Pull requests then lose Netlify's preview links. `Visual tests` on each pull request checks the pages instead.
 
-`pnpm run deploy` (not `pnpm deploy`, which is a built-in pnpm command) runs `pnpm build && wrangler deploy`.
+Before deleting it, edit the `www` record in Cloudflare to point at `asciiui.site` instead of `asciiui.netlify.app`, so it
+never points at a name someone else could take. Keep it **Proxied**; the redirect works the same.

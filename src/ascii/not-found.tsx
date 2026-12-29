@@ -20,12 +20,14 @@ export type NotFoundProps = {
   /** Where the link goes. Pass an empty string to hide the link. */
   href?: string;
   linkLabel?: string;
+  /** The title's element: h1 on a page of its own, something lower inside another page. */
+  as?: "h1" | "h2" | "p";
   color?: string;
   className?: string;
 };
 
 /** A 404 screen: extruded block numerals, a horizon rule, a message and a way home. */
-export default function NotFound({ title = "Page not found", message = "This page drifted off the grid.", href = "/", linkLabel = "Back home", color = "currentColor", className }: NotFoundProps) {
+export default function NotFound({ title = "Page not found", message = "This page drifted off the grid.", href = "/", linkLabel = "Back home", as: Title = "h1", color = "currentColor", className }: NotFoundProps) {
   const W = ART[0].length + 1;
   const solid = (y: number, x: number) => y >= 0 && x >= 0 && "█▀▄".includes(ART[y]?.[x] ?? " ");
   const rows: Cell[][] = [...ART, ""].map((line, y) =>
@@ -56,7 +58,7 @@ export default function NotFound({ title = "Page not found", message = "This pag
         <span aria-hidden="true">{lines}</span>
       </pre>
       <div>
-        <h1 style={{ ...text, fontSize: "inherit", fontWeight: 600 }}>{title}</h1>
+        <Title style={{ ...text, fontSize: "inherit", fontWeight: 600 }}>{title}</Title>
         <p style={{ ...text, opacity: 0.6 }}>{message}</p>
       </div>
       {href && (

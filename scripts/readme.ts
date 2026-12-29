@@ -2,7 +2,7 @@
 //
 // Draws the README's pictures from the site itself and writes them to .github/readme/ (not part of the website): the
 // moving scenes, the charts (counted from the sources), and stills of the home page and four templates. The logo
-// (logo.svg) and the banner (banner.webp, also the social image) are the owner's, and stay as they are. Run it
+// (logo.svg) and the banner (banner.webp) are the owner's, and stay as they are. Run it
 // after adding items or changing what they show, then commit the folder. Needs Google Chrome, ffmpeg and img2webp
 // (macOS: brew install ffmpeg webp).
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";

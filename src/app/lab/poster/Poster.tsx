@@ -28,17 +28,19 @@ const PALE = new Set(["ink-cloud", "lotus-camera", "tuna-wave", "marble-arch", "
  * ?p=<slug>&props=<json>: exactly the copied usage with those props, in an 800px column (the round-trip test).
  * ?p=<slug>&og=1: the 1200 × 630 social card, the piece full bleed with its name, paused at posterT
  *   (&live=1 lets it run, for the og:video clip).
+ * ?site=1: the site's own social card, public/og.jpg (SiteCard).
  * ?p=<slug>&clip=1&w=1080&h=1350[&preset=<name>][&props=<json>][&light]: the piece full bleed (on white, transparent, with light) at that size for `pnpm clip`, paused, with
  *   window.__clip(t, end) to draw the frame at t seconds (end 0–1: how far the end card has faded in).
  */
 export function Poster() {
-  const [q, setQ] = useState<{ p: string; s: string; og: boolean; live: boolean; light: boolean; props?: Record<string, unknown>; clip?: { w: number; h: number; preset?: string; light?: boolean } } | null>(null);
+  const [q, setQ] = useState<{ p: string; s: string; site: boolean; og: boolean; live: boolean; light: boolean; props?: Record<string, unknown>; clip?: { w: number; h: number; preset?: string; light?: boolean } } | null>(null);
   useEffect(() => {
     const u = new URLSearchParams(location.search);
-    setQ({ p: u.get("p") ?? "", s: u.get("s") ?? "", og: u.has("og"), live: u.has("live"), light: u.has("light"), props: u.has("props") ? JSON.parse(u.get("props")!) : undefined, // eslint-disable-line react-hooks/set-state-in-effect -- the URL is only known in the browser
+    setQ({ p: u.get("p") ?? "", s: u.get("s") ?? "", site: u.has("site"), og: u.has("og"), live: u.has("live"), light: u.has("light"), props: u.has("props") ? JSON.parse(u.get("props")!) : undefined, // eslint-disable-line react-hooks/set-state-in-effect -- the URL is only known in the browser
       clip: u.has("clip") ? { w: Number(u.get("w") ?? 1080), h: Number(u.get("h") ?? 1350), preset: u.get("preset") ?? undefined, light: u.has("light") } : undefined });
   }, []);
   const piece = PIECES.find((x) => x.meta.slug === q?.p);
+  if (q?.site) return <SiteCard />;
   if (!q || !piece) return null;
   if (q.clip) return <Clip piece={piece} {...q.clip} props={q.props} />;
   // The round-trip test: exactly the copied usage, in an 800px column, as the test apps place it.
@@ -71,6 +73,31 @@ export function Poster() {
       <style>{"[data-poster] button{display:none!important}"}</style>
       <div style={{ position: "absolute", inset: 0, display: dom ? "grid" : undefined, alignContent: "center" }}>
         <Piece {...piece.defaults} {...piece.preview} paused seek={piece.meta.posterT} asciiStyle={(q.s || undefined) as StyleName | undefined} transparent={q.light || undefined} className={dom ? undefined : "h-full w-full"} />
+      </div>
+    </div>
+  );
+}
+
+/** Geist Pixel is drawn on a grid of 38 units to 1000: a whole number of screen pixels to each of its own keeps it sharp. */
+const PIXEL = 1000 / 38;
+
+/**
+ * The picture a link to asciiui.site shows (the owner's request, 2026-12-29: professional, premium): Dune eclipse at the
+ * moment its sun stands straight above the name. The logo, the name and one line sit inside the planet's dark disc, and
+ * inside the middle square, so an app that crops the card to a square keeps them whole.
+ */
+function SiteCard() {
+  const Dunes = PIECES.find((x) => x.meta.slug === "dune-eclipse")!.Component;
+  return (
+    <div data-poster style={{ width: 1200, height: 630, background: "#07060D", position: "relative", overflow: "hidden", color: "#FFFFFF" }}>
+      <style>{"[data-poster] button, nextjs-portal { display: none !important; }"}</style>
+      {/* Wider than the card, which leaves out the empty sand at the foot of the scene. */}
+      <div style={{ position: "absolute", left: -80, top: 0, width: 1360, height: 765 }}><Dunes paused seek={26} cols={170} className="h-full w-full" /></div>
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(40% 42% at 50% 46%, rgb(7 6 13 / .74) 40%, transparent)" }} />
+      <div style={{ position: "absolute", inset: "122px 0 0", display: "flex", flexDirection: "column", alignItems: "center", whiteSpace: "nowrap" }}>
+        <Logo className="h-[91px] w-auto" />
+        <div className="heading" style={{ fontSize: PIXEL * 6, lineHeight: "114px", marginTop: 45 }}>AsciiUI</div>
+        <div style={{ fontFamily: "var(--font-ui)", fontSize: 40, lineHeight: "48px", fontWeight: 500, color: "#F2EFE9", marginTop: 40 }}>ASCII art for your website</div>
       </div>
     </div>
   );

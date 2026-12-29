@@ -1,5 +1,5 @@
 # Deploys asciiui.site to Cloudflare (Workers Static Assets) on every push to main. DEPLOY.md lists the two repository
-# secrets it needs; until both exist a push skips the deploy and says so, and Netlify serves the site. Tests run on pull requests (visual.yml), never here.
+# secrets it needs; without them a push skips the deploy and says so, and the site stays as it was. Tests run on pull requests (visual.yml), never here.
 name: Deploy
 
 on:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      # No keys at all means Cloudflare isn't set up yet: skip. One key without the other, or a run started by hand,
+      # No keys at all means a copy of the repository with no Cloudflare of its own: skip. One key without the other, or a run started by hand,
       # is a mistake worth a red mark.
       - name: Look for the Cloudflare keys
         id: keys
@@ -32,7 +32,7 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           elif [ -z "$TOKEN" ] && [ -z "$ACCOUNT" ] && [ "$EVENT" = "push" ]; then
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice title=Not deployed to Cloudflare::Cloudflare isn't set up yet (DEPLOY.md, step 5). Netlify serves the site."
+            echo "::warning title=Not deployed to Cloudflare::There are no Cloudflare keys (DEPLOY.md, step 5), so the live site was not updated."
           else
             echo "::error title=Cloudflare keys missing::Add both CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID (DEPLOY.md, step 5)."
             exit 1

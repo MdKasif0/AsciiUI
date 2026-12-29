@@ -9,8 +9,8 @@ import { installCommand, PACKAGE_MANAGERS, registryName, SCRIPT_URL, SITE, scrip
 import { pageMeta, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Install: prompt, shadcn or script tag",
-  description: "Three ways to put AsciiUI on your site: a prompt for your AI coding tool, the shadcn command for React, or one script tag for Webflow, Framer, WordPress and plain HTML.",
+  title: "How to add ASCII art to your website",
+  description: "Three ways to put AsciiUI on your site: a prompt for your AI coding tool, the shadcn command for React, or a script tag for Webflow, Framer and WordPress.",
   path: "/install/",
 });
 
