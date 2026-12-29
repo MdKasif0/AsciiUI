@@ -11,6 +11,7 @@ line of the files the copy prompt carries.
 - The Python file is yours to download. It plays videos in colour in a terminal, and writes the same web page.
 - Headings across the site are set in Geist Pixel, a pixel typeface with softer, wider letters.
 - The Tools page is redrawn: every tool works right there, at full size, with a table of what you can take from each.
+- The site is now hosted on Cloudflare, and the Privacy page says so.
 
 ## 2026-12-28 — The latest release, first
 

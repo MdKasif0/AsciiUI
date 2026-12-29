@@ -1,4 +1,4 @@
-# AsciiUI: response headers, read by Cloudflare Workers Static Assets (and Netlify, which uses the same syntax).
+# AsciiUI: response headers, read by Cloudflare Workers Static Assets (Netlify, the old host, uses the same syntax).
 # A path on its own line, then indented "Name: value" lines; * matches the rest of a path. Every matching block applies.
 # Cache-Control is set by exactly one block per path, so values never get joined.
 

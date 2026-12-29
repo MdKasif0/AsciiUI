@@ -1,5 +1,5 @@
 // Cloudflare Workers Static Assets: serves the static export in ./out, with no Worker script (DEPLOY.md).
-// `pnpm deploy` builds and uploads; the GitHub Action does the same on every push to main.
+// `pnpm run deploy` builds and uploads; the GitHub Action does the same on every push to main.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "asciiui",
@@ -11,13 +11,10 @@
     // Missing paths get out/404.html with a 404 status.
     "not_found_handling": "404-page"
   },
-  // A *.workers.dev address and preview URLs for each uploaded version, also once the domain is attached.
+  // A *.workers.dev address and preview URLs for each uploaded version, beside the domain.
   "workers_dev": true,
   "preview_urls": true
 
-  // Once asciiui.site is active on Cloudflare (DEPLOY.md, step 4), attach it here or in the dashboard:
-  // "routes": [
-  //   { "pattern": "asciiui.site", "custom_domain": true },
-  //   { "pattern": "www.asciiui.site", "custom_domain": true }
-  // ]
+  // asciiui.site is attached to this Worker as a custom domain in Cloudflare, and a deploy leaves it alone. Never attach
+  // www.asciiui.site: a redirect rule sends it to asciiui.site, and attached it would be a second copy (DEPLOY.md, step 6).
 }

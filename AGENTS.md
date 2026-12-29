@@ -12,13 +12,13 @@ their AI coding tool, and gets that exact component in their own website.
   `pnpm preview` serves it (`next start` does not work with a static export).
 - No database, no auth, no server code (route handlers, server actions,
   middleware/proxy, ISR), no UI kit.
-- Hosting: Netlify, which builds and publishes every push to main; its settings are in its dashboard, not in the repo.
-  Headers in `public/_headers`, redirects in `public/_redirects` (Cloudflare syntax, which Netlify reads too: no
-  trailing `!`). A move to Cloudflare Workers Static Assets (`wrangler.jsonc`, no Worker script) is prepared but not
-  made: `DEPLOY.md` has the steps, `pnpm run deploy` builds and uploads there by hand, and
-  `.github/workflows/deploy.yml` skips itself until the Cloudflare keys exist.
-- Search engines: Netlify serves a file that exists before it reads a redirect, so `scripts/host-redirects.ts` (postbuild)
-  takes every page `public/_redirects` sends elsewhere out of `out/`; give each old page a line with and without its slash.
+- Hosting: Cloudflare Workers Static Assets since 2026-12-29 (`wrangler.jsonc`, no Worker script).
+  `.github/workflows/deploy.yml` builds and uploads every push to main; `pnpm run deploy` does it by hand. Headers in
+  `public/_headers`, redirects in `public/_redirects` (no trailing `!`). The domain, the `www` redirect and Always Use HTTPS
+  are set in Cloudflare's dashboard, not in the repo: `DEPLOY.md` lists them. Netlify, the old host, still builds main as a
+  backup and serves nobody; `DEPLOY.md`, step 9, says what to change before it is deleted.
+- Search engines: some hosts (Netlify) serve a file that exists before they read a redirect, so `scripts/host-redirects.ts`
+  (postbuild) takes every page `public/_redirects` sends elsewhere out of `out/`; give each old page a line with and without its slash.
   Machine copies of a page (`.md`, `/r/*`, `llms*.txt`, the feed) get `X-Robots-Tag: noindex` in `public/_headers`. Detail
   pages carry their props (`Reference`, from `src/lib/docs.ts`) and schema.org data (`DetailJsonLd`). Never print the same
   long text on many pages: a template's prompt shows 80 lines until asked (`long` on a `CodeTabs` tab).

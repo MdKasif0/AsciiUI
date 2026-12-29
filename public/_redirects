@@ -1,7 +1,7 @@
-# AsciiUI: host redirects, read by Cloudflare Workers Static Assets (and Netlify). One rule per line: from, to, status; # starts a comment.
+# AsciiUI: host redirects, read by Cloudflare Workers Static Assets. One rule per line: from, to, status; # starts a comment.
 # Missing paths need no rule: the host serves 404.html (the static export writes it) with a 404 status.
 
-# The build takes these pages out of out/ (scripts/host-redirects.ts): Netlify would serve the page instead of the rule.
+# The build takes these pages out of out/ (scripts/host-redirects.ts): some hosts serve the page instead of the rule.
 
 # Animated scenes that moved from Components to Animations (src/lib/moved.ts).
 /components/matrix-rain /animations/matrix-rain/ 301
