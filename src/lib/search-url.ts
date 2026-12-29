@@ -3,10 +3,14 @@
 
 const hashParams = () => new URLSearchParams(window.location.hash.slice(1));
 
-/** The search in the address: after the #, or in ?q= on an older link. `path` is the page asking, which may not be in the address yet. */
-export function readSearch(path: string, old: string | null) {
-  if (old) return old;
-  return typeof window !== "undefined" && window.location.pathname === path ? hashParams().get("q") ?? "" : "";
+/**
+ * The filters in the address, and the search: after the #, or in ?q= on an older link. For an effect, when a library
+ * page opens: the server writes the page without them, and Next's `useSearchParams` would make the browser throw that
+ * page away and draw every card again.
+ */
+export function readParams() {
+  const params = new URLSearchParams(window.location.search);
+  return { params, q: params.get("q") || hashParams().get("q") || "" };
 }
 
 /** Replace the filters in place: no history entry per keystroke. Empty values are dropped. */

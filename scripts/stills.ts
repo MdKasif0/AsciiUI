@@ -1,6 +1,6 @@
 // pnpm stills [slug…] [--base=http://localhost:3000] — run on your machine, never in CI or the hosted build.
 //
-// A picture of every template (public/posters/templates/<slug>.webp, 960 × 600, and <slug>-lg.webp, 1600 × 1000): its own
+// A picture of every template (public/posters/templates/<slug>.webp, 960 × 600, <slug>-lg.webp, 1600 × 1000, and <slug>-thumb.webp, 400 × 250): its own
 // preview page at 1440 × 900 with the scene held still. The site's cards show only the picture, and a live preview shows
 // it until its scene has drawn, so nobody waits for a page to load inside a page. src/data/template-stills.json records a hash
 // of the source each was made from (`pnpm check:posters`, part of `pnpm build`, compares it) and of the images, for their

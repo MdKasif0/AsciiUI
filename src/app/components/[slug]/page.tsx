@@ -3,7 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CATEGORIES, META, type AsciiMeta } from "@/ascii/meta";
 import { buildPrompt, readSource } from "@/lib/build-prompt";
+import { COMPONENT_PAGES, componentCategoryPath, componentPage } from "@/lib/categories";
+import { madeBy } from "@/lib/credits";
 import { componentDoc } from "@/lib/docs";
+import { componentSeo } from "@/lib/seo";
 import { pageMeta } from "@/lib/site";
 import { DetailJsonLd } from "@/components/JsonLd";
 import { Reference } from "@/components/Reference";
@@ -12,21 +15,25 @@ import { ComponentCard } from "@/components/library/ComponentCard";
 import { SectionRail, catalogueNo } from "@/components/editorial/Editorial";
 import { Playground } from "./Playground";
 import { CodeTabs } from "./CodeTabs";
+import { ComponentCategory } from "./ComponentCategory";
 import { LicenseLine } from "@/components/LicenseLine";
 import { PACKAGE_MANAGERS, componentScriptName, installCommand, registryName, scriptTag, usageProps } from "@/lib/install";
 import { pieceSlugs } from "@/lib/animation-meta";
 
 export const dynamicParams = false;
 
+/** Every component, and every category (/components/loaders/). */
 export function generateStaticParams() {
-  return META.map((m) => ({ slug: m.slug }));
+  return [...META, ...Object.values(COMPONENT_PAGES)].map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/components/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  const category = componentPage(slug);
+  if (category) return pageMeta({ title: COMPONENT_PAGES[category].title, description: COMPONENT_PAGES[category].description, path: componentCategoryPath(category) });
   const meta = META.find((m) => m.slug === slug);
   return meta
-    ? pageMeta({ title: `${meta.name} · ASCII ${CATEGORIES[meta.category].toLowerCase()}`, description: `${meta.description} Live preview, source and a copy-ready prompt.`, path: `/components/${meta.slug}/`, markdown: `/components/${meta.slug}.md` })
+    ? pageMeta({ ...componentSeo(meta), path: `/components/${meta.slug}/`, markdown: `/components/${meta.slug}.md` })
     : {};
 }
 
@@ -42,12 +49,14 @@ function related(meta: AsciiMeta, count = 3) {
 
 export default async function ComponentPage({ params }: PageProps<"/components/[slug]">) {
   const { slug } = await params;
+  const category = componentPage(slug);
+  if (category) return <ComponentCategory category={category} />;
   const index = META.findIndex((m) => m.slug === slug);
   if (index < 0) notFound();
   const meta = META[index];
   const prev = META[(index - 1 + META.length) % META.length];
   const next = META[(index + 1) % META.length];
-  const more = related(meta);
+  const more = related(meta), home = componentCategoryPath(meta.category);
   const size = meta.fine ? 2 : 1, cols = meta.cols * size, rows = meta.rows * size;
 
   // The preview renders src/ascii/<slug>.tsx; the prompt and Code tab read that same file.
@@ -65,14 +74,14 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
 
   return (
     <article className="mx-auto max-w-content px-2 pt-6 pb-10 sm:px-3 sm:pt-8 sm:pb-14">
-      <DetailJsonLd section={["Components", "/components/"]} name={meta.name} description={meta.description} path={`/components/${slug}/`} tags={meta.tags} />
+      <DetailJsonLd trail={[["Components", "/components/"], [CATEGORIES[meta.category], home], [meta.name, `/components/${slug}/`]]} name={meta.name} description={meta.description} tags={meta.tags} by={madeBy("component", slug)} />
       <div className="label flex items-center justify-between gap-2 border-b border-line pb-2 text-ink-2">
         <nav aria-label="Breadcrumb">
           <Link href="/components/" className="transition-colors duration-150 hover:text-ink">
             Components
           </Link>
           <span aria-hidden="true"> / </span>
-          <Link href={`/components/?c=${meta.category}`} className="transition-colors duration-150 hover:text-ink">
+          <Link href={home} className="transition-colors duration-150 hover:text-ink">
             {CATEGORIES[meta.category]}
           </Link>
         </nav>
@@ -142,7 +151,7 @@ export default async function ComponentPage({ params }: PageProps<"/components/[
         <ul className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
           {more.map((m) => (
             <li key={m.slug} className="min-w-0">
-              <ComponentCard meta={m} prompt={buildPrompt(m)} headingLevel="h3" />
+              <ComponentCard meta={m} headingLevel="h3" />
             </li>
           ))}
         </ul>

@@ -9,8 +9,8 @@ export const root = process.cwd();
 export const stillsDir = join(root, "public", "posters", "templates");
 export const stillsPath = join(root, "src", "data", "template-stills.json");
 
-/** Widths in pixels, by the end of the file's name. src/components/templates/TemplateStill.tsx lists the same two. */
-export const STILL_SIZES = { "": 960, "-lg": 1600 };
+/** Widths in pixels, by the end of the file's name. src/components/templates/TemplateStill.tsx lists the same three. */
+export const STILL_SIZES = { "": 960, "-lg": 1600, "-thumb": 400 };
 export const stillFile = (slug: string, size: string) => `${slug}${size}.webp`;
 
 export type Stills = Record<string, { source: string; v: string }>;

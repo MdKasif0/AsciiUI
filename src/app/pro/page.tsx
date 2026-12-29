@@ -7,7 +7,8 @@ import { pageMeta } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
 
 export const metadata: Metadata = pageMeta({
-  title: "Pro (planned)",
+  title: "AsciiUI Pro: a planned pack of premium pieces",
+  absoluteTitle: true,
   description: "A possible AsciiUI Pro pack: premium pieces, 4K video export and priority requests. It's planned, not on sale. Everything on the site stays free.",
   path: "/pro/",
 });
@@ -30,7 +31,7 @@ export default function ProPage() {
     <PageBody>
       {/* The headline sits in the dark disc of the eclipse: here, but not showing yet. */}
       <div className="relative grid h-[clamp(360px,58vw,720px)] place-items-center">
-        <LiveAnimation slug="solar-eclipse" name={eclipse.name} use={eclipse.use} focus={0.5} settings={{ coronaColor: "#F6C21C" }} controls="right-0 bottom-0" className="absolute inset-0" />
+        <LiveAnimation eager slug="solar-eclipse" name={eclipse.name} use={eclipse.use} focus={0.5} settings={{ coronaColor: "#F6C21C" }} controls="right-0 bottom-0" className="absolute inset-0" />
         <div className="pointer-events-none relative text-center">
           <h1 className="heading text-[clamp(72px,12vw,160px)] leading-[0.8]">Pro</h1>
           <p className="mt-1 text-[14px] text-ink-2 sm:mt-2 sm:text-[17px]">Planned<span className="max-sm:hidden">, not on sale</span></p>

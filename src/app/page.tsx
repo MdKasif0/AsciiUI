@@ -1,8 +1,9 @@
 import { CATEGORIES, META, type AsciiCategory } from "@/ascii/meta";
-import { buildPrompt } from "@/lib/build-prompt";
 import { pieceFiles } from "@/lib/animation-files";
-import { pieceSlugs, readPieceDefaults, readPieceMeta } from "@/lib/animation-meta";
-import { buildAnimationPrompt } from "@/lib/animation-prompt";
+import { pieceSlugs, readPieceMeta } from "@/lib/animation-meta";
+import { componentCategoryPath } from "@/lib/categories";
+import { HomeJsonLd } from "@/components/JsonLd";
+import { SHOWCASE, SHOWCASE_SETTINGS, homePrompt } from "@/lib/home-prompt";
 import { pageMeta } from "@/lib/site";
 import { cn } from "@/lib/cn";
 import { HeroWorlds, type World } from "@/components/home/HeroWorlds";
@@ -16,10 +17,12 @@ import { PromptProof } from "@/components/home/PromptProof";
 import { StartHere } from "@/components/home/StartHere";
 import { SelectedComponents } from "@/components/home/SelectedComponents";
 
+const DESCRIPTION = `A free ASCII UI library: ${META.length} components, ${pieceSlugs().length} animations and ${TEMPLATES.length} hero sections drawn in characters. See them live, copy a prompt, paste it into your AI tool.`;
+
 export const metadata = pageMeta({
-  title: "AsciiUI — ASCII art components for your website",
+  title: "AsciiUI: ASCII art components and animations for React",
   absoluteTitle: true,
-  description: "Free, original ASCII art UI components. Copy a prompt, paste it into your AI coding tool, and ship the exact component in your own site.",
+  description: DESCRIPTION,
   path: "/",
 });
 
@@ -36,9 +39,6 @@ const howPiece = ([slug, at, pale]: (typeof HOW)[number]): HowPiece => {
   return { slug, name, use, at, pale, lines: source.trimEnd().split("\n").length, code };
 };
 
-/** The prompt section: this animation, with these settings, inside the prompt that carries both. */
-const SHOWCASE = "record-player";
-const SHOWCASE_SETTINGS = { colour: "#F6C21C" };
 /** "Selected components": seven of the finest, picked by hand, in the order of the wall's cells. */
 const PICKS = ["seat-map", "weather-card", "password-field", "payment-card", "audio-player", "sankey-chart", "color-picker"];
 /** Shown but not usable here: nobody should type a password or a card number into a home page. */
@@ -79,6 +79,7 @@ export default function Home() {
   const finale = readPieceMeta("tokyo-fireworks");
   return (
     <>
+      <HomeJsonLd description={DESCRIPTION} />
       {/* ── Hero: one headline, and behind it one template's world after another. Then the facts. ── */}
       <HeroWorlds worlds={worlds()} />
       <div className="hero-dots border-b border-line">
@@ -125,20 +126,14 @@ export default function Home() {
 
       <HowItWorks pieces={HOW.map(howPiece)} components={META.length} animations={pieceSlugs().length} />
 
-      <PromptProof
-        slug={SHOWCASE} name={showcase.name} use={showcase.use} settings={SHOWCASE_SETTINGS}
-        prompt={buildAnimationPrompt({
-          slug: SHOWCASE, name: showcase.name, job: showcase.job, ...pieceFiles(SHOWCASE), settings: SHOWCASE_SETTINGS,
-          defaults: { ...readPieceDefaults(SHOWCASE), preset: showcase.defaultPreset },
-        })}
-      />
+      <PromptProof slug={SHOWCASE} name={showcase.name} use={showcase.use} settings={SHOWCASE_SETTINGS} prompt={homePrompt()} />
 
-      <SelectedComponents cards={PICKS.map((slug) => ({ slug, name: meta(slug).name, prompt: buildPrompt(meta(slug)), show: SHOW_ONLY.includes(slug) }))} />
+      <SelectedComponents cards={PICKS.map((slug) => ({ slug, name: meta(slug).name, show: SHOW_ONLY.includes(slug) }))} />
 
       <IndexSection
         entries={[
           ...(Object.keys(CATEGORIES) as AsciiCategory[]).map((id) => ({
-            href: `/components/?c=${id}`, name: CATEGORIES[id], count: META.filter((m) => m.category === id).length, show: INDEX_SHOW[id][0], color: INDEX_SHOW[id][1], maxFont: INDEX_SHOW[id][2], showName: meta(INDEX_SHOW[id][0]).name,
+            href: componentCategoryPath(id), name: CATEGORIES[id], count: META.filter((m) => m.category === id).length, show: INDEX_SHOW[id][0], color: INDEX_SHOW[id][1], maxFont: INDEX_SHOW[id][2], showName: meta(INDEX_SHOW[id][0]).name,
           })),
           { href: "/components/", name: "Everything", count: META.length, show: "treemap", showName: meta("treemap").name },
         ]}

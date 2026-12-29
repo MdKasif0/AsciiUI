@@ -74,20 +74,26 @@ const hash = (a: number, b: number) => { let h = Math.imul(a ^ 0x9e3779b9, 0x85e
 const ease = (p: number) => (p <= 0 ? 0 : p >= 1 ? 1 : p < 0.5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2);
 const blank = (w: number, h: number): Grid => Array.from({ length: h }, () => ({ ch: Array(w).fill(" "), tn: Array(w).fill("fg") }));
 function put(g: Grid, y: number, x: number, c: string, tone: Tone) { const r = g[y]; if (r && x >= 0 && x < r.ch.length) { r.ch[x] = c; r.tn[x] = tone; } }
-/** Writes the grid into the <pre>: a clipped inline-block per row, a span per run of a tone, a newline between rows. */
+/** Writes the grid into the <pre>: a clipped inline-block per row, a span per run of a tone, a newline between rows. A span
+ *  stays only while a run starts at its character: one that slid along its row would count as layout shift. */
 function paint(pre: HTMLElement, g: Grid) {
   while (pre.childElementCount > g.length) { const last = pre.lastElementChild!; if (last.previousSibling?.nodeType === 3) last.previousSibling.remove(); last.remove(); }
   g.forEach((r, y) => {
-    const runs: [string, Tone][] = [];
-    r.ch.forEach((c, x) => (runs.length && runs[runs.length - 1][1] === r.tn[x] ? (runs[runs.length - 1][0] += c) : runs.push([c, r.tn[x]])));
+    const runs: [string, Tone, number][] = [];
+    r.ch.forEach((c, x) => (runs.length && runs[runs.length - 1][1] === r.tn[x] ? (runs[runs.length - 1][0] += c) : runs.push([c, r.tn[x], x])));
     let row = pre.children[y] as HTMLElement | undefined;
     if (!row) { if (y) pre.append("\n"); row = pre.appendChild(document.createElement("span")); Object.assign(row.style, ROW); }
-    while (row.childElementCount > runs.length) row.lastElementChild!.remove();
-    runs.forEach(([text, tone], i) => {
-      const s = (row.children[i] as HTMLElement) ?? row.appendChild(document.createElement("span"));
+    let at = row.firstElementChild as HTMLElement | null;
+    const drop = () => { const old = at!; at = old.nextElementSibling as HTMLElement | null; old.remove(); };
+    runs.forEach(([text, tone, x]) => {
+      while (at && Number(at.dataset.x) < x) drop();
+      let s = at;
+      if (s && s.dataset.x === `${x}`) at = s.nextElementSibling as HTMLElement | null;
+      else { s = row.insertBefore(document.createElement("span"), at); s.dataset.x = `${x}`; }
       if (s.textContent !== text) s.textContent = text;
       if (s.dataset.t !== tone) { s.dataset.t = tone; s.style.cssText = CSS[tone]; }
     });
+    while (at) drop();
   });
 }
 

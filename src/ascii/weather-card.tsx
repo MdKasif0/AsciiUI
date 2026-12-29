@@ -46,8 +46,8 @@ const HOT: CSSProperties = { color: "var(--ascii-1, #2F81F7)" };
 const MARK: CSSProperties = { color: "var(--ascii-3, #BF8700)" };
 const HIDE: CSSProperties = { position: "absolute", width: 1, height: 1, overflow: "hidden", clipPath: "inset(50%)", whiteSpace: "nowrap" };
 type Cell = [string, CSSProperties | undefined];
-/** A row of characters as few spans as it takes. */
-const runs = (cells: Cell[]) => cells.reduce<Cell[]>((out, [c, s]) => { const p = out[out.length - 1]; if (p && p[1] === s) p[0] += c; else out.push([c, s]); return out; }, []).map(([c, s], i) => <span key={i} style={s}>{c}</span>);
+/** A row of characters as few spans as it takes, each keyed by where it starts: a span that slid along the row would count as layout shift. */
+const runs = (cells: Cell[]) => cells.reduce<[...Cell, number][]>((out, [c, s], x) => { const p = out[out.length - 1]; if (p && p[1] === s) p[0] += c; else out.push([c, s, x]); return out; }, []).map(([c, s, x]) => <span key={x} style={s}>{c}</span>);
 const cut = (s: string, n: number) => (s.length > n ? s.slice(0, Math.max(0, n - 1)) + "…" : s);
 const SKY = 10, NAMES: Record<Sky, string> = { clear: "Clear", partly: "Some cloud", cloudy: "Cloudy", rain: "Rain", storm: "Storms", snow: "Snow", fog: "Fog" };
 // Figures drawn for this card, five wide and eight high, two pixels to a row.

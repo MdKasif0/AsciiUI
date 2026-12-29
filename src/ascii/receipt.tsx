@@ -140,7 +140,7 @@ export default function Receipt({ lines = [], title = "Receipt", details = [], e
         {side}{" "}<span style={printing ? HOT : DIM}>●</span>{" "}<span style={DIM}>{(printing ? "printing" : "ready").padEnd(W - 5)}</span>{side}{"\n"}
         <span style={LINE}>{"╰"}</span><span>{"━".repeat(W - 2)}</span><span style={LINE}>{"╯"}</span>{"\n"}
         {paper.slice(0, shown).map((r, i) => <span key={i}>{" "}{i === shown - 1 && printing ? <span style={LINE}>{"╲╱".repeat(Math.ceil((W - 2) / 2)).slice(0, W - 2)}</span> : r}{"\n"}</span>)}
-        {Array.from({ length: R - shown }, (_, i) => <span key={`b${i}`}>{" "}{"\n"}</span>)}
+        {Array.from({ length: R - shown }, (_, i) => <span key={`b${shown + i}`}>{" "}{"\n"}</span>)}
       </pre>
       <div style={HIDE}><table>
         <caption>{[title, ...details].join(", ")}</caption>

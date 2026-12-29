@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ListJsonLd } from "@/components/JsonLd";
 import { Columns, PageBody, PageHead } from "@/components/page/Page";
 import { ImageShow } from "@/components/tools/ImageShow";
 import { TextShow } from "@/components/tools/TextShow";
@@ -8,11 +9,10 @@ import { cn } from "@/lib/cn";
 import { pageMeta, site } from "@/lib/site";
 import { TOOLS } from "@/lib/tools";
 
-export const metadata = pageMeta({
-  title: "Free ASCII art tools",
-  description: "Turn your own videos, pictures and words into ASCII art, free and in your browser. Save the result as a video, a web page, PNG or SVG, or copy it as text or code.",
-  path: "/tools/",
-});
+const TITLE = "Free ASCII art converters: video, image and text";
+const DESCRIPTION = "Turn your own videos, pictures and words into ASCII art, free and in your browser. Save a video, a web page, a PNG or an SVG, or copy it as text or code.";
+
+export const metadata = pageMeta({ title: TITLE, description: DESCRIPTION, path: "/tools/" });
 
 /** Each tool working on this page, and what you can take from it (the rows of `TAKE`). A tool without an entry still gets its words and button. */
 const SHOW: Record<string, { stage: ReactNode; wide?: boolean; gives: readonly string[] }> = {
@@ -42,6 +42,7 @@ const PROMISES = [
 export default function ToolsPage() {
   return (
     <PageBody>
+      <ListJsonLd trail={[["Tools", "/tools/"]]} name={TITLE} description={DESCRIPTION} items={TOOLS.map((t) => [t.name, `/tools/${t.slug}/`])} />
       <PageHead title={<>Make your <span className="text-accent">own</span>.</>} lede="Your videos, pictures and words, in characters. Free, and nothing leaves your browser.">
         <ActionLink href={`/tools/${TOOLS[0].slug}/`} arrow>Try {TOOLS[0].name}</ActionLink>
       </PageHead>

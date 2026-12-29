@@ -19,14 +19,26 @@ their AI coding tool, and gets that exact component in their own website.
   backup and serves nobody; `DEPLOY.md`, step 9, says what to change before it is deleted.
 - Search engines: some hosts (Netlify) serve a file that exists before they read a redirect, so `scripts/host-redirects.ts`
   (postbuild) takes every page `public/_redirects` sends elsewhere out of `out/`; give each old page a line with and without its slash.
-  Machine copies of a page (`.md`, `/r/*`, `llms*.txt`, the feed) get `X-Robots-Tag: noindex` in `public/_headers`. Detail
+  Machine copies of a page (`.md`, `/r/*`, `llms*.txt`, `/prompts/*`, `search.json`, the feed) get `X-Robots-Tag: noindex` in
+  `public/_headers`; so does the whole `workers.dev` copy, whose rule must stay last. Detail
   pages carry their props (`Reference`, from `src/lib/docs.ts`) and schema.org data (`DetailJsonLd`). Never print the same
   long text on many pages: a template's prompt shows 80 lines until asked (`long` on a `CodeTabs` tab).
+- Being found (the owner's request, 2026-12-29: found on Google and the rest). `tests/search.spec.ts` checks every page:
+  - One `h1`, a title of its own (under 60 characters, " · AsciiUI" included) and a description of its own (80 to 160), through `pageMeta` in
+    `src/lib/site.ts`. An item's come from `src/lib/seo.ts`, from its own metadata, with the words of its picture (`alt`).
+  - Every category has a page (`/components/loaders/`, `/animations/hero-backgrounds/`; the owner's choice, 2026-12-29) with its own title, sentence and questions, in
+    `src/lib/categories.ts`; no component or piece may take its slug (check:prompts). Write a new category's there.
+  - Structured data is in `src/components/JsonLd.tsx`: the site, lists, breadcrumbs, components and tools. Only facts that are on the page.
+  - `sitemap.ts` gives each page the day it last changed and its picture. Raise `WHOLE_SITE` there when every page changes.
+  - Google reads the first 2 MB of a page's HTML, so none goes over 1.9 MB, and links go straight to an address, with its last slash.
 - Fonts: JetBrains Mono variable (ASCII art and code), Geist Pixel Square (headings; the owner's choice, 2026-12-29) and
   Instrument Sans variable (everything else), all self-hosted via `next/font/local`
   from `src/fonts/`, each with its `OFL.txt`. Never switch JetBrains Mono to the
   Google Fonts version: its subsets can drop box-drawing characters and break
-  alignment.
+  alignment. Until they load, headings and text are set in stand-ins of the same width (`@font-face` with `local()` in
+  `globals.css`), so nothing moves when they arrive. JetBrains Mono has none, and a canvas loads a font through `loadFont`
+  (`src/tools/typeface.ts`): a stand-in the device lacks fails `document.fonts.load()` for the whole list. Instrument Sans has only its
+  weight axis (its README says how it was cut).
 
 ## Rules
 
@@ -177,6 +189,8 @@ other than Geist Pixel headings, no uppercase labels).
   `<pre>` with ligatures off so box lines join with no gaps or drift. Glyphs
   overhang a line-height-1 box by a few px: give the `<pre>` vertical padding
   (`py-1`) and its scroll wrapper `overflow-y-hidden`. Check it at 375px wide.
+  One that redraws a line as runs of coloured characters gives each run the column it starts at as its key: a run that
+  slides along its line counts as the page jumping, which Google measures.
 - Canvas animations (`src/animations/`) draw through `AsciiStage`, never
   their own render loop: it handles the glyph atlas, off-screen and hidden-tab
   pauses, reduced motion (a poster frame plus a Play button), the pause control
@@ -216,8 +230,9 @@ other than Geist Pixel headings, no uppercase labels).
   nothing under reduced motion
 - `src/app/not-found.tsx`, `sitemap.ts`, `robots.ts`, `icon.svg` — 404, SEO files and
   favicon, all built statically. `icon.svg` and `apple-icon.png` are the logo. The social image is `public/og.jpg`,
-  the owner's picture (2026-12-19), 1200 × 630; the full-size one is `.github/readme/banner.webp`. Never redraw it: if
-  the owner sends another, replace both and raise the `v` in `src/lib/site.ts`.
+  1200 × 630 (the owner's request, 2026-12-29: professional, premium): the name in the dark disc of the Dune eclipse, drawn by the
+  site's own engine (`SiteCard` on `/lab/poster?site=1`; `node scripts/posters.ts --site`). After a change raise the `v` in `src/lib/site.ts`:
+  apps keep the old one. The README's banner, `.github/readme/banner.webp`, is the owner's picture (2026-12-19) with the new logo.
 - `src/lib/animation-budget.ts` — at most 7 ASCII animations run at once (8 with the
   header cursor); route new animated previews through `useAnimationSlot`
 - `src/animations/runtime/core.ts` — the canvas engine for `/animations` pieces, with
@@ -362,7 +377,8 @@ other than Geist Pixel headings, no uppercase labels).
 - `src/components/StageBackground.tsx` is the stage background switch both detail pages share.
 - `public/posters/` — one WebP per piece and style (1200 wide at the piece's aspect,
   960 × 1200 for 4 / 5, quality 80), drawn paused at posterT, a `-light` one drawn
-  transparent on white (its ink contrast is checked), plus `manifest.json`
+  transparent on white (its ink contrast is checked), smaller copies of the default look (`-small`, 720 px, for phones and
+  cards; `-thumb`, 400 px, for strips of little pictures; `-phone`, the part of the home hero a phone shows), plus `manifest.json`
   with a hash of each piece's source. Made on your machine only, never in CI or the
   hosted build: `pnpm posters [slug…]` (`scripts/posters.ts`) starts the dev server
   and drives the installed Chrome with Playwright (a dev dependency; it downloads no
@@ -378,12 +394,18 @@ other than Geist Pixel headings, no uppercase labels).
   server, and nothing in it (or in the layout) may import `src/animations/registry.ts`, which carries every piece's code
 - `src/ascii/<slug>.tsx` — one self-contained component per file (React only).
   `src/ascii/meta.ts` holds the library metadata with no React imports;
-  `src/ascii/registry.ts` joins it with the components.
+  `src/ascii/registry.ts` joins it with the components, and `src/lib/load-component.ts` loads their code, each a file of its own.
+- `src/components/library/ArtPreview.tsx` — a live component, fitted to its box. A page can show a hundred: its HTML has
+  every first frame, and an `inert` preview (a card's) loads its code, which takes over from that picture, only near the screen. One that can
+  be used comes with the page, and so does one with `early`. Never wake a hundred at once: the Components page once took 3 s to answer a click.
 - `src/lib/build-prompt.ts` — reads `src/ascii/<slug>.tsx` at build time (server only)
   and fills the copy prompt. `pnpm check:prompts` checks every prompt contains its
   file byte for byte; run it after touching a component or the template.
 - `src/app/components/` — library (search in `#q=`, category in `?c=`) and
-  `[slug]` detail pages (playground, Prompt / Code / Usage tabs).
+  `[slug]` detail pages (playground, Prompt / Code / Usage tabs). The three libraries read their address in an effect
+  (`readParams`, `src/lib/search-url.ts`), never with `useSearchParams`: that would leave the cards out of the page's HTML.
+  A library's Copy prompt buttons fetch their text when pressed, from `/prompts/<slug>.txt`, and search reads its list from
+  `/search.json` when first opened: `scripts/llms.ts` writes both, and neither is committed.
 - `README.md` — the front page on GitHub: what AsciiUI is, in real pictures, how to get it and how to run it. The long
   how-it-works text is in `docs/INTERNALS.md`; keep both in step with these rules. Its pictures (`.github/readme/`, not on
   the website) are drawn from the site by `pnpm readme` (`scripts/readme.ts`, the charts on `/lab/readme`), except the owner's logo and banner;

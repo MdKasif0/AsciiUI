@@ -11,7 +11,8 @@ import { pageMeta } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
 
 export const metadata: Metadata = pageMeta({
-  title: "Made with AsciiUI",
+  title: "Made with AsciiUI: websites that use ASCII art",
+  absoluteTitle: true,
   description: "Real sites that use AsciiUI components and animations. Using AsciiUI on your site? Submit it to be featured.",
   path: "/showcase/",
 });

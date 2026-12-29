@@ -8,7 +8,8 @@ import { CONTRIBUTOR, FOUNDER, type Person } from "@/lib/people";
 import { pageMeta, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "About",
+  title: "About AsciiUI and the people who make it",
+  absoluteTitle: true,
   description: `The people behind AsciiUI: ${FOUNDER.name}, ${FOUNDER.role}, and ${CONTRIBUTOR.name}, ${CONTRIBUTOR.role}.`,
   path: "/about/",
 });

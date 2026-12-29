@@ -47,6 +47,8 @@ next-env.d.ts
 /public/llms-full.txt
 /public/components/
 /public/animations/
+/public/prompts/
+/public/search.json
 # Built by `pnpm embed` (prebuild): the <ascii-piece> script tag
 /public/v1/
 # Built by `pnpm templates` (prebuild, predev) from the sources

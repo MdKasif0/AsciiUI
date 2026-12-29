@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 import { FRAME_LABELS, type FrameName } from "@/tools/art";
 import { FONTS, fontById, GROUPS, prepare, type Font, type GroupId } from "@/tools/fonts";
 import { renderText, type Ink, type TextOptions } from "@/tools/render";
-import { hasFont, resolveFamily, TYPE_STYLES, type TypeStyle } from "@/tools/typeface";
+import { hasFont, loadFont, resolveFamily, TYPE_STYLES, type TypeStyle } from "@/tools/typeface";
 import { ArtCanvas } from "./ArtCanvas";
 import { ArtText, Check, Field, InkControl, Range, Select, Switch, TextField } from "./controls";
 import { ExportBar } from "./ExportBar";
@@ -41,7 +41,7 @@ export function TextTool() {
     window.addEventListener("hashchange", read);
     // Typefaces need the site's own fonts loaded before a canvas can draw with them.
     const mono = resolveFamily("var(--font-jetbrains-mono)");
-    void Promise.all([document.fonts.load(`40px ${mono}`), ...FONTS.flatMap((x) => (x.type ? [document.fonts.load(`${x.type.weight} 40px ${resolveFamily(x.type.family)}`)] : []))]).catch(() => {}).then(() => setFamily(mono));
+    void Promise.all([loadFont(mono), ...FONTS.flatMap((x) => (x.type ? [loadFont(x.type.family, x.type.weight)] : []))]).then(() => setFamily(mono));
     return () => window.removeEventListener("hashchange", read);
   }, []);
 

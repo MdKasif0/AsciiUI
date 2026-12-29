@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
-import { posterSrc } from "@/animations/catalog";
+import { posterSrc, posterThumb } from "@/animations/catalog";
 import { LiveAnimation } from "./LiveAnimation";
 
 // "How it works" on the home page, done instead of described: pick one of eight painted scenes, and one large picture
@@ -42,7 +42,7 @@ export function HowItWorks({ pieces, components, animations }: { pieces: HowPiec
           {pieces.map((p) => (
             <button key={p.slug} type="button" aria-pressed={p === piece} aria-label={p.name} onClick={() => setSlug(p.slug)} className="group relative overflow-hidden rounded-sm bg-panel max-md:aspect-square">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={posterSrc(p.slug)} alt="" loading="lazy" decoding="async" style={{ objectPosition: `${p.at}% 50%` }}
+              <img src={posterThumb(p.slug)} alt="" loading="lazy" decoding="async" style={{ objectPosition: `${p.at}% 50%` }}
                 className="absolute inset-0 h-full w-full object-cover opacity-75 transition-opacity duration-150 group-hover:opacity-100 group-aria-pressed:opacity-100" />
               <span aria-hidden="true" className="absolute inset-0 rounded-sm border-2 border-accent opacity-0 group-aria-pressed:opacity-100" />
             </button>
@@ -53,7 +53,7 @@ export function HowItWorks({ pieces, components, animations }: { pieces: HowPiec
           <LiveAnimation
             key={piece.slug} slug={piece.slug} name={piece.name} use={piece.use} controls="right-0 bottom-0"
             // Phones show a square cut out of the whole 16:9 scene, so the code and the scene still line up.
-            stage="aspect-square overflow-hidden rounded-lg [background-position:var(--at)_50%]! md:aspect-video max-md:[&>*]:left-(--x)! max-md:[&>*]:w-[177.78%]!"
+            stage="aspect-square overflow-hidden rounded-lg md:aspect-video max-md:[&>*]:left-(--x)! max-md:[&>*]:w-[177.78%]!"
           />
           {/* The scene, seen only through the letters of its own file: pale text multiplied onto its picture. */}
           <div key={`code-${piece.slug}`} aria-hidden="true" inert data-seen={seen || undefined} className="how-code pointer-events-none absolute inset-x-0 top-0 isolate aspect-square overflow-hidden rounded-lg bg-stage select-none md:aspect-video">

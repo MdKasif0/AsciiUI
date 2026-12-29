@@ -50,8 +50,8 @@ const SHADE: CSSProperties = { ...GOOD, display: "inline-block", height: "1em", 
 const BALL = { l: ["▄███▄", "█████", "▀███▀"], s: ["▐██▌"] }, TRACK = { l: 15, s: 10 };
 
 type Cell = [string, CSSProperties | undefined];
-/** A row of characters as few spans as it takes. */
-const runs = (cells: Cell[]) => cells.reduce<Cell[]>((out, [c, s]) => { const p = out[out.length - 1]; if (p && p[1] === s) p[0] += c; else out.push([c, s]); return out; }, []).map(([c, s], i) => <span key={i} style={s}>{c}</span>);
+/** A row of characters as few spans as it takes, each keyed by where it starts: a span that slid along the row would count as layout shift. */
+const runs = (cells: Cell[]) => cells.reduce<[...Cell, number][]>((out, [c, s], x) => { const p = out[out.length - 1]; if (p && p[1] === s) p[0] += c; else out.push([c, s, x]); return out; }, []).map(([c, s, x]) => <span key={x} style={s}>{c}</span>);
 
 /** Words onto lines of at most n characters. */
 function wrap(text: string, n: number) {

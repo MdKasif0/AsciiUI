@@ -10,7 +10,8 @@ import { buttonClasses } from "@/components/ui/Button";
 import { pageMeta, site } from "@/lib/site";
 
 export const metadata: Metadata = pageMeta({
-  title: "Privacy",
+  title: "Privacy: what AsciiUI counts and how to turn it off",
+  absoluteTitle: true,
   description: "What AsciiUI counts, in plain English: page views and a few button clicks with Google Analytics, how to turn it off, and what is never collected.",
   path: "/privacy/",
 });

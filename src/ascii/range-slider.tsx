@@ -47,8 +47,8 @@ const HOT: CSSProperties = { color: "var(--ascii-1, #2F81F7)" };
 const BARS = " ▁▂▃▄▅▆▇█", TALL = 5;
 
 type Cell = [string, CSSProperties | undefined];
-/** A row of characters as few spans as it takes. */
-const runs = (cells: Cell[]) => cells.reduce<Cell[]>((out, [c, s]) => { const p = out[out.length - 1]; if (p && p[1] === s) p[0] += c; else out.push([c, s]); return out; }, []).map(([c, s], i) => <span key={i} style={s}>{c}</span>);
+/** A row of characters as few spans as it takes, each keyed by where it starts: a span that slid along the row would count as layout shift. */
+const runs = (cells: Cell[]) => cells.reduce<[...Cell, number][]>((out, [c, s], x) => { const p = out[out.length - 1]; if (p && p[1] === s) p[0] += c; else out.push([c, s, x]); return out; }, []).map(([c, s, x]) => <span key={x} style={s}>{c}</span>);
 
 /** A slider with real handles to grab, one or two, and the spread of what you are choosing from drawn above the track. */
 export default function RangeSlider({ value, defaultValue = [25, 75], onChange, min = 0, max = 100, step = 1, label = "Range", prefix = "", suffix = "", format, counts = [], name, disabled = false, width = "auto", palette, speed = 1, paused = false, color, className }: RangeSliderProps) {

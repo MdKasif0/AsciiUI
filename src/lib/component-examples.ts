@@ -229,7 +229,7 @@ export const COMPONENT_EXAMPLES: Record<string, Record<string, unknown>> = {
   "toast-stack": { position: "inline", width: 40 },
   "display-title": { text: "Launch day", face: "block", reveal: "burn", align: "center", width: 72 },
   "split-flap": { title: "Tonight (sample data)", cols: 14, width: 72, messages: ["Doors 6 pm", "Talks 7 pm", ["Gate 4", "On time"]] },
-  "status-ticker": { title: "Status (sample data)", live: true, width: 72, items: [{ label: "Status", text: "All systems normal", tone: "good" }, { label: "New", text: "Dark mode is here", href: "/changelog" }, { label: "Maintenance", text: "Sunday 02:00–03:00 UTC", tone: "warn" }, { label: "Incident", text: "Search was slow from 09:12 to 09:40", tone: "bad" }] },
+  "status-ticker": { title: "Status (sample data)", live: true, width: 72, items: [{ label: "Status", text: "All systems normal", tone: "good" }, { label: "New", text: "Dark mode is here", href: "/changelog/" }, { label: "Maintenance", text: "Sunday 02:00–03:00 UTC", tone: "warn" }, { label: "Incident", text: "Search was slow from 09:12 to 09:40", tone: "bad" }] },
   countdown: { title: "Until launch (sample data)", to: "2027-03-01T17:00:00Z", doneText: "We are live", width: 72 },
   "credits-roll": { title: "Thank you (sample data)", width: 56, sections: [{ role: "Design", names: ["Ada Moreno", "Kenji Sato"] }, { role: "Engineering", names: ["Lena Brandt", "Omar Haddad", "Priya Rao", "Tom Okafor"] }, { role: "Documentation", names: ["Wen Li"] }, { role: "Sponsors", names: ["Northwind Studio", "Fernhill Coffee"] }] },
   "flow-map": { title: "How a checkout request flows (sample data)", width: 72, ...SHOP_FLOW },
@@ -272,6 +272,7 @@ export const COMPONENT_EXAMPLES: Record<string, Record<string, unknown>> = {
     { label: "Delivery", content: "Two to four working days.\nFree over $50, otherwise $4.\n\nSend it back within 30 days, even if\nyou have used it." },
     { label: "Care", badge: 3, content: "1  Unplug it and let it cool.\n2  Wipe it with a dry cloth.\n3  Never use polish on the arm." }] },
   "modal-dialog": { open: true, inline: true, width: 52, sign: "warn", danger: true, title: "Delete this project?", body: "Its 12 pages and all their history go with it. This can't be undone.", confirm: "Delete", cancel: "Keep it" },
+  "not-found": { as: "p" }, // the page it is shown on has its own h1
   "audio-player": { src: "/media/slow-bells.m4a", title: "Slow bells", note: "A sample tune by AsciiUI", width: 54, duration: 24, startAt: 7, peaks: [0.41, 0.35, 0.32, 0.29, 0.25, 0.2, 0.25, 0.14, 0.42, 0.48, 0.43, 0.41, 0.35, 0.34, 0.31, 0.3, 0.37, 0.65, 0.55, 0.54, 0.52, 0.46, 0.42, 0.41, 0.24, 0.69, 0.66, 0.59, 0.55, 0.54, 0.56, 0.51, 0.46, 0.62, 0.81, 0.75, 0.66, 0.58, 0.54, 0.5, 0.39, 0.23, 0.88, 0.78, 0.69, 0.61, 0.57, 0.57, 0.53, 0.6, 0.66, 0.66, 0.54, 0.51, 0.49, 0.41, 0.39, 0.28, 0.25, 0.42, 0.38, 0.32, 0.28, 0.27, 0.26, 0.25, 0.27, 1.0, 0.73, 0.42, 0.18, 0.05] },
   "data-table": { title: "Invoices (sample data)", width: 64, pageSize: 6, filter: true, selectable: true, defaultSort: "-amount", columns: [
     { key: "id", label: "Invoice" }, { key: "due", label: "Due", type: "date" }, { key: "state", label: "Status", type: "status", tones: { Paid: "good", Sent: "warn", Overdue: "bad", Draft: "idle" } }, { key: "amount", label: "Amount", type: "money" }], rows: INVOICES },

@@ -8,6 +8,9 @@ import { LicenseLine } from "@/components/LicenseLine";
 import { TemplateFrame } from "@/components/templates/TemplateFrame";
 import { TemplateWorkspace } from "@/components/templates/TemplateWorkspace";
 import { readPieceMeta } from "@/lib/animation-meta";
+import { madeBy } from "@/lib/credits";
+import { still } from "@/lib/poster";
+import { posterAlt, stillAlt, templateSeo } from "@/lib/seo";
 import { pageMeta } from "@/lib/site";
 import { templateFiles } from "@/lib/template-files";
 import { buildTemplatePrompt, templateUsage } from "@/lib/template-prompt";
@@ -24,8 +27,8 @@ export async function generateMetadata({ params }: PageProps<"/templates/[slug]"
   if (!t) return {};
   const m = readPieceMeta(t.piece);
   return pageMeta({
-    title: `${t.name} · ASCII ${t.kind.toLowerCase()} template`, description: `${t.description} Copy one prompt or download the zip.`, path: `/templates/${t.slug}/`,
-    image: { url: `/social/animations/${t.piece}.jpg`, width: 1200, height: 630, alt: `${t.name}: ${m.use}` },
+    ...templateSeo(t), path: `/templates/${t.slug}/`,
+    image: { url: `/social/animations/${t.piece}.jpg`, width: 1200, height: 630, alt: posterAlt(m) },
   });
 }
 
@@ -45,7 +48,8 @@ export default async function TemplatePage({ params }: PageProps<"/templates/[sl
 
   return (
     <article className="mx-auto max-w-[1440px] px-2 pt-4 pb-10 font-ui text-ink sm:px-3 sm:pt-6">
-      <DetailJsonLd section={["Templates", "/templates/"]} name={t.name} description={t.description} path={`/templates/${t.slug}/`} tags={t.tags} />
+      <DetailJsonLd trail={[["Templates", "/templates/"], [t.name, `/templates/${t.slug}/`]]} name={t.name} description={t.description} tags={t.tags} by={madeBy("template", t.slug)}
+        picture={{ src: still(t.slug), alt: stillAlt(t), width: 960, height: 600 }} />
       <nav aria-label="Breadcrumb" className="text-[13px] text-ink-2">
         <Link href="/templates/" className="hover:text-ink hover:underline">Templates</Link>
         <span aria-hidden> / </span>
@@ -61,7 +65,7 @@ export default async function TemplatePage({ params }: PageProps<"/templates/[sl
         code={files[files.length - 1].source}
         usage={templateUsage(t)}
         zip={{ href: zipPath(t.slug), size: zipSize(t.slug) }}
-        preview={<TemplateFrame slug={t.slug} title={t.name} />}
+        preview={<TemplateFrame slug={t.slug} title={t.name} alt={stillAlt(t)} />}
         piece={{ name: piece.name, href: `/animations/${t.piece}/` }}
         aside={
           <div className="flex flex-col gap-3">

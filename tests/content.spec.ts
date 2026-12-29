@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { gzipSync } from "node:zlib";
 import { expect, test, type Page } from "@playwright/test";
 import { registryItemSchema } from "shadcn/schema";
-import { META } from "../src/ascii/meta.ts";
+import { CATEGORIES, META } from "../src/ascii/meta.ts";
 import { buildPrompt } from "../src/lib/build-prompt.ts";
 import { pieceFiles } from "../src/lib/animation-files.ts";
 import { installCommand, registryName } from "../src/lib/install.ts";
@@ -65,6 +65,20 @@ test.describe("copy", () => {
     }
     expect(await events(page)).toEqual([["copy_prompt", { slug: "medusa" }]]);
   });
+
+  test("a library card copies the same prompt, which it fetches", async ({ page }) => {
+    await recordEvents(page);
+    await page.goto("/components/#q=box card");
+    const card = page.locator("article").filter({ has: page.getByRole("heading", { name: "Box card", exact: true }) }).first();
+    await card.getByRole("button", { name: /^Copy prompt/ }).click();
+    await expect(card.getByText("✓ Copied")).toBeVisible();
+    expect(await clipboard(page)).toBe(buildPrompt(META.find((m) => m.slug === "box-card")!));
+    expect(await events(page)).toEqual([["copy_prompt", { slug: "box-card" }]]);
+  });
+});
+
+test("the prompts the library fetches are the built ones", async ({ request }) => {
+  for (const meta of META) expect(await (await request.get(`/prompts/${meta.slug}.txt`)).text(), meta.slug).toBe(buildPrompt(meta));
 });
 
 test("every registry item is valid, carries its source byte for byte with the header, and allows any origin", async ({ request }) => {
@@ -154,6 +168,8 @@ test.describe("reduced motion", () => {
       return found;
     });
     expect(pictures).toEqual([]);
+    // Nor the poster that held the stage's place.
+    for (const picture of await page.locator("main canvas").first().locator("xpath=ancestor::div[img]").locator("> img").all()) await expect(picture).toBeHidden();
   });
 
   // The page switches at once, with no fade: nothing but the change itself tells the stage.
@@ -304,6 +320,31 @@ test.describe("New section", () => {
     await shown(page).first().hover();
     await expect(page.locator("article").getByText("Live", { exact: true })).toHaveCount(1);
   });
+});
+
+// A link to a search or a filter opens the library with it on. The page itself is written without: it is applied once it runs.
+test("a library's address keeps its search and its filters", async ({ page }) => {
+  const charts = META.filter((m) => m.category === "data");
+  await page.goto("/components/?c=data");
+  await expect(page.getByRole("group", { name: "Category" }).getByRole("button", { pressed: true })).toHaveText(new RegExp(`^${CATEGORIES.data}`));
+  await expect(page.locator("#library article")).toHaveCount(charts.length);
+  await page.goto("/components/#q=weather card");
+  await expect(page.getByLabel("Search components")).toHaveValue("weather card");
+  await expect(page.locator("#library article h3").first()).toHaveText("Weather card");
+  await page.goto("/animations/?s=blocks#q=koi pond");
+  await expect(page.getByLabel("Search animations")).toHaveValue("koi pond");
+  await expect(page.locator("#gallery article img").first()).toHaveAttribute("src", /koi-pond-blocks\.webp/);
+});
+
+test("the audio player fetches nothing until it plays, then starts where it was told to", async ({ page }) => {
+  const music: string[] = [];
+  page.on("request", (r) => { if (r.url().endsWith(".m4a")) music.push(r.url()); });
+  await page.goto("/components/audio-player/");
+  await settle(page);
+  expect(music).toEqual([]);
+  await page.getByRole("button", { name: /^Play/ }).first().click();
+  await expect.poll(() => page.locator("audio").first().evaluate((a) => (a as HTMLAudioElement).currentTime)).toBeGreaterThan(7);
+  expect(await page.locator("audio").first().evaluate((a) => (a as HTMLAudioElement).currentTime)).toBeLessThan(12);
 });
 
 // What a visitor waits for: cards are pictures, not a live page each, and no page carries the whole library's code.

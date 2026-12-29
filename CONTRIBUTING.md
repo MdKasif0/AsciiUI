@@ -45,7 +45,7 @@ pnpm new:component framed-label --name "Framed label" --category cards --author 
 ```
 
 This writes `src/ascii/framed-label.tsx` from a template (a label in a box-drawn frame) and adds it to
-`src/ascii/meta.ts`, `src/ascii/registry.ts`, `added.json` and `credits.json`. Categories: loaders, text, buttons,
+`src/ascii/meta.ts`, `src/lib/load-component.ts`, `added.json` and `credits.json`. Categories: loaders, text, buttons,
 cards, dividers, empty, data, live, explain, lettering, interface, forms.
 
 1. Open `http://localhost:3000/components/framed-label/`.

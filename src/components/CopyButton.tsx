@@ -9,6 +9,8 @@ type CopyButtonProps = Omit<ButtonProps, "onClick" | "children" | "active"> & {
   text?: string;
   /** Or read the text at click time (e.g. the frame on screen). Must be synchronous. */
   getText?: () => string;
+  /** Or the address of a text file (/prompts/<slug>.txt), read when the button is reached for, so a page of a hundred cards doesn't carry a hundred prompts. */
+  src?: string;
   label?: string;
   /** What screen readers hear after a copy, e.g. "Prompt copied". */
   announce?: string;
@@ -18,15 +20,30 @@ type CopyButtonProps = Omit<ButtonProps, "onClick" | "children" | "active"> & {
   event?: { name: EventName; slug: string };
 };
 
+/** The text files read so far, and the ones on their way. */
+const texts = new Map<string, string>(), reading = new Map<string, Promise<string>>();
+function read(src: string) {
+  const file = reading.get(src) ?? fetch(src).then((r) => { if (!r.ok) throw new Error(`${src}: ${r.status}`); return r.text(); }).then((t) => (texts.set(src, t), t));
+  reading.set(src, file);
+  file.catch(() => reading.delete(src)); // the next try asks again
+  return file;
+}
+
+/** Puts text on the clipboard. The call itself always happens inside the click, with the text still on its way if need be: Safari drops a write that waits first. */
+function write(value: string | Promise<string>): Promise<void> {
+  if (typeof value === "string") return navigator.clipboard.writeText(value);
+  if (typeof ClipboardItem === "undefined") return value.then((t) => navigator.clipboard.writeText(t));
+  return navigator.clipboard.write([new ClipboardItem({ "text/plain": value.then((t) => new Blob([t], { type: "text/plain" })) })]);
+}
+
 /**
- * Writes to the clipboard directly in the click handler (no fetch first: Safari
- * drops clipboard writes that happen after an await). Shows "✓ Copied" for 2s:
- * a check mark and a word, never a colour change.
- * If the write fails, opens a dialog with the text selected for a manual copy.
+ * Shows "✓ Copied" for 2s: a check mark and a word, never a colour change. If the browser refuses the clipboard, opens a
+ * dialog with the text selected for a manual copy.
  */
-export function CopyButton({ text, getText, label = "Copy", announce = "Copied to clipboard", dialogTitle = "Copy this text", event, ...props }: CopyButtonProps) {
+export function CopyButton({ text, getText, src, label = "Copy", announce = "Copied to clipboard", dialogTitle = "Copy this text", event, ...props }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [lost, setLost] = useState(false);
   const [fallback, setFallback] = useState<string | null>(null);
 
   useEffect(() => {
@@ -35,29 +52,25 @@ export function CopyButton({ text, getText, label = "Copy", announce = "Copied t
     return () => clearTimeout(t);
   }, [copied]);
 
+  const readAhead = () => { if (src) read(src).catch(() => {}); };
   const copy = () => {
-    const value = getText ? getText() : (text ?? "");
+    const value = src ? (texts.get(src) ?? read(src)) : getText ? getText() : (text ?? "");
     if (event) track(event.name, event.slug);
-    const fail = () => setFallback(value);
-    try {
-      if (!navigator.clipboard?.writeText) return fail();
-      setBusy(true);
-      navigator.clipboard
-        .writeText(value)
-        .then(() => setCopied(true), fail)
-        .finally(() => setBusy(false));
-    } catch {
-      fail();
-    }
+    // The clipboard said no: show the text. The file never came: say so on the button.
+    const fail = () => Promise.resolve(value).then(setFallback, () => setLost(true));
+    setLost(false);
+    if (!navigator.clipboard?.writeText) return void fail();
+    setBusy(true);
+    write(value).then(() => setCopied(true), fail).finally(() => setBusy(false));
   };
 
   return (
     <>
-      <Button {...props} aria-busy={busy || undefined} onClick={copy}>
-        {copied ? "✓ Copied" : label}
+      <Button {...props} aria-busy={busy || undefined} onPointerEnter={readAhead} onFocus={readAhead} onClick={copy}>
+        {copied ? "✓ Copied" : lost ? "Try again" : label}
       </Button>
       <span role="status" aria-live="polite" className="sr-only">
-        {copied ? announce : ""}
+        {copied ? announce : lost ? "The text didn’t load. Check your connection and try again." : ""}
       </span>
       {fallback !== null && <CopyDialog title={dialogTitle} text={fallback} onClose={() => setFallback(null)} />}
     </>

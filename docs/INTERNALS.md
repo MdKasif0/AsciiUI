@@ -39,8 +39,8 @@ The project's rules and design system are in [AGENTS.md](../AGENTS.md).
    name), `name`, `category`, `description`, `tags`, `cols` and `rows` (size
    of the default render in characters), `animated`, and `usage` (the JSX
    example that goes into the prompt).
-3. **Register it in `src/ascii/registry.ts`.** Import the component and add it
-   to `COMPONENTS` under its slug.
+3. **Register it in `src/lib/load-component.ts`.** Add a line to `WITH_PAGE`
+   under its slug, with the import written out like the others.
 4. **Check it.** Run `pnpm check:prompts`, `pnpm lint` and `pnpm build`. Open
    `/components/<slug>/` in `pnpm dev` and check it at 375px wide: box lines
    must join with no gaps, and the art must not overflow.
@@ -156,6 +156,34 @@ Every item installs several ways, all from the same source files as the preview:
 - **MCP server**, not on npm yet: build and run it from [`packages/mcp`](../packages/mcp).
 - **Copy prompt** on every page, and `llms.txt` / `llms-full.txt` / `<page>.md` for AI tools
   (`pnpm llms`).
+
+## How a page stays quick
+
+The Components page shows a hundred live components, so it must never wake them all at once.
+
+- The page's HTML has every component's first frame. A card's preview (`ArtPreview`, `inert`) stays that picture until it is
+  within 800 px of the screen; then the component's own file loads and takes over. Until it does, React is told the box holds one
+  constant, empty HTML string, so it leaves the server's HTML alone. A preview that can be used wakes with the page.
+- `src/lib/load-component.ts` has the two ways a component's code comes: with the page, which asks for it early, or later.
+- Copy prompt on a library card fetches `/prompts/<slug>.txt` when pressed, and search fetches `/search.json` when first
+  opened. `scripts/llms.ts` writes both before `dev` and `build`.
+- Posters come in several sizes (`scripts/poster-files.ts`). `pnpm posters --small` remakes only the small ones.
+- Headings and text have stand-ins of the same width while the fonts load (`src/app/globals.css`), and a component that
+  redraws a line keys each run of characters by the column it starts at, so nothing on the page moves by itself.
+- Google's script waits until the page has loaded and has nothing to do.
+
+## How search engines see it
+
+`tests/search.spec.ts` holds the rules: a title, a description and one `h1` for every page, no link through a redirect, every
+page in the sitemap, valid schema.org data, and no page over the 2 MB of HTML that Google reads.
+
+- Words: `pageMeta` in `src/lib/site.ts` takes a page's title and description. `src/lib/seo.ts` writes them for each
+  component, animation and template from its own metadata, and the words for its picture.
+- Category pages: `src/lib/categories.ts` has each one's address, title, opening line and questions. A new category needs an entry
+  there (the types ask for it), and every fact in an answer has to be true of the code.
+- Facts for machines: `src/components/JsonLd.tsx`. Pictures and dates: `src/app/sitemap.ts`.
+- The picture that links show: `public/og.jpg`, drawn by `node scripts/posters.ts --site` from `/lab/poster?site=1`. Raise its
+  version in `src/lib/site.ts` afterwards, because apps keep the old one for weeks.
 
 ## Video to ASCII
 

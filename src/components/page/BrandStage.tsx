@@ -19,7 +19,7 @@ export function BrandStage({ name, use }: { name: string; use: string }) {
       <LiveAnimation
         slug="logo-3d" name={name} use={use}
         settings={{ text: shown, ariaLabel: shown, asciiStyle: look, reflection: false }}
-        stage="h-full bg-none!" controls="right-2 bottom-1 sm:right-3"
+        poster={false} stage="h-full" controls="right-2 bottom-1 sm:right-3"
         className="relative h-[300px] sm:h-[460px] lg:h-[560px]"
       />
       <div className="flex flex-col gap-2 border-t border-line p-2 sm:p-3 lg:flex-row lg:items-end lg:justify-between lg:gap-4">

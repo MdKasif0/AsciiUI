@@ -143,7 +143,8 @@ export default function DropZone({ onFiles, files, onRemove, accept, maxSize, mu
   const centre = (s: string, st?: CSSProperties): [string, CSSProperties | undefined][] => { const l = Math.floor((n - s.length) / 2); return [[" ".repeat(l), undefined], [s, st], [" ".repeat(n - l - s.length), undefined]]; };
   const l = Math.floor((n - ART_W) / 2), pad = (cells: [string, CSSProperties | undefined][]): [string, CSSProperties | undefined][] => [[" ".repeat(l), undefined], ...cells, [" ".repeat(n - l - ART_W), undefined]];
   const inside = [...(h === 15 ? [centre("")] : []), centre(""), ...art.map(pad), centre(""), centre(words, { fontWeight: 700 }), centre(small, DIM), centre("")];
-  const merged = (cells: [string, CSSProperties | undefined][]) => cells.reduce<[string, CSSProperties | undefined][]>((out, [c, s]) => { const p = out[out.length - 1]; if (p && p[1] === s) p[0] += c; else out.push([c, s]); return out; }, []);
+  // Each run is keyed by where it starts: a span that slid along its row would count as layout shift.
+  const merged = (cells: [string, CSSProperties | undefined][]) => cells.reduce<[string, CSSProperties | undefined, number][]>((out, [c, s], x) => { const p = out[out.length - 1]; if (p && p[1] === s) p[0] += c; else out.push([c, s, x]); return out; }, []);
   const rim = hot ? HOT : LINE;
 
   const list = [...(files ?? own).map((f, i) => ({ f, i })), ...refused.map((f) => ({ f, i: -1 }))];
@@ -158,7 +159,7 @@ export default function DropZone({ onFiles, files, onRemove, accept, maxSize, mu
       <button type="button" disabled={disabled} aria-label={label} aria-describedby={`${id}-hint`} onClick={() => input.current?.click()} style={{ ...BUTTON, display: "block", fontFamily: FONT, fontVariantLigatures: "none", paddingBlock: 4, cursor: disabled ? "not-allowed" : "pointer" }}>
         <span aria-hidden="true">
           <span style={rim}>{Array.from({ length: W }, (_, x) => frame(x, 0)).join("")}</span>{"\n"}
-          {inside.map((cells, y) => <span key={y}><span style={rim}>{frame(0, y + 1)}</span>{merged(cells).map(([s, st], i) => <span key={i} style={st}>{s}</span>)}<span style={rim}>{frame(W - 1, y + 1)}</span>{"\n"}</span>)}
+          {inside.map((cells, y) => <span key={y}><span style={rim}>{frame(0, y + 1)}</span>{merged(cells).map(([s, st, x]) => <span key={x} style={st}>{s}</span>)}<span style={rim}>{frame(W - 1, y + 1)}</span>{"\n"}</span>)}
           <span style={rim}>{Array.from({ length: W }, (_, x) => frame(x, h - 1)).join("")}</span>
         </span>
       </button>

@@ -24,6 +24,8 @@ export function resolveFamily(css: string): string {
   const root = getComputedStyle(document.documentElement);
   return css.replace(/var\((--[\w-]+)\)/g, (_, name: string) => root.getPropertyValue(name).trim() || "monospace");
 }
+/** Loads one of the site's fonts for a canvas. Only the first of its list: a stand-in this device lacks would fail them all. */
+export const loadFont = (css: string, weight = 400): Promise<unknown> => document.fonts.load(`${weight} 40px ${resolveFamily(css).split(",")[0]}`).catch(() => {});
 /** Whether this device has a named font (it measures differently from the fallback). */
 export function hasFont(name: string): boolean {
   const g = measurer(), width = (f: string) => { g.font = `72px ${f}`; return g.measureText("mmmiiiWQ&").width; };

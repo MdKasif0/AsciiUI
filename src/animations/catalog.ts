@@ -226,5 +226,13 @@ export const DOM_PIECES = new Set(["text-effect"]);
  * A piece's poster: its default look, a glyph style's, or (light) its default look drawn transparent on white. The URL
  * carries a hash of the piece's poster images (pnpm posters writes it): the host caches /posters for a year.
  */
-export const posterSrc = (slug: string, style = "", light = false) =>
-  `/posters/${slug}${light ? "-light" : style && !DOM_PIECES.has(slug) ? `-${style}` : ""}.webp${POSTER_VERSIONS[slug] ? `?v=${POSTER_VERSIONS[slug]}` : ""}`;
+export const posterSrc = (slug: string, style = "", light = false) => file(slug, light ? "-light" : style && !DOM_PIECES.has(slug) ? `-${style}` : "");
+const file = (slug: string, end: string) => `/posters/${slug}${end}.webp${POSTER_VERSIONS[slug] ? `?v=${POSTER_VERSIONS[slug]}` : ""}`;
+/** The default look at 400 px, for a strip of little pictures. */
+export const posterThumb = (slug: string) => file(slug, "-thumb");
+/** And at 720 px. */
+export const posterSmall = (slug: string) => file(slug, "-small");
+/** Both widths of the default look, for srcSet, so a phone fetches a third of the bytes. The other looks have only the one. */
+export const posterSet = (slug: string, { style = "", light = false, portrait = false } = {}) => (light || (style && !DOM_PIECES.has(slug)) ? undefined : `${posterSmall(slug)} 720w, ${posterSrc(slug)} ${portrait ? 960 : 1200}w`);
+/** The part of the home page's first picture that phones show (`heroPiece` in scripts/poster-files.ts). */
+export const posterPhone = (slug: string) => file(slug, "-phone");

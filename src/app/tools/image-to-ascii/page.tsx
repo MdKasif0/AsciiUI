@@ -8,7 +8,7 @@ import { readPieceDefaults, readPieceMeta } from "@/lib/animation-meta";
 import { pageMeta } from "@/lib/site";
 import { toolBySlug } from "@/lib/tools";
 
-export const metadata: Metadata = pageMeta({ title: "Image to ASCII art converter", description: toolBySlug("image-to-ascii").description, path: "/tools/image-to-ascii/" });
+export const metadata: Metadata = pageMeta({ title: "Image to ASCII art converter, free and private", description: toolBySlug("image-to-ascii").description, path: "/tools/image-to-ascii/" });
 
 /** Drawn for AsciiUI by scripts/convert-samples.ts: one per image format the converter takes. */
 const SAMPLES: Sample[] = [

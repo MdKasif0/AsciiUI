@@ -6,36 +6,43 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { pieceFiles } from "@/lib/animation-files";
 import { pieceSlugs, readPieceDefaults, readPieceMeta, type ServerPieceMeta } from "@/lib/animation-meta";
+import { ANIMATION_PAGES, animationJobPath, animationPage } from "@/lib/categories";
+import { madeBy } from "@/lib/credits";
 import { pieceDoc } from "@/lib/docs";
+import { poster } from "@/lib/poster";
+import { pieceSeo, posterAlt } from "@/lib/seo";
 import { pageMeta, site } from "@/lib/site";
 import { DetailJsonLd } from "@/components/JsonLd";
 import { Reference } from "@/components/Reference";
+import { AnimationJob } from "./AnimationJob";
 import { Studio } from "./Studio";
 
 export const dynamicParams = false;
 
+/** Every piece, and every job (/animations/hero-backgrounds/). */
 export function generateStaticParams() {
-  return pieceSlugs().map((slug) => ({ slug }));
+  return [...pieceSlugs(), ...Object.values(ANIMATION_PAGES).map((p) => p.slug)].map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/animations/[slug]">): Promise<Metadata> {
   const { slug } = await params;
+  const job = animationPage(slug);
+  if (job) return pageMeta({ title: ANIMATION_PAGES[job].title, description: ANIMATION_PAGES[job].description, path: animationJobPath(job) });
   if (!pieceSlugs().includes(slug)) return {};
   const m = readPieceMeta(slug);
   // The card and clip come from `pnpm posters` (public/social/animations); a piece without a clip has no og:video.
   const clip = existsSync(join(process.cwd(), "public", "social", "animations", `${slug}.mp4`));
   return pageMeta({
-    title: `${m.name} · animated ASCII`, description: `${m.description} Live, with every setting, and a prompt that carries them.`, path: `/animations/${slug}/`, markdown: `/animations/${slug}.md`,
-    image: { url: `/social/animations/${slug}.jpg`, width: 1200, height: 630, alt: `${m.name}: ${m.use}` },
+    ...pieceSeo(m), path: `/animations/${slug}/`, markdown: `/animations/${slug}.md`,
+    image: { url: `/social/animations/${slug}.jpg`, width: 1200, height: 630, alt: posterAlt(m) },
     video: clip ? { url: `${site.url}/social/animations/${slug}.mp4`, width: 960, height: 504, type: "video/mp4" } : undefined,
   });
 }
 
-/** Library order for previous and next; related pieces do the same job. */
-const ORDER = ["fluid-hero", "aurora-ribbon", "koi-pond", "terrain-wave", "horizon-grid", "medusa", "globe", "pagoda-dusk", "torus-knot", "solar-eclipse", "ascii-video", "ascii-image", "logo-3d", "wordmark-assemble", "scramble-reveal", "orbit-loader", "pulse-wave", "text-effect", "signal-lost", "flashlight", "magnetic-field", "firefly-swarm"];
-
 export default async function AnimationPage({ params }: PageProps<"/animations/[slug]">) {
   const { slug } = await params;
+  const job = animationPage(slug);
+  if (job) return <AnimationJob job={job} />;
   const all = pieceSlugs().map(readPieceMeta);
   const index = all.findIndex((m) => m.slug === slug);
   if (index < 0) notFound();
@@ -53,11 +60,12 @@ export default async function AnimationPage({ params }: PageProps<"/animations/[
 
   return (
     <article className="mx-auto max-w-[1440px] px-2 pt-4 pb-10 font-ui text-ink sm:px-3 sm:pt-6">
-      <DetailJsonLd section={["Animations", "/animations/"]} name={meta.name} description={meta.description} path={`/animations/${slug}/`} tags={meta.tags} />
+      <DetailJsonLd trail={[["Animations", "/animations/"], [meta.job, animationJobPath(meta.job)], [meta.name, `/animations/${slug}/`]]} name={meta.name} description={meta.description} tags={meta.tags} by={madeBy("animation", slug)}
+        picture={{ src: poster(slug), alt: posterAlt(meta), ...(meta.aspect === "4 / 5" ? { width: 960, height: 1200 } : { width: 1200, height: 675 }) }} />
       <nav aria-label="Breadcrumb" className="text-[13px] text-ink-2">
         <Link href="/animations/" className="hover:text-ink hover:underline">Animations</Link>
         <span aria-hidden> / </span>
-        <span>{meta.job}</span>
+        <Link href={animationJobPath(meta.job)} className="hover:text-ink hover:underline">{meta.job}</Link>
       </nav>
       <h1 className="heading mt-1 text-[clamp(32px,4vw,52px)] leading-[1.05]">{meta.name}</h1>
       <LicenseLine kind="animation" slug={slug} className="mt-1" />

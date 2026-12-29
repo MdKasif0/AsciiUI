@@ -6,7 +6,9 @@ import { CATEGORIES, META } from "../src/ascii/meta.ts";
 import { buildPrompt, sourcePath } from "../src/lib/build-prompt.ts";
 import { CONTROLS } from "../src/animations/controls.ts";
 import { pieceFiles } from "../src/lib/animation-files.ts";
+import { pieceSlugs } from "../src/lib/animation-meta.ts";
 import { buildAnimationPrompt, parseUsage, usage } from "../src/lib/animation-prompt.ts";
+import { ANIMATION_PAGES, COMPONENT_PAGES } from "../src/lib/categories.ts";
 import { MOVED } from "../src/lib/moved.ts";
 import { TEMPLATES } from "../src/lib/templates.ts";
 import { TOOLS } from "../src/lib/tools.ts";
@@ -41,6 +43,9 @@ const files = readdirSync(join(process.cwd(), "src", "ascii")).filter((f) => f.e
 const slugs = new Set(META.map((m) => m.slug));
 for (const f of files) if (!slugs.has(f.replace(/\.tsx?$/, ""))) failures.push(`${f}: not listed in src/ascii/meta.ts`);
 if (slugs.size !== META.length) failures.push("duplicate slugs in src/ascii/meta.ts");
+// The category pages share their folders with components and pieces, so none may take the address of one.
+for (const [folder, pages, taken] of [["components", COMPONENT_PAGES, [...slugs, ...Object.keys(MOVED)]], ["animations", ANIMATION_PAGES, pieceSlugs()]] as const)
+  for (const { slug } of Object.values(pages)) if (taken.includes(slug)) failures.push(`src/lib/categories.ts: /${folder}/${slug}/ is already a page of its own`);
 
 // Animated pieces: every file each prompt carries is in it byte for byte, right after its <file> tag,
 // and the usage carries the panel's settings: a value for every control, read back out, matches.

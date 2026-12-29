@@ -60,8 +60,8 @@ const BAD: CSSProperties = { color: "var(--ascii-4, #CF222E)" };
 const WORDS = ["Too short", "Weak", "Fair", "Good", "Strong"];
 
 type Cell = [string, CSSProperties | undefined];
-/** A row of characters as few spans as it takes. */
-const runs = (cells: Cell[]) => cells.reduce<Cell[]>((out, [c, s]) => { const p = out[out.length - 1]; if (p && p[1] === s) p[0] += c; else out.push([c, s]); return out; }, []).map(([c, s], i) => <span key={i} style={s}>{c}</span>);
+/** A row of characters as few spans as it takes, each keyed by where it starts: a span that slid along the row would count as layout shift. */
+const runs = (cells: Cell[]) => cells.reduce<[...Cell, number][]>((out, [c, s], x) => { const p = out[out.length - 1]; if (p && p[1] === s) p[0] += c; else out.push([c, s, x]); return out; }, []).map(([c, s, x]) => <span key={x} style={s}>{c}</span>);
 
 /** 0 to 4, from the length and the kinds of character: a guide for the person typing. */
 function measure(s: string) {

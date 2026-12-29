@@ -26,7 +26,7 @@ test("each category shows its own component, by pointer, by keyboard and by scro
   await expect(index.getByText("Display title")).toBeVisible();
   await index.getByRole("link", { name: /^Interface/ }).focus();
   await expect(index.getByText("Avatar group")).toBeVisible();
-  await expect(index.getByRole("link", { name: /^Interface/ })).toHaveAttribute("href", "/components/?c=interface");
+  await expect(index.getByRole("link", { name: /^Interface/ })).toHaveAttribute("href", "/components/interface/");
   await page.setViewportSize({ width: 390, height: 844 });
   await index.getByRole("link", { name: /^Buttons/ }).evaluate((e) => window.scrollBy(0, e.getBoundingClientRect().top + 24 - innerHeight * 0.625));
   await expect(index.getByText("Slide button")).toBeVisible();
@@ -36,9 +36,12 @@ test("picking an animation on the home page changes the code and the running pie
   await page.goto("/");
   const how = page.getByRole("region", { name: "How it works" });
   await expect(how.getByRole("button", { name: "Quiet coast" })).toHaveAttribute("aria-pressed", "true");
-  await how.getByRole("button", { name: "Ramen bowl" }).focus();
-  await page.keyboard.press("Enter");
-  await expect(how.getByRole("button", { name: "Ramen bowl" })).toHaveAttribute("aria-pressed", "true");
+  // A press before the page is ready is lost, so press again until it takes.
+  await expect(async () => {
+    await how.getByRole("button", { name: "Ramen bowl" }).focus();
+    await page.keyboard.press("Enter");
+    await expect(how.getByRole("button", { name: "Ramen bowl" })).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
+  }).toPass({ timeout: 15_000 });
   await expect(how.getByRole("button", { name: "Quiet coast" })).toHaveAttribute("aria-pressed", "false");
   await expect(how.getByText("ramen-bowl.tsx")).toBeVisible();
   await expect(how.getByRole("link", { name: "Ramen bowl" })).toHaveAttribute("href", "/animations/ramen-bowl/");
@@ -99,14 +102,28 @@ test.describe("the hero's worlds", () => {
     const names = page.getByRole("list", { name: menu }).getByRole("button");
     await expect(names).toHaveCount(worlds.length);
     for (const n of [2, 4]) {
-      await names.nth(n).focus();
-      await page.keyboard.press("Enter");
-      await expect(names.nth(n)).toHaveAttribute("aria-pressed", "true");
+      await expect(async () => { // as above
+        await names.nth(n).focus();
+        await page.keyboard.press("Enter");
+        await expect(names.nth(n)).toHaveAttribute("aria-pressed", "true", { timeout: 1000 });
+      }).toPass({ timeout: 15_000 });
       await expect(page.locator("[data-world]")).toHaveCount(1);
       await expect(page.locator(`[data-world="${worlds[n]}"] canvas`)).toBeVisible();
       await expect(page.getByRole("link", { name: /^Get this hero/ })).toHaveAttribute("href", `/templates/${worlds[n]}/`);
     }
     expect(errors).toEqual([]);
+  });
+
+  test("the first picture is there in the page, and a phone gets only the part it shows", async ({ page }) => {
+    const first = page.locator("img.hero-first");
+    await page.route("**/*.js", (route) => route.abort()); // as it is before any script has run
+    await page.goto("/");
+    await expect.poll(() => first.evaluate((i) => (i as HTMLImageElement).currentSrc)).toMatch(/\/posters\/[\w-]+\.webp/);
+    expect(await first.evaluate((i) => (i as HTMLImageElement).currentSrc)).not.toContain("-phone");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.reload();
+    await expect.poll(() => first.evaluate((i) => (i as HTMLImageElement).currentSrc)).toContain("-phone.webp");
+    await expect.poll(() => first.evaluate((i) => (i as HTMLImageElement).naturalWidth)).toBe(640);
   });
 
   test("the scene runs behind the header, which gets its bar back on scrolling", async ({ page }) => {

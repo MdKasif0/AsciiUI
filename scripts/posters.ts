@@ -1,33 +1,35 @@
-// pnpm posters [slug…] [--og] [--light] [--base=http://localhost:3000] — run on your machine, never in CI or the hosted build.
+// pnpm posters [slug…] [--og] [--light] [--small] [--site] [--base=http://localhost:3000] — run on your machine, never in CI or the hosted build.
 //
 // Starts the dev server (or uses --base), opens every animated piece with Playwright in the Chrome installed here, paused
 // at its posterT, and screenshots the stage: 1200 wide at the piece's aspect (960 × 1200 for a 4 / 5 piece), WebP at
 // quality 80, once in its default look, once per glyph style and once transparent on white. Writes public/posters/<slug>.webp,
-// <slug>-<style>.webp and <slug>-light.webp (--light makes only the light ones), and records a hash of each piece's source in public/posters/manifest.json, which
+// <slug>-<style>.webp and <slug>-light.webp (--light makes only the light ones), and from the default look <slug>-small.webp,
+// 720 px wide for phones and cards, and <slug>-thumb.webp, 400 px for strips of little pictures (--small makes only those two, from
+// the pictures already there, in seconds). It records a hash of each piece's source in public/posters/manifest.json, which
 // `pnpm check:posters` (part of `pnpm build`) compares. Commit public/posters afterwards.
 //
 // Then a 1200 × 630 social card per piece (public/social/animations/<slug>.jpg) and, where motion is the point and ffmpeg
 // is installed, a 4 s muted clip for og:video (<slug>.mp4). --og makes only those.
-// The site's own card (public/og.jpg) is the owner's picture, not made here.
+// --site makes only the site's own card, public/og.jpg. Raise its version in src/lib/site.ts afterwards: apps keep the old one.
 import { execFileSync, spawn, type ChildProcess } from "node:child_process";
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { chromium, type Page } from "playwright";
-import { isPainted, manifestPath, pieceSlugs, postersDir, posterFiles, readManifest, root, sourceHash, versionsPath, versionsText } from "./poster-files.ts";
+import { PHONE, SMALL, THUMB, heroPiece, isPainted, manifestPath, phonePoster, pieceSlugs, postersDir, posterFiles, readManifest, root, smallPoster, sourceHash, thumbPoster, versionsPath, versionsText } from "./poster-files.ts";
 
 const flags = process.argv.slice(2).filter((a) => a.startsWith("--")), only = process.argv.slice(2).filter((a) => !a.startsWith("--"));
-const ogOnly = flags.includes("--og"), lightOnly = flags.includes("--light");
+const ogOnly = flags.includes("--og"), lightOnly = flags.includes("--light"), siteOnly = flags.includes("--site"), smallOnly = flags.includes("--small");
 const slugs = pieceSlugs().filter((s) => !only.length || only.includes(s));
 if (only.length && slugs.length !== only.length) throw new Error(`No piece called ${only.filter((s) => !slugs.includes(s)).join(", ")}`);
 /** Pieces whose motion is the point get a clip for og:video. */
 const CLIPS = ["fluid-hero", "medusa", "globe"];
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-// The dev server, unless one was given.
+// The dev server, unless one was given, or nothing has to be drawn.
 let dev: ChildProcess | undefined;
 let base = flags.find((f) => f.startsWith("--base="))?.slice(7).replace(/\/$/, "");
-if (!base) {
+if (!base && !smallOnly) {
   const port = 3400 + Math.floor(Math.random() * 400);
   base = `http://localhost:${port}`;
   dev = spawn(join(root, "node_modules", ".bin", "next"), ["dev", "-p", String(port)], { stdio: ["ignore", "ignore", "inherit"], detached: true });
@@ -64,6 +66,33 @@ async function capture(box: { x: number; y: number; width: number; height: numbe
   return Buffer.from(data, "base64");
 }
 
+/** Part of a poster at another width, as WebP. Chrome does the scaling. */
+const cut = async (webp: Buffer, from: { x: number; width: number }, width: number, quality: number) => Buffer.from(await page.evaluate(async ({ data, from, width, quality }) => {
+  const whole = await (await fetch(`data:image/webp;base64,${data}`)).blob(), { height, width: full } = await createImageBitmap(whole), part = Math.min(from.width, full);
+  const picture = await createImageBitmap(whole, from.x, 0, part, height, { resizeWidth: width, resizeHeight: Math.round((height * width) / part), resizeQuality: "high" });
+  const canvas = new OffscreenCanvas(picture.width, picture.height);
+  canvas.getContext("2d")!.drawImage(picture, 0, 0);
+  const bytes = new Uint8Array(await (await canvas.convertToBlob({ type: "image/webp", quality })).arrayBuffer());
+  let text = "";
+  for (const b of bytes) text += String.fromCharCode(b);
+  return btoa(text);
+}, { data: webp.toString("base64"), from, width, quality }), "base64");
+/** <slug>-small.webp and <slug>-thumb.webp, and for the home page's first world <slug>-phone.webp. */
+async function makeSmall(slug: string) {
+  const big = readFileSync(join(postersDir, `${slug}.webp`)), whole = { x: 0, width: Infinity }, small = await cut(big, whole, SMALL, 0.75), thumb = await cut(big, whole, THUMB, 0.7);
+  writeFileSync(join(postersDir, smallPoster(slug)), small);
+  writeFileSync(join(postersDir, thumbPoster(slug)), thumb);
+  if (slug === heroPiece()) writeFileSync(join(postersDir, phonePoster(slug)), await cut(big, PHONE, PHONE.width, 0.6));
+  return small.length + thumb.length;
+}
+if (smallOnly) {
+  let total = 0;
+  for (const slug of slugs) total += await makeSmall(slug);
+  console.log(`${slugs.length} small posters and thumbnails, ${(total / 1024 / 1024).toFixed(2)} MB`);
+  await browser.close();
+  process.exit();
+}
+
 /**
  * Art on white has to stay readable at default settings: the glyphs' median contrast with white is at least 3:1 (WCAG's
  * figure for graphics), or at least what it is on black for a piece that is quiet by design there too. A painted scene
@@ -94,6 +123,17 @@ const inkOnWhite = (at: number, onBlack = false) => page.evaluate(({ at, onBlack
   return ratios[Math.floor(ratios.length * at)] ?? 0;
 }, { at, onBlack });
 
+// The site's own card, a little finer than the rest: it is the one most people see.
+if (siteOnly) {
+  await page.setViewportSize({ width: 1200, height: 760 });
+  const data = await capture(await open(page, `${base}/lab/poster/?site=1`), "jpeg", 90);
+  writeFileSync(join(root, "public", "og.jpg"), data);
+  console.log(`og.jpg ${(data.length / 1024).toFixed(0)} KB`);
+  await browser.close();
+  if (dev) process.kill(-dev.pid!);
+  process.exit();
+}
+
 if (!ogOnly) {
   mkdirSync(postersDir, { recursive: true });
   const manifest = readManifest();
@@ -116,6 +156,7 @@ if (!ogOnly) {
       }
       console.log(`${(slug + (style ? ` ${style}` : "")).padEnd(30)} ${box.width}×${box.height} ${(data.length / 1024).toFixed(0).padStart(4)} KB${note}`);
     }
+    if (!lightOnly) await makeSmall(slug);
     manifest.pieces[slug] = { source: sourceHash(slug), files: posterFiles(slug) };
     writeFileSync(manifestPath, JSON.stringify({ pieces: Object.fromEntries(Object.entries(manifest.pieces).sort(([a], [b]) => a.localeCompare(b))) }, null, 2) + "\n");
   }

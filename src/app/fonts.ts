@@ -9,6 +9,8 @@ export const jetbrainsMono = localFont({
   style: "normal",
   display: "swap",
   variable: "--font-jetbrains-mono",
+  // No fitted stand-in here (globals.css): the animations' canvases wait for every font in this list, and one that the
+  // device lacks would end the wait early.
   fallback: ["ui-monospace", "SFMono-Regular", "Menlo", "Consolas", "monospace"],
   // The default fallback adjustment is metric-matched to Arial, which is
   // wrong for a monospace face.
@@ -23,7 +25,9 @@ export const instrumentSans = localFont({
   style: "normal",
   display: "swap",
   variable: "--font-instrument-sans",
-  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
+  // Until it arrives, text is set at the same width, so no line breaks anew: in Arial, which next/font fits itself, or on
+  // Android in Roboto (globals.css).
+  fallback: ["Instrument Sans Roboto", "ui-sans-serif", "system-ui", "sans-serif"],
 });
 
 // Geist Pixel, Square (see src/fonts/geist-pixel/README.md), for headings only. One weight.
@@ -33,7 +37,8 @@ export const geistPixel = localFont({
   style: "normal",
   display: "swap",
   variable: "--font-geist-pixel",
-  fallback: ["ui-monospace", "Menlo", "Consolas", "monospace"],
+  // Its stand-ins are bold and as wide as it is (globals.css).
+  fallback: ["Geist Pixel Arial", "Geist Pixel Roboto", "ui-monospace", "Menlo", "Consolas", "monospace"],
   adjustFontFallback: false,
 });
 

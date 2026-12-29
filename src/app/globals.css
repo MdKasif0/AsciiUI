@@ -1,5 +1,35 @@
 @import "tailwindcss";
 
+/*
+ * What stands in while the fonts load (src/app/fonts.ts), each as wide and as tall as the real one: no line breaks anew
+ * and nothing jumps when it arrives, which Google counts. Arial is on computers and iPhones (Liberation Sans is its twin on
+ * Linux), Roboto on Android. next/font makes the one from Arial for Instrument Sans.
+ */
+@font-face {
+  font-family: "Instrument Sans Roboto";
+  src: local("Roboto"), local("Roboto Regular"), local("Roboto-Regular");
+  size-adjust: 103.4%;
+  ascent-override: 93.8%;
+  descent-override: 24.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Pixel Arial";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("LiberationSans-Bold");
+  size-adjust: 99.9%;
+  ascent-override: 100.6%;
+  descent-override: 29.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Geist Pixel Roboto";
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 106%;
+  ascent-override: 94.8%;
+  descent-override: 27.8%;
+  line-gap-override: 0%;
+}
+
 /* ── Design tokens ─────────────────────────────────────────────────────── */
 
 :root,

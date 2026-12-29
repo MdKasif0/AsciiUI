@@ -71,6 +71,7 @@ export function Playground({ slug, name, animated, interactive, cols, rows, clas
       </div>
       <ArtPreview
         inert={!interactive}
+        early
         slug={slug}
         artRef={art}
         maxFont={30}

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ToolJsonLd } from "@/components/JsonLd";
 import { Breadcrumb, Columns, PageBody, PageHead, PageSection, PictureCards, Rows } from "@/components/page/Page";
 import { toolBySlug, TOOLS } from "@/lib/tools";
 
@@ -13,9 +14,9 @@ export function ToolPage({ slug, title, lede, steps, faq, children }: {
   children: ReactNode;
 }) {
   const tool = toolBySlug(slug);
-  const jsonLd = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map(([q, a, plain]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: plain ?? String(a) } })) };
   return (
     <PageBody>
+      <ToolJsonLd trail={[["Tools", "/tools/"], [tool.name, `/tools/${slug}/`]]} name={tool.name} description={tool.description} faq={faq.map(([q, a, plain]) => [q, plain ?? String(a)] as const)} />
       <Breadcrumb parent={["Tools", "/tools/"]} page={tool.name} />
       <PageHead title={title} lede={lede} />
       {children}
@@ -28,7 +29,6 @@ export function ToolPage({ slug, title, lede, steps, faq, children }: {
           picture: <img src={`/media/tools/${t.slug}.webp`} alt="" loading="lazy" decoding="async" />,
         }))} />
       </PageSection>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </PageBody>
   );
 }

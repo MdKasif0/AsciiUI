@@ -1890,7 +1890,7 @@
           "target": "@components/ascii/status-ticker.tsx"
         }
       ],
-      "docs": "Use it like this: <StatusTicker live items={[{ label: \"Status\", text: \"All systems normal\", tone: \"good\" }, { label: \"New\", text: \"Dark mode is here\", href: \"/changelog\" }, { label: \"Maintenance\", text: \"Sunday 02:00–03:00 UTC\", tone: \"warn\" }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
+      "docs": "Use it like this: <StatusTicker live items={[{ label: \"Status\", text: \"All systems normal\", tone: \"good\" }, { label: \"New\", text: \"Dark mode is here\", href: \"/changelog/\" }, { label: \"Maintenance\", text: \"Sunday 02:00–03:00 UTC\", tone: \"warn\" }]} /> {/* sample data */}\nSet a monospace font for the art with a CSS variable, for example :root { --ascii-font: \"JetBrains Mono\", ui-monospace, monospace; } (load the font yourself). Without it the art uses the system monospace font.",
       "meta": {
         "kind": "component",
         "slug": "status-ticker",
@@ -1901,7 +1901,7 @@
           "marquee",
           "promo"
         ],
-        "usage": "<StatusTicker live items={[{ label: \"Status\", text: \"All systems normal\", tone: \"good\" }, { label: \"New\", text: \"Dark mode is here\", href: \"/changelog\" }, { label: \"Maintenance\", text: \"Sunday 02:00–03:00 UTC\", tone: \"warn\" }]} /> {/* sample data */}",
+        "usage": "<StatusTicker live items={[{ label: \"Status\", text: \"All systems normal\", tone: \"good\" }, { label: \"New\", text: \"Dark mode is here\", href: \"/changelog/\" }, { label: \"Maintenance\", text: \"Sunday 02:00–03:00 UTC\", tone: \"warn\" }]} /> {/* sample data */}",
         "page": "https://asciiui.site/components/status-ticker/"
       }
     },

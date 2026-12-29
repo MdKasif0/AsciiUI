@@ -2,14 +2,20 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { META } from "@/ascii/meta";
 import { pieceSlugs } from "@/lib/animation-meta";
+import { animationJobPath, componentCategoryPath } from "@/lib/categories";
 import { site } from "@/lib/site";
 import { TEMPLATES } from "@/lib/templates";
 import { TOOLS } from "@/lib/tools";
 import { BackToTop, HalftoneLogo } from "./HalftoneLogo";
 
 // The site footer: a band with the four libraries and their real counts, large, on shared hairlines; the brand line in the
-// heading face beside two plain link columns; a row with the copyright and Back to top; then the name printed in
+// heading face beside four plain link columns; a row with the copyright and Back to top; then the name printed in
 // halftone dots across the full width, cropped by the bottom edge.
+
+/** The categories people look for most, each on a page of its own. */
+const BROWSE = [
+  ["Hero backgrounds", animationJobPath("Hero backgrounds")], ["Loaders", componentCategoryPath("loaders")], ["Text effects", componentCategoryPath("text")], ["Buttons", componentCategoryPath("buttons")], ["Charts", componentCategoryPath("data")],
+] as const;
 
 function Item({ href, external, children }: { href: string; external?: boolean; children: ReactNode }) {
   const className = "inline-block py-[5px] text-ink transition-colors duration-150 hover:text-accent";
@@ -69,10 +75,16 @@ export function SiteFooter() {
       </nav>
 
       <div className="mx-auto max-w-content px-2 pt-6 sm:px-3 sm:pt-8">
-        <div className="grid grid-cols-2 gap-x-2 gap-y-6 lg:grid-cols-[minmax(0,1fr)_200px_200px] lg:gap-x-4">
-          <p className="heading col-span-2 text-[clamp(34px,4vw,56px)] leading-[1.02] lg:col-span-1">
+        <div className="grid grid-cols-2 gap-x-2 gap-y-6 sm:grid-cols-4 xl:grid-cols-[minmax(0,1fr)_repeat(4,auto)] xl:gap-x-7">
+          <p className="heading col-span-full text-[clamp(34px,4vw,56px)] leading-[1.02] xl:col-span-1">
             Original ASCII art <br />for the web. <br /><span className="text-ink-2">Free and open source.</span>
           </p>
+          <Column title="Browse">
+            {BROWSE.map(([name, href]) => <Item key={href} href={href}>{name}</Item>)}
+          </Column>
+          <Column title="Tools">
+            {TOOLS.map((t) => <Item key={t.slug} href={`/tools/${t.slug}/`}>{t.name}</Item>)}
+          </Column>
           <Column title="Project">
             <Item href="/install/">Install</Item>
             <Item href="/changelog/">Changelog</Item>
