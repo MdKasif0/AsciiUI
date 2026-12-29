@@ -4,7 +4,7 @@
 
 <br>
 
-<a href="https://asciiui.site"><img src=".github/readme/banner.webp" alt="AsciiUI: ASCII art for your website. Below the name, a yellow sun sets behind mountains and a lit cabin by a lake, all drawn in characters." width="100%"></a>
+<a href="https://asciiui.site"><img src=".github/readme/banner.webp" alt="AsciiUI, with its yellow pixel prompt: ASCII art for your website. Below the name, a yellow sun sets behind mountains and a lit cabin by a lake, all drawn in characters." width="100%"></a>
 
 <br>
 
